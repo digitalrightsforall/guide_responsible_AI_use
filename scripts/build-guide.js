@@ -52,12 +52,13 @@ function renderSkillCard(skillId, tierLabelZh, tierLabelEn, roleDescZh, roleDesc
   const isZh = currentLang === 'zh';
   const tier = isZh ? tierLabelZh : tierLabelEn;
   const role = isZh ? roleDescZh : roleDescEn;
-  const name = item ? item.name : skillId;
-  const isOutOfBox = (item?.status?.stage || '').includes('开箱即用');
+  const displayName = (isZh && item?.name_zh) ? `${item.name_zh} (${skillId})` : (item ? item.name : skillId);
   const statusLabel = isZh 
-    ? (isOutOfBox ? '开箱即用' : '需装依赖')
-    : (isOutOfBox ? 'Ready' : 'Deps Req');
-  const statusDotColor = isOutOfBox ? 'bg-emerald-500' : 'bg-amber-500';
+    ? (item?.status?.stage_cn || '智能体即用')
+    : (item?.status?.stage_en || 'Agent Ready');
+  const isMicroVM = (item?.status?.stage || '').includes('沙盒');
+  const isReqCLI = (item?.status?.stage || '').includes('环境') || (item?.status?.stage || '').includes('依赖');
+  const statusDotColor = isMicroVM ? 'bg-rose-500' : (isReqCLI ? 'bg-amber-500' : 'bg-emerald-500');
   const tierClass = isAdvanced ? 'tier-advanced' : 'tier-required';
   
   const rawClients = item?.clients || [];
@@ -82,7 +83,7 @@ function renderSkillCard(skillId, tierLabelZh, tierLabelEn, roleDescZh, roleDesc
         </div>
         <div>
           <h5 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white leading-snug">
-            ${escapeHtml(name)}
+            ${escapeHtml(displayName)}
           </h5>
           <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
             ${escapeHtml(role)}
@@ -106,7 +107,8 @@ function renderSkillCard(skillId, tierLabelZh, tierLabelEn, roleDescZh, roleDesc
 
 function renderSkillPipelineSection(options, currentLang = 'zh') {
   const isZh = currentLang === 'zh';
-  const title = isZh ? options.titleZh : options.titleEn;
+  const rawTitle = isZh ? options.titleZh : options.titleEn;
+  const title = isZh ? `🛠️ 进阶选配：${rawTitle.replace(/^本场景工序防线与精选技能\s*/, '')} (按需选用)` : rawTitle;
   const subtitle = isZh ? options.subtitleZh : options.subtitleEn;
   const primaryCardsHtml = options.primary.map(p => 
     renderSkillCard(p.id, p.tierZh, p.tierEn, p.roleZh, p.roleEn, p.isAdvanced, currentLang)
@@ -152,14 +154,14 @@ function renderSkillPipelineSection(options, currentLang = 'zh') {
 
 function renderActionPanel(opts, currentLang = 'zh') {
   const isZh = opts.lang !== 'en';
-  const headerTitle = isZh ? '行动建议与分级实操 (Action Guidance)' : 'Action Guidance & Tiered Practices';
-  const dontTitle = isZh ? '❌ 常见高危做法' : '❌ High-Risk Practices';
-  const doTitle = isZh ? '✅ 规范自卫打法' : '✅ Standard Defense';
-  const tiersHeading = isZh ? '你可以这样做（按自己的情况选一档）' : 'What you can do (pick the tier that fits you)';
-  const t1Title = isZh ? '零门槛 · 只用浏览器或手机' : 'Zero Setup · Browser / Mobile Only';
-  const t2Title = isZh ? '进阶 · 愿意装个软件或在本地操作' : 'Intermediate · Local Tools & Redaction';
-  const t3Title = isZh ? '专业 · 使用支持技能的 AI 客户端' : 'Advanced · AI Tools with Agent Skills';
-  const verifyLabel = isZh ? '✔ 怎么确认做对了：' : '✔ How to verify you did it right: ';
+  const headerTitle = isZh ? '实战行动闭环：先查红线 → 今天就做 → 验收核验' : 'Action Loop: Check Red Lines → Act Today → Verify';
+  const dontTitle = isZh ? '❌ 常见高危做法 (先判断能否使用 AI)' : '❌ High-Risk Practices';
+  const doTitle = isZh ? '✅ 规范自卫打法 (底线规程)' : '✅ Standard Defense';
+  const tiersHeading = isZh ? '行动路径：先做今天能做的一步，需要自动化时再展开工具' : 'Action Path: Start with what you can do today; expand to tools only as needed';
+  const t1Title = isZh ? '① 今天就能做的一步 (零门槛·网页/手机)' : '① What you can do today (Zero Setup)';
+  const t2Title = isZh ? '② 进阶软件辅助 (本地编辑器/工具)' : '② Intermediate Tools (Local)';
+  const t3Title = isZh ? '③ 专业智能体防护 (技能包自动化)' : '③ Professional Agent Skills (Automation)';
+  const verifyLabel = isZh ? '✔ 怎么确认做对了（验收判据）：' : '✔ How to verify you did it right: ';
 
   const t1List = (opts.tierBrowser || []).map(item => '<li>' + item + '</li>').join('');
   const t2List = (opts.tierSoftware || []).map(item => '<li>' + item + '</li>').join('');

@@ -304,34 +304,44 @@
       </div>
 
       <div id="status-guide-body" class="space-y-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-        <p>为了让每位使用者清晰了解工具的可用程度，本库彻底废弃生涩难懂的技术黑话，将技能评定建立在<strong>客观真实数据与本地实测证据</strong>之上：</p>
+        <p>为了让每位使用者真实、透明地评估落地成本与防御边界，本库拒绝泛化宣传，将技能评定建立在<strong>客观真实环境要求与边界事实</strong>之上：</p>
         
         <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
           <span class="font-bold text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-            开箱即用 (实测通过)
+            智能体规范即用 / 插件直装 (Agent Ready)
           </span>
           <p class="text-xs text-emerald-900 dark:text-emerald-200 leading-relaxed">
-            纯提示词/规则工程规范，无外部二进制依赖，直接导入 IDE 或智能体客户端即可生效，且所有工作流逻辑已通过完整语法与调用校验。
+            标准 SKILL.md 或官方插件包，导入支持 Agent Skills 的客户端（如 Claude Code, Cursor, Trae）即可直接生效，逻辑通过完整语法结构校验。<strong>针对普通网页版用户，每张卡片均额外提供零代码平替操作指引。</strong>
           </p>
         </div>
 
         <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-900/40 space-y-1">
           <span class="font-bold text-amber-800 dark:text-amber-300 text-xs flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>
-            需配置依赖 (环境要求)
+            需终端运行环境 (CLI / Python / Node)
           </span>
           <p class="text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
-            需在本地机器预装指定环境（如 Python 3.10+、Presidio 引擎、Gitleaks 密钥扫描器等）或配置专用 API Token，具备明确的系统依赖前置条件。
+            需在本地命令行运行或安装依赖工具包（如 Python 虚拟环境、pip requirements、Node.js/npm 等），具备明确的技术前置条件，适合开发者或进阶用户。
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-900/40 space-y-1">
+          <span class="font-bold text-rose-800 dark:text-rose-300 text-xs flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span>
+            需沙盒虚拟机隔离 (Sandbox / VM)
+          </span>
+          <p class="text-xs text-rose-900 dark:text-rose-200 leading-relaxed">
+            针对具有终端执行或文件修改权限的高危 Agent，必须接入微型虚拟机（如 E2B / Docker），防止失控命令损坏宿主系统。
           </p>
         </div>
 
         <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <span class="font-bold text-slate-800 dark:text-slate-200 block text-xs">实证数据来源：</span>
+          <span class="font-bold text-slate-800 dark:text-slate-200 block text-xs">安全声明与防御边界：</span>
           <ul class="list-disc list-inside space-y-1 pl-1 text-xs text-slate-500 dark:text-slate-400">
+            <li><strong>没有绝对免疫</strong>：任何技术插件都无法 100% 杜绝风险，必须配合人工核查规程。</li>
             <li><strong>开源热度 (Stars)</strong>：直连 GitHub 官方仓库真实 Star 数据，绝不注水。</li>
-            <li><strong>维护活跃度</strong>：基于官方代码仓库默认主分支最新提交月份。</li>
-            <li><strong>国际标准对齐</strong>：基于 W3C、Microsoft Presidio、OWASP、SPDX 等权威公开标准规范。</li>
+            <li><strong>标准规范对齐</strong>：对齐 W3C WCAG、Microsoft Presidio、OWASP、SPDX 等公开标准。</li>
           </ul>
         </div>
       </div>

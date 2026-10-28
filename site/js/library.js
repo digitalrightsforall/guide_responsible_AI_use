@@ -50,6 +50,10 @@ const i18n = {
     whyChosenLabel: "为什么精选收录：",
     whenToUseLabel: "准确使用时机：",
     howToUseLabel: "如何使用：",
+    manualAltLabel: "普通人零代码平替（网页版直接照做）：",
+    verifyCriterionLabel: "✔ 做完如何确认有效（验收标准）：",
+    limitationsLabel: "安全边界与局限（它不能解决什么）：",
+    envRequirementLabel: "运行门槛与环境分类：",
     clientGuideTitle: "适用客户端安装命令与路径指引：",
     clientDirLabel: "安装路径：",
     copyClientCmd: "复制命令",
@@ -128,6 +132,10 @@ const i18n = {
     whyChosenLabel: "Why This Was Chosen:",
     whenToUseLabel: "When to Use:",
     howToUseLabel: "How to Use:",
+    manualAltLabel: "No-Code Chat Alternative (For Everyday Web Users):",
+    verifyCriterionLabel: "✔ How to verify it worked (Verification criteria):",
+    limitationsLabel: "Security Boundary & Limitations (What it cannot prevent):",
+    envRequirementLabel: "Environment & Readiness Tier:",
     clientGuideTitle: "Client Installation Commands & Directory Guide:",
     clientDirLabel: "Directory:",
     copyClientCmd: "Copy",
@@ -173,7 +181,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   setupEventListeners();
   await loadItems();
   updateLanguageUI();
-  checkHashAndOpenModal();
+  checkUrlAndOpenModal();
 });
 
 // Theme Management
@@ -305,7 +313,8 @@ function setupEventListeners() {
       }
     }
   });
-  window.addEventListener("hashchange", checkHashAndOpenModal);
+  window.addEventListener("hashchange", checkUrlAndOpenModal);
+  window.addEventListener("popstate", checkUrlAndOpenModal);
 }
 
 // Update UI Text Strings
@@ -467,11 +476,16 @@ function renderCard(item) {
   const t = i18n[currentLang];
   const isZh = currentLang === "zh";
   const cleanTitle = getCleanTitle(item.name);
+  const displayTitle = (isZh && item.name_zh) ? item.name_zh : cleanTitle;
+  const secondaryTitle = (isZh && item.name_zh) ? cleanTitle : "";
   const repoSlug = getRepoSlug(item.name, item.url);
   const whyCare = isZh ? item.why_care_cn : item.why_care_en;
   const whyChosen = isZh ? item.why_chosen_cn : item.why_chosen_en;
   const timingDesc = isZh ? item.timing_desc_cn : item.timing_desc_en;
   const categoryTitle = isZh ? item.category_title_cn : item.category_title_en;
+  const manualAlt = isZh ? (item.manual_alternative_cn || "") : (item.manual_alternative_en || "");
+  const verifyCriterion = isZh ? (item.verification_criterion_cn || "") : (item.verification_criterion_en || "");
+  const stageBadge = isZh ? (item.status?.stage_cn || item.status?.stage || "") : (item.status?.stage_en || item.status?.stage || "");
 
   // Timing Badge label and color scheme
   const timingConfig = {
@@ -506,18 +520,22 @@ function renderCard(item) {
       <div class="space-y-4">
         <!-- 1. Clean Skill Title (No Repo Jargon) & Subtle Byline -->
         <div>
-          <div class="flex items-center justify-between gap-2 mb-1">
+          <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
             <span class="text-[10px] font-bold text-brand uppercase tracking-wider block">
               ${categoryTitle}
             </span>
-            ${repoSlug ? `<span class="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate" title="代码源自: ${escapeHtml(repoSlug)}">by ${escapeHtml(repoSlug.split('/')[0])}</span>` : ''}
+            ${stageBadge ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${escapeHtml(stageBadge)}</span>` : ''}
           </div>
           <h3 class="text-lg font-black text-slate-900 dark:text-white leading-tight">
             <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition-colors inline-flex items-center gap-1.5 group">
-              <span>${escapeHtml(cleanTitle)}</span>
+              <span>${escapeHtml(displayTitle)}</span>
               <svg class="w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
           </h3>
+          <div class="text-[11px] font-mono text-slate-400 dark:text-slate-500 mt-0.5 truncate">
+            ${secondaryTitle ? `<span class="font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(secondaryTitle)}</span> · ` : ''}
+            ${repoSlug ? `<span title="代码源自: ${escapeHtml(repoSlug)}">by ${escapeHtml(repoSlug.split('/')[0])}</span>` : ''}
+          </div>
         </div>
 
         <!-- 2. Co-equal Content Sections (平级排版，三者均取消补丁色块，均带彩色提示圆点) -->
@@ -548,6 +566,28 @@ function renderCard(item) {
             </span>
             <p class="text-slate-600 dark:text-slate-300 leading-relaxed pl-3">${timingDesc}</p>
           </div>
+
+          <!-- 平级维度 4: 普通人网页零门槛做法 -->
+          ${manualAlt ? `
+            <div class="p-3 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/50 space-y-1">
+              <span class="font-bold text-emerald-900 dark:text-emerald-300 flex items-center gap-1.5 text-xs">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                ${isZh ? '💡 普通人零代码直接做法（网页版）' : '💡 Everyday No-Code Practice (Web Chat)'}
+              </span>
+              <p class="text-emerald-950 dark:text-emerald-200 leading-relaxed text-[11px]">${escapeHtml(manualAlt)}</p>
+            </div>
+          ` : ''}
+
+          <!-- 平级维度 5: 做完如何确认有效 -->
+          ${verifyCriterion ? `
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 space-y-1">
+              <span class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 text-[11px]">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span>
+                ${isZh ? '✔ 验收判据（怎么知道有效）' : '✔ How to verify it worked'}
+              </span>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-[11px]">${escapeHtml(verifyCriterion)}</p>
+            </div>
+          ` : ''}
         </div>
       </div>
 
@@ -694,13 +734,26 @@ function closeStatusGuide() {
 }
 
 // Modal Controllers
-function checkHashAndOpenModal() {
-  const hash = window.location.hash;
-  if (hash.startsWith("#skill=")) {
-    const skillId = hash.replace("#skill=", "");
+function checkUrlAndOpenModal() {
+  let skillId = null;
+  // 1. Check Query Param (?skill=...)
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has("skill")) {
+      skillId = urlParams.get("skill");
+    }
+  } catch (e) {
+    console.error("Error reading URL search params:", e);
+  }
+  // 2. Check Hash (#skill=...)
+  if (!skillId && window.location.hash.startsWith("#skill=")) {
+    skillId = window.location.hash.replace("#skill=", "");
+  }
+  if (skillId) {
     openModal(skillId);
   }
 }
+const checkHashAndOpenModal = checkUrlAndOpenModal;
 
 function openModal(id) {
   const item = itemsData.find((it) => it.id === id);
@@ -710,11 +763,18 @@ function openModal(id) {
   if (!modal) return;
 
   const t = i18n[currentLang];
-  const whyCare = currentLang === "zh" ? item.why_care_cn : item.why_care_en;
-  const whyChosen = currentLang === "zh" ? item.why_chosen_cn : item.why_chosen_en;
-  const howToUse = currentLang === "zh" ? item.how_to_use_cn : item.how_to_use_en;
-  const timingDesc = currentLang === "zh" ? item.timing_desc_cn : item.timing_desc_en;
-  const categoryTitle = currentLang === "zh" ? item.category_title_cn : item.category_title_en;
+  const isZh = currentLang === "zh";
+  const whyCare = isZh ? item.why_care_cn : item.why_care_en;
+  const whyChosen = isZh ? item.why_chosen_cn : item.why_chosen_en;
+  const howToUse = isZh ? item.how_to_use_cn : item.how_to_use_en;
+  const timingDesc = isZh ? item.timing_desc_cn : item.timing_desc_en;
+  const categoryTitle = isZh ? item.category_title_cn : item.category_title_en;
+  const manualAlt = isZh ? (item.manual_alternative_cn || "") : (item.manual_alternative_en || "");
+  const limitations = isZh ? (item.limitations_cn || "") : (item.limitations_en || "");
+  const verifyCriterion = isZh ? (item.verification_criterion_cn || "") : (item.verification_criterion_en || "");
+  const cleanTitle = getCleanTitle(item.name);
+  const displayTitle = (isZh && item.name_zh) ? item.name_zh : cleanTitle;
+  const secondaryTitle = (isZh && item.name_zh) ? cleanTitle : "";
 
   const timingConfig = {
     "pre-input": {
@@ -752,21 +812,21 @@ function openModal(id) {
   if (catEl) catEl.textContent = categoryTitle;
 
   const titleEl = document.getElementById("modal-title");
-  const cleanTitle = getCleanTitle(item.name);
   const repoSlug = getRepoSlug(item.name, item.url);
   if (titleEl) {
     titleEl.innerHTML = `
       <div class="space-y-1">
-        <span class="block text-2xl font-black text-slate-900 dark:text-white">${escapeHtml(cleanTitle)}</span>
-        ${repoSlug ? `
-          <div class="flex items-center gap-2 pt-0.5">
-            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">所属开源项目:</span>
-            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono font-bold text-brand hover:underline inline-flex items-center gap-1">
+        <span class="block text-2xl font-black text-slate-900 dark:text-white">${escapeHtml(displayTitle)}</span>
+        <div class="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          ${secondaryTitle ? `<span class="font-mono font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(secondaryTitle)}</span> · ` : ''}
+          ${repoSlug ? `
+            <span>${isZh ? '所属开源项目:' : 'Repository:'}</span>
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-brand hover:underline inline-flex items-center gap-1">
               <span>${escapeHtml(repoSlug)}</span>
               <span class="text-[10px]">↗</span>
             </a>
-          </div>
-        ` : ""}
+          ` : ""}
+        </div>
       </div>
     `;
   }
@@ -811,6 +871,36 @@ function openModal(id) {
         <h4 class="font-bold text-slate-900 dark:text-slate-100">${t.whenToUseLabel}</h4>
         <p class="text-slate-600 dark:text-slate-400 leading-relaxed">${timingDesc}</p>
       </div>
+
+      ${manualAlt ? `
+        <div class="p-4 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-900/50 space-y-1.5 text-xs sm:text-sm">
+          <h4 class="font-extrabold text-emerald-950 dark:text-emerald-200 flex items-center gap-1.5">
+            <span>💡</span>
+            <span>${t.manualAltLabel}</span>
+          </h4>
+          <p class="text-emerald-950 dark:text-emerald-100 leading-relaxed">${escapeHtml(manualAlt)}</p>
+        </div>
+      ` : ''}
+
+      ${limitations ? `
+        <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/50 space-y-1.5 text-xs sm:text-sm">
+          <h4 class="font-extrabold text-rose-950 dark:text-rose-200 flex items-center gap-1.5">
+            <span>🛡️</span>
+            <span>${t.limitationsLabel}</span>
+          </h4>
+          <p class="text-rose-950 dark:text-rose-100 leading-relaxed">${escapeHtml(limitations)}</p>
+        </div>
+      ` : ''}
+
+      ${verifyCriterion ? `
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-1.5 text-xs sm:text-sm">
+          <h4 class="font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+            <span>✔</span>
+            <span>${t.verifyCriterionLabel}</span>
+          </h4>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed font-mono text-xs">${escapeHtml(verifyCriterion)}</p>
+        </div>
+      ` : ''}
 
       ${(() => {
         // For pre-input privacy skills, add explicit plain-language Q&A answering why skills don't leak data
@@ -1098,7 +1188,23 @@ function closeModal() {
     modal.style.display = "none";
     document.body.classList.remove("overflow-hidden");
   }, 150);
-  if (window.location.hash.startsWith("#skill=")) {
-    history.replaceState(null, null, window.location.pathname + window.location.search);
+  try {
+    const url = new URL(window.location.href);
+    let changed = false;
+    if (url.searchParams.has("skill")) {
+      url.searchParams.delete("skill");
+      changed = true;
+    }
+    if (url.hash.startsWith("#skill=")) {
+      url.hash = "";
+      changed = true;
+    }
+    if (changed) {
+      history.replaceState(null, null, url.pathname + (url.search ? url.search : ""));
+    }
+  } catch (e) {
+    if (window.location.hash.startsWith("#skill=")) {
+      history.replaceState(null, null, window.location.pathname + window.location.search);
+    }
   }
 }

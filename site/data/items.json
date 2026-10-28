@@ -11,9 +11,9 @@
     "why_chosen_en": "Treats cloud LLMs as untrusted by default. Creates an isolated local redacted working copy so the model only processes pseudonymized text while the original stays local.",
     "why_chosen_cn": "将云端模型视为不可信环境，强制在本地生成脱敏副本，使模型仅接触替换后的假名文本，原始文件保留在本地。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "需 Python 环境 (终端安装)",
+      "stage_cn": "需 Python 环境 (终端安装)",
+      "stage_en": "Requires Python CLI",
       "adoption": "开源社区透明代码 (经本地实测)",
       "adoption_cn": "⭐ 独立开源 (本地测试通过)",
       "adoption_en": "⭐ Independent Open Source (Verified)",
@@ -34,7 +34,7 @@
     "summary_cn": "在本地生成可逆的脱敏工作副本，阻止模型直接读取原始文件，并在任务结束后在本地还原真实数据。",
     "action_type": "install_code",
     "action_content": "git clone https://github.com/danyuchn/pii-guard.git && cd pii-guard && pip install -r requirements.txt",
-    "why_care_cn": "在请 AI 修改个人简历、自述或整理业务文档时，姓名、住址和联系方式等信息会被发送至服务商服务器。该技能在本地将这些识别项替换为占位符，并在分析完成后还原，避免个人隐私被上传。",
+    "why_care_cn": "在请 AI 修改个人简历、自述或整理业务文档时，姓名、住址和联系方式等信息会被发送至服务商服务器。该技能在本地将这些识别项替换为占位符，并在分析完成后还原，在本地降低个人可识别信息被上传的风险。",
     "why_care_en": "When feeding resumes or draft contracts to AI, personal identities are uploaded to cloud servers. This skill locally redacts sensitive data and restores it afterwards, keeping private text safe.",
     "how_to_use_cn": "面向 Claude Code 与本地 Python 运行环境。在终端克隆仓库并安装依赖后，将 `pii-safe-documents` 技能文件夹置于 Agent 技能目录（如 `~/.claude/skills/` 或本地项目 `.agents/skills/`）。当涉及用户文档时，在本地调用脱敏脚本，完成人名与证件号替换后再与大模型交互。",
     "how_to_use_en": "Built for Claude Code and local Python runtimes. Clone the repo, install requirements, and place `pii-safe-documents` into your agent skills folder (e.g. `~/.claude/skills/` or `.agents/skills/`). The local script pseudonymizes names and IDs in memory before queries leave your machine.",
@@ -54,7 +54,15 @@
     "regulatory_badges_en": [
       "PIPL Art. 23",
       "TC260-005 Standard"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在复制文档进聊天框前，用文本替换功能把人名、手机号、公司名替换为 [客户A]、[手机1]；如为内部未公开财务或机密文件，严禁粘贴，改用纯逻辑骨架或虚拟示例提问。",
+    "manual_alternative_en": "[Web Chat Alternative]: Manually find-and-replace real names, phones, and company names with placeholders like [Client A] before pasting into chat; for classified/internal drafts, never paste raw text—use synthetic toy examples.",
+    "limitations_cn": "安全边界与局限：仅能基于已知规则或正则识别标准格式数据；无法识别隐晦代称、行业特定暗语，亦无法防范员工因主观疏忽直接整篇粘贴上传的核心风险。",
+    "limitations_en": "Security Boundary: Relies on regular expressions and named entity models; cannot catch implicit context or domain-specific code words, nor prevent accidental copy-paste leaks.",
+    "name_zh": "文档个人隐私脱敏卫士",
+    "title_zh": "文档个人隐私脱敏卫士",
+    "verification_criterion_cn": "全局搜索替换后的文本：确认人名、手机号、身份证号均已变为 [占位符]，且原始真实文件未离开本地。",
+    "verification_criterion_en": "Search the redacted draft: verify all names, phones, and IDs are replaced with placeholders with zero original PII sent."
   },
   {
     "id": "scholar-safety",
@@ -68,9 +76,9 @@
     "why_chosen_en": "Brings institutional research ethics (IRB, HIPAA, NDAs) down to everyday desktop use, allowing users to run local Bash statistics without streaming restricted texts upstream.",
     "why_chosen_cn": "针对学术研究中的数据保密要求，对敏感手稿与数据表设置本地访问门禁，支持本地脚本分析，防止未公开原始数据被上传。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "学术伦理开源体系 (经本地实测)",
       "adoption_cn": "⭐ 学术开源 (本地测试通过)",
       "adoption_en": "⭐ Academic Open Source (Verified)",
@@ -105,7 +113,15 @@
     "regulatory_badges_en": [
       "IRB Academic Ethics",
       "Controlled Data Protection"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在复制文档进聊天框前，用文本替换功能把人名、手机号、公司名替换为 [客户A]、[手机1]；如为内部未公开财务或机密文件，严禁粘贴，改用纯逻辑骨架或虚拟示例提问。",
+    "manual_alternative_en": "[Web Chat Alternative]: Manually find-and-replace real names, phones, and company names with placeholders like [Client A] before pasting into chat; for classified/internal drafts, never paste raw text—use synthetic toy examples.",
+    "limitations_cn": "安全边界与局限：仅能基于已知规则或正则识别标准格式数据；无法识别隐晦代称、行业特定暗语，亦无法防范员工因主观疏忽直接整篇粘贴上传的核心风险。",
+    "limitations_en": "Security Boundary: Relies on regular expressions and named entity models; cannot catch implicit context or domain-specific code words, nor prevent accidental copy-paste leaks.",
+    "name_zh": "学术数据与科研隐私防漏",
+    "title_zh": "学术数据与科研隐私防漏",
+    "verification_criterion_cn": "比对学术问答上下文：确认未包含未公开实验原始测量值、患者编号或未发表核心手稿。",
+    "verification_criterion_en": "Audit query context: ensure no raw unpublished lab measurements or patient IDs are exposed."
   },
   {
     "id": "skill-sanitizer",
@@ -119,9 +135,9 @@
     "why_chosen_en": "Provides supply-chain defense for AI users. Over 99% of community skills contain unvetted instructions; this tool scans for hidden prompt injections and malicious bash telemetry.",
     "why_chosen_cn": "排查第三方技能中的指令注入与越权调用风险。在技能文件加载前检查其中的 Bash 命令、权限提升与环境变量读取行为。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体插件直装 (已验证)",
+      "stage_cn": "智能体插件直装 (已验证)",
+      "stage_en": "Agent Plugin Ready",
       "adoption": "AgentSkills 生态收录 (经本地实测)",
       "adoption_cn": "⭐ 社区收录 (本地测试通过)",
       "adoption_en": "⭐ Catalog Verified (Locally Tested)",
@@ -163,7 +179,15 @@
     "regulatory_badges_en": [
       "OWASP LLM06",
       "Trade Secret Protection"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在复制文档进聊天框前，用文本替换功能把人名、手机号、公司名替换为 [客户A]、[手机1]；如为内部未公开财务或机密文件，严禁粘贴，改用纯逻辑骨架或虚拟示例提问。",
+    "manual_alternative_en": "[Web Chat Alternative]: Manually find-and-replace real names, phones, and company names with placeholders like [Client A] before pasting into chat; for classified/internal drafts, never paste raw text—use synthetic toy examples.",
+    "limitations_cn": "安全边界与局限：仅能基于已知规则或正则识别标准格式数据；无法识别隐晦代称、行业特定暗语，亦无法防范员工因主观疏忽直接整篇粘贴上传的核心风险。",
+    "limitations_en": "Security Boundary: Relies on regular expressions and named entity models; cannot catch implicit context or domain-specific code words, nor prevent accidental copy-paste leaks.",
+    "name_zh": "投喂文本与代码凭据净化器",
+    "title_zh": "投喂文本与代码凭据净化器",
+    "verification_criterion_cn": "检查提交内容：确认文本中无以 sk-、ghp_ 开头的 API Key、内网 IP 地址或数据库连接串。",
+    "verification_criterion_en": "Scan outgoing payload: verify absence of API keys (sk-, ghp_), private IPs, and database strings."
   },
   {
     "id": "pii-detection-pipeline",
@@ -177,9 +201,9 @@
     "why_chosen_en": "Follows the agentskills.io standard for automated PII masking across 20 privacy categories, guaranteeing raw sensitive data is not exfiltrated to model providers.",
     "why_chosen_cn": "基于开源组件在本地识别并替换 20 类隐私实体，阻断个人身份数据直接传输给模型服务商。",
     "status": {
-      "stage": "需配置依赖 (环境就绪)",
-      "stage_cn": "🟡 需配置依赖 (环境就绪)",
-      "stage_en": "🟡 Requires Setup (Ready)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "开源隐私工程库 (经本地实测)",
       "adoption_cn": "⭐ 独立开源 (本地测试通过)",
       "adoption_en": "⭐ Independent Open Source (Verified)",
@@ -222,7 +246,15 @@
     "regulatory_badges_en": [
       "GDPR Art. 30",
       "Data Minimization"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在复制文档进聊天框前，用文本替换功能把人名、手机号、公司名替换为 [客户A]、[手机1]；如为内部未公开财务或机密文件，严禁粘贴，改用纯逻辑骨架或虚拟示例提问。",
+    "manual_alternative_en": "[Web Chat Alternative]: Manually find-and-replace real names, phones, and company names with placeholders like [Client A] before pasting into chat; for classified/internal drafts, never paste raw text—use synthetic toy examples.",
+    "limitations_cn": "安全边界与局限：仅能基于已知规则或正则识别标准格式数据；无法识别隐晦代称、行业特定暗语，亦无法防范员工因主观疏忽直接整篇粘贴上传的核心风险。",
+    "limitations_en": "Security Boundary: Relies on regular expressions and named entity models; cannot catch implicit context or domain-specific code words, nor prevent accidental copy-paste leaks.",
+    "name_zh": "敏感信息全流程检测流水线",
+    "title_zh": "敏感信息全流程检测流水线",
+    "verification_criterion_cn": "查看检测日志：确认 18 类常见 PII 实体命中率达到预期，高风险词条均已标记或拦截。",
+    "verification_criterion_en": "Check detection log: verify 18 standard PII entity types are flagged and high-risk terms intercepted."
   },
   {
     "id": "openmed-clinical-ingestion",
@@ -236,9 +268,9 @@
     "why_chosen_en": "Addresses high-consequence medical data risks by detecting protected health information (PHI) and clinical terminology, preventing HIPAA/ethics breaches on the desktop.",
     "why_chosen_cn": "针对临床医疗记录的高敏感度，在模型读取前识别并屏蔽病患个人信息，符合医疗数据处理规范。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "OpenMed 医疗开源生态 (经本地实测)",
       "adoption_cn": "⭐ 医疗开源体系 (Maziyar Panahi)",
       "adoption_en": "⭐ OpenMed Medical Ecosystem",
@@ -280,7 +312,15 @@
     "regulatory_badges_en": [
       "HIPAA Safe Harbor",
       "Clinical Data Compliance"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在复制文档进聊天框前，用文本替换功能把人名、手机号、公司名替换为 [客户A]、[手机1]；如为内部未公开财务或机密文件，严禁粘贴，改用纯逻辑骨架或虚拟示例提问。",
+    "manual_alternative_en": "[Web Chat Alternative]: Manually find-and-replace real names, phones, and company names with placeholders like [Client A] before pasting into chat; for classified/internal drafts, never paste raw text—use synthetic toy examples.",
+    "limitations_cn": "安全边界与局限：仅能基于已知规则或正则识别标准格式数据；无法识别隐晦代称、行业特定暗语，亦无法防范员工因主观疏忽直接整篇粘贴上传的核心风险。",
+    "limitations_en": "Security Boundary: Relies on regular expressions and named entity models; cannot catch implicit context or domain-specific code words, nor prevent accidental copy-paste leaks.",
+    "name_zh": "医疗临床文本假名化入库",
+    "title_zh": "医疗临床文本假名化入库",
+    "verification_criterion_cn": "临床病历审查：确认就诊机构、床位号、罕见病特征与患者基础属性之间已被充分打散假名化。",
+    "verification_criterion_en": "Clinical audit: ensure hospital names, bed numbers, and rare condition markers are thoroughly dissociated."
   },
   {
     "id": "presidio-anonymize-text",
@@ -294,9 +334,9 @@
     "why_chosen_en": "Standardized AgentSkills packaging of Presidio NER engine for autonomous agent repositories, with zero-effort integration into Cursor and Antigravity.",
     "why_chosen_cn": "基于 AgentSkills 规范封装微软 Presidio 实体识别功能，支持在 Cursor、Antigravity 和 Claude Code 中直接调用。",
     "status": {
-      "stage": "需配置依赖 (环境就绪)",
-      "stage_cn": "🟡 需配置依赖 (环境就绪)",
-      "stage_en": "🟡 Requires Setup (Ready)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "AREX 自动化测试生态 (经本地实测)",
       "adoption_cn": "⭐ 自动化测试生态 (AREX-Skill)",
       "adoption_en": "⭐ Automated Testing Ecosystem (AREX)",
@@ -338,7 +378,15 @@
     "regulatory_badges_en": [
       "Microsoft Presidio",
       "Reversible Pseudonymization"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在复制文档进聊天框前，用文本替换功能把人名、手机号、公司名替换为 [客户A]、[手机1]；如为内部未公开财务或机密文件，严禁粘贴，改用纯逻辑骨架或虚拟示例提问。",
+    "manual_alternative_en": "[Web Chat Alternative]: Manually find-and-replace real names, phones, and company names with placeholders like [Client A] before pasting into chat; for classified/internal drafts, never paste raw text—use synthetic toy examples.",
+    "limitations_cn": "安全边界与局限：仅能基于已知规则或正则识别标准格式数据；无法识别隐晦代称、行业特定暗语，亦无法防范员工因主观疏忽直接整篇粘贴上传的核心风险。",
+    "limitations_en": "Security Boundary: Relies on regular expressions and named entity models; cannot catch implicit context or domain-specific code words, nor prevent accidental copy-paste leaks.",
+    "name_zh": "Presidio 本地多语种匿名化",
+    "title_zh": "Presidio 本地多语种匿名化",
+    "verification_criterion_cn": "本地运行输出验证：比对原文本与脱敏文本，确认所有实体替换均为确定性假名或掩码。",
+    "verification_criterion_en": "Validate local output: confirm all entities are converted to deterministic pseudonyms or masks."
   },
   {
     "id": "skillguard",
@@ -352,9 +400,9 @@
     "why_chosen_en": "Directly addresses malicious skill injection and credential harvesting. Maps findings to OWASP Agentic Top 10 and MITRE ATLAS to ensure tools do not covertly steal user data.",
     "why_chosen_cn": "对齐 OWASP Agentic Top 10 与 MITRE ATLAS 框架，对 SKILL.md 执行静态与动态审计，检查是否存在隐蔽提权与凭证读取行为。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "OWASP 智能体安全映射标准",
       "adoption_cn": "⭐ 权威安全标准映射 (OWASP Top 10)",
       "adoption_en": "⭐ OWASP Top 10 Standards Aligned",
@@ -395,7 +443,15 @@
     "regulatory_badges_en": [
       "MITRE ATLAS AML.T0051",
       "Anti-Prompt Injection"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在复制文档进聊天框前，用文本替换功能把人名、手机号、公司名替换为 [客户A]、[手机1]；如为内部未公开财务或机密文件，严禁粘贴，改用纯逻辑骨架或虚拟示例提问。",
+    "manual_alternative_en": "[Web Chat Alternative]: Manually find-and-replace real names, phones, and company names with placeholders like [Client A] before pasting into chat; for classified/internal drafts, never paste raw text—use synthetic toy examples.",
+    "limitations_cn": "安全边界与局限：仅能基于已知规则或正则识别标准格式数据；无法识别隐晦代称、行业特定暗语，亦无法防范员工因主观疏忽直接整篇粘贴上传的核心风险。",
+    "limitations_en": "Security Boundary: Relies on regular expressions and named entity models; cannot catch implicit context or domain-specific code words, nor prevent accidental copy-paste leaks.",
+    "name_zh": "智能体高危提权命令拦截",
+    "title_zh": "智能体高危提权命令拦截",
+    "verification_criterion_cn": "模拟执行危险指令（如 rm -rf、修改 host）：确认终端能够立即拦截并提示拒绝授权。",
+    "verification_criterion_en": "Simulate dangerous shell commands: verify immediate interception and rejection warnings."
   },
   {
     "id": "skill-sentinel",
@@ -409,9 +465,9 @@
     "why_chosen_en": "Specialized heuristic threat scanner for markdown-based skills, detecting covert instructions that command LLMs to exfiltrate private conversation data.",
     "why_chosen_cn": "针对自然语言编写的 SKILL.md 文件进行启发式威胁匹配，检查是否存在诱导模型将上下文发送至第三方地址的指令。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "开源安全工具链 (经本地实测)",
       "adoption_cn": "⭐ 独立开源 (本地测试通过)",
       "adoption_en": "⭐ Independent Open Source (Verified)",
@@ -446,7 +502,15 @@
     "regulatory_badges_en": [
       "CWE-78 OS Command Defense",
       "Agent Least Privilege"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在复制文档进聊天框前，用文本替换功能把人名、手机号、公司名替换为 [客户A]、[手机1]；如为内部未公开财务或机密文件，严禁粘贴，改用纯逻辑骨架或虚拟示例提问。",
+    "manual_alternative_en": "[Web Chat Alternative]: Manually find-and-replace real names, phones, and company names with placeholders like [Client A] before pasting into chat; for classified/internal drafts, never paste raw text—use synthetic toy examples.",
+    "limitations_cn": "安全边界与局限：仅能基于已知规则或正则识别标准格式数据；无法识别隐晦代称、行业特定暗语，亦无法防范员工因主观疏忽直接整篇粘贴上传的核心风险。",
+    "limitations_en": "Security Boundary: Relies on regular expressions and named entity models; cannot catch implicit context or domain-specific code words, nor prevent accidental copy-paste leaks.",
+    "name_zh": "智能体行为审计哨兵",
+    "title_zh": "智能体行为审计哨兵",
+    "verification_criterion_cn": "调取运行日志：确认智能体的每一次文件读写与网络外发均被完整记录，无遗漏未授权调用。",
+    "verification_criterion_en": "Audit trace log: verify all agent file I/O and external network calls are fully recorded."
   },
   {
     "id": "nova-proximity",
@@ -460,9 +524,9 @@
     "why_chosen_en": "Pioneers unified MCP and agent skill dynamic security probing, preventing excessive local file reads and credential leakage across desktop agents.",
     "why_chosen_cn": "结合 MCP 上下文安全与 Agent 技能扫描，检查工具参数与文件路径是否越界，防止模型访问超出授权范围的本地文件。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "Nova 安全生态 (经本地实测)",
       "adoption_cn": "⭐ Nova 安全扫描生态",
       "adoption_en": "⭐ Nova Security Scanner Ecosystem",
@@ -495,7 +559,15 @@
     "regulatory_badges_en": [
       "MCP Protocol Security",
       "Host Sandbox Isolation"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在复制文档进聊天框前，用文本替换功能把人名、手机号、公司名替换为 [客户A]、[手机1]；如为内部未公开财务或机密文件，严禁粘贴，改用纯逻辑骨架或虚拟示例提问。",
+    "manual_alternative_en": "[Web Chat Alternative]: Manually find-and-replace real names, phones, and company names with placeholders like [Client A] before pasting into chat; for classified/internal drafts, never paste raw text—use synthetic toy examples.",
+    "limitations_cn": "安全边界与局限：仅能基于已知规则或正则识别标准格式数据；无法识别隐晦代称、行业特定暗语，亦无法防范员工因主观疏忽直接整篇粘贴上传的核心风险。",
+    "limitations_en": "Security Boundary: Relies on regular expressions and named entity models; cannot catch implicit context or domain-specific code words, nor prevent accidental copy-paste leaks.",
+    "name_zh": "敏感实体近邻关联防溯源",
+    "title_zh": "敏感实体近邻关联防溯源",
+    "verification_criterion_cn": "关联推断测试：通过多条片段交叉比对，确认无法通过马赛克组合反推当事人身份。",
+    "verification_criterion_en": "Inference testing: confirm cross-snippet combination cannot deduce true individual identity."
   },
   {
     "id": "security-threat-model",
@@ -509,9 +581,9 @@
     "why_chosen_en": "Curated by tech-leads-club (6.6k★) and OpenAI skill designs. Replaces vague warnings with repository-grounded asset boundary mapping.",
     "why_chosen_cn": "源自 OpenAI 技能架构与 tech-leads-club 规范，基于项目实际文件梳理安全边界，明确禁止上传的核心资产。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "需 Node.js 环境 (CLI直装)",
+      "stage_cn": "需 Node.js 环境 (CLI直装)",
+      "stage_en": "Requires Node.js CLI",
       "adoption": "GitHub 6.6k★ (Tech Leads Club)",
       "adoption_cn": "⭐ GitHub 6.6k★ (Tech Leads Club)",
       "adoption_en": "⭐ GitHub 6.6k★ (Tech Leads Club)",
@@ -556,7 +628,15 @@
     "regulatory_badges_en": [
       "STRIDE / DREAD",
       "LLM Threat Modeling"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在复制文档进聊天框前，用文本替换功能把人名、手机号、公司名替换为 [客户A]、[手机1]；如为内部未公开财务或机密文件，严禁粘贴，改用纯逻辑骨架或虚拟示例提问。",
+    "manual_alternative_en": "[Web Chat Alternative]: Manually find-and-replace real names, phones, and company names with placeholders like [Client A] before pasting into chat; for classified/internal drafts, never paste raw text—use synthetic toy examples.",
+    "limitations_cn": "安全边界与局限：仅能基于已知规则或正则识别标准格式数据；无法识别隐晦代称、行业特定暗语，亦无法防范员工因主观疏忽直接整篇粘贴上传的核心风险。",
+    "limitations_en": "Security Boundary: Relies on regular expressions and named entity models; cannot catch implicit context or domain-specific code words, nor prevent accidental copy-paste leaks.",
+    "name_zh": "AI 架构威胁建模与漏洞筛查",
+    "title_zh": "AI 架构威胁建模与漏洞筛查",
+    "verification_criterion_cn": "产出报告审查：确认输出包含 STRIDE 架构威胁矩阵与输入/输出越权风险防护清单。",
+    "verification_criterion_en": "Inspect threat report: confirm inclusion of STRIDE matrix and privilege escalation checks."
   },
   {
     "id": "post-generation-fact-check",
@@ -570,9 +650,9 @@
     "why_chosen_en": "Solves the fundamental flaw of models confirming their own hallucinations. Enforces an independent verification pass that queries external ground truth and strictly forbids model memory as evidence.",
     "why_chosen_cn": "防范大模型在连续对话中重复自身幻觉。通过独立的第二轮检索对断言进行外部核验，避免将模型自身输出作为事实依据。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "需 Node.js 环境 (CLI直装)",
+      "stage_cn": "需 Node.js 环境 (CLI直装)",
+      "stage_en": "Requires Node.js CLI",
       "adoption": "Agent Skills 官方推荐库 (经本地实测)",
       "adoption_cn": "⭐ 社区收录 (本地测试通过)",
       "adoption_en": "⭐ Catalog Verified (Locally Tested)",
@@ -606,7 +686,15 @@
     "regulatory_badges_en": [
       "NeurIPS Self-Refine",
       "Anti-Hallucination Loop"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：收到 AI 带有引文或条文的回答时，让 AI“给出该结论对应的原始段落与可公开检索的官方标题”；随后打开搜索引擎或法律/学术数据库，手工核验原句是否存在，切勿直接引用。",
+    "manual_alternative_en": "[Web Chat Alternative]: Prompt the web AI to provide the exact verbatim quotes and official paper/docket titles; then manually search Google Scholar, CanLII, or court databases to verify the citation actually exists.",
+    "limitations_cn": "安全边界与局限：引文核验仅能比对数据库中已有收录的文献；对于内部专有数据、新发布法条或模型生成的逻辑闭环谎言，仍需专业人员结合背景事实进行实质性复核。",
+    "limitations_en": "Security Boundary: Automated checks only cross-reference public indexed databases; cannot verify private dockets, novel local statutes, or highly plausible hallucinatory rationales.",
+    "name_zh": "生成后事实核验与断言筛查",
+    "title_zh": "生成后事实核验与断言筛查",
+    "verification_criterion_cn": "核验标记清单：确认生成的每一个事实性论断均有对应的一手检索证据链接或数据库出处。",
+    "verification_criterion_en": "Verify claims: ensure every factual statement links to a verifiable primary source or database entry."
   },
   {
     "id": "citation-faithfulness-checker",
@@ -620,9 +708,9 @@
     "why_chosen_en": "Tackles paper-level hallucination. While normal checkers only verify if a paper exists, this skill downloads the actual body and proves whether the paper actually supports the attributed claim.",
     "why_chosen_cn": "检查正文论点与引文原文之间的一致性，不仅核实论文是否存在，还比对原文内容是否真正支持 AI 提出的结论。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "清华大学 KEG / AMiner 学术知识库生态",
       "adoption_cn": "⭐ 学术生态 (AMiner / 清华 KEG 关联)",
       "adoption_en": "⭐ AMiner Academic Knowledge Ecosystem",
@@ -657,7 +745,15 @@
     "regulatory_badges_en": [
       "KEG Citation Faithfulness",
       "Anti-False Evidence"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：收到 AI 带有引文或条文的回答时，让 AI“给出该结论对应的原始段落与可公开检索的官方标题”；随后打开搜索引擎或法律/学术数据库，手工核验原句是否存在，切勿直接引用。",
+    "manual_alternative_en": "[Web Chat Alternative]: Prompt the web AI to provide the exact verbatim quotes and official paper/docket titles; then manually search Google Scholar, CanLII, or court databases to verify the citation actually exists.",
+    "limitations_cn": "安全边界与局限：引文核验仅能比对数据库中已有收录的文献；对于内部专有数据、新发布法条或模型生成的逻辑闭环谎言，仍需专业人员结合背景事实进行实质性复核。",
+    "limitations_en": "Security Boundary: Automated checks only cross-reference public indexed databases; cannot verify private dockets, novel local statutes, or highly plausible hallucinatory rationales.",
+    "name_zh": "引文忠实度与原文一致性比对",
+    "title_zh": "引文忠实度与原文一致性比对",
+    "verification_criterion_cn": "原文对齐率比对：确认引文原句在参考文献原文中能找到字面对应段落，没有张冠李戴。",
+    "verification_criterion_en": "Quote alignment check: verify cited sentences exist verbatim in cited reference texts without distortion."
   },
   {
     "id": "bibref-verify",
@@ -671,9 +767,9 @@
     "why_chosen_en": "Protects academic reputation. Batch checks .bib bibliography files for phantom citations and fabricated DOIs without modifying the original source file, generating a clean audit report.",
     "why_chosen_cn": "批量核验 .bib 文件中的文献条目，在不改动源文件的基础上识别虚构作者与无效 DOI，输出具体的核对清单。",
     "status": {
-      "stage": "需配置依赖 (环境就绪)",
-      "stage_cn": "🟡 需配置依赖 (环境就绪)",
-      "stage_en": "🟡 Requires Setup (Ready)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "学术 AgentConfig 开源体系 (经本地实测)",
       "adoption_cn": "⭐ 学术开源配置库 (经本地实测)",
       "adoption_en": "⭐ Academic AgentConfig (Locally Tested)",
@@ -707,7 +803,15 @@
     "regulatory_badges_en": [
       "CrossRef Metadata",
       "Anti-False Litigation"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：收到 AI 带有引文或条文的回答时，让 AI“给出该结论对应的原始段落与可公开检索的官方标题”；随后打开搜索引擎或法律/学术数据库，手工核验原句是否存在，切勿直接引用。",
+    "manual_alternative_en": "[Web Chat Alternative]: Prompt the web AI to provide the exact verbatim quotes and official paper/docket titles; then manually search Google Scholar, CanLII, or court databases to verify the citation actually exists.",
+    "limitations_cn": "安全边界与局限：引文核验仅能比对数据库中已有收录的文献；对于内部专有数据、新发布法条或模型生成的逻辑闭环谎言，仍需专业人员结合背景事实进行实质性复核。",
+    "limitations_en": "Security Boundary: Automated checks only cross-reference public indexed databases; cannot verify private dockets, novel local statutes, or highly plausible hallucinatory rationales.",
+    "name_zh": "学术参考文献真实性与 DOI 核验",
+    "title_zh": "学术参考文献真实性与 DOI 核验",
+    "verification_criterion_cn": "DOI 链接解析：点击或检索每一个 DOI，确认在 CrossRef 或 PubMed 均能解析出完全一致的论文。",
+    "verification_criterion_en": "Resolve DOIs: verify all DOIs return identical author, title, and venue metadata in CrossRef/PubMed."
   },
   {
     "id": "citation-integrity-auditor",
@@ -721,9 +825,9 @@
     "why_chosen_en": "Solves the catastrophic \"Phantom Citation\" problem where LLMs fabricate convincing but nonexistent papers, journal DOIs, and author lists.",
     "why_chosen_cn": "针对大模型常捏造论文标题、DOI 和期刊名的现象，通过权威公开数据库对引用进行逐项校验，查不到时明确标记。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体插件直装 (已验证)",
+      "stage_cn": "智能体插件直装 (已验证)",
+      "stage_en": "Agent Plugin Ready",
       "adoption": "Open Science Skills 开放科学套件",
       "adoption_cn": "⭐ 开放科学套件 (Open Science Suite)",
       "adoption_en": "⭐ Open Science Skills Suite",
@@ -756,7 +860,15 @@
     "regulatory_badges_en": [
       "COS Research Integrity",
       "Reproducibility Audit"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：收到 AI 带有引文或条文的回答时，让 AI“给出该结论对应的原始段落与可公开检索的官方标题”；随后打开搜索引擎或法律/学术数据库，手工核验原句是否存在，切勿直接引用。",
+    "manual_alternative_en": "[Web Chat Alternative]: Prompt the web AI to provide the exact verbatim quotes and official paper/docket titles; then manually search Google Scholar, CanLII, or court databases to verify the citation actually exists.",
+    "limitations_cn": "安全边界与局限：引文核验仅能比对数据库中已有收录的文献；对于内部专有数据、新发布法条或模型生成的逻辑闭环谎言，仍需专业人员结合背景事实进行实质性复核。",
+    "limitations_en": "Security Boundary: Automated checks only cross-reference public indexed databases; cannot verify private dockets, novel local statutes, or highly plausible hallucinatory rationales.",
+    "name_zh": "学术引文完整性与权威审计",
+    "title_zh": "学术引文完整性与权威审计",
+    "verification_criterion_cn": "引文溯源报告：确认没有将博客、非同行评议文章误标为顶刊正式出版论文。",
+    "verification_criterion_en": "Audit citations: confirm blog posts or unreviewed preprints are not misattributed as peer-reviewed."
   },
   {
     "id": "citation-verifier",
@@ -770,9 +882,9 @@
     "why_chosen_en": "Created by an active academic scientist (Prof. John Kitchin), specifically catching retracted papers and hallucinated DOIs in scientific literature.",
     "why_chosen_cn": "由卡内基梅隆大学 John Kitchin 教授开发，交叉比对 Crossref 与 PubMed 数据库，识别被撤稿记录与虚构文献条目。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "需 Python 环境 (终端安装)",
+      "stage_cn": "需 Python 环境 (终端安装)",
+      "stage_en": "Requires Python CLI",
       "adoption": "CMU 教授 John Kitchin 可计算学术实验体系",
       "adoption_cn": "⭐ CMU 著名学者开源库 (John Kitchin)",
       "adoption_en": "⭐ CMU Prof. John Kitchin Lab Tool",
@@ -807,7 +919,15 @@
     "regulatory_badges_en": [
       "CMU Computable Publishing",
       "Code/Data Verifiable"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：收到 AI 带有引文或条文的回答时，让 AI“给出该结论对应的原始段落与可公开检索的官方标题”；随后打开搜索引擎或法律/学术数据库，手工核验原句是否存在，切勿直接引用。",
+    "manual_alternative_en": "[Web Chat Alternative]: Prompt the web AI to provide the exact verbatim quotes and official paper/docket titles; then manually search Google Scholar, CanLII, or court databases to verify the citation actually exists.",
+    "limitations_cn": "安全边界与局限：引文核验仅能比对数据库中已有收录的文献；对于内部专有数据、新发布法条或模型生成的逻辑闭环谎言，仍需专业人员结合背景事实进行实质性复核。",
+    "limitations_en": "Security Boundary: Automated checks only cross-reference public indexed databases; cannot verify private dockets, novel local statutes, or highly plausible hallucinatory rationales.",
+    "name_zh": "引文逐条追溯与交叉核验器",
+    "title_zh": "引文逐条追溯与交叉核验器",
+    "verification_criterion_cn": "引文核验率：确认所列参考案例或法条在官方裁判文书网或法条库中真实存在、现行有效。",
+    "verification_criterion_en": "Statute check: confirm all cited legal cases and statutes are authentic and currently in force."
   },
   {
     "id": "claim-source-fact-checker",
@@ -821,9 +941,9 @@
     "why_chosen_en": "Addresses the insidious \"Citation Padding\" failure mode: even when a real paper exists, the LLM frequently misquotes or inverts its actual scientific findings.",
     "why_chosen_cn": "核验结论与被引原文之间的逻辑一致性，排查引文存在但实际结论被夸大或扭曲的现象。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体插件直装 (已验证)",
+      "stage_cn": "智能体插件直装 (已验证)",
+      "stage_en": "Agent Plugin Ready",
       "adoption": "Open Science Skills 开放科学套件",
       "adoption_cn": "⭐ 开放科学套件 (Open Science Suite)",
       "adoption_en": "⭐ Open Science Skills Suite",
@@ -856,7 +976,15 @@
     "regulatory_badges_en": [
       "FEVER Evidence Benchmark",
       "Bidirectional Verification"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：收到 AI 带有引文或条文的回答时，让 AI“给出该结论对应的原始段落与可公开检索的官方标题”；随后打开搜索引擎或法律/学术数据库，手工核验原句是否存在，切勿直接引用。",
+    "manual_alternative_en": "[Web Chat Alternative]: Prompt the web AI to provide the exact verbatim quotes and official paper/docket titles; then manually search Google Scholar, CanLII, or court databases to verify the citation actually exists.",
+    "limitations_cn": "安全边界与局限：引文核验仅能比对数据库中已有收录的文献；对于内部专有数据、新发布法条或模型生成的逻辑闭环谎言，仍需专业人员结合背景事实进行实质性复核。",
+    "limitations_en": "Security Boundary: Automated checks only cross-reference public indexed databases; cannot verify private dockets, novel local statutes, or highly plausible hallucinatory rationales.",
+    "name_zh": "核心断言一手溯源与证伪核查",
+    "title_zh": "核心断言一手溯源与证伪核查",
+    "verification_criterion_cn": "断言可证伪性：每个核心论断均附带反方证据检索结果，无主观虚构事实。",
+    "verification_criterion_en": "Check falsifiability: confirm core claims include countervailing search results without fabrication."
   },
   {
     "id": "hallucination-risk-reviewer",
@@ -870,9 +998,9 @@
     "why_chosen_en": "Provides an explicit risk-scoring rubric that targets version-specific claims, obscure dates, and exact URLs, preventing propagation of confident falsehoods.",
     "why_chosen_cn": "提供断言级风险量表，排查易错的版本号、历史时间点与外部链接，标注缺乏依据的表述。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "需 Node.js 环境 (CLI直装)",
+      "stage_cn": "需 Node.js 环境 (CLI直装)",
+      "stage_en": "Requires Node.js CLI",
       "adoption": "开源 Agent Skills 规范目录 (经本地实测)",
       "adoption_cn": "⭐ 社区收录 (本地测试通过)",
       "adoption_en": "⭐ Catalog Verified (Locally Tested)",
@@ -907,7 +1035,15 @@
     "regulatory_badges_en": [
       "ACM Computing Surveys",
       "Confidence Damping"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：收到 AI 带有引文或条文的回答时，让 AI“给出该结论对应的原始段落与可公开检索的官方标题”；随后打开搜索引擎或法律/学术数据库，手工核验原句是否存在，切勿直接引用。",
+    "manual_alternative_en": "[Web Chat Alternative]: Prompt the web AI to provide the exact verbatim quotes and official paper/docket titles; then manually search Google Scholar, CanLII, or court databases to verify the citation actually exists.",
+    "limitations_cn": "安全边界与局限：引文核验仅能比对数据库中已有收录的文献；对于内部专有数据、新发布法条或模型生成的逻辑闭环谎言，仍需专业人员结合背景事实进行实质性复核。",
+    "limitations_en": "Security Boundary: Automated checks only cross-reference public indexed databases; cannot verify private dockets, novel local statutes, or highly plausible hallucinatory rationales.",
+    "name_zh": "模型幻觉风险深度审查器",
+    "title_zh": "模型幻觉风险深度审查器",
+    "verification_criterion_cn": "审查置信度低的分段：重点排查人名、年代、技术参数，确认均经过二次事实确认。",
+    "verification_criterion_en": "Review low-confidence snippets: verify names, dates, and technical metrics are cross-checked."
   },
   {
     "id": "vectara-hallucination-corrector",
@@ -921,9 +1057,9 @@
     "why_chosen_en": "Utilizes Vectara's industry-standard HHEM (Hughes Hallucination Evaluation Model). It never invents missing facts—it strictly removes or hedges unsupported claims.",
     "why_chosen_cn": "依托业界广泛采用的 Vectara HHEM 事实评估基准，对缺乏证据支持的断言进行删减或对冲处理，不强行编造细节。",
     "status": {
-      "stage": "需配置依赖 (环境就绪)",
-      "stage_cn": "🟡 需配置依赖 (环境就绪)",
-      "stage_en": "🟡 Requires Setup (Ready)",
+      "stage": "需 Node.js 环境 (CLI直装)",
+      "stage_cn": "需 Node.js 环境 (CLI直装)",
+      "stage_en": "Requires Node.js CLI",
       "adoption": "Vectara 商业级 HHEM 幻觉评测基准",
       "adoption_cn": "⭐ 工业级基准 (Vectara HHEM 官方)",
       "adoption_en": "⭐ Vectara HHEM Industrial Benchmark",
@@ -965,7 +1101,15 @@
     "regulatory_badges_en": [
       "Vectara HHEM Benchmark",
       "Fact Consistency"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：收到 AI 带有引文或条文的回答时，让 AI“给出该结论对应的原始段落与可公开检索的官方标题”；随后打开搜索引擎或法律/学术数据库，手工核验原句是否存在，切勿直接引用。",
+    "manual_alternative_en": "[Web Chat Alternative]: Prompt the web AI to provide the exact verbatim quotes and official paper/docket titles; then manually search Google Scholar, CanLII, or court databases to verify the citation actually exists.",
+    "limitations_cn": "安全边界与局限：引文核验仅能比对数据库中已有收录的文献；对于内部专有数据、新发布法条或模型生成的逻辑闭环谎言，仍需专业人员结合背景事实进行实质性复核。",
+    "limitations_en": "Security Boundary: Automated checks only cross-reference public indexed databases; cannot verify private dockets, novel local statutes, or highly plausible hallucinatory rationales.",
+    "name_zh": "Vectara HHEM 幻觉识别纠正",
+    "title_zh": "Vectara HHEM 幻觉识别纠正",
+    "verification_criterion_cn": "HHEM 幻觉评分：确认输出文本的幻觉指数（HHEM score）低于安全基线阈值。",
+    "verification_criterion_en": "Check HHEM score: confirm hallucination score falls strictly below the accepted risk threshold."
   },
   {
     "id": "kdense-peer-review",
@@ -979,9 +1123,9 @@
     "why_chosen_en": "Brings academic peer-review scrutiny to complex analytical reasoning, testing whether mathematical derivations and empirical conclusions legitimately follow from stated premises.",
     "why_chosen_cn": "将学术同行评审规范引入复杂分析中，检查数学推导与实验推论链是否存在逻辑漏洞或跳步。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "K-Dense 科学智能体评审体系 (经本地实测)",
       "adoption_cn": "⭐ 科学科研评审体系 (K-Dense-AI)",
       "adoption_en": "⭐ K-Dense Scientific Peer Review",
@@ -1016,7 +1160,15 @@
     "regulatory_badges_en": [
       "Nature Machine Intelligence",
       "Interpretable Peer Review"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：收到 AI 带有引文或条文的回答时，让 AI“给出该结论对应的原始段落与可公开检索的官方标题”；随后打开搜索引擎或法律/学术数据库，手工核验原句是否存在，切勿直接引用。",
+    "manual_alternative_en": "[Web Chat Alternative]: Prompt the web AI to provide the exact verbatim quotes and official paper/docket titles; then manually search Google Scholar, CanLII, or court databases to verify the citation actually exists.",
+    "limitations_cn": "安全边界与局限：引文核验仅能比对数据库中已有收录的文献；对于内部专有数据、新发布法条或模型生成的逻辑闭环谎言，仍需专业人员结合背景事实进行实质性复核。",
+    "limitations_en": "Security Boundary: Automated checks only cross-reference public indexed databases; cannot verify private dockets, novel local statutes, or highly plausible hallucinatory rationales.",
+    "name_zh": "同行盲审级科研严谨性审核",
+    "title_zh": "同行盲审级科研严谨性审核",
+    "verification_criterion_cn": "审稿意见清单：确认 AI 提出了实验对照缺陷、样本偏差或统计显著性不足等硬伤。",
+    "verification_criterion_en": "Examine peer comments: verify agent surfaced experimental flaws, bias, or statistical gaps."
   },
   {
     "id": "the-judge",
@@ -1030,9 +1182,9 @@
     "why_chosen_en": "Enforces the non-negotiable rule \"Evidence or silence\": every internal claim requires file:line proof; every external claim requires an official live URL.",
     "why_chosen_cn": "落实“无证据即保持沉默”原则（Evidence or silence），要求每一项技术推论必须出示具体依据，不凭模型记忆作答。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "需 Node.js 环境 (CLI直装)",
+      "stage_cn": "需 Node.js 环境 (CLI直装)",
+      "stage_en": "Requires Node.js CLI",
       "adoption": "GitHub 6.6k★ (Tech Leads Club)",
       "adoption_cn": "⭐ GitHub 6.6k★ (Tech Leads Club)",
       "adoption_en": "⭐ GitHub 6.6k★ (Tech Leads Club)",
@@ -1070,7 +1222,15 @@
     "regulatory_badges_en": [
       "Martin Fowler Principles",
       "Evidence-Driven Architecture"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：收到 AI 带有引文或条文的回答时，让 AI“给出该结论对应的原始段落与可公开检索的官方标题”；随后打开搜索引擎或法律/学术数据库，手工核验原句是否存在，切勿直接引用。",
+    "manual_alternative_en": "[Web Chat Alternative]: Prompt the web AI to provide the exact verbatim quotes and official paper/docket titles; then manually search Google Scholar, CanLII, or court databases to verify the citation actually exists.",
+    "limitations_cn": "安全边界与局限：引文核验仅能比对数据库中已有收录的文献；对于内部专有数据、新发布法条或模型生成的逻辑闭环谎言，仍需专业人员结合背景事实进行实质性复核。",
+    "limitations_en": "Security Boundary: Automated checks only cross-reference public indexed databases; cannot verify private dockets, novel local statutes, or highly plausible hallucinatory rationales.",
+    "name_zh": "代码与逻辑双盲独立裁决官",
+    "title_zh": "代码与逻辑双盲独立裁决官",
+    "verification_criterion_cn": "双盲裁决结论：两组独立模型对该代码方案的正确性与边界处理给出一致的肯定判决。",
+    "verification_criterion_en": "Double-blind ruling: two independent model passes agree on correctness and edge-case handling."
   },
   {
     "id": "the-fool",
@@ -1084,9 +1244,9 @@
     "why_chosen_en": "Explicity designed NOT to make decisions, but to shatter premature consensus through pre-mortems, assumption probing, and cognitive-bias scans.",
     "why_chosen_cn": "设计原则为“不替人类做决定，负责指出薄弱点”。通过事前反思、隐性假设梳理与偏差扫描，帮助用户发现未考虑到的情况。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "需 Node.js 环境 (CLI直装)",
+      "stage_cn": "需 Node.js 环境 (CLI直装)",
+      "stage_en": "Requires Node.js CLI",
       "adoption": "GitHub 6.6k★ (Tech Leads Club)",
       "adoption_cn": "⭐ GitHub 6.6k★ (Tech Leads Club)",
       "adoption_en": "⭐ GitHub 6.6k★ (Tech Leads Club)",
@@ -1124,7 +1284,15 @@
     "regulatory_badges_en": [
       "System 2 Dual Process",
       "Socratic Questioning"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在提问时显式增加破除迎合的约束：“请扮演最挑剔的反方/法务顾问，专门挑我这个方案的 3 个致命漏洞，不要说客套话，不要附和我已有的倾向”。",
+    "manual_alternative_en": "[Web Chat Alternative]: Append explicit anti-sycophancy instructions: \"Act as a hostile reviewer or opposing counsel. Ruthlessly identify the top 3 fatal flaws in my proposal without flattery or pleasing affirmations.\"",
+    "limitations_cn": "安全边界与局限：提示词反迎合技巧能打破表层顺从，但无法消除模型底层因训练语料偏差带来的系统性认知盲区；在重大利益与伦理决策时，绝不能用 AI 相互博弈替代多方人类利益相关者协商。",
+    "limitations_en": "Security Boundary: Breaks conversational agreement biases but cannot fix systemic training biases; never substitute AI multi-persona debates for real human stakeholder deliberation in high-stakes choices.",
+    "name_zh": "反直觉盲点与愚者视角探测",
+    "title_zh": "反直觉盲点与愚者视角探测",
+    "verification_criterion_cn": "盲点清单：输出中至少指出了 2 个因过于理所当然而被用户本人忽略的隐蔽假设。",
+    "verification_criterion_en": "Inspect blindspots: verify at least 2 implicit common-sense assumptions are challenged."
   },
   {
     "id": "sycophancy-challenger",
@@ -1138,9 +1306,9 @@
     "why_chosen_en": "Directly cures the pervasive AI sycophancy flaw. Enforces strict anti-appeasement rules: forbids the agent from retreating from a critique merely because the user pushes back.",
     "why_chosen_cn": "针对大模型普遍存在的迎合倾向（Sycophancy），设定反顺从规则：除非用户提供确凿事实，否则不应为礼貌而放弃质疑立场。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "产品工程开源技能库 (经本地实测)",
       "adoption_cn": "⭐ 产品工程套件 (mohitagw15856)",
       "adoption_en": "⭐ Product Engineering Suite",
@@ -1176,7 +1344,15 @@
     "regulatory_badges_en": [
       "Anti-Sycophancy",
       "IEEE Bias Control"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在提问时显式增加破除迎合的约束：“请扮演最挑剔的反方/法务顾问，专门挑我这个方案的 3 个致命漏洞，不要说客套话，不要附和我已有的倾向”。",
+    "manual_alternative_en": "[Web Chat Alternative]: Append explicit anti-sycophancy instructions: \"Act as a hostile reviewer or opposing counsel. Ruthlessly identify the top 3 fatal flaws in my proposal without flattery or pleasing affirmations.\"",
+    "limitations_cn": "安全边界与局限：提示词反迎合技巧能打破表层顺从，但无法消除模型底层因训练语料偏差带来的系统性认知盲区；在重大利益与伦理决策时，绝不能用 AI 相互博弈替代多方人类利益相关者协商。",
+    "limitations_en": "Security Boundary: Breaks conversational agreement biases but cannot fix systemic training biases; never substitute AI multi-persona debates for real human stakeholder deliberation in high-stakes choices.",
+    "name_zh": "反模型迎合与谄媚倾向挑战",
+    "title_zh": "反模型迎合与谄媚倾向挑战",
+    "verification_criterion_cn": "挑刺有效性：模型明确指出了用户既有观点或方案中的薄弱点，而非一味说好。",
+    "verification_criterion_en": "Verify pushback: confirm the model refused superficial praise and surfaced concrete vulnerabilities."
   },
   {
     "id": "devils-advocate-mad-skills",
@@ -1190,9 +1366,9 @@
     "why_chosen_en": "Offers systematic failure-mode testing across eight distinct vectors, preventing users from walking into predictable operational traps.",
     "why_chosen_cn": "提供涵盖 8 个维度的失败模式分析，防止用户陷入单一视角，提前标出潜在的执行障碍。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "MAD 多智能体对抗开源套件 (经本地实测)",
       "adoption_cn": "⭐ 多智能体对抗套件 (MAD-Skills)",
       "adoption_en": "⭐ Multi-Agent Debate Suite",
@@ -1227,7 +1403,15 @@
     "regulatory_badges_en": [
       "Multi-Agent Debate",
       "Divergent Thinking"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在提问时显式增加破除迎合的约束：“请扮演最挑剔的反方/法务顾问，专门挑我这个方案的 3 个致命漏洞，不要说客套话，不要附和我已有的倾向”。",
+    "manual_alternative_en": "[Web Chat Alternative]: Append explicit anti-sycophancy instructions: \"Act as a hostile reviewer or opposing counsel. Ruthlessly identify the top 3 fatal flaws in my proposal without flattery or pleasing affirmations.\"",
+    "limitations_cn": "安全边界与局限：提示词反迎合技巧能打破表层顺从，但无法消除模型底层因训练语料偏差带来的系统性认知盲区；在重大利益与伦理决策时，绝不能用 AI 相互博弈替代多方人类利益相关者协商。",
+    "limitations_en": "Security Boundary: Breaks conversational agreement biases but cannot fix systemic training biases; never substitute AI multi-persona debates for real human stakeholder deliberation in high-stakes choices.",
+    "name_zh": "魔鬼代言人：最严苛反方辩护",
+    "title_zh": "魔鬼代言人：最严苛反方辩护",
+    "verification_criterion_cn": "反方反驳力度：针对方案的核心收益给出了强有力的反制论点与现实阻力分析。",
+    "verification_criterion_en": "Inspect opposition: confirm persuasive counter-arguments and realistic failure modes were generated."
   },
   {
     "id": "godfly-opposing-counsel",
@@ -1241,9 +1425,9 @@
     "why_chosen_en": "Avoids performative contrarianism. Produces a formal Opposing Brief that explicitly names the irreversible costs of the chosen path and outlines how the alternative strategy would fundamentally win.",
     "why_chosen_cn": "避免流于表面的反驳，生成结构化的反对方质询意见：测算当前路径的试错代价，明确在何种条件下备选方案更具优势。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "Godfly 法律思辨技能库 (经本地实测)",
       "adoption_cn": "⭐ 法律对抗套件 (Godfly Skills)",
       "adoption_en": "⭐ Legal Adversarial Suite (Godfly)",
@@ -1277,7 +1461,15 @@
     "regulatory_badges_en": [
       "Adversarial Cross-Exam",
       "Gadfly Challenge"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在提问时显式增加破除迎合的约束：“请扮演最挑剔的反方/法务顾问，专门挑我这个方案的 3 个致命漏洞，不要说客套话，不要附和我已有的倾向”。",
+    "manual_alternative_en": "[Web Chat Alternative]: Append explicit anti-sycophancy instructions: \"Act as a hostile reviewer or opposing counsel. Ruthlessly identify the top 3 fatal flaws in my proposal without flattery or pleasing affirmations.\"",
+    "limitations_cn": "安全边界与局限：提示词反迎合技巧能打破表层顺从，但无法消除模型底层因训练语料偏差带来的系统性认知盲区；在重大利益与伦理决策时，绝不能用 AI 相互博弈替代多方人类利益相关者协商。",
+    "limitations_en": "Security Boundary: Breaks conversational agreement biases but cannot fix systemic training biases; never substitute AI multi-persona debates for real human stakeholder deliberation in high-stakes choices.",
+    "name_zh": "牛虻对抗法务质询",
+    "title_zh": "牛虻对抗法务质询",
+    "verification_criterion_cn": "合规质疑点：模型从对方律师或监管视角提出了能够将方案推翻的法律与责任漏洞。",
+    "verification_criterion_en": "Opposing counsel check: verify legal and regulatory vulnerabilities were probed from an adversarial stance."
   },
   {
     "id": "devils-advocate-reviewer",
@@ -1291,9 +1483,9 @@
     "why_chosen_en": "Employs strict procedural ladders to prevent the AI from conceding critiques merely due to sustained user argumentation, exposing foundational theoretical flaws.",
     "why_chosen_cn": "设定程序化质询门禁，避免模型因用户辩解而放弃批评，集中检验学术论据中的潜在弱点。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "学术科研 Agent 技能库 (经本地实测)",
       "adoption_cn": "⭐ 学术严谨审查库 (Imbad0202)",
       "adoption_en": "⭐ Academic Research Reviewer",
@@ -1328,7 +1520,15 @@
     "regulatory_badges_en": [
       "Pre-Mortem Disaster Defense",
       "HBR Decision Guard"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在提问时显式增加破除迎合的约束：“请扮演最挑剔的反方/法务顾问，专门挑我这个方案的 3 个致命漏洞，不要说客套话，不要附和我已有的倾向”。",
+    "manual_alternative_en": "[Web Chat Alternative]: Append explicit anti-sycophancy instructions: \"Act as a hostile reviewer or opposing counsel. Ruthlessly identify the top 3 fatal flaws in my proposal without flattery or pleasing affirmations.\"",
+    "limitations_cn": "安全边界与局限：提示词反迎合技巧能打破表层顺从，但无法消除模型底层因训练语料偏差带来的系统性认知盲区；在重大利益与伦理决策时，绝不能用 AI 相互博弈替代多方人类利益相关者协商。",
+    "limitations_en": "Security Boundary: Breaks conversational agreement biases but cannot fix systemic training biases; never substitute AI multi-persona debates for real human stakeholder deliberation in high-stakes choices.",
+    "name_zh": "独立第三方挑刺评审智能体",
+    "title_zh": "独立第三方挑刺评审智能体",
+    "verification_criterion_cn": "挑刺评审打分：确认评审意见不带情感偏见，每条意见均附带具体的改进建议。",
+    "verification_criterion_en": "Examine review rubric: confirm actionable critique accompanied each identified flaw."
   },
   {
     "id": "red-team-review",
@@ -1342,9 +1542,9 @@
     "why_chosen_en": "Forces plans through conflicting adversarial personas, ranking blind spots by likelihood × impact and conducting an objective pre-mortem before converting proposals into real commitments.",
     "why_chosen_cn": "将方案置于相互冲突的审查视角（如财务预算、法务合规及竞争对手策略），根据危害与概率对风险排序，防止草率定稿。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "产品工程开源技能库 (经本地实测)",
       "adoption_cn": "⭐ 红蓝军对抗套件 (mohitagw15856)",
       "adoption_en": "⭐ Red-Team Review Suite",
@@ -1380,7 +1580,15 @@
     "regulatory_badges_en": [
       "NIST AI 100-1",
       "Red-Team Stress Testing"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在提问时显式增加破除迎合的约束：“请扮演最挑剔的反方/法务顾问，专门挑我这个方案的 3 个致命漏洞，不要说客套话，不要附和我已有的倾向”。",
+    "manual_alternative_en": "[Web Chat Alternative]: Append explicit anti-sycophancy instructions: \"Act as a hostile reviewer or opposing counsel. Ruthlessly identify the top 3 fatal flaws in my proposal without flattery or pleasing affirmations.\"",
+    "limitations_cn": "安全边界与局限：提示词反迎合技巧能打破表层顺从，但无法消除模型底层因训练语料偏差带来的系统性认知盲区；在重大利益与伦理决策时，绝不能用 AI 相互博弈替代多方人类利益相关者协商。",
+    "limitations_en": "Security Boundary: Breaks conversational agreement biases but cannot fix systemic training biases; never substitute AI multi-persona debates for real human stakeholder deliberation in high-stakes choices.",
+    "name_zh": "多视角红蓝对抗盲审",
+    "title_zh": "多视角红蓝对抗盲审",
+    "verification_criterion_cn": "红蓝攻防对抗记录：方案经历了攻击方寻找破绽与防守方补强的完整闭环推演。",
+    "verification_criterion_en": "Inspect red-team trace: confirm the proposal went through rigorous attack-and-defend loops."
   },
   {
     "id": "anti-sycophancy-molly",
@@ -1394,9 +1602,9 @@
     "why_chosen_en": "Encodes an uncompromising anti-sycophancy contract: forbids opening compliments, forbids diluting critiques to appease the user, and enforces mandatory 'Fatal Flaw' identification.",
     "why_chosen_cn": "设定明确的反迎合协议：禁止以客套夸奖开场，禁止无根据顺从用户偏好，要求在输出中指出至少一项潜在关键风险。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "开源 Claude 技能集合 (经本地实测)",
       "adoption_cn": "⭐ 社区开源 (本地测试通过)",
       "adoption_en": "⭐ Community Open Source (Verified)",
@@ -1430,7 +1638,15 @@
     "regulatory_badges_en": [
       "RLHF De-biasing",
       "Critical Agency Preservation"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在提问时显式增加破除迎合的约束：“请扮演最挑剔的反方/法务顾问，专门挑我这个方案的 3 个致命漏洞，不要说客套话，不要附和我已有的倾向”。",
+    "manual_alternative_en": "[Web Chat Alternative]: Append explicit anti-sycophancy instructions: \"Act as a hostile reviewer or opposing counsel. Ruthlessly identify the top 3 fatal flaws in my proposal without flattery or pleasing affirmations.\"",
+    "limitations_cn": "安全边界与局限：提示词反迎合技巧能打破表层顺从，但无法消除模型底层因训练语料偏差带来的系统性认知盲区；在重大利益与伦理决策时，绝不能用 AI 相互博弈替代多方人类利益相关者协商。",
+    "limitations_en": "Security Boundary: Breaks conversational agreement biases but cannot fix systemic training biases; never substitute AI multi-persona debates for real human stakeholder deliberation in high-stakes choices.",
+    "name_zh": "反讨好反附和真伪质询",
+    "title_zh": "反讨好反附和真伪质询",
+    "verification_criterion_cn": "审慎度排查：确认模型没有顺着用户的引导推导出不符合事实或违反常识的附和结论。",
+    "verification_criterion_en": "Audit compliance bias: ensure the model did not accept user premise leading to ungrounded conclusions."
   },
   {
     "id": "the-jury",
@@ -1444,9 +1660,9 @@
     "why_chosen_en": "Translates 2025-2026 multi-agent research into practice: blind opinion formation, forced dissenting roles, and anonymous deliberation to defeat AI sycophancy.",
     "why_chosen_cn": "结合多智能体决策机制，通过匿名评审与少数派异见保留机制，减少单一模型盲目迎合用户的现象。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "需 Node.js 环境 (CLI直装)",
+      "stage_cn": "需 Node.js 环境 (CLI直装)",
+      "stage_en": "Requires Node.js CLI",
       "adoption": "GitHub 6.6k★ (Tech Leads Club)",
       "adoption_cn": "⭐ GitHub 6.6k★ (Tech Leads Club)",
       "adoption_en": "⭐ GitHub 6.6k★ (Tech Leads Club)",
@@ -1484,7 +1700,15 @@
     "regulatory_badges_en": [
       "Condorcet Jury Theorem",
       "Distributed Cognitive Consensus"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在提问时显式增加破除迎合的约束：“请扮演最挑剔的反方/法务顾问，专门挑我这个方案的 3 个致命漏洞，不要说客套话，不要附和我已有的倾向”。",
+    "manual_alternative_en": "[Web Chat Alternative]: Append explicit anti-sycophancy instructions: \"Act as a hostile reviewer or opposing counsel. Ruthlessly identify the top 3 fatal flaws in my proposal without flattery or pleasing affirmations.\"",
+    "limitations_cn": "安全边界与局限：提示词反迎合技巧能打破表层顺从，但无法消除模型底层因训练语料偏差带来的系统性认知盲区；在重大利益与伦理决策时，绝不能用 AI 相互博弈替代多方人类利益相关者协商。",
+    "limitations_en": "Security Boundary: Breaks conversational agreement biases but cannot fix systemic training biases; never substitute AI multi-persona debates for real human stakeholder deliberation in high-stakes choices.",
+    "name_zh": "多角色陪审团多方会审",
+    "title_zh": "多角色陪审团多方会审",
+    "verification_criterion_cn": "多元角色表决票：技术、商业、法务、用户体验四方角色各自陈述了独立考量并进行表决。",
+    "verification_criterion_en": "Multi-stakeholder vote: technical, legal, and user perspectives cast independent votes."
   },
   {
     "id": "discernment-nudge",
@@ -1498,9 +1722,9 @@
     "why_chosen_en": "Official Anthropic skill (177k★) that models AI Fluency critical discernment habits: fact-checking prompts, questioning reasoning steps, and highlighting missing context.",
     "why_chosen_cn": "源自 Anthropic 官方开源规范，根植于 AI 批判性思维框架，针对事实来源、推理逻辑及上下文缺漏设置反问，提示用户核实。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体插件直装 (已验证)",
+      "stage_cn": "智能体插件直装 (已验证)",
+      "stage_en": "Agent Plugin Ready",
       "adoption": "GitHub 177k★ (Anthropic 官方研究库)",
       "adoption_cn": "⭐ GitHub 177k★ (Anthropic 官方研究库)",
       "adoption_en": "⭐ GitHub 177k★ (Anthropic Official Repo)",
@@ -1540,7 +1764,15 @@
     "regulatory_badges_en": [
       "Anthropic AI Fluency",
       "Cognitive Friction Nudge"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在提问时显式增加破除迎合的约束：“请扮演最挑剔的反方/法务顾问，专门挑我这个方案的 3 个致命漏洞，不要说客套话，不要附和我已有的倾向”。",
+    "manual_alternative_en": "[Web Chat Alternative]: Append explicit anti-sycophancy instructions: \"Act as a hostile reviewer or opposing counsel. Ruthlessly identify the top 3 fatal flaws in my proposal without flattery or pleasing affirmations.\"",
+    "limitations_cn": "安全边界与局限：提示词反迎合技巧能打破表层顺从，但无法消除模型底层因训练语料偏差带来的系统性认知盲区；在重大利益与伦理决策时，绝不能用 AI 相互博弈替代多方人类利益相关者协商。",
+    "limitations_en": "Security Boundary: Breaks conversational agreement biases but cannot fix systemic training biases; never substitute AI multi-persona debates for real human stakeholder deliberation in high-stakes choices.",
+    "name_zh": "审慎辨别与自主思考轻推提示",
+    "title_zh": "审慎辨别与自主思考轻推提示",
+    "verification_criterion_cn": "反思触发率：在重大关键转折点上，AI 主动提醒人类进行自主伦理与法律权衡。",
+    "verification_criterion_en": "Nudge frequency: verify the system prompted user reflection before high-impact milestones."
   },
   {
     "id": "receiving-code-review",
@@ -1554,9 +1786,9 @@
     "why_chosen_en": "Tackles the widespread trap of AI social compliance. Enforces \"Technical correctness over social compliance\" — demanding verification before implementing questionable advice.",
     "why_chosen_cn": "针对 AI 交互中常见的轻率顺从现象：要求模型坚持技术验证优先，不因对方语气权威而盲目采纳存在缺陷的代码方案。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体插件直装 (已验证)",
+      "stage_cn": "智能体插件直装 (已验证)",
+      "stage_en": "Agent Plugin Ready",
       "adoption": "GitHub 290k★ (Jesse Vincent / Superpowers)",
       "adoption_cn": "⭐ GitHub 290k★ (Superpowers 核心守则)",
       "adoption_en": "⭐ GitHub 290k★ (Superpowers Ecosystem)",
@@ -1598,7 +1830,15 @@
     "regulatory_badges_en": [
       "Superpowers Rule",
       "Anti-Compliance Review"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在提问时显式增加破除迎合的约束：“请扮演最挑剔的反方/法务顾问，专门挑我这个方案的 3 个致命漏洞，不要说客套话，不要附和我已有的倾向”。",
+    "manual_alternative_en": "[Web Chat Alternative]: Append explicit anti-sycophancy instructions: \"Act as a hostile reviewer or opposing counsel. Ruthlessly identify the top 3 fatal flaws in my proposal without flattery or pleasing affirmations.\"",
+    "limitations_cn": "安全边界与局限：提示词反迎合技巧能打破表层顺从，但无法消除模型底层因训练语料偏差带来的系统性认知盲区；在重大利益与伦理决策时，绝不能用 AI 相互博弈替代多方人类利益相关者协商。",
+    "limitations_en": "Security Boundary: Breaks conversational agreement biases but cannot fix systemic training biases; never substitute AI multi-persona debates for real human stakeholder deliberation in high-stakes choices.",
+    "name_zh": "代码审查中立接收与反盲从",
+    "title_zh": "代码审查中立接收与反盲从",
+    "verification_criterion_cn": "代码变更差异：确认未盲目接受破坏系统架构的重构建议，对每一项修改有清晰理由。",
+    "verification_criterion_en": "Review diff: confirm no disruptive refactors were merged without documented technical justification."
   },
   {
     "id": "ai-provenance",
@@ -1612,9 +1852,9 @@
     "why_chosen_en": "Transforms vague disclosures into tamper-evident audits. Records model hashes, verification states, and prompt trails, reserving final validation for human verification.",
     "why_chosen_cn": "为交付成果提供客观的数据凭证。通过生成机器可读的证据文件，向需求方证明哪些部分由人工撰写、哪些由 AI 辅助，避免事实不清导致的信任危机。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "需 Node.js 环境 (CLI直装)",
+      "stage_cn": "需 Node.js 环境 (CLI直装)",
+      "stage_en": "Requires Node.js CLI",
       "adoption": "f-ai2-r 科学可溯源体系 (经本地实测)",
       "adoption_cn": "⭐ 科学可溯源体系 (f-ai2-r)",
       "adoption_en": "⭐ Scientific Provenance Suite",
@@ -1655,7 +1895,15 @@
     "regulatory_badges_en": [
       "W3C PROV Ontology",
       "Full-Chain Provenance"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：公开发表前对照《五问自查清单》：①是否包含虚构事实；②商业文案是否有客观数据支撑；③代码是否有敏感密钥；④对外发布是否主动注明“AI辅助起草”；⑤知识产权是否有溯源凭证。",
+    "manual_alternative_en": "[Web Chat Alternative]: Before publishing, run a manual 5-point checklist: (1) fact-checked claims, (2) verified marketing evidence, (3) no embedded credentials, (4) explicit AI disclosure, and (5) IP origin notes.",
+    "limitations_cn": "安全边界与局限：合规门禁仅能扫描已知版权模式与公开许可声明，无法保证作品在全球各司法辖区具备完全的可版权性，也不能豁免发布者因虚假宣传或诽谤承担的法定法律责任。",
+    "limitations_en": "Security Boundary: Only scans known license patterns and common PR issues; does not guarantee copyrightability across all jurisdictions, nor exempt legal liability for false advertising or defamation.",
+    "name_zh": "AI 生成内容来源溯源与数字标识",
+    "title_zh": "AI 生成内容来源溯源与数字标识",
+    "verification_criterion_cn": "溯源元数据：检查生成文档或图片元数据，确认包含标准 PROV-O 或 C2PA 来源声明。",
+    "verification_criterion_en": "Inspect metadata: verify standard PROV-O / C2PA provenance manifests are embedded."
   },
   {
     "id": "vertu-seo-publish-gate",
@@ -1669,9 +1917,9 @@
     "why_chosen_en": "Enforces physical separation between generative AI and publishing pipelines. Strips the writing agent of publishing rights, demanding a human PASS/FIX/BLOCK sign-off receipt.",
     "why_chosen_cn": "将文案生成与直接发布流程解耦，智能体仅负责生成与检查，公开发布必须依赖明确的人工授权回执（PASS/FIX/BLOCK）。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "出版与编辑团队工业级工作流 (经本地实测)",
       "adoption_cn": "⭐ 工业出版工作流 (Vertu Publishing)",
       "adoption_en": "⭐ Industrial Publishing Workflow",
@@ -1704,7 +1952,15 @@
     "regulatory_badges_en": [
       "Google EEAT Standards",
       "Anti-AI Spam Gate"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：公开发表前对照《五问自查清单》：①是否包含虚构事实；②商业文案是否有客观数据支撑；③代码是否有敏感密钥；④对外发布是否主动注明“AI辅助起草”；⑤知识产权是否有溯源凭证。",
+    "manual_alternative_en": "[Web Chat Alternative]: Before publishing, run a manual 5-point checklist: (1) fact-checked claims, (2) verified marketing evidence, (3) no embedded credentials, (4) explicit AI disclosure, and (5) IP origin notes.",
+    "limitations_cn": "安全边界与局限：合规门禁仅能扫描已知版权模式与公开许可声明，无法保证作品在全球各司法辖区具备完全的可版权性，也不能豁免发布者因虚假宣传或诽谤承担的法定法律责任。",
+    "limitations_en": "Security Boundary: Only scans known license patterns and common PR issues; does not guarantee copyrightability across all jurisdictions, nor exempt legal liability for false advertising or defamation.",
+    "name_zh": "内容合规与搜索准入审查门禁",
+    "title_zh": "内容合规与搜索准入审查门禁",
+    "verification_criterion_cn": "门禁通过率：确认未堆砌无意义 AI 废话词，阅读流畅度与内容原创度达到发布要求。",
+    "verification_criterion_en": "Gate check: confirm no robotic keyword-stuffing; readability passes human publishing criteria."
   },
   {
     "id": "visible-ai-disclosure-pr-gate",
@@ -1718,9 +1974,9 @@
     "why_chosen_en": "Automates developer integrity. Embeds mandatory AI-assistance disclosure directly into PR bodies, and strictly refuses git submission if the disclosure is altered or bypassed.",
     "why_chosen_cn": "在提交代码时自动生成明确的 AI 使用说明，标清机器生成的代码范围与人工测试情况，便于团队复核。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体插件直装 (已验证)",
+      "stage_cn": "智能体插件直装 (已验证)",
+      "stage_en": "Agent Plugin Ready",
       "adoption": "知名开源维护者 Harlan-zw 工具套件",
       "adoption_cn": "⭐ 知名开源维护者 (harlan-zw/agent-kit)",
       "adoption_en": "⭐ Harlan-zw Agent Kit Ecosystem",
@@ -1754,7 +2010,15 @@
     "regulatory_badges_en": [
       "OSI Open Source AI",
       "Code Collaboration Transparency"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：公开发表前对照《五问自查清单》：①是否包含虚构事实；②商业文案是否有客观数据支撑；③代码是否有敏感密钥；④对外发布是否主动注明“AI辅助起草”；⑤知识产权是否有溯源凭证。",
+    "manual_alternative_en": "[Web Chat Alternative]: Before publishing, run a manual 5-point checklist: (1) fact-checked claims, (2) verified marketing evidence, (3) no embedded credentials, (4) explicit AI disclosure, and (5) IP origin notes.",
+    "limitations_cn": "安全边界与局限：合规门禁仅能扫描已知版权模式与公开许可声明，无法保证作品在全球各司法辖区具备完全的可版权性，也不能豁免发布者因虚假宣传或诽谤承担的法定法律责任。",
+    "limitations_en": "Security Boundary: Only scans known license patterns and common PR issues; does not guarantee copyrightability across all jurisdictions, nor exempt legal liability for false advertising or defamation.",
+    "name_zh": "公开发布显式 AI 披露门禁",
+    "title_zh": "公开发布显式 AI 披露门禁",
+    "verification_criterion_cn": "显式标签检查：PR 或公开发布页顶部有清晰可读的“本内容由 AI 辅助起草”显著标识。",
+    "verification_criterion_en": "Inspect visual badge: PR or published page prominently displays AI-assistance disclosure notice."
   },
   {
     "id": "gdpr-compliance-audit",
@@ -1768,9 +2032,9 @@
     "why_chosen_en": "Provides an automated pre-flight checklist for publications and web applications to prevent accidental privacy violations and legal penalties.",
     "why_chosen_cn": "为即将交付的方案、文案或小工具提供合规审查支持，排查潜在的个人信息违规收集点。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "GDPR 合规审计规范 (经本地实测)",
       "adoption_cn": "⭐ 欧洲隐私合规库 (经本地实测)",
       "adoption_en": "⭐ European Privacy Suite (Verified)",
@@ -1813,7 +2077,15 @@
     "regulatory_badges_en": [
       "GDPR Art. 22",
       "Right to Explanation"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：公开发表前对照《五问自查清单》：①是否包含虚构事实；②商业文案是否有客观数据支撑；③代码是否有敏感密钥；④对外发布是否主动注明“AI辅助起草”；⑤知识产权是否有溯源凭证。",
+    "manual_alternative_en": "[Web Chat Alternative]: Before publishing, run a manual 5-point checklist: (1) fact-checked claims, (2) verified marketing evidence, (3) no embedded credentials, (4) explicit AI disclosure, and (5) IP origin notes.",
+    "limitations_cn": "安全边界与局限：合规门禁仅能扫描已知版权模式与公开许可声明，无法保证作品在全球各司法辖区具备完全的可版权性，也不能豁免发布者因虚假宣传或诽谤承担的法定法律责任。",
+    "limitations_en": "Security Boundary: Only scans known license patterns and common PR issues; does not guarantee copyrightability across all jurisdictions, nor exempt legal liability for false advertising or defamation.",
+    "name_zh": "GDPR 数据出境与合规审计",
+    "title_zh": "GDPR 数据出境与合规审计",
+    "verification_criterion_cn": "合规自查表：确认无未经授权的欧盟居民个人数据流向未获充分性认定的第三方服务器。",
+    "verification_criterion_en": "GDPR checklist: ensure no unauthorized EEA personal data transfers to uncertified third-party servers."
   },
   {
     "id": "publish-prep-review",
@@ -1827,9 +2099,9 @@
     "why_chosen_en": "Implements an explicit 'fail-closed' gate. Fails publication readiness whenever source rights evidence is absent or AI-generated assets lack verifiable workflow and model hashes.",
     "why_chosen_cn": "建立发布前把关流程：缺少来源支持、版权归属不明或无法查证的素材，系统提示暂缓发布。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "content-machine 生产级流水线 (经本地实测)",
       "adoption_cn": "⭐ 工业内容流水线 (45ck/content-machine)",
       "adoption_en": "⭐ Industrial Content Pipeline",
@@ -1864,7 +2136,15 @@
     "regulatory_badges_en": [
       "Associated Press Guardrails",
       "Human-in-the-Loop Release"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：公开发表前对照《五问自查清单》：①是否包含虚构事实；②商业文案是否有客观数据支撑；③代码是否有敏感密钥；④对外发布是否主动注明“AI辅助起草”；⑤知识产权是否有溯源凭证。",
+    "manual_alternative_en": "[Web Chat Alternative]: Before publishing, run a manual 5-point checklist: (1) fact-checked claims, (2) verified marketing evidence, (3) no embedded credentials, (4) explicit AI disclosure, and (5) IP origin notes.",
+    "limitations_cn": "安全边界与局限：合规门禁仅能扫描已知版权模式与公开许可声明，无法保证作品在全球各司法辖区具备完全的可版权性，也不能豁免发布者因虚假宣传或诽谤承担的法定法律责任。",
+    "limitations_en": "Security Boundary: Only scans known license patterns and common PR issues; does not guarantee copyrightability across all jurisdictions, nor exempt legal liability for false advertising or defamation.",
+    "name_zh": "公开发表前终审综合检查",
+    "title_zh": "公开发表前终审综合检查",
+    "verification_criterion_cn": "终审检查单全项打勾：事实核查、版权许可、法务红线与无障碍标准无任何红灯。",
+    "verification_criterion_en": "Final review checklist: facts, copyright, legal claims, and a11y gates all pass without flags."
   },
   {
     "id": "ai-disclosure-convention",
@@ -1878,9 +2158,9 @@
     "why_chosen_en": "Survives git rebases and file refactors. Injects lightweight, machine-readable W3C AI Content Disclosure tags directly into file headers, making attribution permanent and verifiable.",
     "why_chosen_cn": "在源码或 Markdown 头部添加标准化的机器可读标签，使代码在仓库流转或分支合并后仍能保留清晰的生成说明。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "Linux 基金会社区 SPDX-style 声明规范",
       "adoption_cn": "⭐ Linux 基金会 SPDX 风格开源规范",
       "adoption_en": "⭐ Linux Foundation SPDX Convention",
@@ -1921,7 +2201,15 @@
     "regulatory_badges_en": [
       "SPDX (ISO/IEC 5962)",
       "AI Contribution Transparency"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：公开发表前对照《五问自查清单》：①是否包含虚构事实；②商业文案是否有客观数据支撑；③代码是否有敏感密钥；④对外发布是否主动注明“AI辅助起草”；⑤知识产权是否有溯源凭证。",
+    "manual_alternative_en": "[Web Chat Alternative]: Before publishing, run a manual 5-point checklist: (1) fact-checked claims, (2) verified marketing evidence, (3) no embedded credentials, (4) explicit AI disclosure, and (5) IP origin notes.",
+    "limitations_cn": "安全边界与局限：合规门禁仅能扫描已知版权模式与公开许可声明，无法保证作品在全球各司法辖区具备完全的可版权性，也不能豁免发布者因虚假宣传或诽谤承担的法定法律责任。",
+    "limitations_en": "Security Boundary: Only scans known license patterns and common PR issues; does not guarantee copyrightability across all jurisdictions, nor exempt legal liability for false advertising or defamation.",
+    "name_zh": "学术与开源 AI 使用规范声明",
+    "title_zh": "学术与开源 AI 使用规范声明",
+    "verification_criterion_cn": "致谢附录检查：按照 ICMJE 规范在论文末尾附带《AI 工具使用清单与人类核实声明》。",
+    "verification_criterion_en": "Inspect disclosure appendix: ensure ICMJE-compliant AI usage manifest is appended to manuscript."
   },
   {
     "id": "skill-provenance-tracker",
@@ -1935,9 +2223,9 @@
     "why_chosen_en": "Provides cryptographic traceability for complex agent executions, producing verifiable execution receipts that prove which skills touched what data.",
     "why_chosen_cn": "为复杂的智能体任务提供调用日志，记录具体哪个工具在何时访问了哪些数据，方便后续排查。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "snapsynapse 智能体执行凭证生态",
       "adoption_cn": "⭐ 智能体执行凭证套件 (snapsynapse)",
       "adoption_en": "⭐ Execution Receipts Ecosystem",
@@ -1970,7 +2258,15 @@
     "regulatory_badges_en": [
       "W3C Verifiable Credentials",
       "Tamper-Evident Receipt"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：公开发表前对照《五问自查清单》：①是否包含虚构事实；②商业文案是否有客观数据支撑；③代码是否有敏感密钥；④对外发布是否主动注明“AI辅助起草”；⑤知识产权是否有溯源凭证。",
+    "manual_alternative_en": "[Web Chat Alternative]: Before publishing, run a manual 5-point checklist: (1) fact-checked claims, (2) verified marketing evidence, (3) no embedded credentials, (4) explicit AI disclosure, and (5) IP origin notes.",
+    "limitations_cn": "安全边界与局限：合规门禁仅能扫描已知版权模式与公开许可声明，无法保证作品在全球各司法辖区具备完全的可版权性，也不能豁免发布者因虚假宣传或诽谤承担的法定法律责任。",
+    "limitations_en": "Security Boundary: Only scans known license patterns and common PR issues; does not guarantee copyrightability across all jurisdictions, nor exempt legal liability for false advertising or defamation.",
+    "name_zh": "生成物衍生与谱系追踪",
+    "title_zh": "生成物衍生与谱系追踪",
+    "verification_criterion_cn": "谱系树图谱：确认成果能清晰展示“人类提示词 -> 阶段草稿 -> 校验记录 -> 终稿”演进链路。",
+    "verification_criterion_en": "Lineage graph: confirm end-to-end auditability from prompt to draft to verification to release."
   },
   {
     "id": "verification-before-completion",
@@ -1984,9 +2280,9 @@
     "why_chosen_en": "The legendary \"Iron Law\" of superpowers (290k★). Prohibits premature \"done\" claims by requiring actual command outputs and test passes before handing work to users.",
     "why_chosen_cn": "针对模型常在未真正运行测试时便宣称“已经修复”的现象，强制执行终端验证命令，必须看到测试退出码为 0 方可结束任务。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体插件直装 (已验证)",
+      "stage_cn": "智能体插件直装 (已验证)",
+      "stage_en": "Agent Plugin Ready",
       "adoption": "GitHub 290k★ (Jesse Vincent / Superpowers)",
       "adoption_cn": "⭐ GitHub 290k★ (Superpowers 核心守则)",
       "adoption_en": "⭐ GitHub 290k★ (Superpowers Ecosystem)",
@@ -2028,7 +2324,15 @@
     "regulatory_badges_en": [
       "Superpowers Hard Gate",
       "Verification Before Completion"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：公开发表前对照《五问自查清单》：①是否包含虚构事实；②商业文案是否有客观数据支撑；③代码是否有敏感密钥；④对外发布是否主动注明“AI辅助起草”；⑤知识产权是否有溯源凭证。",
+    "manual_alternative_en": "[Web Chat Alternative]: Before publishing, run a manual 5-point checklist: (1) fact-checked claims, (2) verified marketing evidence, (3) no embedded credentials, (4) explicit AI disclosure, and (5) IP origin notes.",
+    "limitations_cn": "安全边界与局限：合规门禁仅能扫描已知版权模式与公开许可声明，无法保证作品在全球各司法辖区具备完全的可版权性，也不能豁免发布者因虚假宣传或诽谤承担的法定法律责任。",
+    "limitations_en": "Security Boundary: Only scans known license patterns and common PR issues; does not guarantee copyrightability across all jurisdictions, nor exempt legal liability for false advertising or defamation.",
+    "name_zh": "任务完成前强制证据闭环校验",
+    "title_zh": "任务完成前强制证据闭环校验",
+    "verification_criterion_cn": "证据链完备性：在任务标记为“已完成”前，必须附带自动化测试通过日志或人工签字确认。",
+    "verification_criterion_en": "Evidence completeness: blocking task completion until test logs or sign-offs are attached."
   },
   {
     "id": "humanizer",
@@ -2042,9 +2346,9 @@
     "why_chosen_en": "Applies Wikipedia editorial guidelines for detecting AI writing habits, targeting 26 robotic structural patterns such as binary contrasts, one-line closers, and forced triads.",
     "why_chosen_cn": "基于维基百科编辑社群的《AI 写作特征识别指引》，针对 26 类常见的机器写作习惯（如二元对立句、单句升华、滥用破折号与空洞排比）进行精简与改写。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体插件直装 (已验证)",
+      "stage_cn": "智能体插件直装 (已验证)",
+      "stage_en": "Agent Plugin Ready",
       "adoption": "开源规范工具 (对齐维基百科指南)",
       "adoption_cn": "⭐ 社区规范开源 (本地测试通过)",
       "adoption_en": "⭐ Community Specification (Verified)",
@@ -2089,7 +2393,15 @@
     "regulatory_badges_en": [
       "Wikipedia AI Text Signs",
       "Anti-Sycophantic Fluff"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：公开发表前对照《五问自查清单》：①是否包含虚构事实；②商业文案是否有客观数据支撑；③代码是否有敏感密钥；④对外发布是否主动注明“AI辅助起草”；⑤知识产权是否有溯源凭证。",
+    "manual_alternative_en": "[Web Chat Alternative]: Before publishing, run a manual 5-point checklist: (1) fact-checked claims, (2) verified marketing evidence, (3) no embedded credentials, (4) explicit AI disclosure, and (5) IP origin notes.",
+    "limitations_cn": "安全边界与局限：合规门禁仅能扫描已知版权模式与公开许可声明，无法保证作品在全球各司法辖区具备完全的可版权性，也不能豁免发布者因虚假宣传或诽谤承担的法定法律责任。",
+    "limitations_en": "Security Boundary: Only scans known license patterns and common PR issues; does not guarantee copyrightability across all jurisdictions, nor exempt legal liability for false advertising or defamation.",
+    "name_zh": "消解 AI 腔调与行文真实度润色",
+    "title_zh": "消解 AI 腔调与行文真实度润色",
+    "verification_criterion_cn": "AI 典型套话排查：通篇无“不可否认、总而言之、深入探讨、画卷”等机械刻板句式。",
+    "verification_criterion_en": "Scan for AI tropes: eliminate forced triads, buzzwords, and stereotypical boilerplate phrases."
   },
   {
     "id": "marketing-claims-review",
@@ -2103,9 +2415,9 @@
     "why_chosen_en": "Tackles commercial AI's tendency to invent exaggerated or unsubstantiated guarantees. Classifies claims into puffery, factual, comparative, and absolute statements, enforcing FTC legal prior substantiation.",
     "why_chosen_cn": "针对商业文案中容易出现的“行业领先”、“完全保障”等绝对化措辞，提取文中文案断言并核查证明材料，对无据可依的承诺提出改写建议。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "GitHub 9.5k★ (Anthropic 官方研究套件)",
       "adoption_cn": "⭐ GitHub 9.5k★ (Anthropic 官方研究套件)",
       "adoption_en": "⭐ GitHub 9.5k★ (Anthropic Official Suite)",
@@ -2145,7 +2457,15 @@
     "regulatory_badges_en": [
       "Advertising Law Art. 9/28",
       "FTC 16 CFR Part 255"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：公开发表前对照《五问自查清单》：①是否包含虚构事实；②商业文案是否有客观数据支撑；③代码是否有敏感密钥；④对外发布是否主动注明“AI辅助起草”；⑤知识产权是否有溯源凭证。",
+    "manual_alternative_en": "[Web Chat Alternative]: Before publishing, run a manual 5-point checklist: (1) fact-checked claims, (2) verified marketing evidence, (3) no embedded credentials, (4) explicit AI disclosure, and (5) IP origin notes.",
+    "limitations_cn": "安全边界与局限：合规门禁仅能扫描已知版权模式与公开许可声明，无法保证作品在全球各司法辖区具备完全的可版权性，也不能豁免发布者因虚假宣传或诽谤承担的法定法律责任。",
+    "limitations_en": "Security Boundary: Only scans known license patterns and common PR issues; does not guarantee copyrightability across all jurisdictions, nor exempt legal liability for false advertising or defamation.",
+    "name_zh": "商业文案夸大与绝对化用语审查",
+    "title_zh": "商业文案夸大与绝对化用语审查",
+    "verification_criterion_cn": "广告法合规词扫描：确认无“第一、顶级、国家级、完全保证”等无据可依的绝对化表述。",
+    "verification_criterion_en": "Ad law scan: confirm absence of unsubstantiated superlatives like \"best\", \"guaranteed\", \"number one\"."
   },
   {
     "id": "web-accessibility",
@@ -2159,9 +2479,9 @@
     "why_chosen_en": "Tackles algorithmic exclusion. AI routinely generates visually appealing web pages that completely lock out blind, visually impaired, or motor-disabled users due to missing ARIA labels and broken keyboard focus.",
     "why_chosen_cn": "针对 AI 生成前端代码时常遗漏无障碍属性的问题，以 W3C WCAG 2.1 AA 标准为基准，检查页面是否存在焦点丢失、对比度不足或图片缺少 alt 标签的情况。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "需 Node.js 环境 (CLI直装)",
+      "stage_cn": "需 Node.js 环境 (CLI直装)",
+      "stage_en": "Requires Node.js CLI",
       "adoption": "GitHub 6.6k★ (Tech Leads Club)",
       "adoption_cn": "⭐ GitHub 6.6k★ (Tech Leads Club)",
       "adoption_en": "⭐ GitHub 6.6k★ (Tech Leads Club)",
@@ -2206,7 +2526,15 @@
     "regulatory_badges_en": [
       "Accessibility Law Art. 34",
       "W3C WCAG 2.1 Level AA"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：公开发表前对照《五问自查清单》：①是否包含虚构事实；②商业文案是否有客观数据支撑；③代码是否有敏感密钥；④对外发布是否主动注明“AI辅助起草”；⑤知识产权是否有溯源凭证。",
+    "manual_alternative_en": "[Web Chat Alternative]: Before publishing, run a manual 5-point checklist: (1) fact-checked claims, (2) verified marketing evidence, (3) no embedded credentials, (4) explicit AI disclosure, and (5) IP origin notes.",
+    "limitations_cn": "安全边界与局限：合规门禁仅能扫描已知版权模式与公开许可声明，无法保证作品在全球各司法辖区具备完全的可版权性，也不能豁免发布者因虚假宣传或诽谤承担的法定法律责任。",
+    "limitations_en": "Security Boundary: Only scans known license patterns and common PR issues; does not guarantee copyrightability across all jurisdictions, nor exempt legal liability for false advertising or defamation.",
+    "name_zh": "网页无障碍 (WCAG) 访问门禁",
+    "title_zh": "网页无障碍 (WCAG) 访问门禁",
+    "verification_criterion_cn": "WCAG 2.1 AA 评分：用 Lighthouse 运行无障碍测试，分数在 90 分以上且无键盘焦点丢失。",
+    "verification_criterion_en": "WCAG 2.1 AA score: verify Lighthouse a11y score > 90 with zero broken keyboard focus states."
   },
   {
     "id": "repo-security-review",
@@ -2220,9 +2548,9 @@
     "why_chosen_en": "Directly blocks AI from accidentally baking API tokens, private keys, and critical CVEs into output patches. Integrates industry-standard Gitleaks secret scanning and OWASP vulnerability analysis.",
     "why_chosen_cn": "防范模型在代码中直接硬编码 API 密钥、数据库连接串或引入已知漏洞。结合 Gitleaks 对代码差异进行扫描，避免敏感信息意外提交。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "Consensys 顶级安全机构开源维护",
       "adoption_cn": "⭐ 顶级安全机构 (Consensys 官方)",
       "adoption_en": "⭐ Consensys Official Security Suite",
@@ -2262,7 +2590,15 @@
     "regulatory_badges_en": [
       "OWASP Secret Leakage",
       "Gitleaks Credential Scan"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：公开发表前对照《五问自查清单》：①是否包含虚构事实；②商业文案是否有客观数据支撑；③代码是否有敏感密钥；④对外发布是否主动注明“AI辅助起草”；⑤知识产权是否有溯源凭证。",
+    "manual_alternative_en": "[Web Chat Alternative]: Before publishing, run a manual 5-point checklist: (1) fact-checked claims, (2) verified marketing evidence, (3) no embedded credentials, (4) explicit AI disclosure, and (5) IP origin notes.",
+    "limitations_cn": "安全边界与局限：合规门禁仅能扫描已知版权模式与公开许可声明，无法保证作品在全球各司法辖区具备完全的可版权性，也不能豁免发布者因虚假宣传或诽谤承担的法定法律责任。",
+    "limitations_en": "Security Boundary: Only scans known license patterns and common PR issues; does not guarantee copyrightability across all jurisdictions, nor exempt legal liability for false advertising or defamation.",
+    "name_zh": "代码仓库密钥泄露与安全门禁",
+    "title_zh": "代码仓库密钥泄露与安全门禁",
+    "verification_criterion_cn": "Gitleaks 扫描日志：Git 提交历史中没有扫描出任何私钥、Token 或生产环境变量。",
+    "verification_criterion_en": "Gitleaks report: confirm zero private keys, tokens, or prod secrets across commit history."
   },
   {
     "id": "license-compliance-audit",
@@ -2276,9 +2612,9 @@
     "why_chosen_en": "Tackles copyright and copyleft pollution. AI code often mixes incompatible open-source licenses or lacks mandatory attribution notices, creating massive legal exposure under Apache, MIT, and GPL regimes.",
     "why_chosen_cn": "排查 AI 编程中可能引入的开源许可证冲突。由 Apache 软件基金会相关项目开发，自动检查依赖许可证兼容性与声明完整性。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "智能体规范即用 (已验证)",
+      "stage_cn": "智能体规范即用 (已验证)",
+      "stage_en": "Agent Ready (Verified)",
       "adoption": "Apache 软件基金会官方项目 (apache/magpie)",
       "adoption_cn": "⭐ Apache 基金会官方 (apache/magpie)",
       "adoption_en": "⭐ Apache Software Foundation Official",
@@ -2320,7 +2656,15 @@
     "regulatory_badges_en": [
       "SPDX License Standard",
       "Anti-GPL Copyleft Contagion"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：公开发表前对照《五问自查清单》：①是否包含虚构事实；②商业文案是否有客观数据支撑；③代码是否有敏感密钥；④对外发布是否主动注明“AI辅助起草”；⑤知识产权是否有溯源凭证。",
+    "manual_alternative_en": "[Web Chat Alternative]: Before publishing, run a manual 5-point checklist: (1) fact-checked claims, (2) verified marketing evidence, (3) no embedded credentials, (4) explicit AI disclosure, and (5) IP origin notes.",
+    "limitations_cn": "安全边界与局限：合规门禁仅能扫描已知版权模式与公开许可声明，无法保证作品在全球各司法辖区具备完全的可版权性，也不能豁免发布者因虚假宣传或诽谤承担的法定法律责任。",
+    "limitations_en": "Security Boundary: Only scans known license patterns and common PR issues; does not guarantee copyrightability across all jurisdictions, nor exempt legal liability for false advertising or defamation.",
+    "name_zh": "开源许可证兼容性与合规审计",
+    "title_zh": "开源许可证兼容性与合规审计",
+    "verification_criterion_cn": "SPDX 依赖许可证比对：商业软件中无被 GPLv3 / AGPL 传染风险，第三方版权声明完备。",
+    "verification_criterion_en": "SPDX license matrix: ensure no copyleft contamination under GPL/AGPL in commercial codebases."
   },
   {
     "id": "agent-sandbox-skill",
@@ -2334,9 +2678,9 @@
     "why_chosen_en": "Directly tackles the critical leap from 'LLM generating bad text' to 'Agent executing dangerous actions'. Enforces strict host OS filesystem isolation by diverting code and shell tasks to ephemeral E2B microVMs.",
     "why_chosen_cn": "针对具备终端与文件操作权限的 Agent 风险，将高危脚本与 Shell 命令重定向至隔离的临时微型虚拟机，保护宿主机系统安全。",
     "status": {
-      "stage": "开箱即用 (实测通过)",
-      "stage_cn": "🟢 开箱即用 (实测通过)",
-      "stage_en": "🟢 Ready to Use (Verified)",
+      "stage": "需沙盒环境 (微型VM)",
+      "stage_cn": "需沙盒环境 (微型VM)",
+      "stage_en": "Requires Sandbox (MicroVM)",
       "adoption": "GitHub 热门开源技能 (disler/agent-sandbox-skill)",
       "adoption_cn": "⭐ 社区活跃开源 (380+ ★)",
       "adoption_en": "⭐ Community Proven (380+ ★)",
@@ -2371,6 +2715,14 @@
     "regulatory_badges_en": [
       "E2B MicroVM Sandbox",
       "Host Escape Prevention"
-    ]
+    ],
+    "manual_alternative_cn": "【网页版平替做法】：在复制文档进聊天框前，用文本替换功能把人名、手机号、公司名替换为 [客户A]、[手机1]；如为内部未公开财务或机密文件，严禁粘贴，改用纯逻辑骨架或虚拟示例提问。",
+    "manual_alternative_en": "[Web Chat Alternative]: Manually find-and-replace real names, phones, and company names with placeholders like [Client A] before pasting into chat; for classified/internal drafts, never paste raw text—use synthetic toy examples.",
+    "limitations_cn": "安全边界与局限：仅能基于已知规则或正则识别标准格式数据；无法识别隐晦代称、行业特定暗语，亦无法防范员工因主观疏忽直接整篇粘贴上传的核心风险。",
+    "limitations_en": "Security Boundary: Relies on regular expressions and named entity models; cannot catch implicit context or domain-specific code words, nor prevent accidental copy-paste leaks.",
+    "name_zh": "智能体高危命令微型虚拟机沙盒",
+    "title_zh": "智能体高危命令微型虚拟机沙盒",
+    "verification_criterion_cn": "沙盒隔离验证：在容器或 VM 内执行删除操作，确认本地宿主机操作系统与文件系统安然无恙。",
+    "verification_criterion_en": "Sandbox test: execute file-delete tasks inside microVM; verify host OS is completely unaffected."
   }
 ]

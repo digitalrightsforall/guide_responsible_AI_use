@@ -23,8 +23,8 @@ const i18n = {
     statTotalLabel: "案例收录",
     statTotalSub: "司法裁判/行政监管/官方通报",
     statVerifiedValue: "{primary}/{total}",
-    statVerifiedLabel: "一手公报与裁判",
-    statVerifiedSub: "{secondary} 起权威媒体与在审调查",
+    statVerifiedLabel: "官方文书与在案核验",
+    statVerifiedSub: "{primary} 起裁判/公报/通报 · {secondary} 起权威调查与在审",
     statDualLabel: "双向责任立场",
     statDualSub: "权益受损 {infringed} 起 · 违规致责 {sanctioned} 起",
     statLifecycleLabel: "全生命周期覆盖",
@@ -107,8 +107,8 @@ const i18n = {
     statTotalLabel: "Incidents Curated",
     statTotalSub: "Judicial / Regulatory / Official Notices",
     statVerifiedValue: "{primary}/{total}",
-    statVerifiedLabel: "Primary Docket & Gazette",
-    statVerifiedSub: "{secondary} Authoritative Media / In-Litigation",
+    statVerifiedLabel: "Official Dockets & Verified Records",
+    statVerifiedSub: "{primary} Judgments/Gazettes · {secondary} Investigative/In-Litigation",
     statDualLabel: "Dual Accountability Axis",
     statDualSub: "{infringed} Rights Harmed · {sanctioned} Penalized",
     statLifecycleLabel: "Full Lifecycle Coverage",
@@ -364,7 +364,7 @@ function updateFilterCounts() {
 
   setEl("stat-total-value", t.statTotalValue.replace("{total}", incidentsData.length));
   setEl("stat-verified-value", t.statVerifiedValue.replace("{primary}", primaryCount).replace("{total}", incidentsData.length));
-  setEl("stat-verified-sub", t.statVerifiedSub.replace("{secondary}", secondaryCount));
+  setEl("stat-verified-sub", t.statVerifiedSub.replace("{primary}", primaryCount).replace("{secondary}", secondaryCount));
   setEl("stat-dual-sub", t.statDualSub
     .replace("{infringed}", counts.stance.user_rights_infringed)
     .replace("{sanctioned}", counts.stance.irresponsible_user_sanctioned));
@@ -482,13 +482,28 @@ function renderIncidents(list) {
 
     const caseDocket = inc.case_number_status?.actual_case_no || "";
 
+    const proceduralLabels = {
+      final_judgment: isZh ? "已生效裁判" : "Final Judgment",
+      administrative_penalty: isZh ? "行政监管处罚" : "Regulatory Penalty",
+      official_notice: isZh ? "政务/监管通报" : "Official Notice",
+      judicial_admonition: isZh ? "司法训诫/裁定" : "Judicial Admonition",
+      publisher_retraction: isZh ? "学术期刊撤稿" : "Publisher Retraction",
+      settled: isZh ? "和解结案" : "Settled",
+      vendor_incident: isZh ? "厂商事故复盘" : "Vendor Incident",
+      litigation_ongoing: isZh ? "在审诉讼/指控" : "Litigation Ongoing",
+      police_notice: isZh ? "警方通报破案" : "Police Notice"
+    };
+    const procStatusText = proceduralLabels[inc.procedural_status] || inc.procedural_status || verification;
+
     let verificationBadgeClass = "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200 dark:border-blue-800";
-    if (inc.verification_level === "IN_LITIGATION") {
-      verificationBadgeClass = "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800";
-    } else if (inc.verification_level === "VENDOR_DISCLOSURE") {
-      verificationBadgeClass = "bg-cyan-50 text-cyan-700 dark:bg-cyan-950/40 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800";
-    } else if (inc.verification_level === "SETTLED") {
+    if (inc.procedural_status === "final_judgment" || inc.verification_level === "SETTLED") {
       verificationBadgeClass = "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800";
+    } else if (inc.procedural_status === "administrative_penalty") {
+      verificationBadgeClass = "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200 dark:border-rose-800";
+    } else if (inc.procedural_status === "litigation_ongoing" || inc.verification_level === "IN_LITIGATION") {
+      verificationBadgeClass = "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800";
+    } else if (inc.procedural_status === "vendor_incident" || inc.verification_level === "VENDOR_DISCLOSURE") {
+      verificationBadgeClass = "bg-cyan-50 text-cyan-700 dark:bg-cyan-950/40 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800";
     }
 
     return `
@@ -501,7 +516,7 @@ function renderIncidents(list) {
               <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${regionFlag} ${escapeHtml(inc.jurisdiction)}</span>
               <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300 border border-purple-200 dark:border-purple-800">${escapeHtml(category)}</span>
             </div>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${verificationBadgeClass}">${escapeHtml(verification)}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${verificationBadgeClass}" title="${escapeHtml(verification)}">${escapeHtml(procStatusText)}</span>
           </div>
 
           <!-- Title -->
@@ -552,7 +567,11 @@ function renderIncidents(list) {
               <span class="text-[10px] text-slate-400 font-bold mr-1">${isZh ? '配套自卫技能:' : 'Skills:'}</span>
               ${skillPills}
             </div>
-          ` : ""}
+          ` : `
+            <div class="flex flex-wrap items-center gap-1 text-[10px] text-amber-700/90 dark:text-amber-400/90 font-medium">
+              <span>⚠️ ${isZh ? '不可依赖软件插件 · 严格执行人工/离线红线' : 'Strict offline protocol required (no plugin can prevent this)'}</span>
+            </div>
+          `}
 
           <div class="flex items-center gap-2 pt-2">
             <button type="button" onclick="openIncidentModal('${inc.id}', true)" class="flex-1 btn-primary text-xs py-2 px-3.5 inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer shadow-xs">
@@ -620,11 +639,24 @@ function openIncidentModal(incidentId, updateHistory = true) {
       verificationBadgeClassModal = "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800";
     }
 
+    const proceduralLabelsModal = {
+      final_judgment: isZh ? "已生效裁判" : "Final Judgment",
+      administrative_penalty: isZh ? "行政监管处罚" : "Regulatory Penalty",
+      official_notice: isZh ? "政务/监管通报" : "Official Notice",
+      judicial_admonition: isZh ? "司法训诫/裁定" : "Judicial Admonition",
+      publisher_retraction: isZh ? "学术期刊撤稿" : "Publisher Retraction",
+      settled: isZh ? "和解结案" : "Settled",
+      vendor_incident: isZh ? "厂商事故复盘" : "Vendor Incident",
+      litigation_ongoing: isZh ? "在审诉讼/指控" : "Litigation Ongoing",
+      police_notice: isZh ? "警方通报破案" : "Police Notice"
+    };
+    const procModalText = proceduralLabelsModal[inc.procedural_status] || inc.procedural_status || (isZh ? inc.verification_level_zh : inc.verification_level_en);
+
     document.getElementById("incident-modal-badges").innerHTML = `
     <span class="px-2 py-0.5 rounded-full text-xs font-bold border ${stanceClass}">${stanceBadge}</span>
     <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${regionFlag} ${escapeHtml(inc.jurisdiction)}</span>
     <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200 dark:border-purple-800">${escapeHtml(isZh ? inc.risk_category_zh : inc.risk_category_en)}</span>
-    <span class="px-2 py-0.5 rounded-full text-xs font-bold border ${verificationBadgeClassModal}">${escapeHtml(isZh ? inc.verification_level_zh : inc.verification_level_en)}</span>
+    <span class="px-2 py-0.5 rounded-full text-xs font-bold border ${verificationBadgeClassModal}">${escapeHtml(procModalText)}</span>
     ${lifecycleBadgesHtml}
   `;
 
@@ -737,7 +769,7 @@ function openIncidentModal(incidentId, updateHistory = true) {
         ${t.modalSkillsLabel}
       </h4>
       <div class="flex flex-wrap gap-2 pt-0.5">
-        ${skillButtonsHtml || '<span class="text-xs text-slate-400">通用规范防御</span>'}
+        ${skillButtonsHtml || (isZh ? '<span class="text-xs text-amber-800 dark:text-amber-300 font-medium">⚠️ 本案属于法定合规红线或外部音视频伪造欺诈，无任何客户端插件可单方免疫，必须严格执行人工离线核验或坚决禁止录入。</span>' : '<span class="text-xs text-amber-800 dark:text-amber-300 font-medium">⚠️ Operational Red Line: No client-side plugin can grant immunity; strict offline protocol or input prohibition is required.</span>')}
       </div>
     </div>
 

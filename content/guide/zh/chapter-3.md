@@ -241,11 +241,46 @@
                   纵深二：对外·交付成果第三方可独立核验
                 </span>
                 <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  负责任不是自说自话，而是对同事、读者和公众的职业诚信。交付由 AI 辅助生成的方案、论文或代码时，必须附带一手证据链、提示词推演日志与验证入口，让任何第三方都能够轻松复核、审计与证伪。
+                  负责任不是自说自话，而是对同事、读者和公众的职业诚信。交付由 AI 辅助生成的成果时，应依场景风险与接收方要求建立分级验证记录：日常内部沟通无需过度公开推演提示词；但在严肃学术发表、法务文书或高风险业务代码中，应妥善留存一手证据链与核心推演凭据（涉及商业秘密与隐私的推演日志受控备查），确保成果可被第三方有效复核、审计与证伪。
                 </p>
               </div>
             </div>
           </div>
+
+          
+        <!-- Unified Operational Loop Anchor -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-brand/5 dark:bg-brand/10 border border-brand/20 dark:border-brand/30 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="text-xs font-bold text-brand uppercase tracking-wider flex items-center gap-1.5">
+              <span>🎯 普通人的认知主线：三步落地法</span>
+            </span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700">工具始终处于辅助位置</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
+            无论面对何种工作流或复杂概念，请始终按这条清晰主线决策，形成稳定心理肌肉记忆：
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/50 space-y-1">
+              <span class="font-bold text-rose-700 dark:text-rose-400 flex items-center gap-1">
+                <span>① 先断红线 (能否用 AI)</span>
+              </span>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">涉密资料、内部商业核心、急性重症求医均属绝对禁区，坚决不上网、不依赖。</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/50 space-y-1">
+              <span class="font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
+                <span>② 今日一步 (零门槛手做)</span>
+              </span>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">网页版即可完成：文档手动假名化、反迎合挑刺提示词、自查一手文献，无需装软件。</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-900/50 space-y-1">
+              <span class="font-bold text-indigo-700 dark:text-indigo-400 flex items-center gap-1">
+                <span>③ 工具展开 (按需选配)</span>
+              </span>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">仅当任务需要自动化审计或批量处理时，技术人员再按需引入技能库中的开源插件。</p>
+            </div>
+          </div>
+        </div>
+
 
           <!-- Cognitive Modes Card -->
           <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 shadow-xs">

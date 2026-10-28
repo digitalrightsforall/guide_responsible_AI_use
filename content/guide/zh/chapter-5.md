@@ -74,11 +74,11 @@
               {
                 time: '17:30',
                 titleZh: '期刊透明度附录与 Nature CRediT 贡献者陈述',
-                descZh: '在向顶刊、毕业答辩委员会或导师交付论文定稿前，杜绝“隐瞒使用”或“敷衍声明”。调用 ' + makePill('ai-disclosure-convention', 'ai-disclosure-convention · 学术出版 AI 披露规范') + '，严格遵照 Nature 与 ICMJE 作者贡献分类标准（CRediT Taxonomy），生成详尽的《AI 辅助工作流透明度附录》（明晰披露 AI 仅用于文献语法润色，所有学术推演与结论由人类作者独立签署），保障学术诚信与成果的可追溯性。'
+                descZh: '在向顶刊、毕业答辩委员会或导师交付论文定稿前，杜绝“隐瞒使用”或“敷衍声明”。调用 ' + makePill('ai-disclosure-convention', 'ai-disclosure-convention · 学术出版 AI 披露规范') + '，严格遵照学术出版伦理：一方面依据 ICMJE 与各大顶刊的 AI 使用披露规范，在方法论或致谢部分详尽披露 AI 工具名称、版本与提示词作用范围；另一方面遵循 CRediT 贡献者角色分类标准，严禁将 AI 列为作者或贡献者，确保所有学术推演与核心结论由人类作者独立签署并承担全部法律与伦理责任。'
               }
             ],
             minZeroZh: '引文清单中的每一条文献，必须亲手在 doi.org 或知网/PubMed 检索并点开确认过，确保篇名、作者、刊期真实存在；文末明确附上一句话 AI 使用声明（如仅用于语法润色）。',
-            minProZh: '附带经 CrossRef 官方 API 逐条核验的《文献引文真实性报告》与标准规范的《Nature CRediT AI 使用透明度陈述附录》，使学术推演经得起第三方盲审复核。'
+            minProZh: '附带经 CrossRef 官方 API 逐条核验的《文献引文真实性报告》与标准规范的《ICMJE 规范之 AI 使用透明度陈述附录》，使学术推演经得起第三方盲审复核。'
           })}
         </div>
 

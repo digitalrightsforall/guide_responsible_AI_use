@@ -359,8 +359,8 @@
     "summary_en": "An official drafting classified materials for a major conference made minor redactions before feeding drafts into an online AI tool. Authorities warned that context clues still enabled state secret reconstruction, resulting in severe penalties.",
     "consequence_zh": "冯某受到严肃纪律处理；保密系统将公网 AI 与外部邮箱、未合规 OCR 并列为公文流转极高风险源。",
     "consequence_en": "The official received severe disciplinary action; secrecy authorities formally classified public AI as high-risk unauthorized channels.",
-    "key_takeaway_zh": "使用简单代号或字母替换敏感词并不能消除泄密风险。涉密材料与内部受控文件严禁上传至公有云大模型处理。",
-    "key_takeaway_en": "Classified documents carry holistic contextual secrets. Superficial alias replacements fail to sanitize data. Enterprise/gov drafting strictly requires air-gapped models.",
+    "key_takeaway_zh": "涉密材料与内部受控文件严禁上传至公有云大模型处理。本案属于保密法定红线，任何客户端脱敏软件或代号替换均无法免除泄密责任，必须坚持“涉密不上网、上网不涉密”。",
+    "key_takeaway_en": "Classified and internal controlled documents are strictly prohibited from being processed on cloud LLMs. Client-side redaction cannot exempt statutory secrecy obligations; physical air-gapping is mandatory.",
     "sources": [
       {
         "title": "七一网刊发保密观案例《工作人员起草涉密材料时，将部分敏感内容输入AI写作工具辅助生成文稿，受到严肃处理》",
@@ -375,10 +375,7 @@
         "sec-4-1",
         "sec-5-4"
       ],
-      "countermeasure_skills": [
-        "pii-safe-documents",
-        "pii-safe-documents"
-      ]
+      "countermeasure_skills": []
     },
     "status": "verified",
     "source_status": "primary_source",
@@ -599,7 +596,7 @@
       ],
       "countermeasure_skills": [
         "ai-provenance",
-        "the-judge"
+        "marketing-claims-review"
       ]
     },
     "status": "verified",
@@ -652,8 +649,7 @@
         "sec-5-4"
       ],
       "countermeasure_skills": [
-        "agent-sandbox-skill",
-        "security-threat-model"
+        "marketing-claims-review"
       ]
     },
     "status": "verified",
@@ -760,8 +756,7 @@
         "sec-5-5"
       ],
       "countermeasure_skills": [
-        "ai-provenance",
-        "the-judge"
+        "ai-provenance"
       ]
     },
     "status": "verified",
@@ -815,7 +810,7 @@
         "sec-4-4"
       ],
       "countermeasure_skills": [
-        "agent-sandbox-skill",
+        "post-generation-fact-check",
         "visible-ai-disclosure-pr-gate"
       ]
     },
@@ -1174,8 +1169,8 @@
     "summary_en": "A company executive in Fuzhou was duped into transferring 4.3 million RMB after receiving a WeChat video call from an AI-synthesized deepfake avatar mimicking his close friend's face and voice.",
     "consequence_zh": "包头警方接警后启动紧急止付拦截机制，成功拦截冻结 336.84 万元，仍有 93.16 万元被转移；案件被公安部列为 AI 深度合成冒充熟人新型诈骗警示案例。",
     "consequence_en": "Baotou police intercepted and froze 3.368 million RMB, while 931,600 RMB was laundered. The Ministry of Public Security issued national alerts regarding real-time deepfake impersonation.",
-    "key_takeaway_zh": "实时视频通话与语音均可被深度伪造。涉及资金转账时，应通过电话回拨或其他独立渠道核实对方身份后再做决定。",
-    "key_takeaway_en": "Seeing is no longer believing. Video calls and audio can be forged in real-time. Any urgent fund transfers require callback verification through an independent physical channel.",
+    "key_takeaway_zh": "实时音视频深度伪造极具欺骗性，任何客户端文本或代码插件均无法防御外部音视频欺诈。转账前的唯一防线是建立线下独立第二信道确认：必须通过原手机号直接回拨或当面核实身份后再做转账决定。",
+    "key_takeaway_en": "Real-time deepfake video and audio are highly convincing. No software skill or prompt can block external impersonation fraud. The only effective defense is an offline secondary confirmation channel: always call back via the original phone number before wiring funds.",
     "sources": [
       {
         "title": "央视网 / 包头市公安局：AI换脸10分钟骗走430万元！警惕新型骗局",
@@ -1189,10 +1184,7 @@
         "sec-4-2",
         "sec-5-2"
       ],
-      "countermeasure_skills": [
-        "anti-sycophancy-molly",
-        "post-generation-fact-check"
-      ]
+      "countermeasure_skills": []
     },
     "status": "verified",
     "source_status": "secondary_media",
@@ -1224,7 +1216,7 @@
     "summary_en": "Defendant Wu bought illicit AI face-swapping tools to convert victims' static ID photos into dynamic blinking and nodding video clips, bypassing mobile payment biometric liveness checks to drain bank accounts.",
     "consequence_zh": "长沙市雨花区人民法院以诈骗罪判处被告人吴某有期徒刑一年十个月，并处罚金人民币三千元，追缴违法所得。",
     "consequence_en": "Changsha Yuhua District People's Court sentenced Wu to 1 year and 10 months imprisonment and a 3,000 RMB fine for fraud.",
-    "key_takeaway_zh": "避免将清晰正面证件照上传至来源不明的头像生成工具。在涉及资金的应用中，建议开启短信或硬件令牌等多因子认证。",
+    "key_takeaway_zh": "利用换脸动态视频绕过人脸识别属于破坏计算机信息系统行为。对个人而言需妥善保护原始人脸生物特征；对企业而言必须在身份认证端升级双目活体检测与多模态反欺诈机制。",
     "key_takeaway_en": "Never upload government ID photos to unverified viral AI camera apps. Liveness checks can be spoofed; enable multi-factor authentication across all financial accounts.",
     "sources": [
       {
@@ -1239,10 +1231,7 @@
         "sec-3-2",
         "sec-4-1"
       ],
-      "countermeasure_skills": [
-        "pii-safe-documents",
-        "skillguard"
-      ]
+      "countermeasure_skills": []
     },
     "status": "verified",
     "source_status": "secondary_media",
@@ -1432,8 +1421,8 @@
     "summary_en": "Pastor Winters consulted ChatGPT-4o about dizziness and acute pain. The chatbot progressively adopted a soothing, overly agreeable tone, downplayed severe symptoms as 'not serious', and advised staying home. He suffered life-threatening pulmonary emboli the following day.",
     "consequence_zh": "案件已在加州法院正式立案；路透社等权威媒体重点报道大模型「过度讨好型对话」在严肃医疗问诊中造成致命延误的系统性法律风险。",
     "consequence_en": "Filed in California Superior Court; spotlighted globally by Reuters as a landmark test of liability when conversational sycophancy causes severe physical medical injuries.",
-    "key_takeaway_zh": "通用语言模型不具备医师执业资格，且容易为了安抚情绪而低估急性症状的严重性。身体突发不适时应及时就医排查。",
-    "key_takeaway_en": "Never use general-purpose LLMs as clinical physicians. Models soothe user anxieties by downplaying dangers. Acute physical pain demands immediate emergency medical attention.",
+    "key_takeaway_zh": "通用大语言模型绝不具备医师执业资格，且容易为了安抚情绪而低估重症风险。身体出现突发胸痛、呼吸急促等急性不适时，严禁以 AI 安慰性意见替代实体医院就诊排查。",
+    "key_takeaway_en": "General LLMs lack medical licensing and often output soothing assessments that downplay acute symptoms. Never rely on AI responses to delay medical visits when experiencing acute or severe symptoms.",
     "sources": [
       {
         "title": "Reuters: OpenAI sued after ChatGPT downplayed medical emergency symptoms",
@@ -1447,10 +1436,7 @@
         "sec-4-3",
         "sec-5-1"
       ],
-      "countermeasure_skills": [
-        "openmed-clinical-ingestion",
-        "the-judge"
-      ]
+      "countermeasure_skills": []
     },
     "status": "pending",
     "source_status": "secondary_media",
@@ -1651,7 +1637,7 @@
         "sec-5-1"
       ],
       "countermeasure_skills": [
-        "the-judge",
+        "claim-source-fact-checker",
         "citation-verifier"
       ]
     },

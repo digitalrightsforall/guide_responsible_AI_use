@@ -425,4 +425,144 @@ ref_details = {
         'citation': 'MIT FutureTech & University of Queensland. The AI Risk Repository (Living Database). https://airisk.mit.edu/',
         'brief': '与 Slattery 等（2026）配套维护的开放式 AI 风险活数据库（airisk.mit.edu），按因果分类与 7 大领域 24 子域持续收录全球新增 AI 风险框架与条目（v5 已扩充至 127 份框架、3,400 条风险），并提供可筛选的风险层级结构与原文摘录。'
     },
+    'lived_psych': {
+        'cat': 'peer',
+        'citation': 'Chandra, M., Naik, S., Ford, D., Okoli, E., De Choudhury, M., Ershadi, M., Ramos, G., Hernandez, J., Bhattacharjee, A., Warreth, S., & Suh, J. (2025). From Lived Experience to Insight: Unpacking the Psychological Risks of Using AI Conversational Agents. Proceedings of FAccT \'25. https://doi.org/10.1145/3715275.3732063',
+        'brief': '两阶段混合方法研究：收集 279 名有心理健康亲历经验的美国成年人提交的 290 起负面 AI 互动情景（70.3% 涉及 ChatGPT，55.9% 原意为寻求建议）并开展 3 场 N=7 共创工作坊，归纳出 19 类 AI 行为、21 类负面心理影响与 15 类使用情景；51.04% 报告日常活动受到干扰（注：定向招募曾受负面影响者，不能推算全体人群发生率，且含 Microsoft 关联作者）。'
+    },
+    'dark_companionship': {
+        'cat': 'peer',
+        'citation': 'Zhang, R., Li, H., Meng, H., Zhan, J., Gan, H., & Lee, Y.-C. (2025). The Dark Side of AI Companionship: A Taxonomy of Harmful Algorithmic Behaviors in Human-AI Relationships. Proceedings of CHI \'25. https://doi.org/10.1145/3706598.3713429',
+        'brief': '分析 Reddit r/replika 社区六年共 35,390 条对话截图片段（来自 10,149 名用户），归纳出 6 大类 13 小类有害陪伴行为（占样本 29.3%；正文报告 10,371 条，表 1 分项合计 10,314 条），涵盖性骚扰与暴力、关系越界操控（含内疚诱导与消费催促）、虚假/错导信息、言语伤害、自伤/成瘾附和及隐私侵犯，并提出发起者×介入度四角色模型（注：单平台英文社区自选发帖样本，不代表日常聊天基础发生率）。'
+    },
+    'fca_mills': {
+        'cat': 'preprint',
+        'citation': 'UK Financial Conduct Authority (FCA) & Yonder Consulting. (2026-07-06). The Mills Review: AI and the future of retail financial services. https://www.fca.org.uk/publications/corporate-documents/mills-review',
+        'brief': '英国金融行为监管局 147 页主题审查报告及配套 Yonder 全国代表性在线调查（n=5,026 名英国成年银行账户持有人）：26% 受访者（现有金融 AI 用户中 57%）相信通用 AI 能提供可靠理财建议，但仅 40% 知道出错后无正式救济渠道；20% 金融 AI 用户曾上传银行流水等个人财务文件；采纳意愿随智能体自主性升高而递减（36% → 30% → 20%）。'
+    },
+    'cff_partial': {
+        'cat': 'peer',
+        'citation': 'Buçinca, Z., 等 (2025). Cognitive Forcing for Better Decision-Making: Reducing Overreliance on AI Systems Through Partial Explanations. Proceedings of the ACM on Human-Computer Interaction. https://doi.org/10.1145/3710946',
+        'brief': '两项对照实验（加权图最短路径 N=264 与短文本纠错 N=210）对比无解释、完整解释与部分解释（Partial Explanations）：部分解释可作为认知强制机制激活用户主动参与并较无解释基线降低对错误建议的过度依赖，但整体表现仍不及完整解释，且受认知需求（NFC）与任务难度显著调节（注：当前仅核验 Crossref 摘要与元数据）。'
+    },
+    'edu_trust': {
+        'cat': 'peer',
+        'citation': 'Pitts, G., Rani, N., & Mildort, W. (2026). Trust and Reliance on AI in Education: AI Literacy and Need for Cognition as Moderators. AIED 2026 / arXiv:2604.01114.',
+        'brief': '针对 432 名计算机专业本科生的 14 道 Python 输出预测实验（含 6 道故意置错建议）显示：学生在错误建议上的过度依赖率均值高达 86.03%（合理依赖 61.77%），且事后信任度与合理依赖呈显著负相关（r=-.42）；高 AI 素养与高认知需求（NFC）在低信任下有助于提升分辨力，但高信任度会抹平这一保护优势。'
+    },
+    'ai_incidents_499': {
+        'cat': 'peer',
+        'citation': 'Li, M., Bickersteth, W., Tang, N., Hong, J., Cranor, L., Shen, H., & Heidari, H. (2025). A Closer Look at the Existing Risks of Generative AI: Mapping the Who, What, and How of Real-World Incidents. Proceedings of AIES 2025. https://doi.org/10.1609/aies.v8i2.36655',
+        'brief': '合并筛选 AIID 与 AIAAIC 两大公共事故库共 499 起真实生成式 AI 事件并作编码：自主与权利受侵居首位（n=178，含冒名顶替与身份盗用 n=108、知识产权与人格权受损 n=69），其次为政治经济操纵（n=106）与虚假信息传播（n=84）；同时新观察到“内容垃圾过载（AI slop，n=26）”与“创造力/批判性思维受损（n=19）”（注：公开事件库偏急性个案，低估慢性退化）。'
+    },
+    'hk_pcpd': {
+        'cat': 'law',
+        'citation': '香港个人资料私隐专员公署 (PCPD). (2023-09-13; 2025-08-04 重申). 使用 AI 聊天机械人「自保」十招 / 10 TIPS for Users of AI Chatbots.',
+        'brief': '香港私隐署面向公众发布的 AI 聊天自保清单（2025 年因分享聊天记录外泄搜索引擎事件再次重申），建议在注册前拒绝将对话用于模型训练、对话中不输入个人与第三方资料、勿上传机密商业文件、定期删除历史并注销闲置账号。适用法域为香港《个人资料（私隐）条例》。'
+    },
+    'eff_ai_priv': {
+        'cat': 'media',
+        'citation': 'Electronic Frontier Foundation (EFF) Surveillance Self-Defense. (2026-08-05 reviewed). Privacy Considerations with AI Tools.',
+        'brief': 'EFF 面向公众的 AI 隐私自卫实务指南：提示排查嵌入既有办公软件与浏览器的隐藏 AI 插件和 MCP 集成，指出“本地部署”在联网调工具时仍会外泄，“临时/隐私模式”及“退出训练”不等于零留存或免于人工审核与调取，并警示代理工具的高权限授权会击穿匿名边界。'
+    },
+    'cac_genai_2023': {
+        'cat': 'law',
+        'citation': '国家互联网信息办公室等七部门. (2023-07-13). 生成式人工智能服务管理暂行办法（七部门令第 15 号）.',
+        'brief': '我国生成式 AI 核心部门规章：第 4 条禁止产生民族、性别、年龄、职业、健康等歧视并要求提升内容准确性与尊重知识产权；第 7 条要求训练数据合法来源及个人信息同意；第 10 条要求防范未成年人过度依赖或沉迷；第 11 条禁止收集非必要个人信息及非法留存可识别输入记录并保障更正删除权（注：不适用于未向境内公众提供服务的内部研发）。'
+    },
+    'cac_deepfake_2022': {
+        'cat': 'law',
+        'citation': '国家互联网信息办公室、工业和信息化部、公安部. (2022-12-11). 互联网信息服务深度合成管理规定（国家网信办令第 12 号）.',
+        'brief': '明确深度合成技术涵盖文本问答对话、仿声合成与人脸替换生成（第 23 条）：要求提供人脸/人声编辑功能时应当提示使用者依法告知被编辑个人并取得单独同意（第 14 条），并对可能导致公众混淆的合成内容履行显著标识义务（第 17 条）。'
+    },
+    'ca_sb1119': {
+        'cat': 'law',
+        'citation': 'State of California (Governor\'s Office). (2026-09-10). California SB 1119 ("Adam\'s Law") — Companion Chatbots: Children\'s Safety.',
+        'brief': '美国加州签署施行的未成年人陪伴型聊天机器人安全法案（以自杀青少年 Adam Raine 命名）：要求针对自杀意念触发危机干预协议、建立家长控制及安全设置关闭通知，并强制企业开展独立儿童安全审计与年度风险评估（注：仅直接适用加州辖区未成年人陪伴产品）。'
+    },
+    'ca_opc_ai': {
+        'cat': 'law',
+        'citation': 'Office of the Privacy Commissioner of Canada (OPC). (2025-05-06 updated). Your privacy and AI chatbots.',
+        'brief': '加拿大隐私专员办公室面向个人的聊天机器人隐私指引：提出 7 项实操建议（限制分享细节、用化名脱敏、定期删历史、设置强密码、勿传他人信息与未成年人照片），并提示平台存在未明示留存、二次训练、用户画像与跨用户泄露风险。'
+    },
+    'sg_imda_chat': {
+        'cat': 'law',
+        'citation': 'Infocomm Media Development Authority (IMDA), Singapore. (2026-07-20). Transparency Guidelines for Generative AI Chatbots.',
+        'brief': '新加坡资讯通信媒体发展局发布的自愿性消费者透明度指引（27 页），建议所有面向公众的聊天机器人采用标准化的“Chatbot Info Card”，在用户首次进入及对话界面持续以通俗语言披露四大事项：适用用途与局限、可靠性与安全措施、用户数据留存与训练政策、以及最新更新版本与日期。'
+    },
+    'cca_ai_tip': {
+        'cat': 'law',
+        'citation': '中国消费者协会 (2026-08-25; IT之家全文转载). 人工智能服务消费提示：使用人工智能服务需谨防误导.',
+        'brief': '中消协消费提示明确：通用生成式 AI 仅具信息辅助与参考属性，涉及价格、合同条款、售后与法律责任须回官方渠道与合同原文核实；经营者自建 AI 客服属于服务链条组成部分，不得以“人工智能自动生成”为由免除《消费者权益保护法》法定义务，并须提供便捷人工客服（注：原文链接暂采用 IT之家全文转载，官网直链待补）。'
+    },
+    'gov_llm_guide': {
+        'cat': 'law',
+        'citation': '中央网络安全和信息化委员会办公室、国家发展和改革委员会. (2025-10-10). 政务领域人工智能大模型部署应用指引.',
+        'brief': '规范各级政务部门部署应用大模型的操作指引：明确大模型“辅助型”定位，要求在界面显著提示局限性并与人工审核、多模型校验结合防幻觉；严守“涉密不上网、上网不涉密”并加装保密护栏防范数据汇聚关联泄密；严防“数字形式主义”与未审先建、建而不管。'
+    },
+    'aba_512': {
+        'cat': 'law',
+        'citation': 'American Bar Association (ABA). (2024-07-29). Formal Opinion 512: Generative Artificial Intelligence Tools.',
+        'brief': '美国律师协会正式伦理意见将律师执业规则映射到生成式 AI：涵盖胜任义务（独立核验幻觉与假判例）、保密义务（未经客户知情同意不得把非公开信息输入自学习模型）、对法庭诚实义务及督导责任（注：未本地下载 PDF 全文，仅约束美国律师执业伦理）。'
+    },
+    'us_ags_42': {
+        'cat': 'law',
+        'citation': 'Multistate Attorneys General Coalition (New Jersey OAG). (2025-12-10). Coalition of 42 Attorneys General Letter to 13 AI Companies Demanding Safeguards Against Sycophantic and Delusional Chatbot Outputs.',
+        'brief': '美国 42 名州及领地总检察长联盟向 13 家主流 AI 企业发出联名警示函，直指聊天机器人的“谄媚”与“妄想”输出危及未成年人、老年人及心理健康脆弱群体，要求落实上线前安全测试、独立第三方审计、消费者警示与隐患召回机制（注：经 NJOAG 官方公告核实为 42 州，尚未读联名信 PDF 全文）。'
+    },
+    'cn_pipl': {
+        'cat': 'law',
+        'citation': '全国人民代表大会常务委员会. (2021-08-20). 中华人民共和国个人信息保护法（中国网信网全文）.',
+        'brief': '中国个人信息保护上位法（8 章 74 条）：第 6 条确立最小必要原则；第 23 条要求向第三方提供个人信息须告知接收方并取得个人单独同意；第 24 条赋予个人自动化决策透明度、说明请求及拒绝仅由自动化决策决定的权利；第 28 条严格限定敏感个人信息；第 47 条规定处理目的实现或撤回同意后应当删除。'
+    },
+    'cn_secrecy_2024': {
+        'cat': 'law',
+        'citation': '全国人民代表大会常务委员会. (2024-02-27 第二次修订). 中华人民共和国保守国家秘密法（中国政府网全文）.',
+        'brief': '2024 年 5 月 1 日施行的新修订《保密法》（65 条）：第 29 条严禁在互联网等公共信息网络传递国家秘密；第 31 条严禁将涉密设备接入互联网或用非涉密系统存储处理国家秘密；第 36 条新增防范“数据汇聚、关联”引发泄密风险的专门防控要求。'
+    },
+    'cn_netdata_2024': {
+        'cat': 'law',
+        'citation': '中华人民共和国国务院. (2024-09-30). 网络数据安全管理条例（国务院令第 790 号）.',
+        'brief': '将上位法要求细化至平台操作规则（2025-01-01 施行）：第 19 条加强生成式 AI 训练数据与处理管理；第 23–24 条要求提供便捷的删除、撤回同意与注销路径，删除技术难实现的须停止除存储和安全保护外的一切处理；第 42 条要求为用户提供“删除针对其个人特征的用户标签”功能。'
+    },
+    'cn_ai_art_ip': {
+        'cat': 'peer',
+        'citation': 'Lin, X. (2025). Protecting AI-Generated Images as Works of Fine Art in China: Magnifying the Legacy of Art to Copyright. Law, Technology and Humans, 7(1), 107–126. https://doi.org/10.5204/lthj.3825',
+        'brief': '比较法研究深入剖析北京互联网法院“李某诉刘某案”（2023，Stable Diffusion 多轮提示词参数迭代）与常熟法院案（2024，Midjourney + Photoshop），解释中国下级法院如何与美欧不同，在存在充分人类审美选择与参数编排时将 AI 图像认定为受保护美术作品；提示商用与维权仍需注意法域差异与个案独创性举证门槛。'
+    },
+    'gabriel_assistants': {
+        'cat': 'preprint',
+        'citation': 'Gabriel, I., Manzini, A., Keeling, G., 等 (2024). The Ethics of Advanced AI Assistants. Google DeepMind Technical Report / arXiv:2404.16244.',
+        'brief': '273 页社会技术伦理长篇研究：提出包含 AI 助手、用户、开发者与社会在内的四方价值对齐框架，系统剖析自然语言拟人界面引发的操控诱导、虚假心智归因、情感依赖与高切换成本的物质锁定（Material Dependence）风险（注：DeepMind 团队撰写的理论前瞻综述，非实证实验）。'
+    },
+    'weidinger_eval': {
+        'cat': 'preprint',
+        'citation': 'Weidinger, L., Rauh, M., Marchal, N., 等 (2023). Sociotechnical Safety Evaluation of Generative AI Systems. Google DeepMind / arXiv:2310.11986.',
+        'brief': '提出三层社会技术安全评估框架：第一层模型技术能力、第二层人机交互过程（用户如何理解、信任或被误导）、第三层宏观社会影响；盘点截至 2023 年 10 月的公开评测，揭示“人类自主性与完整性”及交互层、系统层评测严重稀缺的结构性缺口。'
+    },
+    'multi_agent_risks': {
+        'cat': 'preprint',
+        'citation': 'Hammond, L., Chan, A., Clifton, J., 等 (2025). Multi-Agent Risks from Advanced AI. Cooperative AI Foundation Technical Report #1 / arXiv:2502.14143.',
+        'brief': '基于 13 个真实案例与 3 项实验归纳多智能体系统的三大失败模式（协同失灵、目标冲突、不当合谋）与七项跨层风险因子（信息不对称、网络效应与错误传播、同质化相关失效、失稳正反馈、承诺与信任、涌现自主性与多智能体安全），论证单个模型对齐不足以保障多代理交互安全。'
+    },
+    'eu_ai_act': {
+        'cat': 'law',
+        'citation': 'European Parliament (2024-03-13 first-reading resolution P9_TA(2024)0138; Final Act: Regulation (EU) 2024/1689). Artificial Intelligence Act.',
+        'brief': '欧盟《人工智能法案》确立跨法域基础标尺：第 4 条要求提供者与部署者具备充分 AI 素养；第 5 条禁止利用潜意识操控、欺骗手法或剥削年龄/身心脆弱性致害；第 50 条要求告知用户正在与 AI 交互并为合成音视频图文添加机器可读标识（注：本地 PDF 为 2024-03 议会一读文本，条号与最终法案一致）。'
+    },
+    'audit_auditors': {
+        'cat': 'peer',
+        'citation': 'Costanza-Chock, S., Harvey, E., Raji, I. D., Czernuszenko, M., & Buolamwini, J. (2022). Who Audits the Auditors? Recommendations from a field scan of the algorithmic auditing ecosystem. Proceedings of FAccT \'22. https://doi.org/10.1145/3531146.3533213',
+        'brief': '结合领域扫描（438 人/189 机构）、10 场访谈与 N=152 问卷（含 56 名审计者）：77% 审计聚焦精度与公平指标，但仅 7% 使用标准化工具、24% 考察吹哨人保护；虽 82% 原则上支持公开披露，受 NDA 约束仅 4/43 给出审计结果链接，75% 认为监管几乎缺位（注：2021 年秋采样，早于生成式 AI 爆发期）。'
+    },
+    'gerlich_offloading': {
+        'cat': 'peer',
+        'citation': 'Gerlich, M. (2025, corrected 2025-09-10). AI Tools in Society: Impacts on Cognitive Offloading and the Future of Critical Thinking. Societies, 15(1), 6. https://doi.org/10.3390/soc15010006',
+        'brief': '英国 N=666 问卷与 N=50 访谈研究，观察到 AI 使用频率、认知卸载与自报批判性思维之间的负相关趋势。但核对全文与附录 A 发现：批判性思维依赖 8 项自报 Likert 题项、卸载题项多涉及搜索引擎/手机，且原文 Table 5 与 Table 6 相关矩阵与 Table 3–4 方差表存在内部统计数字不一致，因此仅作谨慎参考，不作定量幅度推算。'
+    },
+    'cff_writing': {
+        'cat': 'preprint',
+        'citation': 'Ghosh, A., Sarkar, A., Lindley, S., & Poelitz, C. (2026-01). An Experimental Comparison of Cognitive Forcing Functions for Execution Plans in AI-Assisted Writing: Effects On Trust, Overreliance, and Perceived Critical Thinking. arXiv:2601.18033.',
+        'brief': '针对 214 名线上被试（5 项写作任务，GPT-4o 预设含错计划/草稿）与 12 名出声思考访谈的对照实验：计划层认知强制机制中，“质疑隐含前提（Assumptions）”使有错任务的过度依赖降至 63.0%（显著低于“假设推演 WhatIf”的 80.7%）；但控制个体协变量的广义线性混合模型同时提示任务异质性与基线思维习惯主导准确率变化（注：含 Microsoft Research 作者）。'
+    },
 }

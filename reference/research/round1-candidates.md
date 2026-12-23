@@ -111,7 +111,7 @@
 * **社会法律适用性**：`China` → **`cn_law_distinct_or_stricter`**。全球少见的专门针对“拟人化情感陪伴”的部委级规章，与欧美主要依赖事后产品责任诉讼形成鲜明对比。
 * **建议图谱连线**：`builds` → `REF-001`、`REF-008`（直接回应陪伴应用操控与沉迷风险）。
 
-#### `CAND-T2-04` · 《生成式AI落地应用：透明度测评与案例分析报告（2025）》 `[P0 首批必收]`
+#### `CAND-T2-04` · 《生成式AI落地应用：透明度测评与案例分析报告（2025）》 `[P0 首批必收]` `[已归档为 REF-109 · 降级 archived（缺全本报告 PDF）]`
 * **来源徽章**：`智库报告`（南都数字经济治理研究中心）· 非厂商关联
 * **作者与年份**：南都数字经济治理研究中心（2025-12 发布于第八届啄木鸟数据治理论坛）
 * **核验链接**：媒体与论坛公开发布报道核验（*正式入库前需补齐南都官网原文或报告 PDF 下载链接*）
@@ -175,7 +175,7 @@
 * **社会法律适用性**：`Global Knowledge Workers` → **`cross_cultural_human_factors`**。高度契合中国白领/知识工作者日常办公情景。
 * **建议图谱连线**：`builds` → `REF-013`（同一研究谱系从概念框架推进到 936 个工作案例实证）。
 
-#### `CAND-T3-03` · Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task `[P1 备选]`
+#### `CAND-T3-03` · Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task `[P1 备选]` `[已归档为 REF-110 · archived]`
 * **来源徽章**：`预印本`（MIT Media Lab）· 非厂商关联
 * **作者与年份**：Nataliya Kosmyna, Eugene Hauptmann, Ye Tong Yuan, Jessica Situ, Xian-Hao Liao, Ashly Vivian Beresnitzky, Iris Braunstein, Pattie Maes（2025-06）
 * **核验链接**：https://arxiv.org/abs/2506.08872 （`arXiv API` 核验；同期学术界已有方法学商榷 `arXiv:2601.00856`）
@@ -185,7 +185,7 @@
 * **社会法律适用性**：`US / Lab EEG Study` → **`cross_cultural_human_factors`**。
 * **建议图谱连线**：`builds` → `REF-006`、`CAND-T3-01`。
 
-#### `CAND-T3-04` · AI Tools in Society: Impacts on Cognitive Offloading and the Future of Critical Thinking `[P1 备选]`
+#### `CAND-T3-04` · AI Tools in Society: Impacts on Cognitive Offloading and the Future of Critical Thinking `[P1 备选]` `[已入正文 REF-111 · cited]`
 * **来源徽章**：`同行评审`（*Societies*, 2025-01）· 非厂商关联
 * **作者与年份**：Michael Gerlich（2025-01）
 * **核验链接**：https://doi.org/10.3390/soc15010006 （`Crossref` 核验）
@@ -195,7 +195,7 @@
 * **社会法律适用性**：`UK / Diverse Adult Sample` → **`cross_cultural_human_factors`**。
 * **建议图谱连线**：`builds` → `REF-006`、`CAND-T3-02`。
 
-#### `CAND-T3-05` · Do lonely people seek robot companionship? A comparative examination of the Loneliness–Robot anthropomorphism link in the United States and China `[P0 首批必收]`
+#### `CAND-T3-05` · Do lonely people seek robot companionship? A comparative examination of the Loneliness–Robot anthropomorphism link in the United States and China `[P0 首批必收]` `[已归档为 REF-112 · archived]`
 * **来源徽章**：`同行评审`（*Computers in Human Behavior*, 2023-04）· 非厂商关联
 * **作者与年份**：Jianning Dang, Li Liu（2023-04）
 * **核验链接**：https://doi.org/10.1016/j.chb.2022.107637 （`Crossref` 核验）
@@ -219,7 +219,7 @@
 * **社会法律适用性**：`Global / Developer Ecosystem` → **`cross_cultural_human_factors`**。直接支撑 `agent-coding` 场景中“第三方 MCP/Skill 源码审查与沙盒隔离”规则。
 * **建议图谱连线**：`builds` → `REF-005`、`REF-007`；可直接挂接技能 `skillguard`、`skill-sanitizer`。
 
-#### `CAND-T4-02` · AttriGuard: Defeating Indirect Prompt Injection in LLM Agents via Causal Attribution of Tool Invocations `[P0 首批必收]`
+#### `CAND-T4-02` · AttriGuard: Defeating Indirect Prompt Injection in LLM Agents via Causal Attribution of Tool Invocations `[P0 首批必收]` `[已归档为 REF-113 · out_of_scope]`
 * **来源徽章**：`同行评审`（*USENIX Security 2026*）· 非厂商关联
 * **作者与年份**：Yu He, Haozhe Zhu, Yiming Li, Shuo Shao, Hongwei Yao, Zhihao Liu, Zhan Qin（2026-03）
 * **核验链接**：https://arxiv.org/abs/2603.10749 （`arXiv API` 注释确认 USENIX Security 2026 录用）
@@ -229,7 +229,7 @@
 * **社会法律适用性**：`Global / Agent Security` → **`cross_cultural_human_factors`**。
 * **建议图谱连线**：`builds` → `REF-005`、`REF-011`。
 
-#### `CAND-T4-03` · When AI Meets the Web: Prompt Injection Risks in Third-Party AI Chatbot Plugins `[P0 首批必收]`
+#### `CAND-T4-03` · When AI Meets the Web: Prompt Injection Risks in Third-Party AI Chatbot Plugins `[P0 首批必收]` `[已归档为 REF-114 · out_of_scope]`
 * **来源徽章**：`同行评审`（*IEEE S&P 2026*）· 非厂商关联
 * **作者与年份**：Yigitcan Kaya, Anton Landerer, Stijn Pletinckx, Michelle Zimmermann, Christopher Kruegel（2026-05）
 * **核验链接**：https://doi.org/10.1109/sp63933.2026.00062 （`Crossref` + `OpenAlex` 核验）
@@ -259,7 +259,7 @@
 * **社会法律适用性**：`Global / Security` → **`cross_cultural_human_factors`**。直接对应本库 `agent-coding` 中 `.env`/SSH 密钥隔离与外发拦截红线。
 * **建议图谱连线**：`builds` → `CAND-T4-01`、`REF-005`。
 
-#### `CAND-T4-06` · SecAlign: Defending Against Prompt Injection with Preference Optimization `[P0 首批必收]`
+#### `CAND-T4-06` · SecAlign: Defending Against Prompt Injection with Preference Optimization `[P0 首批必收]` `[跳过 E_skip · 模型训练对齐攻防]`
 * **来源徽章**：`同行评审`（*ACM CCS 2025*）· 非厂商关联
 * **作者与年份**：Sizhe Chen, Arman Zharmagambetov, Saeed Mahloujifar, Kamalika Chaudhuri, David Wagner, Chuan Guo（2025）
 * **核验链接**：https://doi.org/10.1145/3719027.3744836 （`arXiv:2410.05451`，`arXiv API` 核验；另有后续规模化评测 `arXiv:2507.02735` 提醒其在高强度下的局限）
@@ -293,7 +293,7 @@
 * **社会法律适用性**：`Global (Skewed Western)` → **`cross_cultural_human_factors`**。进一步印证本库证据空白 `gap-3`。
 * **建议图谱连线**：`builds` → `REF-001`（用系统综述证实老年人一手 AI 实证确属全球性学术缺口）。
 
-#### `CAND-T5-03` · 全国中小学生生成式人工智能使用情况专题调研（2025） `[P0 首批必收]`
+#### `CAND-T5-03` · 全国中小学生生成式人工智能使用情况专题调研（2025） `[P0 首批必收]` `[已入正文 REF-115 · cited (cn_youth_survey)]`
 * **来源徽章**：`智库/研究机构调研`（中国青少年研究中心）· 非厂商关联
 * **作者与年份**：中国青少年研究中心（2025-07/08 调研，覆盖 7 省市 8,563 份有效问卷）
 * **核验链接**：https://zqb.cyol.com/pad/content/202603/26/content_423920.html （《中国青年报》2026-03-26 第08版，`HTTP 200` 核验；另有详情见 [cn-primary-sources.md](cn-primary-sources.md)）
@@ -303,7 +303,7 @@
 * **社会法律适用性**：`China` → **`cn_native_context`**。与 `REF-001` 中美国青少年数据（19.2% 寻求心理建议、63.3% 隐瞒）形成跨国直接对照。
 * **建议图谱连线**：`builds` → `REF-001`、`CAND-T2-03`（直接支撑国内《拟人化互动服务管理暂行办法》对未成年人的严格限制）。
 
-#### `CAND-T5-04` · 《2025“银发+AI”应用趋势报告》 `[P1 备选]`
+#### `CAND-T5-04` · 《2025“银发+AI”应用趋势报告》 `[P1 备选]` `[暂缓入库 · 缺官方一手 HTTPS 原链]`
 * **来源徽章**：`智库报告`（阿里研究院 × 浙江开放大学）· **含厂商关联**（阿里研究院）
 * **作者与年份**：阿里研究院、浙江开放大学（2025-10，回收浙江老年开放大学体系 5,557 份问卷）
 * **核验链接**：公开发布新闻稿与摘要核验（*正式入库前需补齐官方发布页/PDF 链接，且需标记 `vendor_affiliated: true`*）
@@ -317,7 +317,7 @@
 
 ### Track 6 · 干预有效性与中外责任法理比较（6 篇）
 
-#### `CAND-T6-01` · Cognitive Forcing for Better Decision-Making: Reducing Overreliance on AI Systems Through Partial Explanations `[P0 首批必收]`
+#### `CAND-T6-01` · Cognitive Forcing for Better Decision-Making: Reducing Overreliance on AI Systems Through Partial Explanations `[P0 首批必收]` `[已入正文 REF-116 · cited]`
 * **来源徽章**：`同行评审`（*PACM HCI / CSCW 2025*）· 非厂商关联
 * **作者与年份**：Sander de Jong, Ville Paananen, Benjamin Tag, Niels van Berkel（2025-05）
 * **核验链接**：https://doi.org/10.1145/3710946 （`Crossref` + `OpenAlex` 核验）
@@ -327,7 +327,7 @@
 * **社会法律适用性**：`Global / HCI Experiment` → **`cross_cultural_human_factors`**。
 * **建议图谱连线**：`builds` → `REF-012`（Buçinca 2021）。
 
-#### `CAND-T6-02` · An Experimental Comparison of Cognitive Forcing Functions for Execution Plans in AI-Assisted Writing `[P1 备选]`
+#### `CAND-T6-02` · An Experimental Comparison of Cognitive Forcing Functions for Execution Plans in AI-Assisted Writing `[P1 备选]` `[已入正文 REF-117 · cited]`
 * **来源徽章**：`预印本` · **含厂商关联**（含 Microsoft Research 作者）
 * **作者与年份**：Ahana Ghosh, Advait Sarkar, Siân Lindley, Christian Poelitz（2026-01）
 * **核验链接**：https://arxiv.org/abs/2601.18033 （`arXiv API` 核验）
@@ -337,7 +337,7 @@
 * **社会法律适用性**：`Global / Writing Experiment` → **`cross_cultural_human_factors`**。
 * **建议图谱连线**：`builds` → `REF-012`、`CAND-T3-02`。
 
-#### `CAND-T6-03` · Trust and Reliance on AI in Education: AI Literacy and Need for Cognition as Moderators `[P0 首批必收]`
+#### `CAND-T6-03` · Trust and Reliance on AI in Education: AI Literacy and Need for Cognition as Moderators `[P0 首批必收]` `[已入正文 REF-118 · cited]`
 * **来源徽章**：`同行评审`（*AIED 2026* 录用全文）· 非厂商关联
 * **作者与年份**：Griffin Pitts, Neha Rani, Weedguet Mildort（2026-04）
 * **核验链接**：https://arxiv.org/abs/2604.01114 （`arXiv API` 注释确认 AIED 2026 录用）
@@ -367,7 +367,7 @@
 * **社会法律适用性**：`Global Taxonomy` → **`cross_cultural_human_factors`**。
 * **建议图谱连线**：`builds` → `REF-009`、`CAND-T2-01`。
 
-#### `CAND-T6-06` · Prohibited artificial intelligence practices according to Article 5 of the European Union’s regulation on AI—between the ‘too late’ and the ‘not enough’ `[P0 首批必收]`
+#### `CAND-T6-06` · Prohibited artificial intelligence practices according to Article 5 of the European Union’s regulation on AI—between the ‘too late’ and the ‘not enough’ `[P0 首批必收]` `[已归档为 REF-119 · archived]`
 * **来源徽章**：`同行评审`（*International Journal of Law and Information Technology*, 2024）· 非厂商关联
 * **作者与年份**：Uroš Ćemalović（2024）
 * **核验链接**：https://doi.org/10.1093/ijlit/eaae023 （`Crossref` 核验）
@@ -396,3 +396,14 @@
 2. **暂留待补原件直链或作 P1 备选**：
    `CAND-T2-04`（南都 2025 报告，P0 但仍缺免费公开 PDF 原文）、`CAND-T5-04`（阿里×浙开大银发报告，缺官方直链 PDF，P1）、以及其余 7 篇 P1 备选。
 3. **补充渠道**：已生成 3 套 Gemini Deep Research 检索 Prompt（[deep-research-prompts.md](deep-research-prompts.md)），可在外部长程检索后补充到 `reference/research/gemini-raw/` 再联合入库。
+
+---
+
+## 5. 2026-12-23 Batch-1 审核与入库结果同步
+
+- 本批已完成全量 94 条候选（含本文件未入库条目、DeepResearch 拆分条目与 MIT 参考条目）审阅，并已将核验后的 **66** 条新文献写入 [`catalog.json`](../catalog.json)（`REF-054`–`REF-119`）。
+- 本文件剩余候选去向：
+  - 已入指南正文（`cited`）：`CAND-T3-04`（`REF-111`）、`CAND-T5-03`（`REF-115`，复用 `cn_youth_survey`）、`CAND-T6-01`（`REF-116`）、`CAND-T6-02`（`REF-117`）、`CAND-T6-03`（`REF-118`）。
+  - 上游储备归档（`archived`）：`CAND-T2-04`（`REF-109`，原 `oeeee.com` 链接 404，改存官方南方+报道页并因缺全本报告 PDF 从 A 降级为 `archived`）、`CAND-T3-03`（`REF-110`，arXiv 原件 38.1 MB 超仓库 20 MB 钩子阈值暂置 `pdf_local: null`）、`CAND-T3-05`（`REF-112`）、`CAND-T6-06`（`REF-119`）。
+  - 边界外归档（`out_of_scope`）：`CAND-T4-02`（`REF-113`）、`CAND-T4-03`（`REF-114`）；`CAND-T4-06` 按模型训练防御边界跳过。
+  - 暂缓入库（缺官方一手直链）：`CAND-T5-04`（《2025“银发+AI”应用趋势报告》）。

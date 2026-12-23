@@ -13,6 +13,7 @@ This repository develops **《人机分寸指北》 (A Field Guide to Safe and R
 
 ## Canonical Sources of Truth
 
+- **Risk meta-framework & ontology**: [`docs/risk-meta-framework.md`](docs/risk-meta-framework.md) (`v1.0` — MIT scope coordinate, 3-layer M:N topology, 5-axis model, sparse triggers, 4-actor responsibility)
 - **Editorial scope, routing & maintenance**: [`docs/guide-maintenance.md`](docs/guide-maintenance.md) (editorial scope, routing & topic boundary)
 - **Visual & UX baseline**: [`DESIGN.md`](DESIGN.md)
 - **Literature registry scope & two-tier schema**: [`reference/SCOPE_AND_SCHEMA.md`](reference/SCOPE_AND_SCHEMA.md) (`v2.0`)

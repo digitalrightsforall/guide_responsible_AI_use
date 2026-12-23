@@ -33,4 +33,6 @@ __pycache__/
 *.zip
 guide/output/
 research/deepresearch-report/
+research/reference-candidates-review.md
+research/review-workbench/
 

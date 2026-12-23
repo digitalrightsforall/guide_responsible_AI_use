@@ -8,6 +8,7 @@
 
 | 文档 / 目录 | 定位 | 适用场景 |
 | :--- | :--- | :--- |
+| **[`docs/risk-meta-framework.md`](./risk-meta-framework.md)** | **《人机分寸指北》风险元框架与架构规范（`v1.0` Active）** | 风险范围坐标、三层多对多图谱、五轴元模型、稀疏触发因子边界与四方责任推导规则 |
 | **[`docs/guide-maintenance.md`](./guide-maintenance.md)** | **《人机分寸指北》站点导航、路由与维护指南（Active）** | 正文编写、选题边界（2026-12-22）、页面路由、测评矩阵与构建校验 |
 | **[`DESIGN.md`](../DESIGN.md)** | **视觉与交互设计规范** | 设计参数、版式、插画、组件与交互状态 |
 | **[`reference/SCOPE_AND_SCHEMA.md`](../reference/SCOPE_AND_SCHEMA.md)** | **上游研究文献档案规范（`v2.0` Active）** | 文献入库范围、中外双轴适用性标尺与上下游双层双向门禁契约 |
@@ -27,7 +28,7 @@ skill-4-responsible-AI-use/
 ├── site/                          # [构建产物] 已加入 .gitignore，由 Vercel / GitHub Pages 云端构建部署（本地运行 npm run build 生成）
 ├── reference/                     # [核心档案] 上游研究文献台账（catalog.json / SCOPE_AND_SCHEMA.md / files / notes）
 ├── scripts/                       # 双向门禁校验（validate-references.js）与本地预览服务（serve.js）
-├── docs/                          # 现行维护文档（guide-maintenance.md）、评测参考（eval/）与只读归档（archive/）
+├── docs/                          # 现行元框架与维护文档（risk-meta-framework.md / guide-maintenance.md）、评测参考（eval/）与只读归档（archive/）
 ├── AGENTS.md / DESIGN.md          # 协作规则与视觉基线
 └── README.md / README_CN.md       # 仓库中英双语说明文档
 ```

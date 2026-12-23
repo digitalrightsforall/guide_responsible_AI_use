@@ -1,26 +1,22 @@
 {
-  "name": "awesome-responsible-ai-skills",
-  "version": "1.0.0",
-  "description": "Curated directory of authentic open-source SKILL.md packages for responsible and safe AI use (Digital Rights for All / putongren.org).",
+  "name": "responsible-ai-field-guide",
+  "version": "3.0.0",
+  "description": "《人机分寸指北》——面向日常知识工作者与公众的安全与负责任使用 AI 现场指南（Digital Rights for All / putongren.org）。",
   "main": "site/index.html",
   "scripts": {
-    "test": "node -c site/js/*.js scripts/*.js && node scripts/verify-data.js && node scripts/verify-guide.js",
-    "test:remote": "node scripts/verify-remote.js",
-    "build:guide": "node scripts/build-guide.js",
-    "build": "node scripts/build-guide.js && node scripts/generate-readmes.js && node scripts/sync-layout.js",
-    "sync:layout": "node scripts/sync-layout.js",
-    "serve": "node scripts/serve.js",
-    "build:css": "npx tailwindcss -i site/css/input.css -o site/css/tailwind.css --minify",
-    "dev:css": "npx tailwindcss -i site/css/input.css -o site/css/tailwind.css --watch"
+    "build": "python3 -B guide/src/build.py",
+    "verify": "python3 -B guide/src/verify.py",
+    "test:refs": "node scripts/validate-references.js",
+    "test": "python3 -B guide/src/verify.py && node scripts/validate-references.js",
+    "serve": "node scripts/serve.js"
   },
   "keywords": [
     "responsible-ai",
     "ai-safety",
     "privacy",
     "fact-checking",
-    "claude-skills",
-    "agent-skills",
-    "skill-md",
+    "field-guide",
+    "agent-safety",
     "digital-rights"
   ],
   "author": "Responsible AI Use Contributors (putongren.org)",
@@ -30,9 +26,6 @@
     "url": "git+https://github.com/digitalrightsforall/guide_responsible_AI_use.git"
   },
   "homepage": "https://rai.putongren.org",
-  "devDependencies": {
-    "tailwindcss": "^3.4.19"
-  },
   "dependencies": {
     "@vercel/analytics": "^2.0.1"
   }

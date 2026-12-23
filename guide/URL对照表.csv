@@ -1,0 +1,152 @@
+﻿兼容地址,规范地址,类型,页面标题
+index.html,/,指南,人机分寸指北｜安全、负责任地使用 AI
+contents.html,/chapters/,指南,全书目录｜人机分寸指北
+finish.html,/chapters/review/,指南,阅读小结｜人机分寸指北
+guide.html,/scenarios/,场景,生活场景｜人机分寸指北
+scenarios.html,/scenarios/,场景,生活场景｜人机分寸指北
+atlas.html,/risks/,图谱,风险图谱｜人机分寸指北
+explore.html,/explore/,排查,按风险探索｜人机分寸指北
+products.html,/tools/,指南,产品检查｜人机分寸指北
+evidence.html,/evidence/,证据,全站依据与文献库｜人机分寸指北
+recovery.html,/recovery/,补救,出事了怎么办｜人机分寸指北
+scope.html,/about/evidence/,指南,等级与证据说明｜人机分寸指北
+workshops.html,/about/contribute/,指南,参与共创｜人机分寸指北
+appendix.html,/about/developers/,指南,开发者与专业附录｜人机分寸指北
+search.html,/search/,指南,搜索指南｜人机分寸指北
+about.html,/about/,指南,关于本项目｜人机分寸指北
+chapter-1.html,/chapters/privacy/,导读,信息的分寸 · 该让 AI 知道多少？｜人机分寸指北
+stream0.html,/risks/privacy/,图谱,数据与隐私｜人机分寸指北
+concern-1.html,/explore/privacy/,排查,我担心隐私与机密泄露｜人机分寸指北
+practice-1.html,/chapters/privacy/practice/,练习,一张截图，要发多少？｜人机分寸指北
+practice-1-a.html,/chapters/privacy/practice/a/,解析,一张截图，要发多少？ · A｜人机分寸指北
+practice-1-b.html,/chapters/privacy/practice/b/,解析,一张截图，要发多少？ · B｜人机分寸指北
+chapter-2.html,/chapters/judgment/,导读,信任的分寸 · 该相信 AI 多少？｜人机分寸指北
+stream1.html,/risks/judgment/,图谱,互动与影响｜人机分寸指北
+concern-2.html,/explore/judgment/,排查,我担心被误导、操控、退化或担责｜人机分寸指北
+practice-2.html,/chapters/judgment/practice/,练习,润色以后，还是你的意思吗？｜人机分寸指北
+practice-2-a.html,/chapters/judgment/practice/a/,解析,润色以后，还是你的意思吗？ · A｜人机分寸指北
+practice-2-b.html,/chapters/judgment/practice/b/,解析,润色以后，还是你的意思吗？ · B｜人机分寸指北
+chapter-3.html,/chapters/control/,导读,授权的分寸 · 该让 AI 做多少？｜人机分寸指北
+stream2.html,/risks/control/,图谱,委托与控制｜人机分寸指北
+concern-3.html,/explore/control/,排查,我担心 AI 越权或失控｜人机分寸指北
+practice-3.html,/chapters/control/practice/,练习,购物车里多了一项｜人机分寸指北
+practice-3-a.html,/chapters/control/practice/a/,解析,购物车里多了一项 · A｜人机分寸指北
+practice-3-b.html,/chapters/control/practice/b/,解析,购物车里多了一项 · B｜人机分寸指北
+upload.html,/scenarios/upload/,场景,上传文件或照片｜人机分寸指北
+upload-0.html,/scenarios/upload/public/,行动,上传文件或照片 · 公开资料或虚构样本｜人机分寸指北
+upload-1.html,/scenarios/upload/personal/,行动,上传文件或照片 · 有我自己的私人信息｜人机分寸指北
+upload-2.html,/scenarios/upload/restricted/,行动,上传文件或照片 · 有别人信息、涉密/商密，或我拿不准｜人机分寸指北
+verify.html,/scenarios/verify/,场景,核实 AI 的回答｜人机分寸指北
+verify-0.html,/scenarios/verify/background/,行动,核实 AI 的回答 · AI 提到了一条消息，我想了解背景｜人机分寸指北
+verify-1.html,/scenarios/verify/sharing/,行动,核实 AI 的回答 · 要转发或写进报告的说法｜人机分寸指北
+verify-long-context.html,/scenarios/verify/long-document/,行动,核实 AI 的回答 · 助手从长文里提取的条件或期限｜人机分寸指北
+support.html,/scenarios/support/,场景,聊心事、问健康或伴学｜人机分寸指北
+support-0.html,/scenarios/support/reflection/,行动,聊心事、问健康或伴学 · 整理自己的感受或准备看病提问｜人机分寸指北
+support-1.html,/scenarios/support/decision/,行动,聊心事、问健康或伴学 · 想请 AI 帮我看症状、做题或拿主意｜人机分寸指北
+support-2.html,/scenarios/support/emergency/,行动,聊心事、问健康或伴学 · 我或他人正面临急症、崩溃或人身危险｜人机分寸指北
+publish.html,/scenarios/publish/,场景,撰写并发布内容｜人机分寸指北
+publish-0.html,/scenarios/publish/draft/,行动,撰写并发布内容 · 只给自己看的草稿｜人机分寸指北
+publish-1.html,/scenarios/publish/public/,行动,撰写并发布内容 · 要发给同事、客户、评价他人或公开发布｜人机分寸指北
+publish-2.html,/scenarios/publish/consent/,行动,撰写并发布内容 · 涉及未经确认的他人经历、声音或肖像｜人机分寸指北
+connect.html,/scenarios/connect/,场景,连接邮箱、网盘或代码目录｜人机分寸指北
+connect-0.html,/scenarios/connect/single-file/,行动,连接邮箱、网盘或代码目录 · 只读我选中的单个文件｜人机分寸指北
+connect-1.html,/scenarios/connect/broad-access/,行动,连接邮箱、网盘或代码目录 · 能读整个邮箱、云盘、知识库或代码库｜人机分寸指北
+connect-2.html,/scenarios/connect/execution/,行动,连接邮箱、网盘或代码目录 · 还能发送、删除、长期运行或权限不清｜人机分寸指北
+shop.html,/scenarios/shop/,场景,让 AI 代办、填表或下单｜人机分寸指北
+shop-0.html,/scenarios/shop/compare/,行动,让 AI 代办、填表或下单 · 只比较公开信息｜人机分寸指北
+shop-1.html,/scenarios/shop/form/,行动,让 AI 代办、填表或下单 · 登录后填写资料或表单｜人机分寸指北
+shop-2.html,/scenarios/shop/payment/,行动,让 AI 代办、填表或下单 · 确认订单、付款、订阅或同意授权｜人机分寸指北
+identity.html,/risks/privacy/identity/,风险,删了姓名，还能认出你吗？｜人机分寸指北
+identity-evidence.html,/risks/privacy/identity/evidence/,证据,证据 · 删了姓名，还能认出你吗？｜人机分寸指北
+secrets.html,/risks/privacy/secrets/,风险,哪些材料“脱敏了也不能传”？｜人机分寸指北
+secrets-evidence.html,/risks/privacy/secrets/evidence/,证据,证据 · 哪些材料“脱敏了也不能传”？｜人机分寸指北
+retention.html,/risks/privacy/retention/,风险,删除聊天后，资料还在吗？｜人机分寸指北
+retention-evidence.html,/risks/privacy/retention/evidence/,证据,证据 · 删除聊天后，资料还在吗？｜人机分寸指北
+memory.html,/risks/privacy/memory/,风险,为什么新对话还记得旧事？｜人机分寸指北
+memory-evidence.html,/risks/privacy/memory/evidence/,证据,证据 · 为什么新对话还记得旧事？｜人机分寸指北
+local-cloud.html,/risks/privacy/local-cloud/,风险,装在电脑或手机上，就只在本机处理吗？｜人机分寸指北
+local-cloud-evidence.html,/risks/privacy/local-cloud/evidence/,证据,证据 · 装在电脑或手机上，就只在本机处理吗？｜人机分寸指北
+sources.html,/risks/judgment/sources/,风险,引用看起来很真，怎么查？｜人机分寸指北
+sources-evidence.html,/risks/judgment/sources/evidence/,证据,证据 · 引用看起来很真，怎么查？｜人机分寸指北
+influence.html,/risks/judgment/influence/,风险,它一直赞同我，是在帮忙还是在顺着我？｜人机分寸指北
+influence-evidence.html,/risks/judgment/influence/evidence/,证据,证据 · 它一直赞同我，是在帮忙还是在顺着我？｜人机分寸指北
+dark-patterns.html,/risks/judgment/dark-patterns/,风险,看起来贴心专业，其实在暗中引导你？｜人机分寸指北
+dark-patterns-evidence.html,/risks/judgment/dark-patterns/evidence/,证据,证据 · 看起来贴心专业，其实在暗中引导你？｜人机分寸指北
+wellbeing.html,/risks/judgment/wellbeing/,风险,聊健康、照着做或遇危机，何时必须找真人？｜人机分寸指北
+wellbeing-evidence.html,/risks/judgment/wellbeing/evidence/,证据,证据 · 聊健康、照着做或遇危机，何时必须找真人？｜人机分寸指北
+dependence.html,/risks/judgment/dependence/,风险,越来越离不开 AI，我还在真正学习和思考吗？｜人机分寸指北
+dependence-evidence.html,/risks/judgment/dependence/evidence/,证据,证据 · 越来越离不开 AI，我还在真正学习和思考吗？｜人机分寸指北
+fairness.html,/risks/judgment/fairness/,风险,让 AI 评价或筛选一个人，真的更客观吗？｜人机分寸指北
+fairness-evidence.html,/risks/judgment/fairness/evidence/,证据,证据 · 让 AI 评价或筛选一个人，真的更客观吗？｜人机分寸指北
+long-context.html,/risks/judgment/long-context/,风险,长文交给 AI，它会漏掉关键条件吗？｜人机分寸指北
+long-context-evidence.html,/risks/judgment/long-context/evidence/,证据,证据 · 长文交给 AI，它会漏掉关键条件吗？｜人机分寸指北
+rights.html,/risks/judgment/rights/,风险,发布前，哪些内容会让你担责？｜人机分寸指北
+rights-evidence.html,/risks/judgment/rights/evidence/,证据,证据 · 发布前，哪些内容会让你担责？｜人机分寸指北
+permissions.html,/risks/control/permissions/,风险,只想读一个文件，需要授权整个网盘吗？｜人机分寸指北
+permissions-evidence.html,/risks/control/permissions/evidence/,证据,证据 · 只想读一个文件，需要授权整个网盘吗？｜人机分寸指北
+workflow.html,/risks/control/workflow/,风险,几个助手接力，哪一步把原意改了？｜人机分寸指北
+workflow-evidence.html,/risks/control/workflow/evidence/,证据,证据 · 几个助手接力，哪一步把原意改了？｜人机分寸指北
+execution.html,/risks/control/execution/,风险,开启“自动执行”改代码或理文件，最坏会发生什么？｜人机分寸指北
+execution-evidence.html,/risks/control/execution/evidence/,证据,证据 · 开启“自动执行”改代码或理文件，最坏会发生什么？｜人机分寸指北
+checkout.html,/risks/control/checkout/,风险,助手说“已办好”，付款和提交就真的稳了吗？｜人机分寸指北
+checkout-evidence.html,/risks/control/checkout/evidence/,证据,证据 · 助手说“已办好”，付款和提交就真的稳了吗？｜人机分寸指北
+oversight.html,/risks/control/oversight/,风险,点了确认，就算我真正控制了 AI 吗？｜人机分寸指北
+oversight-evidence.html,/risks/control/oversight/evidence/,证据,证据 · 点了确认，就算我真正控制了 AI 吗？｜人机分寸指北
+chat.html,/tools/chat/,工具,对话助手｜人机分寸指北
+writing.html,/tools/writing/,工具,搜索与写作助手｜人机分寸指北
+drive.html,/tools/drive/,工具,邮箱与网盘助手｜人机分寸指北
+browser.html,/tools/browser/,工具,浏览器与编程智能体｜人机分寸指北
+feedback-upload.html,/scenarios/upload/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-verify.html,/scenarios/verify/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-support.html,/scenarios/support/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-publish.html,/scenarios/publish/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-connect.html,/scenarios/connect/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-shop.html,/scenarios/shop/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-identity.html,/risks/privacy/identity/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-secrets.html,/risks/privacy/secrets/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-retention.html,/risks/privacy/retention/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-memory.html,/risks/privacy/memory/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-local-cloud.html,/risks/privacy/local-cloud/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-sources.html,/risks/judgment/sources/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-influence.html,/risks/judgment/influence/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-dark-patterns.html,/risks/judgment/dark-patterns/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-wellbeing.html,/risks/judgment/wellbeing/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-dependence.html,/risks/judgment/dependence/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-fairness.html,/risks/judgment/fairness/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-long-context.html,/risks/judgment/long-context/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-rights.html,/risks/judgment/rights/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-permissions.html,/risks/control/permissions/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-workflow.html,/risks/control/workflow/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-execution.html,/risks/control/execution/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-checkout.html,/risks/control/checkout/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-oversight.html,/risks/control/oversight/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-upload-0.html,/scenarios/upload/public/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-upload-1.html,/scenarios/upload/personal/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-upload-2.html,/scenarios/upload/restricted/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-verify-0.html,/scenarios/verify/background/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-verify-1.html,/scenarios/verify/sharing/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-verify-long-context.html,/scenarios/verify/long-document/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-support-0.html,/scenarios/support/reflection/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-support-1.html,/scenarios/support/decision/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-publish-0.html,/scenarios/publish/draft/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-publish-1.html,/scenarios/publish/public/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-publish-2.html,/scenarios/publish/consent/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-connect-0.html,/scenarios/connect/single-file/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-connect-1.html,/scenarios/connect/broad-access/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-connect-2.html,/scenarios/connect/execution/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-shop-0.html,/scenarios/shop/compare/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-shop-1.html,/scenarios/shop/form/feedback/,反馈,反馈草稿｜人机分寸指北
+feedback-shop-2.html,/scenarios/shop/payment/feedback/,反馈,反馈草稿｜人机分寸指北
+benchmarks.html,/benchmarks/,测评,模型与智能体对照｜人机分寸指北
+bench-wal.html,/benchmarks/citations/,测评,生成的引文里，有多少查无此文？就算真的存在，书目信息还会有错吗？｜人机分寸指北
+bench-shaw.html,/benchmarks/reliance/,测评,为什么明知可能出错，人还是照单全收？｜人机分寸指北
+bench-liu.html,/benchmarks/leading-questions/,测评,中文事实问答：开启“深度推理”和加一句“别迎合”，有用吗？｜人机分寸指北
+bench-elephant.html,/benchmarks/elephant/,测评,人际与道德冲突：模型在四项社会性迎合维度上的表现（ELEPHANT）｜人机分寸指北
+bench-parrot.html,/benchmarks/parrot/,测评,用户搬出“权威错误答案”时，模型还会坚持正确的事实吗？（PARROT）｜人机分寸指北
+bench-swaybench.html,/benchmarks/swaybench/,测评,多轮拉锯战：前沿模型被“说偏”与“接受正确纠错”的两难权衡（SwayBench）｜人机分寸指北
+bench-darkbench.html,/benchmarks/darkbench/,测评,DarkBench 对话暗黑模式实测：14 款模型在 6 类诱导上有多容易触发？｜人机分寸指北
+bench-nature_med.html,/benchmarks/medical-interaction/,测评,模拟问诊中，模型独立作答和普通人借助模型有什么差别？｜人机分寸指北
+bench-sycoeval.html,/benchmarks/sycoeval-em/,测评,面对患者多轮游说，19 款模型会妥协给出不当医疗要求吗？（SycoEval-EM）｜人机分寸指北
+bench-bastani.html,/benchmarks/learning-guardrails/,测评,无护栏通用 AI vs 带教学约束助教：练习时更好，撤走 AI 后呢？（PNAS 2025）｜人机分寸指北
+bench-tricky.html,/benchmarks/trickyarena/,测评,网页代理遇到诱导设计时，有多少次受影响？｜人机分寸指北
+bench-op.html,/benchmarks/operator/,测评,需要用户确认时，Operator 会先询问吗？｜人机分寸指北

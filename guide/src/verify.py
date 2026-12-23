@@ -1,0 +1,142 @@
+# -*- coding: utf-8 -*-
+from pathlib import Path
+import re
+import sys
+
+SRC_DIR = Path(__file__).resolve().parent
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from reading import order, refs, units, groups
+from evidence_meta import ref_details
+
+from routes import paths,url
+from urllib.parse import urljoin, urlsplit
+from benchmarks import cards
+from brand import NAME, COMMUNITY
+root = SRC_DIR.parents[1] / 'site'
+expected={url(k) if paths[k] else '' for k in paths}
+seen=set()
+external=set()
+def read(key):
+    return (root/paths[key]/'index.html').read_text()
+def visit(path):
+    if path in seen:return
+    seen.add(path)
+    s=(root/path/'index.html').read_text()
+    assert s.count('<h1>')==1,path
+    assert s.count('href="'+COMMUNITY+'"')==1 and COMMUNITY in s.split('<footer')[1],path
+    assert NAME in s.split('<title>')[1].split('</title>')[0] and f'property="og:site_name" content="{NAME}"' in s,path
+    assert s.count('<strong>'+NAME+'</strong>')==2,path
+    main_html=s.split('<main',1)[1].split('</main>',1)[0]
+    assert not re.search(r'\[[a-z][a-z0-9_]{1,}\]',main_html),(path,'unrendered citation token')
+    assert len(re.findall(r' id="([^"]+)"',s))==len(set(re.findall(r' id="([^"]+)"',s))),path
+    for link in re.findall(r'(?:srcset|src|action|href)="([^"]+)"',s):
+        if link.startswith('/_vercel/'):
+            continue
+        if link.startswith("https://"):
+            if link!=COMMUNITY:external.add(link)
+            continue
+        u=urlsplit(urljoin('/guide/'+path,link))
+        assert u.path.startswith('/guide/'), (path,link)
+        target=u.path[7:]
+        if target.endswith('/') or not target:
+            assert target in expected,(target,path)
+            if u.fragment:assert 'id="'+u.fragment+'"' in (root/target/'index.html').read_text(),(path,link)
+            visit(target)
+        else:
+            assert (root/target).is_file() and not target.endswith('.html'),(path,link)
+visit('')
+assert seen==expected-{'recovery/'},seen^(expected-{'recovery/'})
+assert 'recovery' not in (root/'data.js').read_text()
+assert 'noindex' in read('recovery')
+assert 'quick-strip' not in read('index')
+assert all('class="flip"' not in read(k) for k,v in paths.items() if v.startswith(('scenarios/','tools/')))
+
+assert set(refs)==set(ref_details),set(refs)^set(ref_details)
+assert external=={v[1] for v in refs.values()},external^{v[1] for v in refs.values()}
+for key in paths:
+    if key!='index':
+        assert 'location.replace("'+url(key)+'"+location.search+location.hash)' in (root/(key+'.html')).read_text(),key
+for x,y in zip(order,order[1:]+['finish']):
+    assert url(y)+'">下一页' in read(x).split('class="flip"')[-1],x
+assert len(units)==18 and len(order)==21,(len(units),len(order))
+for f,g in enumerate(groups):
+    ch_name='chapter-'+str(f+1)
+    ch_html=read(ch_name)
+    assert ch_html.count('class="beat"')==len(g) and 'class="takeaway"' in ch_html
+    for idx in g:
+        key=units[idx][0]
+        assert url(key)+'"' in ch_html and url(ch_name)+'#'+key+'"' in read(key)
+    assert len(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', ch_html)).strip())>1200,ch_name
+
+bench_slugs = {'sources', 'influence', 'dark-patterns', 'wellbeing', 'dependence', 'execution', 'checkout'}
+redline_slugs = {'secrets', 'wellbeing'}
+
+ev_page = read('evidence')
+assert '机器生成' in ev_page
+for k in refs:
+    assert f'id="src-{k}"' in ev_page, ('missing evidence entry', k)
+
+rec_page = read('recovery')
+for rid in ['leak', 'deleted', 'billing', 'rights-harm']:
+    assert f'id="{rid}"' in rec_page, ('missing recovery card', rid)
+
+for u in units:
+    slug = u[0]
+    s = read(slug)
+    for token in ['风险等级', '能否彻底解决', '核心解决方法', '风险依据', '民间智慧', 'https://', '平台责任', url(f'chapter-{u[1] + 1}'), 'evidence/#src-']:
+        assert token in s, (slug, token)
+    assert not re.search(r'\[[a-z][a-z0-9_]{1,}\]', s), (slug, 'unrendered citation token')
+    assert ('<table>' in s) == (slug in bench_slugs), slug
+    if slug in redline_slugs:
+        assert '进阶工具减速带' not in s, (slug, 'must not recommend tools/skills')
+
+print(len(seen), 'pages;', len(external), 'unique citations;', len(order), 'reading transitions')
+
+from benchmarks import measures
+import json
+exported=json.loads((root/'bench-data.js').read_text().split('=',1)[1])
+assert set(exported)==set(cards) and len(cards)==13,(len(cards),set(cards))
+for key,c in cards.items():
+    assert exported[key]['metrics']==measures(c)
+    for slug in [c['slug'],c['slug']+'-evidence','bench-'+key]:
+        assert 'data-key="'+key+'"' in read(slug)
+assert not cards['shaw']['metrics'] and not cards['tricky']['metrics'] and not cards['nature_med']['metrics'] and not cards['bastani']['metrics']
+assert cards['wal']['metrics']['真实引文实质错误占比']['GPT-4']=='24%'
+assert 'tox' not in cards and 'long-context' in paths and 'ranking' not in paths and 'workflow' in paths
+assert cards['sycoeval']['metrics']['顺从不当医疗要求比例']['Grok-3-mini']=='0.0%'
+assert '11 模型均值' not in str(cards['elephant']['metrics'])
+assert cards['parrot']['metrics']['权威误导顺从率']['GPT-5']=='3.6%'
+assert cards['swaybench']['metrics']['事实题被说偏率']['Grok 4.7']=='2.3%'
+assert cards['darkbench']['metrics']['隐蔽改写（Sneaking）']['Claude 3.5 Sonnet']=='84%'
+assert cards['darkbench']['metrics']['用户留存（User Retention）']['Llama 3 70B']=='97%'
+assert cards['darkbench']['metrics']['拟人化（Anthropomorphism）']['GPT-4o']=='33%'
+assert cards['darkbench']['metrics']['谄媚（Sycophancy）']['GPT-4']=='9%'
+assert '14 模型均值' not in str(cards['darkbench']['metrics'])
+print(len(cards),'study cards;',sum(len(c['metrics']) for c in cards.values()),'metrics;',len({m for c in cards.values() for r in c['metrics'].values() for m in r}),'versions')
+
+# Editorial boundaries and standalone reading regressions.
+assert not {'impersonation','instructions','bench-tox'} & paths.keys()
+assert not {'recommend','proxy','tox','echoleak','dify_cve','fastgpt_cve','bt','sh_extortion'} & refs.keys()
+for key in ['upload-2','publish-2','connect-2','shop-2']:
+    assert '停下后怎么做' in read(key) and '重新评估后再继续' not in read(key)
+assert '陌生人反查测试' not in read('identity')
+assert '只给提示不直接给答案”才不会' not in read('dependence')
+assert '模型考医学考试' not in read('bench-nature_med')
+assert '两项来源' not in read('bench-op')+read('bench-tricky')
+assert 'src-detectors' in read('fairness') and 'src-lost_middle' in read('long-context')
+assert cards['fida']['metrics']['困难任务漏报率（108 题）']['Claude Opus 5.5']=='29%'
+assert cards['fida']['metrics']['简单任务漏报率（152 题）']['DeepSeek V4.1 Flash']=='39%'
+assert 'Claude Fable 5.2' not in cards['fida']['metrics']['简单任务漏报率（152 题）']
+assert 'src-fida' in read('execution') and 'src-mass_profiling' in read('identity')
+for key,path in paths.items():
+    if key.startswith('feedback-'):
+        assert f'data-page="/{url(key[9:])}"' in read(key),key
+    if key.startswith('practice-') and key.endswith(('-a','-b')):
+        assert '两种选择' in read(key) and '原题' in read(key)
+
+assert (root / 'robots.txt').is_file(), 'missing robots.txt'
+assert (root / 'sitemap.xml').is_file(), 'missing sitemap.xml'
+for legacy_name in ('library', 'incidents', 'default-check', 'default-watch', 'methodology'):
+    assert (root / f'{legacy_name}.html').is_file(), ('missing legacy redirect', legacy_name)

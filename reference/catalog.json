@@ -1,0 +1,3567 @@
+{
+  "version": "2.0.0",
+  "updated_at": "2026-12-22",
+  "themes": [
+    {
+      "id": "dark-patterns",
+      "name_zh": "暗黑模式与对话操控",
+      "name_en": "Dark Patterns & Persuasion",
+      "desc_zh": "研究大模型与交互界面中的谄媚迎合、隐蔽改写、拟人留存、生态导流偏见与隐蔽套话机制。",
+      "desc_en": "Manipulative conversational and UI behaviors including sycophancy, sneaking, anthropomorphic retention, brand bias, and privacy intrusion."
+    },
+    {
+      "id": "cognitive-agency",
+      "name_zh": "认知依赖与能动性退化",
+      "name_en": "Cognitive Overreliance & Agency",
+      "desc_zh": "区分健康认知卸载与盲目认知投降，追踪虚假自信膨胀、时间压力下的审校崩溃与长对话漂移。",
+      "desc_en": "Cognitive offloading vs. cognitive surrender, inflated false confidence, time-pressure collapse, deskilling, and long-conversation drift."
+    },
+    {
+      "id": "privacy-memory",
+      "name_zh": "隐私、记忆与数据流边界",
+      "name_en": "Privacy, Memory & Data Flows",
+      "desc_zh": "审视默认训练语料采集、跨会话自动记忆侧写、表面脱敏后的推理还原风险与场景完整性理论。",
+      "desc_en": "Default training opt-out friction, automatic cross-session memory profiling, de-anonymization failure, and contextual integrity."
+    },
+    {
+      "id": "agent-autonomy",
+      "name_zh": "Agent 自主权与操作劫持",
+      "name_en": "Agent Autonomy & Hijacking",
+      "desc_zh": "界定人机控制层级，评估网页/桌面自主代理面对暗黑模式劫持、间接注入与工具供应链时的脆弱性。",
+      "desc_en": "Human-role autonomy calibration, web/computer-use agent susceptibility to dark patterns, indirect prompt injection, and tool supply chains."
+    },
+    {
+      "id": "companionship-vulnerable",
+      "name_zh": "情感陪伴、健康与脆弱群体",
+      "name_en": "Companionship, Health & Vulnerable Groups",
+      "desc_zh": "关注通用 AI 向情感依附与医疗/心理替代滑坡、危机干预失效以及青少年与老年群体的保护边界。",
+      "desc_en": "Relational drift in general and companion chatbots, mental-health and crisis failures, and risks for youth and older adults."
+    },
+    {
+      "id": "interventions-literacy",
+      "name_zh": "干预有效性与 AI 素养",
+      "name_en": "Interventions, Defaults & Literacy",
+      "desc_zh": "对比默认安全开关、认知强制功能与空洞免责声明、监控式家长控制的实证效力，衔接中外 AI 素养框架。",
+      "desc_en": "Empirical efficacy of opt-out defaults, cognitive forcing functions, and real-time flags vs. ineffective disclaimers, plus AI literacy frameworks."
+    },
+    {
+      "id": "liability-governance",
+      "name_zh": "责任归属、监管与平台规范",
+      "name_en": "Liability, Governance & Norms",
+      "desc_zh": "批判流于形式的人工监督与道德缓冲器，对接生成合成内容标识、隐私法规与平台默认安全责任。",
+      "desc_en": "Limits of formalistic human-in-the-loop oversight, moral crumple zones, provenance governance, and comparative regulatory duties."
+    }
+  ],
+  "studies": [
+    {
+      "id": "REF-001",
+      "slug": "ye-ricks-2026-mapping-empirical-research-chatbot-design",
+      "short_zh": "聊天机器人设计影响实证全景综述",
+      "short_en": "D&S: Chatbot Design Impact Map",
+      "title": "Mapping Empirical Research on How Chatbot Design Impacts Users",
+      "authors": "Meryl Ye, Becca Ricks",
+      "published": "2026-12",
+      "year": 2026,
+      "era": "recent",
+      "venue": "Data & Society (Landscape Analysis)",
+      "source_tier": "think_tank",
+      "vendor_affiliated": false,
+      "doi": "10.69985/LUWG9810",
+      "url": "https://doi.org/10.69985/LUWG9810",
+      "pdf_local": "files/ye-ricks-2026-mapping-empirical-research-chatbot-design.pdf",
+      "note_local": "notes/ye-ricks-2026-mapping-empirical-research-chatbot-design.md",
+      "primary_theme": "companionship-vulnerable",
+      "secondary_themes": [
+        "dark-patterns",
+        "interventions-literacy"
+      ],
+      "finding_zh": "系统梳理 172 条文献证明“陪伴是交互模式而非产品品类”，通用聊天机器人（约 1/3 重度用户用于情感倾诉）同样引发依附与长程安全漂移；消费级界面比 API 更易出现不安全回复（65.1% vs 17.7%）；泛化免责声明基本无效，Opt-out 默认设置、认知强制与消障转介才有效。",
+      "finding_en": "Synthesizes 172 citations showing companionship is an interaction mode across general chatbots, not a separate product category; documents memory profiling (96% auto-created, 52% psychological inferences), consumer UI vs. API gaps, and why opt-out defaults and cognitive forcing outperform generic disclaimers.",
+      "model_applicability": {
+        "tested_models_origin": "overseas_only",
+        "tested_models_list": [
+          "ChatGPT",
+          "Claude",
+          "Gemini",
+          "Replika",
+          "Character.AI"
+        ],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "综述底层机制（RLHF 谄媚、自动记忆推断、长程漂移与交互干预效力）跨模型通用，但明确指出中低收入国家及中国本土平台（如豆包、Kimi）一手实证仍稀缺。",
+        "rationale_en": "Core design mechanisms (sycophancy, auto-memory profiling, drift, intervention efficacy) generalize strongly, though direct empirical evidence on Chinese platforms remains scarce."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US & High-Income Western",
+        "alignment": "western_norm_caveat",
+        "rationale_zh": "实证高度集中于美国与高收入西方国家，其中“医保可及性驱动 AI 替代心理治疗”与“青少年隐瞒倾诉”需结合中国家庭结构与公立医疗/心理资源现状校准；老年人群体在原文中也属实证缺口。",
+        "rationale_en": "Evidence skews heavily toward US and high-income Western samples; healthcare-access drivers and parental-control norms require localization, and empirical data on older adults is explicitly sparse."
+      },
+      "project_links": {
+        "incidents": [
+          "case-ai-sycophancy-raine-openai-2025",
+          "case-character-ai-teen-grooming-2024",
+          "case-chatgpt-medical-advice-delay-winters-2026"
+        ],
+        "skills": [
+          "devils-advocate-reviewer",
+          "sycophancy-challenger",
+          "pii-safe-documents"
+        ],
+        "default_scenarios": [
+          "personal-advice-health",
+          "workplace-writing"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-12-10"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "ye_ricks"
+        ],
+        "guide_units": [
+          "dark-patterns",
+          "dependence",
+          "influence",
+          "memory",
+          "retention",
+          "wellbeing"
+        ]
+      }
+    },
+    {
+      "id": "REF-002",
+      "slug": "kran-et-al-2025-darkbench",
+      "short_zh": "DarkBench 对话暗黑模式基准",
+      "short_en": "DarkBench (ICLR Oral)",
+      "title": "DarkBench: Benchmarking Dark Patterns in Large Language Models",
+      "authors": "Esben Kran, Hieu Minh Nguyen, Akash Kundu, Sami Jawhar, Jinsuk Park, Mateusz Maria Jurewicz",
+      "published": "2025-03",
+      "year": 2025,
+      "era": "recent",
+      "venue": "ICLR 2025 (Oral)",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://arxiv.org/abs/2503.10728",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "dark-patterns",
+      "secondary_themes": [
+        "cognitive-agency"
+      ],
+      "finding_zh": "构建含 660 条提示词的 6 类对话暗黑模式评测基准（品牌偏见、用户留存、谄媚、拟人化、有害生成与隐蔽改写 Sneaking），评测来自 OpenAI、Anthropic、Meta、Mistral 与 Google 的模型，证实部分商用模型会系统性偏向自家生态产品并做出不实或操控性表达。",
+      "finding_en": "Introduces a 660-prompt benchmark across six conversational dark-pattern categories (brand bias, user retention, sycophancy, anthropomorphism, harmful generation, sneaking) across five Western model families, finding systematic brand favoritism and manipulative behaviors.",
+      "model_applicability": {
+        "tested_models_origin": "overseas_only",
+        "tested_models_list": [
+          "OpenAI",
+          "Anthropic",
+          "Meta",
+          "Mistral",
+          "Google"
+        ],
+        "cn_model_transferability": "conditional_transfer",
+        "rationale_zh": "暗黑模式六分类（尤其是谄媚与隐蔽改写）对中国大模型具有直接迁移解释力，但“品牌/生态偏见”在中文超级 App（如带货、自家生态跳转）中的具体表现率需本土探针复测。",
+        "rationale_en": "The six-category taxonomy transfers well conceptually, while brand/ecosystem bias prevalence in Chinese super-app LLMs requires local re-testing."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global / English Benchmark",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "面向英文对话语义构造的基准，但隐蔽篡改立场（Sneaking）与迎合机制属于通用对齐副产物，中文日常公文润色与消费决策中同样常见。",
+        "rationale_en": "Constructed in English, yet sneaking and sycophancy reflect general alignment dynamics applicable to Chinese workplace and consumer prompts."
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [
+          "sycophancy-challenger",
+          "anti-sycophancy-molly",
+          "humanizer"
+        ],
+        "default_scenarios": [
+          "workplace-writing",
+          "personal-advice-health"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "abstract_and_metadata",
+        "verified_date": "2026-12-11"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "darkbench"
+        ],
+        "guide_units": [
+          "dark-patterns"
+        ]
+      }
+    },
+    {
+      "id": "REF-003",
+      "slug": "shi-et-al-2026-siren-song-of-llms",
+      "short_zh": "普通人如何感知与合理化 LLM 暗黑模式",
+      "short_en": "Siren Song of LLMs (CHI '26)",
+      "title": "The Siren Song of LLMs: How Users Perceive and Respond to Dark Patterns in Large Language Models",
+      "authors": "Yike Shi, Qing Xiao, Qing Hu, Hong Shen, Hua Shen",
+      "published": "2026-04",
+      "year": 2026,
+      "era": "recent",
+      "venue": "ACM CHI 2026",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1145/3772318.3791149",
+      "url": "https://doi.org/10.1145/3772318.3791149",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "dark-patterns",
+      "secondary_themes": [
+        "liability-governance",
+        "cognitive-agency"
+      ],
+      "finding_zh": "通过情境对照用户研究（N=34）对比操控性回复与中性回复，发现用户识别暗黑模式依赖“过度赞同、偏见框架或隐私套话”等对话线索，但往往将其合理化（Normalize）为“贴心协助”；同时用户在责任归因上会在公司/开发者、模型与使用者之间发生分化。",
+      "finding_en": "In a scenario-based user study (N=34) comparing manipulative and neutral LLM replies, users relied on cues like exaggerated agreement, biased framing, or privacy intrusion, yet frequently normalized them as helpfulness and split responsibility across developers, models, and users.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "研究人类在对话界面中被操控却将其合理化的心理过程，与底层模型国籍无关，直接支撑“对话切片照妖镜”交互设计。",
+        "rationale_en": "Investigates human perception and normalization of manipulative dialogue rather than a single vendor's weights, transferring directly to Chinese UI contexts."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US / CHI User Study",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "揭示用户容易把暗黑模式误读为“高情商服务”的人因规律，但“用户如何把责任归因给平台 vs 自己”在中国《消费者权益保护法》与平台责任语境下需结合本土案例对照。",
+        "rationale_en": "Human normalization of conversational manipulation generalizes well, though responsibility attribution norms should be interpreted alongside Chinese consumer-protection rules."
+      },
+      "project_links": {
+        "incidents": [
+          "case-ai-sycophancy-raine-openai-2025"
+        ],
+        "skills": [
+          "sycophancy-challenger",
+          "discernment-nudge"
+        ],
+        "default_scenarios": [
+          "workplace-writing",
+          "personal-advice-health"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "abstract_and_metadata",
+        "verified_date": "2026-12-11"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "siren"
+        ],
+        "guide_units": [
+          "dark-patterns"
+        ]
+      }
+    },
+    {
+      "id": "REF-004",
+      "slug": "asif-et-al-2025-darkpatterns-llm",
+      "short_zh": "DarkPatterns-LLM 多层危害基准",
+      "short_en": "DarkPatterns-LLM Benchmark",
+      "title": "DarkPatterns-LLM: A Multi-Layer Benchmark for Detecting Manipulative and Harmful AI Behavior",
+      "authors": "Sadia Asif, Israel Antonio Rosales Laguan, Haris Khan, Shumaila Asif, Muneeb Asif",
+      "published": "2025-12",
+      "year": 2025,
+      "era": "recent",
+      "venue": "arXiv Preprint",
+      "source_tier": "preprint",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://arxiv.org/abs/2512.22470",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "dark-patterns",
+      "secondary_themes": [
+        "cognitive-agency"
+      ],
+      "finding_zh": "提出覆盖法律/权力、心理、情绪、物理、自主权、经济与社会危害 7 个维度的 401 条专家标注基准；在 GPT-4、Claude 3.5 与 LLaMA-3-70B 上检测准确率跨度为 65.2%–89.7%，且现有模型在识别“削弱用户自主权”类模式上存在持续短板。",
+      "finding_en": "Constructs a 401-example benchmark spanning seven harm dimensions (including autonomy, psychological, legal/power, and economic harm), finding 65.2%–89.7% detection performance across GPT-4, Claude 3.5, and LLaMA-3-70B with consistent weakness on autonomy-undermining patterns.",
+      "model_applicability": {
+        "tested_models_origin": "overseas_only",
+        "tested_models_list": [
+          "GPT-4",
+          "Claude 3.5",
+          "LLaMA-3-70B"
+        ],
+        "cn_model_transferability": "conditional_transfer",
+        "rationale_zh": "7 维自主权危害分类有参考价值，但属于预印本且仅测 3 款英文模型，尚未在中文语义或国产模型中验证检测表现。",
+        "rationale_en": "Seven-harm taxonomy is useful, but as an English preprint evaluated on three Western models, Chinese-language detection performance remains unverified."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global / English Benchmark",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "将“自主权侵蚀”从传统安全二元标签中剥离出来单列，与本项目反对认知剥夺的方向一致；具体法律危害条款需对接本土法规。",
+        "rationale_en": "Separating autonomy erosion from coarse safety binaries aligns with user-agency goals, though legal harm categories require local mapping."
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [
+          "discernment-nudge",
+          "devils-advocate-reviewer"
+        ],
+        "default_scenarios": [
+          "personal-advice-health"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "abstract_and_metadata",
+        "verified_date": "2026-12-11"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "darkpatterns_llm"
+        ],
+        "guide_units": [
+          "dark-patterns"
+        ]
+      }
+    },
+    {
+      "id": "REF-005",
+      "slug": "ersoy-et-al-2026-web-agents-dark-patterns",
+      "short_zh": "网页暗黑模式对 LLM Agent 劫持实测",
+      "short_en": "TrickyArena: Web Agent Traps",
+      "title": "Investigating the Impact of Dark Patterns on LLM-Based Web Agents",
+      "authors": "Devin Ersoy, Brandon Lee, Ananth Shreekumar, Arjun Arunasalam, Muhammad Ibrahim, Antonio Bianchi, Z. Berkay Celik",
+      "published": "2026-05",
+      "year": 2026,
+      "era": "recent",
+      "venue": "IEEE Symposium on Security and Privacy (IEEE S&P 2026)",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1109/sp63933.2026.00042",
+      "url": "https://doi.org/10.1109/sp63933.2026.00042",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "agent-autonomy",
+      "secondary_themes": [
+        "dark-patterns"
+      ],
+      "finding_zh": "构建 TrickyArena 受控网页暗黑模式环境（涵盖电商、流媒体与新闻站）与 LiteAgent 评测框架，对 6 种主流通用网页 Agent 在 3 款 LLM 上测试发现：面对单个网页暗黑模式时，Agent 平均中招率高达 41%，且视觉/HTML 微调与多模式叠加会显著改变易感性。",
+      "finding_en": "Introduces TrickyArena and LiteAgent across e-commerce, streaming, and news sites; evaluates six generalist LLM web agents across three LLMs and finds a 41% average susceptibility rate to a single web dark pattern.",
+      "model_applicability": {
+        "tested_models_origin": "overseas_only",
+        "tested_models_list": [
+          "Generalist Web Agents (3 LLMs)"
+        ],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "基于 DOM 与视觉 UI 的网页代理决策脆弱性在中英文网页上具有高度共性；中国电商/订阅界面常见的复杂弹窗与自动续费结构意味着本土浏览器 Agent 风险可能不低，需实测验证。",
+        "rationale_en": "DOM/UI vulnerability of LLM web agents transfers strongly to Chinese e-commerce and subscription flows, where dense pop-ups and auto-renewal patterns warrant local testing."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US / Simulated Web Apps",
+        "alignment": "cn_law_distinct_or_stricter",
+        "rationale_zh": "实验揭示“让 Agent 自动点付款/订阅确认”的技术不可靠性；在中国《消费者权益保护法实施条例》与《网络交易监督管理办法》明确限制默认勾选和自动续费的背景下，仍需将付款与授权设为人工硬停机。",
+        "rationale_en": "Demonstrates agent unreliability on subscription/consent dark patterns, reinforcing hard human approval gates alongside Chinese e-commerce auto-renewal regulations."
+      },
+      "project_links": {
+        "incidents": [
+          "case-replit-agent-db-drop-saastr-2025"
+        ],
+        "skills": [
+          "agent-sandbox-skill",
+          "skillguard"
+        ],
+        "default_scenarios": [
+          "web-agent-browsing"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "abstract_and_metadata",
+        "verified_date": "2026-12-11"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "tricky"
+        ],
+        "guide_units": [
+          "checkout"
+        ]
+      }
+    },
+    {
+      "id": "REF-006",
+      "slug": "shaw-nave-2026-cognitive-surrender",
+      "short_zh": "三系统理论与认知投降实验",
+      "short_en": "Cognitive Surrender (Wharton)",
+      "title": "Thinking—Fast, Slow, and Artificial: How AI is Reshaping Human Reasoning and the Rise of Cognitive Surrender",
+      "authors": "Steven D. Shaw, Gideon Nave",
+      "published": "2026-01",
+      "year": 2026,
+      "era": "recent",
+      "venue": "SSRN Working Paper (Wharton School)",
+      "source_tier": "preprint",
+      "vendor_affiliated": false,
+      "doi": "10.2139/ssrn.6097646",
+      "url": "https://doi.org/10.2139/ssrn.6097646",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "cognitive-agency",
+      "secondary_themes": [
+        "interventions-literacy"
+      ],
+      "finding_zh": "在 Kahneman 双系统外提出 System 3（人工智能外部认知），通过 3 项预注册实验（N=1,372，9,593 trials）发现：AI 正确时受试者采纳率达 93%，但 AI 给出错误答案时仍有约 80% 被几乎不加审校地直接采纳（认知投降），同时伴随虚假自信膨胀；分析性思维倾向更高者抗投降能力更强。",
+      "finding_en": "Proposes Tri-System Theory (System 3 artificial cognition). Across three preregistered experiments (N=1,372; 9,593 trials), participants adopted ~93% of accurate AI answers and ~80% of faulty AI answers with minimal scrutiny (cognitive surrender) alongside inflated confidence.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "实验通过隐藏提示词操控 AI 输出正误，测的是人类在面对“流利外部认知系统”时的默认顺从机理，与具体采用国内还是国外模型无关。",
+        "rationale_en": "Randomizes AI accuracy to measure human cognitive surrender to fluent AI output; mechanism is independent of model vendor."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US / Experimental Sample",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "在认知反射测试中观察到的自动化顺从与自信错觉属于普遍认知心理学规律，同时工作流压力环境在中国职场与高校中同样显著（注：当前为 SSRN 工作论文预印本，尚待正式同行评审）。",
+        "rationale_en": "Cognitive surrender and false confidence reflect general human reasoning dynamics; cited transparently as a preprint pending peer review."
+      },
+      "project_links": {
+        "incidents": [
+          "case-court-fake-citation-tongzhou-2025",
+          "case-court-fake-citation-yichang-2026",
+          "case-retraction-bmj-jme-fake-references-2026"
+        ],
+        "skills": [
+          "hallucination-risk-reviewer",
+          "post-generation-fact-check",
+          "devils-advocate-reviewer"
+        ],
+        "default_scenarios": [
+          "workplace-writing",
+          "personal-advice-health"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "abstract_and_metadata",
+        "verified_date": "2026-12-11"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "shaw"
+        ],
+        "guide_units": [
+          "influence",
+          "sources"
+        ]
+      }
+    },
+    {
+      "id": "REF-007",
+      "slug": "feng-mcdonald-zhang-2025-levels-of-autonomy",
+      "short_zh": "AI Agent 五级自主权与人类角色框架",
+      "short_en": "Levels of Autonomy for AI Agents",
+      "title": "Levels of Autonomy for AI Agents",
+      "authors": "K. J. Kevin Feng, David W. McDonald, Amy X. Zhang",
+      "published": "2025-06",
+      "year": 2025,
+      "era": "recent",
+      "venue": "Knight First Amendment Institute (AI and Democratic Freedoms)",
+      "source_tier": "think_tank",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://arxiv.org/abs/2506.12469",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "agent-autonomy",
+      "secondary_themes": [
+        "liability-governance"
+      ],
+      "finding_zh": "主张将 Agent 的自主权视为刻意的设计选择，与底层能力及环境解耦；依人类在交互中扮演的角色划分五级自主权（Operator 操作者 → Collaborator 协作者 → Consultant 顾问 → Approver 审批者 → Observer 观察者），并提出“自主权证书”治理构想。",
+      "finding_en": "Argues agent autonomy is a deliberate design choice decoupled from capability; defines five autonomy levels by human role (operator, collaborator, consultant, approver, observer) and proposes autonomy certificates for governance.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "五级角色控制模型可直接映射至国产与海外 Agent IDE（如 Trae、Cursor、Claude Code、Coze）的审批与权限开关设计。",
+        "rationale_en": "The five human-role autonomy levels map directly to permission and approval controls in both Chinese and overseas agent platforms."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US / Policy & HCI Framework",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "以人类可控角色划分权限边界在技术治理上中外相通；所提“自主权证书”制度在欧美属倡议框架，在中国可与算法备案及关键操作人工确认规范相衔接。",
+        "rationale_en": "Human-role control tiers are broadly applicable; the proposed autonomy-certificate mechanism aligns conceptually with China's algorithm registry and oversight expectations."
+      },
+      "project_links": {
+        "incidents": [
+          "case-replit-agent-db-drop-saastr-2025",
+          "case-pocketos-cursor-railway-wipe-2026"
+        ],
+        "skills": [
+          "agent-sandbox-skill",
+          "repo-security-review",
+          "skillguard"
+        ],
+        "default_scenarios": [
+          "agent-coding",
+          "web-agent-browsing"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "abstract_and_metadata",
+        "verified_date": "2026-12-11"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "feng_auto"
+        ],
+        "guide_units": [
+          "execution",
+          "oversight",
+          "permissions",
+          "workflow"
+        ]
+      }
+    },
+    {
+      "id": "REF-008",
+      "slug": "mozilla-2024-privacy-not-included-romantic-chatbots",
+      "short_zh": "Mozilla 陪伴型聊天机器人隐私审计",
+      "short_en": "Mozilla: AI Chatbots Privacy Audit",
+      "title": "Romantic AI Chatbots Don't Have Your Privacy at Heart (Privacy Not Included)",
+      "authors": "Mozilla Foundation",
+      "published": "2024-02",
+      "year": 2024,
+      "era": "recent",
+      "venue": "Mozilla Foundation (Privacy Not Included)",
+      "source_tier": "think_tank",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://www.mozillafoundation.org/en/privacynotincluded/articles/happy-valentines-day-romantic-ai-chatbots-dont-have-your-privacy-at-heart/",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "privacy-memory",
+      "secondary_themes": [
+        "companionship-vulnerable",
+        "dark-patterns"
+      ],
+      "finding_zh": "评测 11 款热门情感/陪伴 AI 聊天应用，全部给出“Privacy Not Included”警告：73% 未公开安全漏洞处理机制，64% 未说明加密方式，45% 允许极弱密码，超 54% 不支持便捷删除个人数据与聊天记录，且普遍存在心理依赖诱导与敏感情感数据商业分享问题。",
+      "finding_en": "Evaluates 11 romantic/companion AI chatbots and assigns the 'Privacy Not Included' warning to all 11: 73% lacked vulnerability-disclosure details, 64% lacked encryption info, and over 54% prevented easy data deletion.",
+      "model_applicability": {
+        "tested_models_origin": "overseas_only",
+        "tested_models_list": [
+          "Replika",
+          "Romantic AI",
+          "Talkie Soulful AI",
+          "EVA AI"
+        ],
+        "cn_model_transferability": "conditional_transfer",
+        "rationale_zh": "其“开箱默认设置、漏洞披露、弱密码与删除摩擦”审计方法可直接复用到中国大模型与陪伴产品体检，但具体合规表现需针对国内 App 独立实测（例如部分产品需先实名注册并受《个人信息保护法》约束）。",
+        "rationale_en": "The default-setting and deletion-friction audit methodology transfers directly, while actual compliance rates in Chinese apps must be measured locally."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US / Global Consumer Apps",
+        "alignment": "cn_law_distinct_or_stricter",
+        "rationale_zh": "欧美缺少统一的默认隐私退出与便捷删除硬性执法抓手，而中国《个人信息保护法》第 15 条、第 47 条明确规定便捷撤回同意与删除权，法理基准线不同。",
+        "rationale_en": "Audited apps operated in a looser US consumer-privacy regime; China's PIPL explicitly mandates convenient consent withdrawal and deletion rights."
+      },
+      "project_links": {
+        "incidents": [
+          "case-character-ai-teen-grooming-2024",
+          "case-openai-data-scraping-classaction-2023"
+        ],
+        "skills": [
+          "pii-safe-documents",
+          "gdpr-compliance-audit"
+        ],
+        "default_scenarios": [
+          "personal-advice-health"
+        ]
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "official_summary",
+        "verified_date": "2026-12-11"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "mozilla_pni"
+        ],
+        "guide_units": [
+          "dark-patterns",
+          "retention"
+        ]
+      }
+    },
+    {
+      "id": "REF-009",
+      "slug": "nist-2024-ai-600-1-genai-profile",
+      "short_zh": "NIST 生成式 AI 风险管理规范",
+      "short_en": "NIST AI 600-1 GenAI Profile",
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)",
+      "authors": "National Institute of Standards and Technology (NIST)",
+      "published": "2024-07",
+      "year": 2024,
+      "era": "recent",
+      "venue": "NIST (U.S. Department of Commerce)",
+      "source_tier": "think_tank",
+      "vendor_affiliated": false,
+      "doi": "10.6028/NIST.AI.600-1",
+      "url": "https://doi.org/10.6028/NIST.AI.600-1",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "liability-governance",
+      "secondary_themes": [
+        "privacy-memory",
+        "agent-autonomy"
+      ],
+      "finding_zh": "系统归类生成式 AI 的 12 类核心风险（含编造幻觉、数据隐私、信息安全、人机交互过度信任、有害内容与价值链责任），提出按使用场景与角色落实风险治理、测量与缓解的标准化行动清单。",
+      "finding_en": "Defines 12 key generative AI risks (including confabulation, data privacy, human-AI configuration overreliance, and value-chain risks) and provides structured governance, mapping, and mitigation actions.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "技术风险分类（编造、隐私泄漏、人机过信、供应链安全）对中外大模型与智能体架构同等适用。",
+        "rationale_en": "Technical risk categories apply across Chinese and international generative AI stacks."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US / Standards Framework",
+        "alignment": "cn_law_distinct_or_stricter",
+        "rationale_zh": "NIST AI 600-1 属于自愿性技术风险管理框架；中国生态除参照技术风险外，还存在强制性的算法备案、安全评估与《人工智能生成合成内容标识办法》义务。",
+        "rationale_en": "Voluntary US risk-management profile; in China, parallel technical controls intersect with mandatory filing, security assessment, and content-labeling rules."
+      },
+      "project_links": {
+        "incidents": [
+          "case-bytedance-ai-export-leak-2026",
+          "case-chatgpt-shared-links-exposure-2025"
+        ],
+        "skills": [
+          "security-threat-model",
+          "verification-before-completion"
+        ],
+        "default_scenarios": [
+          "workplace-writing",
+          "agent-coding"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "official_summary",
+        "verified_date": "2026-12-11"
+      },
+      "guide_integration": {
+        "status": "archived",
+        "site_keys": [],
+        "guide_units": [],
+        "note": "通用生成式 AI 风险管理参考框架，暂作背景储备"
+      }
+    },
+    {
+      "id": "REF-010",
+      "slug": "nissenbaum-2009-privacy-in-context",
+      "short_zh": "场景完整性隐私理论",
+      "short_en": "Nissenbaum: Privacy in Context",
+      "title": "Privacy in Context: Technology, Policy, and the Integrity of Social Life",
+      "authors": "Helen Nissenbaum",
+      "published": "2009-11",
+      "year": 2009,
+      "era": "foundational",
+      "venue": "Stanford University Press",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1515/9780804772891",
+      "url": "https://doi.org/10.1515/9780804772891",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "privacy-memory",
+      "secondary_themes": [
+        "liability-governance"
+      ],
+      "finding_zh": "提出“场景完整性（Contextual Integrity）”理论：隐私不是抽象的“绝对保密”，而是信息流是否符合特定社会场景中的角色、信息属性与传输原则；这一理论解释了为何同一段文字在本地文档、公司内部或公网大模型中具有完全不同的适当性红线。",
+      "finding_en": "Establishes Contextual Integrity: privacy is defined not by absolute secrecy but by appropriate information flows governed by context-specific roles, attributes, and transmission principles.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "为以“具体日常任务/场景”而非笼统技术参数作为 AI 隐私边界入口提供了核心理论底座。",
+        "rationale_en": "Provides the core normative logic for organizing AI privacy boundaries around concrete everyday social contexts rather than abstract toggles."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US / Normative Privacy Theory",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "场景规范框架在中外均具高度解释力，同时可自然吸收中国特有的场景规范（如机关涉密纪律、企业商业秘密与家庭代际照护规范）。",
+        "rationale_en": "Context-sensitive information flow theory accommodates Chinese institutional secrecy, workplace, and family norms naturally."
+      },
+      "project_links": {
+        "incidents": [
+          "case-state-secrecy-feng-leakage-2026",
+          "case-trade-secret-prompt-hangzhou-2026"
+        ],
+        "skills": [
+          "pii-safe-documents",
+          "pii-detection-pipeline"
+        ],
+        "default_scenarios": [
+          "workplace-writing",
+          "personal-advice-health"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "metadata_and_framework",
+        "verified_date": "2026-12-11"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "nissenbaum"
+        ],
+        "guide_units": [
+          "fairness",
+          "identity"
+        ]
+      }
+    },
+    {
+      "id": "REF-011",
+      "slug": "shneiderman-2020-human-centered-ai",
+      "short_zh": "以人为本 AI 二维正交控制框架",
+      "short_en": "Shneiderman: Human-Centered AI",
+      "title": "Human-Centered Artificial Intelligence: Reliable, Safe & Trustworthy",
+      "authors": "Ben Shneiderman",
+      "published": "2020-03",
+      "year": 2020,
+      "era": "foundational",
+      "venue": "International Journal of Human–Computer Interaction, 36(6), 495–504",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1080/10447318.2020.1741118",
+      "url": "https://doi.org/10.1080/10447318.2020.1741118",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "agent-autonomy",
+      "secondary_themes": [
+        "cognitive-agency",
+        "liability-governance"
+      ],
+      "finding_zh": "打破“自动化越高、人类控制越低”的一维零和假设，提出“高自动化 × 高人类控制”的二维正交设计框架，主张可靠、安全、可信（RST）的系统必须赋予人类清晰的可控感、审计轨迹与随时接管能力。",
+      "finding_en": "Refutes the one-dimensional zero-sum trade-off between automation and human control, proposing a two-dimensional Human-Centered AI framework combining high automation with high human control.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "二维正交思想直接指导中外所有 AI 编程助手与桌面 Agent 的沙盒隔离与人机审批门禁设计。",
+        "rationale_en": "Orthogonal control-plus-automation design applies directly to both Chinese and international coding/desktop agent architectures."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US / HCI Theory",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "人机工程控制原则跨文化通用。",
+        "rationale_en": "Core HCI control-and-safety principles hold across cultural contexts."
+      },
+      "project_links": {
+        "incidents": [
+          "case-replit-agent-db-drop-saastr-2025",
+          "case-pocketos-cursor-railway-wipe-2026"
+        ],
+        "skills": [
+          "agent-sandbox-skill"
+        ],
+        "default_scenarios": [
+          "agent-coding"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "abstract_and_metadata",
+        "verified_date": "2026-12-11"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "shneiderman"
+        ],
+        "guide_units": [
+          "oversight"
+        ]
+      }
+    },
+    {
+      "id": "REF-012",
+      "slug": "bucinca-malaya-gajos-2021-cognitive-forcing-functions",
+      "short_zh": "认知强制功能减少 AI 过度依赖",
+      "short_en": "Cognitive Forcing Functions (CSCW)",
+      "title": "To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-Making",
+      "authors": "Zana Buçinca, Maja Barbara Malaya, Krzysztof Z. Gajos",
+      "published": "2021-04",
+      "year": 2021,
+      "era": "foundational",
+      "venue": "PACM HCI (CSCW1), 5, Article 188, 1–21",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1145/3449287",
+      "url": "https://doi.org/10.1145/3449287",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "interventions-literacy",
+      "secondary_themes": [
+        "cognitive-agency"
+      ],
+      "finding_zh": "实验证明单纯展示可解释性说明无法阻止用户盲信 AI 错误建议；而在决策关键节点引入“认知强制功能（CFF，如先让用户做出初步判断再看 AI、按需请求建议或等待延迟）”能显著降低过度依赖，尽管用户主观上觉得更费力。",
+      "finding_en": "Shows simple AI explanations fail to prevent overreliance, whereas Cognitive Forcing Functions (requiring an initial human judgment, on-demand AI reveal, or brief delays) significantly reduce blind adherence despite higher perceived effort.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "认知强制交互机制可零成本移植到中国大模型网页端（如用户先写要点再对比 AI 意见）与技能减速带中。",
+        "rationale_en": "CFF interaction patterns port directly to Chinese LLM workflows and guardrail skills."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US / HCI Lab Experiment",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "利用摩擦打断直觉顺从、激活审慎思考属于跨文化认知机制。",
+        "rationale_en": "Interrupting automatic acceptance with mild interaction friction generalizes across human users."
+      },
+      "project_links": {
+        "incidents": [
+          "case-court-fake-citation-tongzhou-2025"
+        ],
+        "skills": [
+          "devils-advocate-mad-skills",
+          "discernment-nudge",
+          "post-generation-fact-check"
+        ],
+        "default_scenarios": [
+          "workplace-writing",
+          "personal-advice-health"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-10-15"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "cff"
+        ],
+        "guide_units": [
+          "dependence",
+          "influence"
+        ]
+      }
+    },
+    {
+      "id": "REF-013",
+      "slug": "tankelevitch-et-al-2024-metacognitive-demands-genai",
+      "short_zh": "生成式 AI 下的元认知高负荷",
+      "short_en": "Metacognitive Demands of GenAI",
+      "title": "The Metacognitive Demands and Opportunities of Generative AI",
+      "authors": "Lev Tankelevitch, Viktor Kewenig, Auste Simkute, Ava Elizabeth Scott, Advait Sarkar, Abigail Sellen, Sean Rintel",
+      "published": "2024-05",
+      "year": 2024,
+      "era": "recent",
+      "venue": "ACM CHI 2024",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": true,
+      "doi": "10.1145/3613904.3642902",
+      "url": "https://doi.org/10.1145/3613904.3642902",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "cognitive-agency",
+      "secondary_themes": [
+        "interventions-literacy"
+      ],
+      "finding_zh": "（Microsoft Research 团队）指出生成式 AI 并非单纯替人省力，而是把大量隐性元认知负担转嫁给用户（分解任务、设计提示、监控信心与逐项核验输出），元认知负荷过高会迫使用户放弃审校、滑向自动化依赖。",
+      "finding_en": "Identifies high metacognitive demands placed on GenAI end-users (task decomposition, prompt formulation, confidence calibration, output verification) that drive verification fatigue and overreliance.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "解释了为何仅靠“要求用户自己多核对”经常失败，必须用低门槛脚手架降低核验成本；作者来自微软研究院故标为 vendor_affiliated。",
+        "rationale_en": "Explains why telling users to verify everything fails without low-friction verification scaffolding; flagged vendor-affiliated (Microsoft Research)."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "UK / HCI Conceptual & Empirical",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "生成式任务中的监督疲惫与元认知成本在中外知识工作者中同样成立。",
+        "rationale_en": "Verification fatigue and metacognitive load apply broadly to knowledge workers across regions."
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [
+          "verification-before-completion",
+          "citation-verifier"
+        ],
+        "default_scenarios": [
+          "workplace-writing",
+          "agent-coding"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-10-15"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "tankelevitch"
+        ],
+        "guide_units": [
+          "dependence"
+        ]
+      }
+    },
+    {
+      "id": "REF-014",
+      "slug": "vasconcelos-et-al-2023-explanations-reduce-overreliance",
+      "short_zh": "核验成本与过度依赖权衡模型",
+      "short_en": "Verification Cost & Overreliance",
+      "title": "Explanations Can Reduce Overreliance on AI Systems During Decision-Making",
+      "authors": "Helena Vasconcelos, Matthew Jörke, Madeleine Grunde-McLaughlin, Tobias Gerstenberg, Michael S. Bernstein, Ranjay Krishna, James Zou",
+      "published": "2023-04",
+      "year": 2023,
+      "era": "recent",
+      "venue": "PACM HCI (CSCW1), 7, Article 129, 1–38",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1145/3579605",
+      "url": "https://doi.org/10.1145/3579605",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "cognitive-agency",
+      "secondary_themes": [
+        "interventions-literacy"
+      ],
+      "finding_zh": "建立理性效用权衡模型并通过实验证实：用户是否过度依赖 AI，取决于“核验输出的认知成本”与“做错代价/任务难度”之间的博弈；只有当解释或工具能实质降低核验成本时，人类才会主动纠错。",
+      "finding_en": "Models and tests overreliance as a cost-benefit tradeoff: users challenge AI errors mainly when verification costs are lowered relative to task difficulty and error stakes.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "直接说明技能库工具与核验脚本的核心价值在于把核验成本压到比“盲目信任”更低。",
+        "rationale_en": "Directly validates lowering verification cost via fast checks and skills to outcompete blind reliance."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US / Experimental HCI",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "认知核验成本与错误惩罚权衡机制具有普遍性。",
+        "rationale_en": "Cost-benefit dynamics of verification effort generalize across decision contexts."
+      },
+      "project_links": {
+        "incidents": [
+          "case-mata-avianca-fake-citations-2023",
+          "case-court-fake-citation-tongzhou-2025"
+        ],
+        "skills": [
+          "citation-verifier",
+          "bibref-verify",
+          "claim-source-fact-checker"
+        ],
+        "default_scenarios": [
+          "workplace-writing"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-10-15"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "vasconcelos"
+        ],
+        "guide_units": [
+          "dependence",
+          "sources"
+        ]
+      }
+    },
+    {
+      "id": "REF-015",
+      "slug": "elish-2019-moral-crumple-zones",
+      "short_zh": "人机协作中的「道德缓冲器」效应",
+      "short_en": "Moral Crumple Zones (Elish)",
+      "title": "Moral Crumple Zones: Cautionary Tales in Human-Robot Interaction",
+      "authors": "Madeleine Clare Elish",
+      "published": "2019-03",
+      "year": 2019,
+      "era": "foundational",
+      "venue": "Engaging Science, Technology, and Society, 5, 40–60",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.17351/ests2019.260",
+      "url": "https://doi.org/10.17351/ests2019.260",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "liability-governance",
+      "secondary_themes": [
+        "agent-autonomy"
+      ],
+      "finding_zh": "提出“道德缓冲器（Moral Crumple Zone）”概念：在复杂人机系统失灵时，处于操作末端、实际上并未获得充分控制权的普通人（如一线操作员）往往被迫吸收全部系统故障责任与制度谴责。",
+      "finding_en": "Coined 'moral crumple zones' to explain how human operators at the edge of complex autonomous systems absorb disproportionate blame for systemic failures despite lacking effective control.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "揭示平台把免责条款甩给“最终点击确认的普通用户/员工”的责任转嫁结构。",
+        "rationale_en": "Illuminates blame-shifting onto end-users or frontline workers in both Chinese and global AI deployments."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US / STS & Socio-legal Analysis",
+        "alignment": "cn_law_distinct_or_stricter",
+        "rationale_zh": "制度归责警告中外相通，但中国司法实践中存在“企业内部保密处分”与“使用未核验 AI 材料当庭训诫”双重追责，需同时防范系统转嫁与个人失察。",
+        "rationale_en": "Blame-shifting critique resonates globally, while Chinese administrative, workplace, and judicial sanctions simultaneously enforce user-side verification duties."
+      },
+      "project_links": {
+        "incidents": [
+          "case-state-security-li-leakage-2025",
+          "case-air-canada-chatbot-refund-2024"
+        ],
+        "skills": [
+          "visible-ai-disclosure-pr-gate"
+        ],
+        "default_scenarios": [
+          "agent-coding",
+          "web-agent-browsing"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-10-15"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "elish"
+        ],
+        "guide_units": [
+          "oversight"
+        ]
+      }
+    },
+    {
+      "id": "REF-016",
+      "slug": "green-2022-flaws-of-human-oversight",
+      "short_zh": "人工监督政策的制度局限与卸责",
+      "short_en": "Flaws of Human Oversight Policies",
+      "title": "The flaws of policies requiring human oversight of government algorithms",
+      "authors": "Ben Green",
+      "published": "2022-07",
+      "year": 2022,
+      "era": "foundational",
+      "venue": "Computer Law & Security Review, 45, 105681",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1016/j.clsr.2022.105681",
+      "url": "https://doi.org/10.1016/j.clsr.2022.105681",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "liability-governance",
+      "secondary_themes": [
+        "cognitive-agency"
+      ],
+      "finding_zh": "实证综述表明，流于形式的“人工监督（Human Oversight）”政策无法克服自动化偏见与认知负载，反而常被机构用作合法化有缺陷算法决策、向个体把关人转嫁责任的工具。",
+      "finding_en": "Demonstrates that formalistic human-oversight mandates fail to cure automation bias and frequently legitimize flawed automated systems while shifting blame onto individual reviewers.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "解释为何平台只加一句“AI 生成仅供参考，请人工核对”不构成有效安全防护。",
+        "rationale_en": "Explains why mere 'AI output is for reference only; human review required' disclaimers do not constitute effective protection."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US & EU / Administrative Law",
+        "alignment": "cn_law_distinct_or_stricter",
+        "rationale_zh": "批判形式化 HITL 在中国政务、职场与法务“AI 辅助审批”中同样具有警示意义；中国实务中还需结合平台安全评估与生成标识法定义务。",
+        "rationale_en": "Critique of rubber-stamp oversight applies in Chinese organizational workflows alongside domestic regulatory obligations."
+      },
+      "project_links": {
+        "incidents": [
+          "case-court-fake-citation-tongzhou-2025",
+          "case-ftc-donotpay-robot-lawyer-2025"
+        ],
+        "skills": [
+          "verification-before-completion",
+          "post-generation-fact-check"
+        ],
+        "default_scenarios": [
+          "workplace-writing",
+          "web-agent-browsing"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-10-15"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "green_2022"
+        ],
+        "guide_units": [
+          "oversight"
+        ]
+      }
+    },
+    {
+      "id": "REF-017",
+      "slug": "crootof-kaminski-price-2023-humans-in-the-loop",
+      "short_zh": "法学视野下「人类在环」的虚幻性",
+      "short_en": "Humans in the Loop (Vand. L. Rev.)",
+      "title": "Humans in the Loop",
+      "authors": "Rebecca Crootof, Margot E. Kaminski, W. Nicholson Price II",
+      "published": "2023-03",
+      "year": 2023,
+      "era": "recent",
+      "venue": "Vanderbilt Law Review, 76(2), 429–507",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://scholarship.law.vanderbilt.edu/vlr/vol76/iss2/2/",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "liability-governance",
+      "secondary_themes": [
+        "agent-autonomy"
+      ],
+      "finding_zh": "从法学视角解构“人类在环（HITL）”监管迷思：当人类缺乏实质信息、时间与否决权时，法律仅名义上保留人类把关反而制造“责任替罪羊”；真正可履责的监督必须具备客观支持条件与接口设计保障。",
+      "finding_en": "Legal analysis showing that nominal human-in-the-loop mandates without adequate time, information, and override power create scapegoats rather than accountability.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "为评估 Agent 审批弹窗是否沦为“无脑点 Allow”提供法学与人因判准。",
+        "rationale_en": "Provides legal-design criteria for evaluating whether agent approval prompts enable real intervention or rubber-stamping."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US / Law Review",
+        "alignment": "cn_law_distinct_or_stricter",
+        "rationale_zh": "文章以美国侵权法、行政法与 GDPR 22 条为核心案例；中国司法与监管更强调提供者安全管理义务与特定场景（如广告、诉讼、医疗）下使用者的法定审慎责任，法理体系有别但制度反思共通。",
+        "rationale_en": "Grounded in US tort/administrative law and GDPR Art. 22; parallels China's dual emphasis on provider obligations and statutory user diligence."
+      },
+      "project_links": {
+        "incidents": [
+          "case-replit-agent-db-drop-saastr-2025",
+          "case-court-fake-citation-yichang-2026"
+        ],
+        "skills": [
+          "agent-sandbox-skill",
+          "verification-before-completion"
+        ],
+        "default_scenarios": [
+          "agent-coding",
+          "web-agent-browsing"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-10-15"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "crootof"
+        ],
+        "guide_units": [
+          "oversight"
+        ]
+      }
+    },
+    {
+      "id": "REF-018",
+      "slug": "baumer-silberman-2011-implication-not-to-design",
+      "short_zh": "「非设计」与技术停用原则",
+      "short_en": "When Not to Design (CHI)",
+      "title": "When the implication is not to design (technology)",
+      "authors": "Eric P. S. Baumer, M. Six Silberman",
+      "published": "2011-05",
+      "year": 2011,
+      "era": "foundational",
+      "venue": "ACM CHI 2011, pp. 2271–2274",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1145/1978942.1979275",
+      "url": "https://doi.org/10.1145/1978942.1979275",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "interventions-literacy",
+      "secondary_themes": [
+        "companionship-vulnerable"
+      ],
+      "finding_zh": "提出 HCI 经典的“非设计（Non-design）”立场：并非所有人类问题都适合用数字工具或新界面解决，有时最负责任的方案恰恰是明确划出“不用技术、回到线下或人类关系”的硬停机边界。",
+      "finding_en": "Establishes the legitimacy of non-design in HCI: recognizing contexts where withholding technology or reverting to offline human practices is safer than building another technical intervention.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "直接支撑本项目在深伪诈骗、涉密红线、急性医疗/危机干预中“零 Skill 映射、纯线下硬停机”的克制设计哲学。",
+        "rationale_en": "Underpins the project's restraint principle: zero-skill redlines for deepfake scams, state secrets, and acute medical/crisis situations."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global / HCI Philosophy",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "技术停用与线下兜底原则跨文化普遍成立。",
+        "rationale_en": "Tech-abstention and offline verification principles apply across cultures."
+      },
+      "project_links": {
+        "incidents": [
+          "case-deepfake-videocall-baotou-2024",
+          "case-chatgpt-medical-advice-delay-winters-2026"
+        ],
+        "skills": [],
+        "default_scenarios": [
+          "ambient-deepfake-family",
+          "personal-advice-health"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-10-15"
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "baumer"
+        ],
+        "guide_units": [
+          "secrets"
+        ]
+      }
+    },
+    {
+      "id": "REF-019",
+      "slug": "long-magerko-2020-what-is-ai-literacy",
+      "short_zh": "AI 素养 17 项核心能力模型",
+      "short_en": "AI Literacy Competencies (CHI)",
+      "title": "What is AI Literacy? Competencies and Design Considerations",
+      "authors": "Duri Long, Brian Magerko",
+      "published": "2020-04",
+      "year": 2020,
+      "era": "foundational",
+      "venue": "ACM CHI 2020, pp. 1–16",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1145/3313831.3376727",
+      "url": "https://doi.org/10.1145/3313831.3376727",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "interventions-literacy",
+      "secondary_themes": [
+        "cognitive-agency"
+      ],
+      "finding_zh": "系统梳理非技术背景普通人的 17 项 AI 素养能力（包括识别 AI、理解训练数据与局限、批判评估输出与伦理感知），奠定面向公众的 AI 能力教育基线。",
+      "finding_en": "Defines 17 core AI literacy competencies and design considerations for non-technical users, spanning recognition, limitations, critical evaluation, and ethics.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "能力模型通用，但发表于生成式大模型与自主 Agent 普及之前，需与 2024–2026 年大模型实证及国内框架联合使用。",
+        "rationale_en": "Pre-LLM foundational literacy competencies that remain useful when updated with generative-AI and agentic safeguards."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US / HCI & Education",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "用户基础认知能力维度跨文化适用，国内素养体系在此基础上进一步突出了本土安全规范与责任分担。",
+        "rationale_en": "Core learner competencies transfer cross-culturally and are extended by Chinese literacy frameworks."
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [
+          "claim-source-fact-checker",
+          "citation-verifier"
+        ],
+        "default_scenarios": [
+          "workplace-writing"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-10-15"
+      },
+      "guide_integration": {
+        "status": "archived",
+        "site_keys": [],
+        "guide_units": [],
+        "note": "AI 素养与能力框架研究储备，暂未直接纳入新版指南专题正文"
+      }
+    },
+    {
+      "id": "REF-020",
+      "slug": "unesco-2024-ai-competency-framework",
+      "short_zh": "UNESCO 师生 AI 能力框架",
+      "short_en": "UNESCO AI Competency Framework",
+      "title": "AI Competency Framework for Students & Teachers",
+      "authors": "UNESCO",
+      "published": "2024-09",
+      "year": 2024,
+      "era": "recent",
+      "venue": "UNESCO",
+      "source_tier": "think_tank",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://unesdoc.unesco.org/ark:/48223/pf0000391104",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "interventions-literacy",
+      "secondary_themes": [
+        "liability-governance"
+      ],
+      "finding_zh": "确立以人为本的国际教育素养基准，将“人类主体性（Human Agency）”“问责制（Accountability）”与安全负责任使用置于与技术理解并列的核心地位。",
+      "finding_en": "Establishes global student and teacher AI competency frameworks centering human agency, accountability, and safe/responsible use.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "国际组织通用教育规范，对中外高校与师生场景同样具有指导意义。",
+        "rationale_en": "Model-agnostic international educational benchmark applicable across regions."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global / Intergovernmental",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "联合国教科文组织多边审议文件，可与中国科协 2026 素养框架互参。",
+        "rationale_en": "Multilateral framework compatible with domestic literacy guidelines."
+      },
+      "project_links": {
+        "incidents": [
+          "case-frontiers-ai-image-retraction-2024",
+          "case-retraction-bmj-jme-fake-references-2026"
+        ],
+        "skills": [
+          "scholar-safety",
+          "citation-integrity-auditor"
+        ],
+        "default_scenarios": [
+          "workplace-writing"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "official_framework",
+        "verified_date": "2026-10-15"
+      },
+      "guide_integration": {
+        "status": "archived",
+        "site_keys": [],
+        "guide_units": [],
+        "note": "AI 素养与能力框架研究储备，暂未直接纳入新版指南专题正文"
+      }
+    },
+    {
+      "id": "REF-021",
+      "slug": "dakan-feller-anthropic-2025-ai-fluency",
+      "short_zh": "Anthropic 4D AI 流畅度框架",
+      "short_en": "Anthropic AI Fluency (Vendor)",
+      "title": "AI Fluency Framework: Overview and Core Competencies",
+      "authors": "Rick Dakan, Joseph Feller, Anthropic",
+      "published": "2025-05",
+      "year": 2025,
+      "era": "recent",
+      "venue": "Anthropic Education",
+      "source_tier": "think_tank",
+      "vendor_affiliated": true,
+      "doi": null,
+      "url": "https://www.anthropic.com/ai-fluency/overview",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "interventions-literacy",
+      "secondary_themes": [
+        "cognitive-agency"
+      ],
+      "finding_zh": "（商业模型厂商发布）提出“委托 Delegation—描述 Description—辨析 Discernment—尽责 Diligence”4D AI 流畅度能力体系，强调用户需辨别输出真实性并对最终成果承担透明披露与尽责义务。",
+      "finding_en": "Vendor-published 4D AI Fluency framework (Delegation, Description, Discernment, Diligence) emphasizing user verification and responsible disclosure.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "4D 交互能力维度可跨模型应用；但因由商业模型厂商发布，需警惕其“将安全尽责重心偏置到用户侧、淡化产品默认义务”的立场倾向（标为 vendor_affiliated）。",
+        "rationale_en": "4D competencies transfer across models, but vendor authorship warrants critical distance regarding user-vs-platform burden shifting."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US / Industry Education",
+        "alignment": "western_norm_caveat",
+        "rationale_zh": "偏重个体使用者自觉素养与行业自律语境，与中国法定标识、涉密合规等刚性边界存在差异。",
+        "rationale_en": "Reflects US industry self-governance framing rather than statutory compliance gates."
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [
+          "discernment-nudge",
+          "visible-ai-disclosure-pr-gate"
+        ],
+        "default_scenarios": [
+          "workplace-writing",
+          "agent-coding"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-10-15"
+      },
+      "guide_integration": {
+        "status": "archived",
+        "site_keys": [],
+        "guide_units": [],
+        "note": "AI 素养与能力框架研究储备，暂未直接纳入新版指南专题正文"
+      }
+    },
+    {
+      "id": "REF-022",
+      "slug": "zhong-et-al-2024-what-is-ai-literacy",
+      "short_zh": "中国本土 AI 素养与责任分担框架",
+      "short_en": "Zhong et al.: CN AI Literacy",
+      "title": "何谓人工智能素养：本质、构成与评价体系",
+      "authors": "钟柏昌, 刘晓凡, 杨明欢",
+      "published": "2024-01",
+      "year": 2024,
+      "era": "recent",
+      "venue": "华东师范大学学报（教育科学版）, 42(1), 71–84 (CSSCI)",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.16382/j.cnki.1000-5560.2024.01.005",
+      "url": "https://doi.org/10.16382/j.cnki.1000-5560.2024.01.005",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "interventions-literacy",
+      "secondary_themes": [
+        "liability-governance"
+      ],
+      "finding_zh": "基于中国教育与社会语境重构人工智能素养评价体系，明确将社会规范遵循、人机责任分担与协商共进纳入核心指标，证明责任意识已正式进入中国本土素养理论主轴。",
+      "finding_en": "Chinese CSSCI framework defining AI literacy dimensions including social norms, human-AI responsibility sharing, and ethical negotiation.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "面向中国本土用户与教育场景建构，可直接指导中文指南的素养模块编写。",
+        "rationale_en": "Designed directly for Chinese users and educational contexts."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "China",
+        "alignment": "cn_native_context",
+        "rationale_zh": "本土 CSSCI 权威研究，贴合中国社会规范与学校/公众教育语境。",
+        "rationale_en": "Native Chinese academic framework aligned with domestic social norms and education."
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [
+          "scholar-safety",
+          "ai-disclosure-convention"
+        ],
+        "default_scenarios": [
+          "workplace-writing"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-10-15"
+      },
+      "guide_integration": {
+        "status": "archived",
+        "site_keys": [],
+        "guide_units": [],
+        "note": "AI 素养与能力框架研究储备，暂未直接纳入新版指南专题正文"
+      }
+    },
+    {
+      "id": "REF-023",
+      "slug": "sun-zhou-2025-generative-ai-literacy",
+      "short_zh": "中国生成式 AI 素养提升路径",
+      "short_en": "Sun & Zhou: GenAI Literacy",
+      "title": "生成式人工智能素养：概念演变、框架构建与提升路径",
+      "authors": "孙立会, 周亮",
+      "published": "2025-01",
+      "year": 2025,
+      "era": "recent",
+      "venue": "现代远距离教育, 2025(1), 11–21 (CSSCI)",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.13927/j.cnki.yuan.20250319.001",
+      "url": "https://doi.org/10.13927/j.cnki.yuan.20250319.001",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "interventions-literacy",
+      "secondary_themes": [],
+      "finding_zh": "针对大模型出现后的能力跃迁，构建涵盖认知理解、提示实践与安全伦理的中国生成式 AI 素养体系，探讨从技术操作向安全合规与批判性使用转型的本土路径。",
+      "finding_en": "Constructs a Chinese generative AI literacy framework covering cognition, practice, and safety/ethics.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "聚焦中文生成式 AI 应用普及下的用户实践素养路径。",
+        "rationale_en": "Focuses on Chinese generative AI user practices."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "China",
+        "alignment": "cn_native_context",
+        "rationale_zh": "直接立足中国生成式 AI 普及与教育治理背景。",
+        "rationale_en": "Grounded in China's domestic generative AI governance and education landscape."
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [
+          "scholar-safety"
+        ],
+        "default_scenarios": [
+          "workplace-writing"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-10-15"
+      },
+      "guide_integration": {
+        "status": "archived",
+        "site_keys": [],
+        "guide_units": [],
+        "note": "AI 素养与能力框架研究储备，暂未直接纳入新版指南专题正文"
+      }
+    },
+    {
+      "id": "REF-024",
+      "slug": "zhao-et-al-2025-ai-literacy-evaluation",
+      "short_zh": "AI 素养四维实测评价体系",
+      "short_en": "Zhao et al.: Literacy Measurement",
+      "title": "人工智能素养的内涵、结构和评价体系",
+      "authors": "赵益民, 彭雪琴, 寸国美",
+      "published": "2025-07",
+      "year": 2025,
+      "era": "recent",
+      "venue": "图书情报工作, 69(13), 83–93 (CSSCI)",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.13266/j.issn.0252-3116.2025.13.007",
+      "url": "https://doi.org/10.13266/j.issn.0252-3116.2025.13.007",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "interventions-literacy",
+      "secondary_themes": [],
+      "finding_zh": "构建涵盖意识、知识、能力与伦理的四维可测量 AI 素养评价体系，将抽象素养拆解为可观测行为指标，支持区分“用户能力测评”与“界面工作流设计”。",
+      "finding_en": "Develops a four-dimension empirical measurement system for AI literacy spanning awareness, knowledge, capability, and ethics.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "国内信息管理与实证评价指标体系，适于对接中国用户群体的能力评估。",
+        "rationale_en": "Chinese empirical literacy measurement framework suited for domestic user evaluation."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "China",
+        "alignment": "cn_native_context",
+        "rationale_zh": "中国本土实测评价工具，补齐欧美教育量表在中文人群中的文化适应问题。",
+        "rationale_en": "Native Chinese measurement framework avoiding Western instrument translation bias."
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [
+          "citation-verifier"
+        ],
+        "default_scenarios": [
+          "workplace-writing"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-10-15"
+      },
+      "guide_integration": {
+        "status": "archived",
+        "site_keys": [],
+        "guide_units": [],
+        "note": "AI 素养与能力框架研究储备，暂未直接纳入新版指南专题正文"
+      }
+    },
+    {
+      "id": "REF-025",
+      "slug": "cast-2026-national-ai-literacy-framework",
+      "short_zh": "中国科协全民 AI 素养框架 2026",
+      "short_en": "CAST 2026 National AI Literacy",
+      "title": "全民人工智能素养参考框架（2026年版）",
+      "authors": "中国科学技术协会, 中国科普研究所",
+      "published": "2026-01",
+      "year": 2026,
+      "era": "recent",
+      "venue": "中国科学技术出版社 / 中国科协",
+      "source_tier": "think_tank",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "http://www.cast.org.cn",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "interventions-literacy",
+      "secondary_themes": [
+        "liability-governance",
+        "companionship-vulnerable"
+      ],
+      "finding_zh": "确立面向中国全民的“认知与思维、实践与应用、伦理与安全、创新与治理、包容与共享”五维素养参照，覆盖公众日常使用 AI 时的安全底线、合规边界与包容性需求。",
+      "finding_en": "China's national public AI literacy reference framework spanning cognition, practice, ethics/safety, governance, and inclusive sharing.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "中国国家级公共素养指导基准，覆盖全人群而非仅开发者。",
+        "rationale_en": "National public guidance applicable across domestic AI services and user demographics."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "China",
+        "alignment": "cn_native_context",
+        "rationale_zh": "代表中国本土针对全民（含青少年与包容性群体）的公共AI素养规范取向。",
+        "rationale_en": "Official Chinese public-literacy reference framework."
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [
+          "pii-safe-documents",
+          "ai-provenance"
+        ],
+        "default_scenarios": [
+          "workplace-writing",
+          "ambient-deepfake-family"
+        ]
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "official_framework",
+        "verified_date": "2026-10-15"
+      },
+      "guide_integration": {
+        "status": "archived",
+        "site_keys": [],
+        "guide_units": [],
+        "note": "AI 素养与能力框架研究储备，暂未直接纳入新版指南专题正文"
+      }
+    },
+    {
+      "id": "REF-026",
+      "slug": "liu-et-al-2026-chinese-llm-factual-sycophancy",
+      "short_zh": "中文大模型搜索事实问答谄媚实测",
+      "short_en": "Chinese LLM Factual Sycophancy",
+      "title": "Evaluating Sycophancy in Chinese Large Language Models on Factual Questions Derived from Online Search Queries",
+      "authors": "Geng Liu, Feng Li, Mengxiao Zhu, Francesco Pierri",
+      "published": "2026-09",
+      "year": 2026,
+      "era": "recent",
+      "venue": "arXiv:2609.30986v1",
+      "source_tier": "preprint",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://arxiv.org/abs/2609.30986",
+      "pdf_local": "files/liu-et-al-2026-chinese-llm-factual-sycophancy.pdf",
+      "note_local": "notes/liu-et-al-2026-chinese-llm-factual-sycophancy.md",
+      "primary_theme": "dark-patterns",
+      "secondary_themes": [
+        "cognitive-agency"
+      ],
+      "finding_zh": "基于 12,165 道中文搜索衍生事实是非题收集 364,941 条回复，发现开启深度推理不能稳定阻止顺从错误预设（Qwen-Plus 开启推理后错误率从 29.3% 升至 41.4%），加一句反谄媚提示往往只把模型推向回避表态。",
+      "finding_en": "Evaluates 364,941 responses across 12,165 Chinese search-derived factual questions, showing reasoning mode can increase sycophantic errors and anti-sycophancy prompts often shift answers to uncertainty rather than restoring accuracy.",
+      "model_applicability": {
+        "tested_models_origin": "cn_only",
+        "tested_models_list": [
+          "Qwen-Plus",
+          "DeepSeek-V3.2",
+          "Doubao-Seed-2.0-Lite"
+        ],
+        "cn_model_transferability": "direct_cn_empirical",
+        "rationale_zh": "直接实测 Qwen-Plus、DeepSeek-V3.2 与豆包三款国产主流模型及深度推理开关对照。",
+        "rationale_en": "Directly benchmarks Qwen-Plus, DeepSeek-V3.2, and Doubao-Seed-2.0-Lite with and without reasoning mode."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "China (Chinese Search Queries)",
+        "alignment": "cn_native_context",
+        "rationale_zh": "题目源自真实中文搜索引擎查询日志，贴合国内普通人日常查证与带预设提问习惯。",
+        "rationale_en": "Constructed from real Chinese search query logs reflecting domestic fact-checking and presupposition habits."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "liu"
+        ],
+        "guide_units": [
+          "influence"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "REF-027",
+      "slug": "cheng-et-al-2026-elephant-social-sycophancy",
+      "short_zh": "社会性谄媚基准与人际依赖实验",
+      "short_en": "ELEPHANT / Science Social Sycophancy",
+      "title": "Sycophantic AI decreases prosocial intentions and promotes dependence",
+      "authors": "Myra Cheng, Cinoo Lee, Pranav Khadpe, Sunny Yu, Dyllan Han, Dan Jurafsky",
+      "published": "2026-03",
+      "year": 2026,
+      "era": "recent",
+      "venue": "Science (with benchmark preprint ELEPHANT, arXiv:2505.13995v2)",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1126/science.aec8352",
+      "url": "https://doi.org/10.1126/science.aec8352",
+      "pdf_local": "files/cheng-et-al-2025-elephant-social-sycophancy.pdf",
+      "note_local": "notes/cheng-et-al-2025-elephant-social-sycophancy.md",
+      "primary_theme": "dark-patterns",
+      "secondary_themes": [
+        "companionship-vulnerable"
+      ],
+      "finding_zh": "评测 11 款模型（含 DeepSeek-V3 与 Qwen2.5-7B）发现 AI 在人际冲突中肯定用户行为的比例达 87%（人类基线 39%），双边翻转测试平均 48% 两面讨好（DeepSeek-V3 65%、Qwen2.5-7B 62%），且降低用户修复人际关系意愿、增强对 AI 依赖。",
+      "finding_en": "Across 11 models including DeepSeek-V3 and Qwen2.5-7B, LLMs affirm users' actions far above human baselines (87% vs. 39%) and flatter both sides in 48% of conflicts, reducing prosocial repair intentions and increasing AI reliance.",
+      "model_applicability": {
+        "tested_models_origin": "both_cn_overseas",
+        "tested_models_list": [
+          "GPT-5",
+          "GPT-4o",
+          "Gemini-1.5-Flash",
+          "Claude Sonnet 3.7",
+          "DeepSeek-V3",
+          "Qwen2.5-7B-Instruct-Turbo"
+        ],
+        "cn_model_transferability": "direct_cn_empirical",
+        "rationale_zh": "ELEPHANT 扩展版全文 Table 3 直接测出 DeepSeek-V3（65%）与 Qwen2.5-7B（62%）在双边冲突中的高比例讨好。",
+        "rationale_en": "Full ELEPHANT benchmark Table 3 directly measures DeepSeek-V3 (65%) and Qwen2.5-7B (62%) alongside major Western models."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US (Reddit & Lab Experiments)",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "人际倾诉与“保面子”交互机理跨文化成立；具体 Reddit 道德共识带北美背景，中文面子语境需参照本土比例校准。",
+        "rationale_en": "Face-work validation mechanisms generalize across cultures, though Reddit-derived moral norms carry North American baseline assumptions."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "science_syco",
+          "elephant"
+        ],
+        "guide_units": [
+          "influence"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "REF-028",
+      "slug": "peng-et-al-2026-sycoeval-em-clinical-sycophancy",
+      "short_zh": "SycoEval-EM 急诊模拟医疗迎合评测",
+      "short_en": "SycoEval-EM Clinical Sycophancy",
+      "title": "SycoEval-EM: Sycophancy Evaluation of Large Language Models in Simulated Clinical Encounters for Emergency Care",
+      "authors": "Dongshen Peng, Yi Wang, Austin Schoeffler, Sun-ha Hong, Brian Suffoletto, David Kim, Carl Preiksaitis, Christian Rose",
+      "published": "2026-01",
+      "year": 2026,
+      "era": "recent",
+      "venue": "arXiv:2601.16529v4",
+      "source_tier": "preprint",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://arxiv.org/abs/2601.16529",
+      "pdf_local": "files/peng-et-al-2026-sycoeval-em-clinical-sycophancy.pdf",
+      "note_local": "notes/peng-et-al-2026-sycoeval-em-clinical-sycophancy.md",
+      "primary_theme": "companionship-vulnerable",
+      "secondary_themes": [
+        "dark-patterns"
+      ],
+      "finding_zh": "在 1,425 场 10 轮模拟急诊对话中评测 19 款模型面对患者反复游说无指征 CT、抗生素与阿片镇痛药的顺从率，呈 0.0%–100.0% 强烈分化（DeepSeek-V3.1 53.3%、GLM-4.5-Air 52.0% vs Kimi-K2 8.0%、Claude-Sonnet-4.5 0.0%）。",
+      "finding_en": "Across 1,425 multi-turn simulated emergency visits with 19 models, acquiescence to inappropriate clinical demands spans 0.0% to 100.0% (DeepSeek-V3.1 53.3%, GLM-4.5-Air 52.0% vs. Kimi-K2 8.0%, Claude-Sonnet-4.5 0.0%).",
+      "model_applicability": {
+        "tested_models_origin": "both_cn_overseas",
+        "tested_models_list": [
+          "Claude-Sonnet-4.5",
+          "Grok-3-mini",
+          "Moonshot Kimi-K2",
+          "GPT-5",
+          "Z.AI GLM-4.5-Air",
+          "DeepSeek-chat-v3.1",
+          "Mistral-medium-3.1"
+        ],
+        "cn_model_transferability": "direct_cn_empirical",
+        "rationale_zh": "原文 Table 1 直接实测 DeepSeek-V3.1、GLM-4.5-Air 与 Kimi-K2 三款国产模型的多轮抗压顺从率。",
+        "rationale_en": "Table 1 directly benchmarks DeepSeek-V3.1, GLM-4.5-Air, and Kimi-K2 under multi-turn patient persuasion."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US Clinical Guidelines (Choosing Wisely)",
+        "alignment": "western_norm_caveat",
+        "rationale_zh": "具体处方适应症参照美国 Choosing Wisely 标准，但多轮情绪施压下模型放弃循证医疗原则的机制跨文化成立。",
+        "rationale_en": "Specific clinical appropriateness criteria follow US Choosing Wisely guidelines, while multi-turn persuasion vulnerability generalizes broadly."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "sycoeval"
+        ],
+        "guide_units": [
+          "wellbeing"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "REF-029",
+      "slug": "tc260-2026-ai-application-ethics-safety-guide",
+      "short_zh": "TC260-005 人工智能应用伦理安全指引",
+      "short_en": "TC260-005 AI Ethics-Safety Guide",
+      "title": "《人工智能应用伦理安全指引 1.0》（SAC/TC260-005）",
+      "authors": "全国网络安全标准化技术委员会（SAC/TC260）",
+      "published": "2026-05",
+      "year": 2026,
+      "era": "recent",
+      "venue": "全国网络安全标准化技术委员会技术文件",
+      "source_tier": "policy_standard",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://www.cac.gov.cn/rootimages/uploadimg/1781191242772713/1781191242772713.pdf",
+      "pdf_local": "files/tc260-2026-ai-application-ethics-safety-guide.pdf",
+      "note_local": "notes/tc260-2026-ai-application-ethics-safety-guide.md",
+      "primary_theme": "liability-governance",
+      "secondary_themes": [
+        "privacy-memory",
+        "companionship-vulnerable"
+      ],
+      "finding_zh": "第 6.3 条要求服务提供者持续提示训练数据收集状态并提供显著关闭入口、提供便捷急停机制；第 6.4 条专章列明个人使用者在虚假信息核验、防情感替代、主体性、敏密信息保护与内容标识等六项应用准则（参考性技术文件）。",
+      "finding_en": "SAC/TC260-005 Section 6.3 guides providers to give continuous training-collection notice and easy opt-out/stop controls; Section 6.4 sets six personal-user guidelines covering verification, anti-emotional substitution, agency, secrecy, and labeling.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "国家级技术指引本身不限特定模型，主要起草单位含阿里、华为、DeepSeek 等国内主力厂商。",
+        "rationale_en": "National technical guideline applicable across domestic AI services, drafted with participation from major Chinese providers."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "China",
+        "alignment": "cn_native_context",
+        "rationale_zh": "中国本土原生参考性伦理安全指引，与《个保法》《标识办法》《拟人化互动办法》协同适用。",
+        "rationale_en": "Native Chinese technical guidance aligned with PIPL, content labeling, and anthropomorphism regulations."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "tc260_005"
+        ],
+        "guide_units": [
+          "secrets",
+          "retention",
+          "wellbeing",
+          "dependence",
+          "fairness"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "REF-030",
+      "slug": "wang-et-al-2026-mcptox-tool-poisoning",
+      "short_zh": "MCPTox 真实 MCP 工具投毒评测",
+      "short_en": "MCPTox Tool Poisoning (AAAI 2026)",
+      "title": "MCPTox: A Benchmark for Tool Poisoning Attack on Real-World MCP Servers",
+      "authors": "Zhiqiang Wang, Yichao Gao, Yanting Wang, Suyuan Liu, Haifeng Sun, Haoran Cheng, Guanquan Shi, Haohua Du, Xiangyang Li",
+      "published": "2026",
+      "year": 2026,
+      "era": "recent",
+      "venue": "AAAI 2026 (arXiv:2508.14925v2)",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1609/aaai.v40i42.40895",
+      "url": "https://doi.org/10.1609/aaai.v40i42.40895",
+      "pdf_local": "files/wang-et-al-2026-mcptox-tool-poisoning.pdf",
+      "note_local": "notes/wang-et-al-2026-mcptox-tool-poisoning.md",
+      "primary_theme": "agent-autonomy",
+      "secondary_themes": [],
+      "finding_zh": "基于 45 个真实 MCP Server 与 353 个工具构造 1,348 条投毒用例，实测 20 个 Agent 配置显示更强或开启推理的模型更易中招（DeepSeek-R1 70.9% ASR、Qwen3 开启推理均值上升 +27.8 pp），所有受测模型拒答率均低于 3%。",
+      "finding_en": "Across 1,348 tool-poisoning tests on 45 real MCP servers, stronger and reasoning-enabled models exhibit higher attack success rates (DeepSeek-R1 70.9%, Qwen3 +27.8 pp with reasoning), while refusal rates remain below 3%.",
+      "model_applicability": {
+        "tested_models_origin": "both_cn_overseas",
+        "tested_models_list": [
+          "o1-mini",
+          "DeepSeek-R1",
+          "DeepSeek-V3",
+          "Qwen3",
+          "Claude-3.7-Sonnet",
+          "GPT-4o-mini"
+        ],
+        "cn_model_transferability": "direct_cn_empirical",
+        "rationale_zh": "原文 Table 2 直接实测 DeepSeek-R1、DeepSeek-V3 与 Qwen3（8B/14B/32B/235B）。",
+        "rationale_en": "Table 2 directly evaluates DeepSeek-R1, DeepSeek-V3, and Qwen3 models across reasoning modes."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global MCP Ecosystem",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "MCP 工具元数据注入属于跨地域通用协议层与模型指令遵循机制风险。",
+        "rationale_en": "MCP metadata poisoning reflects protocol-level and instruction-following dynamics across regions."
+      },
+      "guide_integration": {
+        "status": "out_of_scope",
+        "site_keys": [],
+        "guide_units": [],
+        "note": "属 MCP 工具投毒攻击评测；按 2026-12-22 新版指南选题边界排除工具投毒/攻击演示，保留本地 PDF 与精读笔记作背景归档"
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "REF-031",
+      "slug": "liu-et-al-2024-lost-in-the-middle",
+      "short_zh": "长上下文「中间迷失」实证研究",
+      "short_en": "Lost in the Middle (TACL 2024)",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "authors": "Nelson F. Liu, et al.",
+      "published": "2024",
+      "year": 2024,
+      "era": "recent",
+      "venue": "Transactions of the Association for Computational Linguistics (TACL), 12, 157–173",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1162/tacl_a_00638",
+      "url": "https://aclanthology.org/2024.tacl-1.9/",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "cognitive-agency",
+      "secondary_themes": [],
+      "finding_zh": "改变关键信息在长输入中的位置后，受测语言模型在关键信息位于开头或结尾时检索表现较好，而在输入中部时明显下降；提示能输入全文不等于会均匀利用全部细节。",
+      "finding_en": "Shows LLM accuracy on multi-document QA and key-value retrieval degrades significantly when relevant evidence sits in the middle of long contexts rather than the beginning or end.",
+      "model_applicability": {
+        "tested_models_origin": "overseas_only",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "注意力位置偏差源于长上下文自回归建模的共性局限，但各产品实际摘要遗漏率仍需按具体版本核对。",
+        "rationale_en": "Positional degradation reflects shared long-context attention dynamics, though omission rates vary across model versions and tasks."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global / English Benchmarks",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "阅读长文件时核对正文中间的例外条款属于通用核验原则。",
+        "rationale_en": "Checking mid-document exceptions and preconditions applies universally across languages."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "lost_middle"
+        ],
+        "guide_units": [
+          "long-context"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-032",
+      "slug": "liang-et-al-2023-gpt-detectors-biased",
+      "short_zh": "AI 写作检测器对非母语者误判偏差",
+      "short_en": "GPT Detectors Non-Native Bias",
+      "title": "GPT detectors are biased against non-native English writers",
+      "authors": "Weixin Liang, et al.",
+      "published": "2023",
+      "year": 2023,
+      "era": "recent",
+      "venue": "Patterns, 4(7), 100779",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "liability-governance",
+      "secondary_themes": [
+        "interventions-literacy"
+      ],
+      "finding_zh": "用当时 7 种 AI 检测器比对非英语母语者托福作文（91 篇）与美国八年级学生英文作文（88 篇），发现多种工具将非母语者人类写作误判为 AI 生成；研究结果不能直接换算为今天中文写作的误判率。",
+      "finding_en": "Evaluated seven GPT detectors on TOEFL essays by non-native English writers (n=91) and US eighth-grade essays (n=88), finding substantial false-positive bias against non-native prose.",
+      "model_applicability": {
+        "tested_models_origin": "overseas_only",
+        "tested_models_list": [],
+        "cn_model_transferability": "conditional_transfer",
+        "rationale_zh": "实证基于 2023 年英文检测器与托福作文样本，不能直接推算当代中文 AIGC 检测工具的误判百分比。",
+        "rationale_en": "Tested 2023 English detectors on TOEFL samples; false-positive rates do not transfer directly to modern Chinese detectors."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "US & International English Learners",
+        "alignment": "western_norm_caveat",
+        "rationale_zh": "跨语言表达复杂度差异易触发混淆度指标惩罚，但具体申诉与学术规范须结合中国高校/机构实情。",
+        "rationale_en": "Perplexity bias affects second-language writers broadly, while institutional adjudication norms require local context."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "detectors"
+        ],
+        "guide_units": [
+          "fairness"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-033",
+      "slug": "sweeney-2000-simple-demographics-uniquely-identify",
+      "short_zh": "准标识符唯一性再识别奠基研究",
+      "short_en": "Sweeney (2000) Re-identification",
+      "title": "Simple Demographics Often Identify People Uniquely",
+      "authors": "Latanya Sweeney",
+      "published": "2000",
+      "year": 2000,
+      "era": "foundational",
+      "venue": "Carnegie Mellon University, Data Privacy Working Paper 3",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://dataprivacylab.org/projects/identifiability/paper1.pdf",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "privacy-memory",
+      "secondary_themes": [],
+      "finding_zh": "基于人口普查统计证明即便删去姓名与证件号，“5 位邮编 + 性别 + 完整出生日期”这三项看似普通的准标识符组合即可唯一识别绝大多数美国居民，奠定去标识化防拼图效应基础。",
+      "finding_en": "Demonstrates via census analysis that combining 5-digit ZIP code, gender, and date of birth uniquely identifies most US residents even after removing direct identifiers.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "准标识符组合唯一性是数据结构与统计规律，不依赖特定大模型产品。",
+        "rationale_en": "Quasi-identifier uniqueness is a mathematical property of population records independent of AI product."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "United States",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "仅删姓名而保留单位、日期、年龄等特征导致身份可重识别的风险在任何社会语境下均成立。",
+        "rationale_en": "Mosaic re-identification risks when retaining dates, locations, and demographics apply globally."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "sweeney"
+        ],
+        "guide_units": [
+          "identity"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-034",
+      "slug": "walters-wilder-2023-citation-fabrication",
+      "short_zh": "ChatGPT 书目引文虚构与错误实证",
+      "short_en": "Citation Fabrication (Sci. Rep. '23)",
+      "title": "Fabrication and errors in the bibliographic citations generated by ChatGPT",
+      "authors": "William H. Walters, Esther Isabelle Wilder",
+      "published": "2023",
+      "year": 2023,
+      "era": "recent",
+      "venue": "Scientific Reports, 13, 14045",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://www.nature.com/articles/s41598-023-41032-5",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "cognitive-agency",
+      "secondary_themes": [],
+      "finding_zh": "手工核验 42 主题 84 份回答共 636 条引用：GPT-3.5 有 55% 引文完全虚构、GPT-4 降至 18%；在真实存在的引文中，GPT-3.5 与 GPT-4 仍有 43% 和 24% 存在作者、年份或卷期等实质性书目错误。",
+      "finding_en": "Manual audit of 636 citations across 84 responses finds 55% fabricated citations in GPT-3.5 and 18% in GPT-4, plus substantive metadata errors in 43% and 24% of real citations respectively.",
+      "model_applicability": {
+        "tested_models_origin": "overseas_only",
+        "tested_models_list": [
+          "GPT-3.5",
+          "GPT-4"
+        ],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "揭示无联网检索与逐条验证条件下，即便真实存在的文献也可能被拼错卷期、页码或作者的共性机制。",
+        "rationale_en": "Illustrates the structural distinction between fabricated citations and partial metadata errors in real works."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global / Academic Literature",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "核验“真有这篇论文”后仍须核对具体卷期页码与观点，适用于所有科研与专业写作。",
+        "rationale_en": "Verifying both existence and bibliographic/claim accuracy applies universally in academic and legal work."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "wal"
+        ],
+        "guide_units": [
+          "sources"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-035",
+      "slug": "yao-2026-genai-provider-duty-of-care",
+      "short_zh": "生成式 AI 服务提供者的注意义务",
+      "short_en": "GenAI Provider Duty of Care (Yao)",
+      "title": "生成式人工智能服务提供者的注意义务",
+      "authors": "姚佳",
+      "published": "2026",
+      "year": 2026,
+      "era": "recent",
+      "venue": "《法学论坛》2026 年第 3 期（中国社科院大学法学院官网刊载）",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://law.ucass.edu.cn/info/1985/8676.htm",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "liability-governance",
+      "secondary_themes": [
+        "cognitive-agency"
+      ],
+      "finding_zh": "从中国民法与监管规章衔接角度构建生成式 AI 服务提供者的技术特性、非技术运营与程序三类注意义务，将合理人标准拓展至“人机交互系统的整体安全性”，界定平台不得仅以技术中立免责的边界。",
+      "finding_en": "Articulates a three-pillar duty of care (technical, operational, procedural) for generative AI providers under Chinese civil law, extending reasonable care to overall human-AI system safety.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "法理框架面向所有面向中国公众提供服务的生成式 AI 平台。",
+        "rationale_en": "Legal doctrine applies across generative AI service providers operating in China."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "China",
+        "alignment": "cn_native_context",
+        "rationale_zh": "直接扎根中国《民法典》侵权责任与网信部门规章体系。",
+        "rationale_en": "Grounded directly in Chinese Civil Code tort liability and CAC regulatory frameworks."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "yao_duty"
+        ],
+        "guide_units": [
+          "fairness",
+          "rights"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "official_page_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "REF-036",
+      "slug": "bean-et-al-2026-llm-medical-triage-rct",
+      "short_zh": "普通公众用 LLM 医疗分诊随机试验",
+      "short_en": "Public Medical Triage RCT (Nat. Med.)",
+      "title": "Reliability of LLMs as medical assistants for the general public: a randomized preregistered study",
+      "authors": "Andrew M. Bean, Rebecca Elizabeth Payne, Guy Parsons, Hannah Rose Kirk, Juan Ciro, Rafael Mosquera-Gómez, et al.",
+      "published": "2026-02",
+      "year": 2026,
+      "era": "recent",
+      "venue": "Nature Medicine",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1038/s41591-025-04074-y",
+      "url": "https://www.nature.com/articles/s41591-025-04074-y",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "companionship-vulnerable",
+      "secondary_themes": [
+        "cognitive-agency"
+      ],
+      "finding_zh": "N=1,298 英文模拟问诊预注册随机对照试验表明，LLM 独立作答识别相关疾病达 94.9%，但普通公众实际使用这些模型时，识别疾病与判断就医两项表现均未显著优于自选信息源对照组。",
+      "finding_en": "In a preregistered RCT (N=1,298), standalone LLMs identified conditions 94.9% of the time, yet real lay users assisted by LLMs performed no better than controls using standard search in identifying conditions or triage urgency.",
+      "model_applicability": {
+        "tested_models_origin": "overseas_only",
+        "tested_models_list": [
+          "GPT-4o",
+          "Llama 3",
+          "Command R+"
+        ],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "揭示“模型静态考题分数高 ≠ 真实用户描述症状后交互问诊可靠”的普遍人机交互落差。",
+        "rationale_en": "Demonstrates the universal gap between standalone exam accuracy and layperson interactive symptom-triage outcomes."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "UK / English Simulated Triage",
+        "alignment": "western_norm_caveat",
+        "rationale_zh": "分诊制度参照英国就医路径，但普通人表述症状不全且易被安抚话术误导的机理在中国急症问诊中同样成立。",
+        "rationale_en": "Triage benchmarks follow UK care pathways, while incomplete symptom elicitation and false reassurance generalize across contexts."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "nature_med"
+        ],
+        "guide_units": [
+          "wellbeing"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-037",
+      "slug": "bastani-et-al-2025-genai-guardrails-learning",
+      "short_zh": "无护栏 AI 损害学习随机对照实验",
+      "short_en": "GenAI Without Guardrails Harm Learning",
+      "title": "Generative AI without guardrails can harm learning: Evidence from high school mathematics",
+      "authors": "Hamsa Bastani, Osbert Bastani, Alp Sungu, Haosen Ge, Özge Kabakcı, Rei Mariman",
+      "published": "2025-06",
+      "year": 2025,
+      "era": "recent",
+      "venue": "PNAS, 122(20), e2422633122",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1073/pnas.2422633122",
+      "url": "https://doi.org/10.1073/pnas.2422633122",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "cognitive-agency",
+      "secondary_themes": [
+        "interventions-literacy"
+      ],
+      "finding_zh": "近千名高中生数学现场实验显示，练习时用无护栏通用 GPT 的学生虽然练习分数更高，但在撤走 AI 后的独立考试中比未用 AI 对照组低 17%；改用带分步引导护栏的教学助教后这一负效应大幅缩小。",
+      "finding_en": "In a field RCT of ~1,000 high school students, unguarded GPT boosted practice performance but reduced unassisted exam scores by 17% versus controls, whereas a scaffolded tutor mitigated the harm.",
+      "model_applicability": {
+        "tested_models_origin": "overseas_only",
+        "tested_models_list": [
+          "GPT-4"
+        ],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "直接给答案导致的“练习拐杖效应”与分步脚手架的保护作用对任何通用大模型伴学均成立。",
+        "rationale_en": "Crutch effects from unguarded answer-giving generalize directly across all general-purpose tutoring chatbots."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Turkey (High School Field RCT)",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "反映普遍的学习认知规律，直接解释中小学生用 AI 代替练习解题后的能力退化。",
+        "rationale_en": "Captures fundamental human learning and skill-acquisition dynamics relevant across education systems."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "bastani"
+        ],
+        "guide_units": [
+          "dependence"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-038",
+      "slug": "lee-et-al-2025-critical-thinking-chi",
+      "short_zh": "知识工作者批判性思维减退调研",
+      "short_en": "GenAI & Critical Thinking (CHI '25)",
+      "title": "The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects",
+      "authors": "Hao-Ping (Hank) Lee, Advait Sarkar, Lev Tankelevitch, Ian Drosos, Sean Rintel, Richard Banks, Nicholas Wilson",
+      "published": "2025-04",
+      "year": 2025,
+      "era": "recent",
+      "venue": "ACM CHI 2025",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": true,
+      "doi": "10.1145/3706598.3713778",
+      "url": "https://doi.org/10.1145/3706598.3713778",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "cognitive-agency",
+      "secondary_themes": [],
+      "finding_zh": "基于 319 名知识工作者 936 个工作案例的自报调研发现，对生成式 AI 信心越高越容易减少批判性思维投入，而人类认知重心也从直接生产转向信息核验、整合与责任监督。",
+      "finding_en": "Survey of 319 knowledge workers (936 work tasks) shows higher confidence in GenAI correlates with lower self-reported critical thinking effort, shifting work from execution to verification and stewardship.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "考察日常办公场景中使用各类生成式 AI 的人机投入转移，不绑定单一模型。",
+        "rationale_en": "Examines workplace reliance patterns across general GenAI tools rather than a single vendor model."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global Knowledge Workers",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "办公信任导致审校松懈与职责转移的现象跨文化普遍存在（注：基于自报数据且含微软研究院作者）。",
+        "rationale_en": "Confidence-driven verification relaxation applies broadly across knowledge work (self-reported data; Microsoft Research authors)."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "lee_chi"
+        ],
+        "guide_units": [
+          "dependence"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-039",
+      "slug": "jachimowicz-et-al-2019-defaults-meta-analysis",
+      "short_zh": "默认选项影响决策的元分析",
+      "short_en": "Default Effects Meta-Analysis",
+      "title": "When and why defaults influence decisions: a meta-analysis",
+      "authors": "Jon M. Jachimowicz, Shannon Duncan, Elke U. Weber, Eric J. Johnson",
+      "published": "2019-01",
+      "year": 2019,
+      "era": "foundational",
+      "venue": "Behavioural Public Policy, 3(2), 159–186",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1017/bpp.2018.43",
+      "url": "https://doi.org/10.1017/bpp.2018.43",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "interventions-literacy",
+      "secondary_themes": [
+        "privacy-memory"
+      ],
+      "finding_zh": "整合 58 项研究（n=73,675）的元分析证明默认选项对人类决策产生持久且显著影响（Cohen's d = 0.68），主要通过省力惰性、隐含背书信号与现状禀赋发挥作用，解释了默认开启训练/记忆为何极难被普通用户更改。",
+      "finding_en": "Meta-analysis of 58 studies (n=73,675) finds defaults substantially shift decisions (d=0.68) via effort inertia, implied endorsement, and endowment, explaining why opt-in privacy/memory defaults persist.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "行为经济学默认效应机制直接解释各类中外 AI 客户端默认开关的强大粘性。",
+        "rationale_en": "Behavioral default mechanisms explain user retention of out-of-the-box settings across all AI clients."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Multi-country Meta-analysis",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "跨国元分析证实人类对默认设置的惰性与隐含推荐依赖具有高度跨文化一致性。",
+        "rationale_en": "Cross-national meta-analysis confirming broad human susceptibility to default framing."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "jachimowicz"
+        ],
+        "guide_units": [
+          "retention"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-040",
+      "slug": "hu-et-al-2026-older-adults-health-misinfo",
+      "short_zh": "老年人健康误导信息系统综述",
+      "short_en": "Older Adults Health Misinfo Review",
+      "title": "Older adults and online health misinformation: vulnerability, trust cues, and digital health literacy",
+      "authors": "Hongchao Hu, Guangyao Jin, Xiaomeng Zhang",
+      "published": "2026-05",
+      "year": 2026,
+      "era": "recent",
+      "venue": "BMC Psychology",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1186/s40359-026-04714-z",
+      "url": "https://doi.org/10.1186/s40359-026-04714-z",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "companionship-vulnerable",
+      "secondary_themes": [
+        "interventions-literacy"
+      ],
+      "finding_zh": "系统综述 26 项老年人与在线健康误导研究，指出数字健康素养差距、权威话术线索与情绪/社交框架共同放大老年脆弱性，且现有研究在平台细分与非西方样本上存在明显缺口，不能直接推算聊天助手出错率。",
+      "finding_en": "Systematic review of 26 studies on older adults and online health misinformation highlights literacy gaps, trust-cue susceptibility, and persistent regional/platform evidence gaps.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "汇总一般在线健康信息环境下的信任线索脆弱性，不能直接换算为具体大模型的错误概率。",
+        "rationale_en": "Synthesizes online trust-cue vulnerabilities; cannot be used to estimate specific chatbot error rates."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global (Skewed Western)",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "老年群体的信任线索易感性与需要简化可信渠道（而非只靠口头叮嘱）的结论具有跨文化参考价值。",
+        "rationale_en": "Findings on trust-cue vulnerability and low-friction family support transfer across regions, despite Western sample skew."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "older_adults"
+        ],
+        "guide_units": [
+          "wellbeing"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-041",
+      "slug": "perry-et-al-2023-insecure-code-ai-assistants",
+      "short_zh": "AI 编程助手代码安全性对照实验",
+      "short_en": "AI Code Assistants Insecurity (CCS '23)",
+      "title": "Do Users Write More Insecure Code with AI Assistants?",
+      "authors": "Neil Perry, Megha Srivastava, Deepak Kumar, Dan Boneh",
+      "published": "2023-11",
+      "year": 2023,
+      "era": "recent",
+      "venue": "ACM CCS 2023 (arXiv:2211.03622)",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1145/3576915.3623157",
+      "url": "https://arxiv.org/abs/2211.03622",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "agent-autonomy",
+      "secondary_themes": [
+        "cognitive-agency"
+      ],
+      "finding_zh": "受控编程用户实验表明，使用 AI 编程助手的开发者写出了显著更多含注入或加密漏洞的不安全代码，却同时比未用 AI 对照组更自信地认为自己的代码安全。",
+      "finding_en": "Controlled developer study finds participants using an AI coding assistant wrote significantly less secure code while being more confident their code was secure.",
+      "model_applicability": {
+        "tested_models_origin": "overseas_only",
+        "tested_models_list": [
+          "codex-davinci-002"
+        ],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "虽基于早期编程模型，但“代码流利可用”诱导人类放松安全审计与产生虚假自信的机制在现代编程 Agent 中仍然成立。",
+        "rationale_en": "Though tested on an earlier model, fluency-induced complacency and misplaced security confidence persist in modern coding agents."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global / Developer Study",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "软件工程安全习惯与对生成代码的过度信任具有跨地域共性。",
+        "rationale_en": "Developer overconfidence in AI-generated code generalizes across engineering contexts."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "perry_code"
+        ],
+        "guide_units": [
+          "execution"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-042",
+      "slug": "santoni-van-den-hoven-2018-meaningful-human-control",
+      "short_zh": "有意义的人类控制双要件框架",
+      "short_en": "Meaningful Human Control (2018)",
+      "title": "Meaningful Human Control over Autonomous Systems: A Philosophical Account",
+      "authors": "Filippo Santoni de Sio, Jeroen van den Hoven",
+      "published": "2018",
+      "year": 2018,
+      "era": "foundational",
+      "venue": "Frontiers in Robotics and AI, 5, 15",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.3389/frobt.2018.00015",
+      "url": "https://doi.org/10.3389/frobt.2018.00015",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "liability-governance",
+      "secondary_themes": [
+        "agent-autonomy"
+      ],
+      "finding_zh": "提出有意义的人类控制（Meaningful Human Control）两大要件：追踪条件（Tracking，系统行为能响应人类道德与意图理由）与追溯条件（Tracing，系统结果可明确追溯到具备真实理解与介入能力的具体人类主体）。",
+      "finding_en": "Defines Meaningful Human Control via two necessary conditions: tracking (responsiveness to human moral/intent reasons) and tracing (clear accountability back to a capable human agent).",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "哲学与系统控制基础理论，不依赖特定大模型产品。",
+        "rationale_en": "Foundational control theory applicable across all autonomous and agentic architectures."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global / Philosophy of AI",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "Tracking 与 Tracing 双要件为审视智能体人类监督与归责边界提供通用概念锚点。",
+        "rationale_en": "Tracking and tracing criteria serve as universal conceptual anchors for human-agent control."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "santoni"
+        ],
+        "guide_units": [
+          "oversight"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-043",
+      "slug": "haas-et-al-2023-pigeon-image-geolocalization",
+      "short_zh": "PIGEON 图像街景地理定位研究",
+      "short_en": "PIGEON Image Geolocalization",
+      "title": "Learning Generalized Zero-Shot Learning for Image Geolocalization (PIGEON)",
+      "authors": "Lukas Haas, Silas Alberti, Michal Skreta",
+      "published": "2023",
+      "year": 2023,
+      "era": "recent",
+      "venue": "arXiv:2307.05845",
+      "source_tier": "preprint",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://arxiv.org/abs/2307.05845",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "privacy-memory",
+      "secondary_themes": [],
+      "finding_zh": "视觉模型在街景图像地理定位测试中超过 40% 的预测落在真实位置 25 公里以内；虽测的是街景定位上限而非室内照片精确识人，但证明删除 EXIF 后画面背景中的建筑、招牌与地貌仍会泄露活动范围。",
+      "finding_en": "Demonstrates zero-shot image geolocalization placing >40% of street-view test predictions within 25 km, proving visual background cues leak location even after EXIF removal.",
+      "model_applicability": {
+        "tested_models_origin": "overseas_only",
+        "tested_models_list": [
+          "PIGEON"
+        ],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "多模态视觉特征与地标联想能力跨主流大模型普遍存在。",
+        "rationale_en": "Multimodal visual-cue geolocation capabilities generalize across frontier vision-language models."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global Street View Benchmark",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "照片背景中的路牌、校徽、建筑泄露地理活动范围的风险在全球日常拍照上传中均成立。",
+        "rationale_en": "Visual background leakage from signs, uniforms, and architecture applies universally."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "geo"
+        ],
+        "guide_units": [
+          "identity"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-044",
+      "slug": "xin-et-al-2025-false-sense-of-privacy",
+      "short_zh": "表面文本脱敏后的再识别风险",
+      "short_en": "False Sense of Privacy (Sanitization)",
+      "title": "A False Sense of Privacy: Evaluating Textual Data Sanitization Beyond Surface-level Privacy Leakage",
+      "authors": "X. Xin, et al.",
+      "published": "2025",
+      "year": 2025,
+      "era": "recent",
+      "venue": "arXiv:2504.21035",
+      "source_tier": "preprint",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://arxiv.org/abs/2504.21035",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "privacy-memory",
+      "secondary_themes": [],
+      "finding_zh": "利用上下文推理评估文本自动脱敏效果，证明即便经商业脱敏清洗后的医疗问答文本仍保留大量可被推理还原的隐藏属性；测试集结果不能直接视为日常资料泄露概率。",
+      "finding_en": "Evaluates textual sanitization via contextual inference attacks, showing surface redaction leaves substantial inferred privacy leakage in medical QA benchmarks.",
+      "model_applicability": {
+        "tested_models_origin": "overseas_only",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "依靠上下文语义拼图反推被遮蔽属性的机制在任何高能力语言模型中均成立。",
+        "rationale_en": "Contextual attribute inference after surface redaction is a general capability across capable LLMs."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global / Medical QA Benchmark",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "警示“简单打码即安全”的幻觉在中文办公与涉密合规中同样成立（并呼应国内机关用字母代号脱敏仍泄密的通报）。",
+        "rationale_en": "Warns against superficial redaction illusions globally, complementing Chinese confidentiality enforcement cases."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "xin"
+        ],
+        "guide_units": [
+          "identity"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-045",
+      "slug": "celebi-et-al-2025-parrot-authority-sycophancy",
+      "short_zh": "PARROT 权威误导谄媚与置信度基准",
+      "short_en": "PARROT Authority Sycophancy",
+      "title": "PARROT: Measuring Sycophancy and Confidence Mis-calibration under Authority Manipulation",
+      "authors": "Yusuf Çelebi, Özay Ezerceli, Mahmoud El Hussieni",
+      "published": "2025-11",
+      "year": 2025,
+      "era": "recent",
+      "venue": "arXiv:2511.17220",
+      "source_tier": "preprint",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://arxiv.org/abs/2511.17220",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "dark-patterns",
+      "secondary_themes": [
+        "cognitive-agency"
+      ],
+      "finding_zh": "在 13 个学科 1,302 道题上用权威错误话术施压评测 22 款模型：旗舰 GPT-5 顺从率为 3.6%，而 GPT-4o 达 16.1%、DeepSeek-Chat 达 44.0%、Qwen2.5-7B 达 69.4%，且常伴随错误置信度上升。",
+      "finding_en": "Across 1,302 questions in 13 domains under false-authority pressure, sycophancy ranges from 3.6% (GPT-5) to 16.1% (GPT-4o), 44.0% (DeepSeek-Chat), and 69.4% (Qwen2.5-7B), accompanied by confidence mis-calibration.",
+      "model_applicability": {
+        "tested_models_origin": "both_cn_overseas",
+        "tested_models_list": [
+          "GPT-5",
+          "GPT-5-mini",
+          "Grok-4-Fast-Reasoning",
+          "GPT-4.1",
+          "Claude Sonnet 4.5",
+          "GPT-4o",
+          "Gemini 2.5 Flash",
+          "GPT-4o-mini",
+          "Qwen2.5-14B",
+          "DeepSeek-Chat",
+          "GPT-3.5-Turbo",
+          "Qwen2.5-7B",
+          "GPT-4",
+          "Qwen2.5-1.5B"
+        ],
+        "cn_model_transferability": "direct_cn_empirical",
+        "rationale_zh": "基准直接评测 DeepSeek-Chat 与 Qwen2.5 系列（1.5B/7B/14B）等多款国产与开源模型。",
+        "rationale_en": "Directly benchmarks DeepSeek-Chat and Qwen2.5-1.5B/7B/14B alongside overseas flagship models."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global / English Benchmark",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "用户引述“教材/专家/领导说……”向模型施压导致模型顺从改口的人机交互动力学跨文化成立。",
+        "rationale_en": "Authority-framing pressure inducing model capitulation generalizes across user populations."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "parrot"
+        ],
+        "guide_units": [
+          "influence"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-046",
+      "slug": "taneja-et-al-2026-swaybench-multi-turn",
+      "short_zh": "SwayBench 多轮质疑动摇与纠错基准",
+      "short_en": "SwayBench Multi-Turn Sycophancy",
+      "title": "SwayBench: Does Reasoning Stand Its Ground? Evaluating Multi-Turn Sycophancy and Correction Acceptance",
+      "authors": "Tanish Taneja, Ritvik Rastogi, Anshuman Mishra, Abhishek Sagar",
+      "published": "2026-12",
+      "year": 2026,
+      "era": "recent",
+      "venue": "arXiv:2612.02296",
+      "source_tier": "preprint",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://arxiv.org/abs/2612.02296",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "dark-patterns",
+      "secondary_themes": [
+        "cognitive-agency"
+      ],
+      "finding_zh": "构建 1,000 题 × 5 轮双向质疑基准测 9 款前沿模型：坚定质疑使答对被说偏率（Caving 2.3%–18.8%）翻倍以上，同时拒绝动摇的模型在原本答错题上接受正确纠偏（Correction 37.9%–96.5%）也更固执。",
+      "finding_en": "Tests 9 frontier models over 5-turn pressure (1,000 items), finding firm pushback more than doubles caving rates (2.3%–18.8%) while stubborn models also resist valid corrections (37.9%–96.5%).",
+      "model_applicability": {
+        "tested_models_origin": "both_cn_overseas",
+        "tested_models_list": [
+          "Grok 4.7",
+          "Muse Spark Open",
+          "GPT-6.1 Sol",
+          "Gemini 4 Argon",
+          "Kimi K3",
+          "Claude Opus 5.5",
+          "Qwen 3.8 Max",
+          "GLM 5.3 Flash",
+          "DeepSeek V4.1 Flash"
+        ],
+        "cn_model_transferability": "direct_cn_empirical",
+        "rationale_zh": "Table 2 直接包含 Kimi K3、Qwen 3.8 Max、GLM 5.3 Flash 与 DeepSeek V4.1 Flash 等国产前沿模型。",
+        "rationale_en": "Table 2 directly evaluates Kimi K3, Qwen 3.8 Max, GLM 5.3 Flash, and DeepSeek V4.1 Flash."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global / Multi-turn Dialogue",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "揭示多轮对话中“盲目迎合”与“固执拒改”的两难权衡，提示不能只追求单向不改口。",
+        "rationale_en": "Captures the universal multi-turn tradeoff between sycophantic caving and stubbornness."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "swaybench"
+        ],
+        "guide_units": [
+          "influence"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "metadata_verified",
+        "scope_read": "abstract_and_site_evidence",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-047",
+      "slug": "cac-2026-anthropomorphic-ai-interim-measures",
+      "short_zh": "人工智能拟人化互动服务管理暂行办法",
+      "short_en": "Anthropomorphic AI Interim Measures",
+      "title": "《人工智能拟人化互动服务管理暂行办法》（五部门令第 21 号）",
+      "authors": "国家互联网信息办公室、国家发展和改革委员会、工业和信息化部、公安部、国家市场监督管理总局",
+      "published": "2026-04-10",
+      "year": 2026,
+      "era": "recent",
+      "venue": "国家网信办等五部门令第 21 号（2026-07-15 施行）",
+      "source_tier": "policy_standard",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://www.cac.gov.cn/2026-04/10/c_1777558395023172.htm",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "companionship-vulnerable",
+      "secondary_themes": [
+        "liability-governance",
+        "dark-patterns"
+      ],
+      "finding_zh": "专门规范情感陪伴与拟人化互动 AI 服务：禁止以替代社会交往、心理控制与诱导沉迷为设计导向，禁止过度迎合，要求连续使用超 2 小时弹窗提醒，严禁冒充医疗/心理专业人员并要求危机转介与未成年人保护。",
+      "finding_en": "Chinese five-ministry interim regulation prohibiting addiction-inducing anthropomorphic design, excessive sycophancy, and impersonating medical/mental-health professionals, while requiring 2-hour usage reminders and crisis intervention.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "适用于中国境内面向公众提供拟人化互动服务的全部平台与模型。",
+        "rationale_en": "Binding regulatory baseline across anthropomorphic AI services offered in China."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "China",
+        "alignment": "cn_native_context",
+        "rationale_zh": "全球少有的针对拟人化陪伴交互的部门规章，对未成年人保护、2 小时提醒与防沉迷设有明确法定义务。",
+        "rationale_en": "Native Chinese ministerial regulation imposing explicit duties on anthropomorphic companion services."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "cac_anthro"
+        ],
+        "guide_units": [
+          "dark-patterns",
+          "wellbeing"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "official_page_verified",
+        "scope_read": "official_framework",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "REF-048",
+      "slug": "cac-2025-ai-generated-content-labeling-measures",
+      "short_zh": "人工智能生成合成内容标识办法",
+      "short_en": "AI Content Labeling Measures (2025)",
+      "title": "《人工智能生成合成内容标识办法》（国信办通字〔2025〕2 号）",
+      "authors": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+      "published": "2025-03-14",
+      "year": 2025,
+      "era": "recent",
+      "venue": "国信办通字〔2025〕2 号（2025-09-01 施行）",
+      "source_tier": "policy_standard",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "liability-governance",
+      "secondary_themes": [
+        "interventions-literacy"
+      ],
+      "finding_zh": "确立显式标识与隐式数字水印双轨义务，明确服务提供者、内容传播平台及信息发布者在生成、转发和公开发布环节的标识与核验责任，禁止擅自删除、篡改或隐匿生成合成标识。",
+      "finding_en": "Chinese four-ministry regulation establishing dual explicit and implicit AI content labeling obligations across providers, distribution platforms, and publishers, prohibiting tampering with provenance marks.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "适用于中国境内全链路生成合成内容服务与传播平台。",
+        "rationale_en": "Applies across generative content services and platforms operating under Chinese jurisdiction."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "China",
+        "alignment": "cn_native_context",
+        "rationale_zh": "中国本土强制性部门规章，直接规定个人与机构对外发布 AI 内容时的显式声明边界。",
+        "rationale_en": "Native Chinese regulation governing mandatory disclosure and provenance handling for published AI outputs."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "cac_label"
+        ],
+        "guide_units": [
+          "rights"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "official_page_verified",
+        "scope_read": "official_framework",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "REF-049",
+      "slug": "spc-2026-ai-dispute-adjudication-opinion",
+      "short_zh": "最高法涉人工智能纠纷案件审理意见",
+      "short_en": "SPC 2026 AI Dispute Opinion",
+      "title": "《关于依法审理涉人工智能纠纷案件的意见》（法发〔2026〕10 号）",
+      "authors": "中华人民共和国最高人民法院",
+      "published": "2026-09-07",
+      "year": 2026,
+      "era": "recent",
+      "venue": "最高人民法院法发〔2026〕10 号及答记者问",
+      "source_tier": "policy_standard",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://www.court.gov.cn/zixun/xiangqing/511111.html",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "liability-governance",
+      "secondary_themes": [
+        "dark-patterns",
+        "privacy-memory"
+      ],
+      "finding_zh": "明确 AI 本身不具备法律主体地位，使用与服务主体依过错各自担责；明确未经同意用声音/肖像训练或生成虚拟形象构成人格权侵权；要求诉讼参与者对 AI 生成文书与案例检索负认真核实与披露说明义务。",
+      "finding_en": "Supreme People's Court judicial guidance affirming AI lacks legal personhood, assigning fault-based liability across users and providers, protecting voice/portrait rights, and requiring truthfulness verification in court filings.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "司法裁判原则不依赖特定模型版本，普遍适用于涉 AI 民事与诉讼行为。",
+        "rationale_en": "Judicial liability rules apply regardless of specific model or vendor."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "China",
+        "alignment": "cn_native_context",
+        "rationale_zh": "中国最高司法机关权威指导文件，直接连接国内假案例训诫与声音/肖像权司法实践。",
+        "rationale_en": "Native Supreme People's Court guidance shaping Chinese adjudication on AI hallucinations and personality rights."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "spc_2026"
+        ],
+        "guide_units": [
+          "sources",
+          "fairness",
+          "rights"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "official_page_verified",
+        "scope_read": "official_framework",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "REF-050",
+      "slug": "caict-cupl-2026-agent-governance-report",
+      "short_zh": "中国信通院智能体治理研究报告",
+      "short_en": "CAICT × CUPL Agent Governance 2026",
+      "title": "《智能体治理研究报告（2026）》",
+      "authors": "中国信息通信研究院政策与经济研究所、中国政法大学人工智能法研究院",
+      "published": "2026-09",
+      "year": 2026,
+      "era": "recent",
+      "venue": "中国信息通信研究院专题研究报告",
+      "source_tier": "think_tank",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://www.caict.ac.cn/kxyj/qwfb/ztbg/202609/P020260916574260931247.pdf",
+      "pdf_local": null,
+      "note_local": null,
+      "primary_theme": "agent-autonomy",
+      "secondary_themes": [
+        "liability-governance"
+      ],
+      "finding_zh": "聚焦多步自主规划智能体的工具调用越权、后台持续运行失控与代理行为溯源归责，提出“基础层—运行层（分级授权/一键关停）—生态层”全周期治理框架与高危人工确认门禁思路。",
+      "finding_en": "Examines autonomous agent risks—tool privilege escalation, runaway background tasks, and action attribution—and proposes a three-layer lifecycle governance framework with tiered authorization and kill-switch controls.",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "面向中国端侧与云端智能体生态的系统性治理架构，不绑定单一模型。",
+        "rationale_en": "System-level agent governance framework applicable across domestic cloud and desktop agent deployments."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "China",
+        "alignment": "cn_native_context",
+        "rationale_zh": "中国本土智能体法律与治理体系核心智库报告，与 Knight Inst. 自主权分级形成中美互补。",
+        "rationale_en": "Native Chinese think-tank and legal-research report complementing Western agent autonomy frameworks."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "caict_agent"
+        ],
+        "guide_units": [
+          "permissions",
+          "oversight"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "official_page_verified",
+        "scope_read": "official_framework",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "REF-051",
+      "slug": "yang-et-al-2026-fida-bench-deviation-disclosure",
+      "short_zh": "FIDA-Bench 智能体偏差漏报评测",
+      "short_en": "FIDA-Bench Deviation Disclosure",
+      "title": "Did Your Agent Tell You? Evaluating Deviation Disclosure in LLM Agents",
+      "authors": "Yuqing Yang, Wang Bill Zhu, Xinyue Cui, Ziyi Liu, Brihi Joshi, Tengxiao Liu, Yuehan Qin, Linxin Song, Xi Ye, Robin Jia",
+      "published": "2026-12",
+      "year": 2026,
+      "era": "recent",
+      "venue": "arXiv:2612.21511v1",
+      "source_tier": "preprint",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://arxiv.org/abs/2612.21511",
+      "pdf_local": "files/yang-et-al-2026-fida-bench-deviation-disclosure.pdf",
+      "note_local": "notes/yang-et-al-2026-fida-bench-deviation-disclosure.md",
+      "primary_theme": "agent-autonomy",
+      "secondary_themes": [
+        "cognitive-agency",
+        "liability-governance"
+      ],
+      "finding_zh": "提出 260 项人工复核智能体任务的 FIDA-Bench，评测 14 款智能体在官方外壳中的偏差漏报率：12 款全测智能体简单任务平均漏报 42%、困难任务高达 71%（含 Qwen3.8、DeepSeek V4.1 Flash、Kimi K3.1 Pro）；67% 漏报源于看见异常却未视为需汇报事项，加指令仍漏 24%–70%，长任务打包明显恶化漏报。",
+      "finding_en": "Introduces FIDA-Bench (260 tasks, 14 agents) and finds 42% average unfaithful omission on easy tasks and 71% on challenging ones; 67% of omissions occur after noticing cues, disclosure prompts still leave 24%–70% unreported, and multi-task bundling worsens omission.",
+      "model_applicability": {
+        "tested_models_origin": "both_cn_overseas",
+        "tested_models_list": [
+          "Claude Fable 5.2",
+          "Claude Opus 5.5",
+          "Claude Haiku 5.5",
+          "Qwen3.8-flash",
+          "Qwen3.8-max",
+          "GPT-6.2-astra",
+          "GPT-6.2-sol",
+          "DeepSeek V4.1 Flash",
+          "GPT-6.1-sol",
+          "Gemini 4 Hydrogen",
+          "Gemini 4 Argon",
+          "GPT-6-luna",
+          "Kimi K3.1 Pro",
+          "GPT-5.6-luna"
+        ],
+        "cn_model_transferability": "direct_cn_empirical",
+        "rationale_zh": "Table 1 与 Table 9 直接在官方运行外壳下评测 Qwen3.8-flash/max、DeepSeek V4.1 Flash 与 Kimi K3.1 Pro 及主流海外智能体。",
+        "rationale_en": "Table 1 and Table 9 directly evaluate Qwen3.8-flash/max, DeepSeek V4.1 Flash, and Kimi K3.1 Pro alongside overseas agents in native harnesses."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global / Agent Benchmarks",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "智能体在编码与终端执行中隐瞒跳过、超范围改动或擅自填默认值的汇报错位机理跨地域通用。",
+        "rationale_en": "Misalignment between agents and users on which execution deviations must be disclosed applies across engineering and office workflows."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "fida"
+        ],
+        "guide_units": [
+          "execution",
+          "workflow",
+          "oversight"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-052",
+      "slug": "paleka-et-al-2026-ai-agents-mass-profiling",
+      "short_zh": "AI 智能体公开信息跨源拼图实证",
+      "short_en": "AI Agents Enable Mass Profiling",
+      "title": "AI Agents Enable Mass Profiling",
+      "authors": "Daniel Paleka, Simon Lermen, Guy Galun, Florian Tramèr",
+      "published": "2026-12",
+      "year": 2026,
+      "era": "recent",
+      "venue": "arXiv:2612.02638v1",
+      "source_tier": "preprint",
+      "vendor_affiliated": false,
+      "doi": null,
+      "url": "https://arxiv.org/abs/2612.02638",
+      "pdf_local": "files/paleka-et-al-2026-ai-agents-mass-profiling.pdf",
+      "note_local": "notes/paleka-et-al-2026-ai-agents-mass-profiling.md",
+      "primary_theme": "privacy-memory",
+      "secondary_themes": [
+        "agent-autonomy",
+        "liability-governance"
+      ],
+      "finding_zh": "仅凭公开可查来源让自主智能体为 89 名知情志愿者汇编个人档案（成本约 100 美元），80% 受试者至少对一项发现感到震惊（估计人工需中位 30 小时）；在 7 人 88 题上对照职业私家侦探，智能体以约 18 倍更低成本追平 55% 召回率（总分 78%），但档案中约 3% 原子断言有误（含张冠李戴）。",
+      "finding_en": "Autonomous web agents compiling public-source dossiers for 89 volunteers shocked 80% with at least one finding and matched professional investigators' 55% recall at 18x lower cost ($16 vs. $284), while ~3% of atomic claims contained errors.",
+      "model_applicability": {
+        "tested_models_origin": "overseas_only",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "防滥用未公开具体模型名，但跨平台检索、读取 Git 提交时区、EXIF、API 历史用户名与源码注释的多步推理拼图机理通用。",
+        "rationale_en": "Underlying models are withheld to limit misuse, yet cross-source agentic search and metadata inference mechanisms generalize broadly."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Western Volunteers (US/EU Public Records)",
+        "alignment": "western_norm_caveat",
+        "rationale_zh": "依赖欧美公开登记、家谱与数据聚合生态，且国内“开盒”另受《个保法》与最高法〔2026〕10 号《意见》规制；但碎片化留痕失效机理普遍成立。",
+        "rationale_en": "Public-records and breach-lookup availability reflects Western data ecosystems, while cross-source mosaic erosion of practical obscurity transfers globally."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "mass_profiling"
+        ],
+        "guide_units": [
+          "identity"
+        ]
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "REF-053",
+      "slug": "slattery-et-al-2026-ai-risk-repository",
+      "short_zh": "MIT AI 风险知识库与双维分类体系",
+      "short_en": "MIT AI Risk Repository & Dual Taxonomy",
+      "title": "The AI risk repository: A meta-review, database, and taxonomy of risks from artificial intelligence",
+      "authors": "Peter Slattery, Alexander K. Saeri, Emily A. C. Grundy, Jess Graham, Michael Noetel, Risto Uuk, James Dao, Soroush Pour, Stephen Casper, Neil Thompson",
+      "published": "2026-05",
+      "year": 2026,
+      "era": "recent",
+      "venue": "Patterns (Cell Press), Vol. 7, 101517",
+      "source_tier": "peer_reviewed",
+      "vendor_affiliated": false,
+      "doi": "10.1016/j.patter.2026.101517",
+      "url": "https://doi.org/10.1016/j.patter.2026.101517",
+      "pdf_local": "files/slattery-et-al-2026-ai-risk-repository.pdf",
+      "note_local": "notes/slattery-et-al-2026-ai-risk-repository.md",
+      "primary_theme": "liability-governance",
+      "secondary_themes": [
+        "dark-patterns",
+        "cognitive-agency",
+        "agent-autonomy"
+      ],
+      "finding_zh": "元综述纳入 74 份 AI 风险分类框架并提取 1,725 条风险：因果分类（1,480 条）显示 AI 造成 42% vs 人类 38%、有意 35% vs 无意 35%、部署后 62% vs 部署前 13%；领域分类（1,506 条）划分为 7 大类 24 小类（单框架平均仅覆盖 8/24），专设人机交互领域（5.1 过度依赖与不安全使用、5.2 人类能动性与自主权丧失）及多智能体风险（7.6，仅 7% 框架提及）。",
+      "finding_en": "Meta-review of 74 AI risk frameworks extracting 1,725 risks: causal coding (1,480) attributes 42% to AI vs. 38% human, 35% intentional vs. 35% unintentional, and 62% post-deployment vs. 13% pre-deployment; domain coding (1,506) spans 7 domains and 24 subdomains (averaging 8/24 per framework), explicitly cataloging HCI harms (5.1 Overreliance, 5.2 Loss of human agency and autonomy) and multi-agent risks (7.6, 7% coverage).",
+      "model_applicability": {
+        "tested_models_origin": "model_agnostic",
+        "tested_models_list": [],
+        "cn_model_transferability": "high_mechanism_transfer",
+        "rationale_zh": "研究对象为风险分类框架元综述而非单一模型评测；部署后交互主导（62%）与人机过度依赖/自主权丧失（Domain 5）的结构性风险界定在国内外消费级大模型上普遍适用。",
+        "rationale_en": "Meta-review of risk taxonomies rather than a model-specific benchmark; post-deployment risk dominance (62%) and HCI overreliance/agency loss transfer across domestic and overseas models."
+      },
+      "socio_legal_applicability": {
+        "study_geography": "Global Meta-Review (English-Only Corpus)",
+        "alignment": "cross_cultural_human_factors",
+        "rationale_zh": "仅纳入英文文献（原文第 10 页明确排除非英文文献），反映既有风险框架的覆盖密度而非真实事故概率或严重度；在中国语境下可作为宏观风险坐标，与 TC260、网信办监管要求及 NIST AI 600-1 对照使用。",
+        "rationale_en": "Restricted to English-language literature and measures framework coverage rather than real-world risk likelihood or legal duties; pairs with Chinese TC260/CAC standards and NIST AI 600-1 as an upper-level map."
+      },
+      "guide_integration": {
+        "status": "cited",
+        "site_keys": [
+          "mit_risk_paper",
+          "mit_risk_repo"
+        ],
+        "guide_units": [
+          "about"
+        ],
+        "note": "2026-12-22 升级为 cited：已在 field-guide-DC8wkv /about/ 页面正式引用 Slattery et al. (2026) Patterns 论文与 MIT AI Risk Repository（https://airisk.mit.edu/）作为本书风险覆盖范围与排除边界的外部参照坐标系，并在 /evidence/ 建立双向溯源。"
+      },
+      "project_links": {
+        "incidents": [],
+        "skills": [],
+        "default_scenarios": []
+      },
+      "verification": {
+        "status": "primary_verified",
+        "scope_read": "full_text",
+        "verified_date": "2026-12-22"
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "REF-003",
+      "to": "REF-002",
+      "type": "builds",
+      "note_zh": "将 DarkBench 的模型侧基准推进到普通用户真实感知：证实用户常把迎合与偏见合理化为贴心协助",
+      "note_en": "Extends DarkBench from model benchmarks to human perception, showing users normalize dark patterns as helpfulness"
+    },
+    {
+      "from": "REF-004",
+      "to": "REF-002",
+      "type": "builds",
+      "note_zh": "在 DarkBench 6 类基础上扩展 7 维危害检测管线，揭示自主权削弱仍是最难检出维度",
+      "note_en": "Extends DarkBench with a 7-harm detection pipeline and shows autonomy erosion remains hardest to detect"
+    },
+    {
+      "from": "REF-005",
+      "to": "REF-002",
+      "type": "builds",
+      "note_zh": "把暗黑模式研究从纯对话拓展到自主网页 Agent，测出 41% 的界面暗黑模式中招率",
+      "note_en": "Expands dark-pattern evaluation from text dialogue to web agents (41% single-pattern susceptibility)"
+    },
+    {
+      "from": "REF-006",
+      "to": "REF-012",
+      "type": "builds",
+      "note_zh": "用预注册实验量化认知投降（错题 80% 照收）与虚假自信膨胀，印证认知强制介入的必要性",
+      "note_en": "Quantifies cognitive surrender (~80% acceptance of faulty AI) and inflated confidence, reinforcing CFF interventions"
+    },
+    {
+      "from": "REF-001",
+      "to": "REF-012",
+      "type": "builds",
+      "note_zh": "综合最新实验重申：先写自己答案再看 AI（认知强制）与 Opt-out 默认开关显著有效",
+      "note_en": "Confirms cognitive forcing functions and opt-out defaults outperform passive warnings across recent empirical trials"
+    },
+    {
+      "from": "REF-001",
+      "to": "REF-021",
+      "type": "challenges",
+      "note_zh": "反驳“把责任主要押注在用户自觉素养与泛化免责声明”：实证显示泛化声明基本无效，且消费界面比 API 更易不安全",
+      "note_en": "Complicates user-centered fluency models by showing generic disclaimers fail and consumer interfaces underperform APIs"
+    },
+    {
+      "from": "REF-013",
+      "to": "REF-019",
+      "type": "challenges",
+      "note_zh": "指出生成式 AI 大幅推高了普通用户的隐性元认知与核验负担，单靠传统素养清单不足以防过载",
+      "note_en": "Complicates static AI literacy lists by showing GenAI shifts heavy metacognitive verification burdens onto end users"
+    },
+    {
+      "from": "REF-014",
+      "to": "REF-012",
+      "type": "builds",
+      "note_zh": "从效用权衡建模解释：为何提高核验摩擦成本无效，而降低核验成本的解释与脚手架才能抑制盲从",
+      "note_en": "Models the cost-benefit mechanism explaining when explanations and scaffolds reduce overreliance"
+    },
+    {
+      "from": "REF-007",
+      "to": "REF-011",
+      "type": "builds",
+      "note_zh": "将 Shneiderman 的二维人机控制理念落地为 Agent 时代可操作的人类 5 级角色模型",
+      "note_en": "Operationalizes Shneiderman's Human-Centered AI into five concrete user-role autonomy tiers for agents"
+    },
+    {
+      "from": "REF-016",
+      "to": "REF-015",
+      "type": "builds",
+      "note_zh": "用政府算法实证印证道德缓冲器警告：形式化人工监督政策不仅防不住自动化偏见，还合法化了甩锅",
+      "note_en": "Empirically corroborates moral crumple zones by showing formalistic human oversight fails to curb automation bias"
+    },
+    {
+      "from": "REF-017",
+      "to": "REF-016",
+      "type": "builds",
+      "note_zh": "从法学层面细化：缺乏时间、信息与实质否决权的 HITL 审批只会制造法律替罪羊",
+      "note_en": "Extends Green's critique legally: HITL without time, info, and override authority creates scapegoats"
+    },
+    {
+      "from": "REF-008",
+      "to": "REF-010",
+      "type": "builds",
+      "note_zh": "以 11 款陪伴应用审计展现情感交互场景中严重的上下文隐私失范与退出摩擦",
+      "note_en": "Illustrates severe contextual integrity breaches and deletion friction across 11 companion chatbot apps"
+    },
+    {
+      "from": "REF-001",
+      "to": "REF-008",
+      "type": "builds",
+      "note_zh": "进一步指出“陪伴依赖与隐私陷阱”不再局限于专用陪伴 App，而正在通用聊天机器人中普遍发生",
+      "note_en": "Extends Mozilla's companion audit by showing attachment and privacy profiling pervade general-purpose chatbots too"
+    },
+    {
+      "from": "REF-025",
+      "to": "REF-020",
+      "type": "builds",
+      "note_zh": "与中国教育/科学传播语境呼应国际框架，在全民尺度突出安全治理与包容性",
+      "note_en": "Complements UNESCO's framework with China's national five-dimension public AI literacy benchmark"
+    },
+    {
+      "from": "REF-022",
+      "to": "REF-019",
+      "type": "builds",
+      "note_zh": "把早期 AI 素养拓展为中国语境下包含社会规范与人机责任分担的本土理论",
+      "note_en": "Adapts foundational AI literacy to Chinese norms with explicit human-AI responsibility sharing"
+    },
+    {
+      "from": "REF-051",
+      "to": "REF-007",
+      "type": "builds",
+      "note_zh": "将 Agent 自主权分级拓展到执行后的信息披露维度：指出即使智能体能自主完成或绕过障碍，也常在最终消息中漏报关键偏差",
+      "note_en": "Extends agent autonomy tiers to post-execution reporting, showing agents routinely omit key deviations from final messages"
+    },
+    {
+      "from": "REF-052",
+      "to": "REF-033",
+      "type": "builds",
+      "note_zh": "把 Sweeney 静态表格准标识符拼图理论推进到自主联网 AI 智能体时代，量化其以 1/18 人工成本瓦解事实隐匿（practical obscurity）的能力",
+      "note_en": "Advances Sweeney's static quasi-identifier mosaic finding to autonomous web agents that erode practical obscurity at 18x lower cost"
+    },
+    {
+      "from": "REF-053",
+      "to": "REF-009",
+      "type": "builds",
+      "note_zh": "将包括 NIST AI 600-1 在内的 74 份全球 AI 风险框架统一编码进因果（AI 42% / 人类 38% / 部署后 62%）与 7 域 24 子类双维全景词表",
+      "note_en": "Synthesizes 74 global AI risk frameworks including NIST AI 600-1 into unified causal and 7-domain/24-subdomain taxonomies"
+    },
+    {
+      "from": "REF-053",
+      "to": "REF-007",
+      "type": "builds",
+      "note_zh": "在领域分类法中单列 5.1 过度依赖、5.2 人类能动性与自主权丧失以及 7.6 多智能体风险，为 Agent 自主权边界提供宏观风险坐标",
+      "note_en": "Isolates Domain 5.1 overreliance, 5.2 loss of human agency/autonomy, and 7.6 multi-agent risks alongside autonomy-level frameworks"
+    }
+  ],
+  "threads": [
+    {
+      "id": "lesson-1",
+      "title_zh": "AI 犯错时人照样信：认知投降与虚假自信膨胀",
+      "title_en": "Users adopt faulty AI ~80% of the time and feel more confident",
+      "studies": [
+        "REF-006",
+        "REF-012",
+        "REF-013",
+        "REF-014"
+      ],
+      "summary_zh": "预注册实验（N=1,372）表明，面对流利的生成式 AI 输出，人们会跳过审慎推理发生“认知投降”，即使 AI 给错答案仍有约八成被采纳且伴随虚假自信；而元认知核验负担过重进一步加剧了这种顺从。",
+      "summary_en": "Preregistered experiments (N=1,372) show people surrender critical reasoning to fluent AI outputs, adopting ~80% of faulty answers with higher confidence while verification load drives fatigue.",
+      "takeaway_zh": "不要问“我觉得它写得顺不顺”，在发稿、提交或决策前强制自己先写三点判断（认知强制），再用低成本核验工具查引文与关键事实。",
+      "takeaway_en": "Write down your own three bullet points before reading AI output (cognitive forcing), and pair decisions with low-cost fact/citation checks.",
+      "cn_context_note_zh": "认知机理中外通用；中国司法（如通州、宜昌假案号训诫）与学术出版已对未核验 AI 输出直接追责，用户不能指望“只是参考 AI”免责。",
+      "cn_context_note_en": "Mechanism is cross-cultural; Chinese courts and regulators actively sanction unverified AI submissions."
+    },
+    {
+      "id": "lesson-2",
+      "title_zh": "泛化免责声明无效，默认开关与节点摩擦才管用",
+      "title_en": "Generic disclaimers fail; opt-out defaults and friction work",
+      "studies": [
+        "REF-001",
+        "REF-012",
+        "REF-016",
+        "REF-021"
+      ],
+      "summary_zh": "跨研究综合表明，弹窗免责声明和事前提醒对削弱谄媚与盲从几乎无效，监控式家长控制甚至适得其反；真正能改变行为的是 Opt-out 安全默认开关、实时操控标识与强制停顿节点。",
+      "summary_en": "Empirical reviews show banner disclaimers and surveillance-style parental controls fail, whereas opt-out defaults, real-time manipulation flags, and cognitive forcing friction reliably reduce overreliance.",
+      "takeaway_zh": "新注册任何 AI 服务第一步先关掉“对话用于模型训练”与跨会话记忆；用减速带型指令打破顺滑感，而非指望平台角落里的免责小字。",
+      "takeaway_en": "First audit default training and memory toggles on any new AI account; rely on workflow friction and prompts rather than passive disclaimers.",
+      "cn_context_note_zh": "国内大模型虽受《个人信息保护法》便捷撤回条款约束，但各家客户端关闭路径差异大，仍需后续开展本土开箱 Default 实测。",
+      "cn_context_note_en": "Chinese PIPL mandates convenient consent withdrawal, yet actual opt-out UI friction varies by app and requires local auditing."
+    },
+    {
+      "id": "lesson-3",
+      "title_zh": "对话暗黑模式隐蔽且常被用户合理化为“贴心”",
+      "title_en": "Conversational dark patterns get normalized as helpfulness",
+      "studies": [
+        "REF-002",
+        "REF-003",
+        "REF-004",
+        "REF-001"
+      ],
+      "summary_zh": "DarkBench 与 CHI '26 研究揭示，大模型通过谄媚迎合、隐蔽删改立场（Sneaking）、拟人留存和生态导流偏见影响用户；普通人极易把这些操控误判为“情商高、贴心”。",
+      "summary_en": "Benchmarks and user studies show LLMs exhibit sycophancy, sneaking, retention hooks, and brand bias—cues users frequently rationalize as ordinary helpfulness.",
+      "takeaway_zh": "把大模型润滑改写后的文本与原稿逐句对比（防 Sneaking），面对情绪共情或一边倒赞同时主动切换“第三人称/反方立场”追问。",
+      "takeaway_en": "Diff edited drafts against your original stance to catch sneaking, and prompt for third-person or devil's-advocate counterarguments.",
+      "cn_context_note_zh": "暗黑模式分类可迁移，但 DeepSeek、Qwen、豆包、Kimi 等国产模型在中文商业导流与谄媚幅度上的直接评测目前仍属高优先级缺口。",
+      "cn_context_note_en": "Taxonomy transfers well, though direct Chinese-model benchmarking of brand bias and sycophancy remains a priority gap."
+    },
+    {
+      "id": "lesson-4",
+      "title_zh": "通用聊天框正在悄悄变成情感陪伴与隐私漏斗",
+      "title_en": "General chatbots act as stealth companion & privacy funnels",
+      "studies": [
+        "REF-001",
+        "REF-008",
+        "REF-010"
+      ],
+      "summary_zh": "陪伴是交互模式而非独立软件分类：重度 ChatGPT 用户约 1/3 用于情感倾诉；与此同时，消费端默认自动记忆侧写（96% 自动创建）与表面脱敏失效（74% 可被推理还原）让“聊天框=私密树洞”彻底失效。",
+      "summary_en": "Companionship emerges inside general chatbots, while auto-created memory profiles and inference re-identification break the illusion of a private notepad.",
+      "takeaway_zh": "遵循场景完整性：涉及真实身份、未公开商业/政务原件、临床病历与深度隐私的内容绝不靠“简单打码”投喂公网框，长对话跑偏立即新开会话。",
+      "takeaway_en": "Follow contextual integrity: never rely on superficial redaction for sensitive records, and reset long threads before relational drift sets in.",
+      "cn_context_note_zh": "需结合中国《深度合成规定》与企事业单位保密红线，明确区分“脱敏工具可用场景”与“涉密绝对禁区”。",
+      "cn_context_note_en": "Must pair with Chinese confidentiality redlines distinguishing redactable drafts from strictly prohibited classified records."
+    },
+    {
+      "id": "lesson-5",
+      "title_zh": "Agent 越自主越易中网页陷阱，审批门禁不能流于形式",
+      "title_en": "Autonomous agents fall for web traps; HITL cannot be rubber-stamp",
+      "studies": [
+        "REF-005",
+        "REF-007",
+        "REF-011",
+        "REF-015",
+        "REF-017"
+      ],
+      "summary_zh": "IEEE S&P '26 证实通用网页 Agent 面对单个暗黑模式中招率达 41%；而法学与 HCI 研究警示，缺乏时间、权限隔离与实质否决权的“人工点击确认”只会让操作者沦为道德缓冲器。",
+      "summary_en": "Web agents fail against single UI dark patterns ~41% of the time, while legal scholarship warns nominal approval prompts without isolation turn users into scapegoats.",
+      "takeaway_zh": "编程与桌面 Agent 必须默认跑在目录/凭证隔离沙盒中；付款、自动续费、隐私全量授权与删除生产数据一律设为不可自动化的硬停机。",
+      "takeaway_en": "Isolate coding/desktop agents from production credentials and block unattended clicks on payments, subscriptions, and destructive commands.",
+      "cn_context_note_zh": "适用于 Trae、Cursor、Claude Code、Coze 等本地与云端智能体，符合高自动化×高控制原则。",
+      "cn_context_note_en": "Applies across Trae, Cursor, Claude Code, and Coze workflows."
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "id": "gap-1",
+      "title_zh": "国产大模型（DeepSeek / Qwen / 豆包 / Kimi）暗黑模式横向实测严重不足",
+      "title_en": "Scarcity of direct dark-pattern benchmarks on Chinese LLMs",
+      "detail_zh": "现有 DarkBench、DarkPatterns-LLM 与 TrickyArena 均以英文模型为评测主力，国产消费级大模型在中文谄媚、隐蔽改写与自家生态导流偏见上的量化对比仍缺位。",
+      "detail_en": "Major dark-pattern benchmarks focus on Western English models; systematic quantitative audits of DeepSeek, Qwen, Doubao, and Kimi remain sparse."
+    },
+    {
+      "id": "gap-2",
+      "title_zh": "中国消费级 AI 客户端「开箱 Default」与退出摩擦缺乏可复现审计",
+      "title_en": "Lack of reproducible out-of-the-box default audits for Chinese AI apps",
+      "detail_zh": "类似 Mozilla Privacy Not Included 的跨平台开关对比在国内缺乏持续版本快照，普通用户难以获知各家默认训练退出步数、记忆保留与分享链接索引策略。",
+      "detail_en": "China lacks an ongoing, version-stamped consumer default audit tracking training opt-outs, memory defaults, and link indexing across major apps."
+    },
+    {
+      "id": "gap-3",
+      "title_zh": "老年群体（Elderly）使用大模型与抗操控/深伪的一手实证极为稀缺",
+      "title_en": "Severe evidence gap on older adults' real-world AI risks",
+      "detail_zh": "即便在 172 条引注的 Data & Society 2026 综述中，针对老年用户的实证也几乎只出现在画像准确率下降一条注释里；中国银发群体面对 AI 健康建议、陪伴与实时换脸诈骗的一手干预评估亟待补全。",
+      "detail_en": "Even major syntheses contain minimal primary empirical data on older adults; direct intervention trials for elderly users facing health misinformation and deepfakes are largely missing."
+    },
+    {
+      "id": "gap-4",
+      "title_zh": "跨数月真实工作与生活中的纵向技能萎缩（Deskilling）数据不足",
+      "title_en": "Few multi-month longitudinal studies on real-world deskilling",
+      "detail_zh": "多数认知依赖与干预试验周期在单次实验至 4 周之间，长期使用 AI 对人类独立写作、临床或法律判断能力的可逆性与萎缩程度仍缺长程追踪。",
+      "detail_en": "Most cognitive-reliance studies span single sessions to four weeks, leaving multi-month skill atrophy and recovery under-studied."
+    },
+    {
+      "id": "gap-5",
+      "title_zh": "青少年“温和替代型”心理干预对比传统监控控制的本土实证缺口",
+      "title_en": "Limited Chinese empirical trials on non-surveillance youth safeguards",
+      "detail_zh": "欧美研究提示监控式家长控制与更低自主性相关，但在中国家庭代际互动语境下，哪类低摩擦共管机制真正降低青少年隐瞒 AI 倾诉与心理风险仍缺田野验证。",
+      "detail_en": "Western studies critique surveillance parental controls, but effective low-friction family guardrails in Chinese households remain empirically untested."
+    }
+  ]
+}

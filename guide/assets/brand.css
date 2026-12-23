@@ -1,0 +1,58 @@
+/* 人机分寸指北 */
+header .bar .brand strong,footer.site-end .brand strong{font-family:var(--serif);font-weight:900;letter-spacing:.05em}
+header .bar .brand strong{font-size:22px}
+header .bar .brand svg{width:43px;height:43px}
+.home .hero .label{letter-spacing:.085em;font-size:clamp(11px,.95vw,14px);font-weight:650;text-transform:uppercase;line-height:1.6;flex-wrap:nowrap}
+.home .hero .label:before{width:28px;flex:none}
+.home .hero h1{font-size:clamp(28px,3.65vw,54px);letter-spacing:-.045em}
+.home .hero p{max-width:100%;font-size:clamp(15px,1.24vw,18px)}
+.home .shelf+.grid .label{letter-spacing:0;gap:7px;font-size:14px}
+.home .shelf+.grid h3{margin:7px 0;font-size:clamp(23px,2vw,30px)}
+.home .shelf+.grid small{font-size:16px}
+footer.site-end .motto{font:600 16px/1.7 var(--serif);color:#486257;margin:9px 0 0 43px;letter-spacing:.05em}
+footer.wrap.site-end{padding-bottom:24px;row-gap:24px}
+footer.site-end .community-line{grid-column:1/-1;border-top:1px solid var(--line);padding-top:15px;flex-direction:row;align-items:center;justify-content:space-between}
+footer.site-end .community{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:600;font-size:15px;padding-block:6px}
+footer.site-end .community span{font-size:12px;background:#e3ecde;padding:2px 8px;border-radius:4px;letter-spacing:.08em}
+footer.site-end .community b{font-size:16px;color:#a84921}
+footer.site-end .community small{margin:0 0 0 5px;font-size:14px;font-weight:400}
+footer.site-end .to-top{margin-top:0}
+.toc-theme{margin:15px 0 0;color:#586e61;font-weight:550}
+.principle{margin:28px 0;padding:25px 26px;background:#f6eedb;border-left:4px solid #dc6637;font:900 clamp(19px,2vw,25px)/1.7 var(--serif);text-wrap:balance}
+.inner .pocket .label{margin-bottom:10px}
+@media(min-width:761px) and (max-width:1120px){
+ .home .hero .label{font-size:10px;letter-spacing:.055em;gap:7px}
+ .home .hero .label:before{width:18px}
+ .home .hero h1{font-size:3.45vw}
+ .home .hero p{font-size:1.52vw}
+ .home .shelf+.grid .label{font-size:12px}
+ .home .shelf+.grid .label:before{display:none}
+ header .bar .brand strong{font-size:19px}
+ header .bar .brand svg{width:34px;height:34px}
+ footer.site-end .motto{margin-left:0}
+}
+@media(max-width:850px){
+ footer.site-end .motto{margin:0;font-size:14px;letter-spacing:0}
+ footer.site-end .community{font-size:14px;gap:6px}
+ footer.site-end .community small{display:none}
+}
+@media(max-width:760px){
+ .home .hero h1{font-size:min(8vw,48px);margin:14px 0}
+ header .bar .brand strong{font-size:20px}
+ header .bar .brand svg{width:35px;height:35px}
+ .home .hero .label{font-size:clamp(9px,2.55vw,12px);letter-spacing:.045em;gap:6px}
+ .home .hero .label:before{width:18px}
+ .home .hero p{font-size:clamp(13px,3.77vw,17px);line-height:1.85}
+ .home .hero .wrap{width:91%}
+ .home .shelf+.grid h3{margin:3px 0}
+ .home .shelf+.grid small{font-size:14px}
+ footer.site-end .foot-brand{flex-wrap:wrap;gap:7px}
+ footer.site-end .brand strong{font-size:18px}
+ footer.site-end .to-top{font-size:13px}
+}
+@media(max-width:365px){
+ .home .hero .label:before{display:none}
+ footer.site-end .community span{display:none}
+ footer.site-end .motto{font-size:12px}
+ footer.site-end .foot-brand .brand{gap:5px}
+}

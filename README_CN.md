@@ -54,7 +54,7 @@
 │   ├── assets/                     # 手写 CSS、前端 JS（app.js / bench.js）与 SVG/WebP 插画
 │   ├── data/default-watch.json     # 产品默认行为核查维度数据
 │   └── URL对照表.csv               # 扁平文件名与现行分层路径对照表
-├── site/                           # 自动编译出的静态站点（直连 Vercel 与 GitHub Pages）
+├── site/                           # 自动编译输出目录（已加入 .gitignore，由 Vercel 与 GitHub Pages 云端自动构建发布）
 ├── reference/                      # 上游研究文献与官方标准档案库（学术论文、预印本、法规标准）
 ├── scripts/
 │   ├── validate-references.js      # reference/ 与 guide/src/ 的双向一致性校验
@@ -65,6 +65,7 @@
 │   └── archive/                    # 只读历史设计文档与原型说明归档
 ├── .agents/skills/                 # 项目内置 Agent 技能（文献入库 SOP、文本润色）
 ├── AGENTS.md / DESIGN.md           # Agent 协作准则与视觉/交互设计基线
+├── vercel.json                     # Vercel 云端构建配置（执行 npm run build && npm test 并发布 site）
 └── package.json
 ```
 

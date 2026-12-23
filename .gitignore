@@ -13,6 +13,7 @@ yarn-error.log*
 dist/
 build/
 .cache/
+site/
 
 # Environment and Local Configs
 .env

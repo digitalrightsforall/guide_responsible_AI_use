@@ -16,7 +16,7 @@ Before submitting any content, benchmark, or literature update, please review:
 Core non-negotiables:
 1. **Zero Fabrication**: All statistics, judicial rulings, model comparisons, and legal clauses must come directly from inspected primary sources. Separate court holdings, pending litigation claims, vendor disclosures, peer-reviewed findings, and preprints (explicitly labeled as preprints).
 2. **Everyday Topic Boundary**: Cover LLMs, tool-calling agents, and agentic systems where capability limits, defaults, or UX design can cause misuse or harm even without a malicious third party. Exclude third-party fraud/scam tutorials, exploit demos, CVE advisories, and generic cybersecurity.
-3. **Never Edit Generated HTML**: Do not manually edit HTML or bundles under `site/`. Always edit source modules under `guide/src/`, `guide/assets/`, or `guide/data/` and rebuild.
+3. **Never Edit Generated HTML**: `site/` is gitignored and built automatically in cloud CI/CD (Vercel & GitHub Pages). Do not manually edit HTML or bundles under `site/`. Always edit source modules under `guide/src/`, `guide/assets/`, or `guide/data/` and rebuild locally via `npm run build` for preview.
 
 ---
 

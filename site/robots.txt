@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /recovery/
-Sitemap: https://rai.putongren.org/sitemap.xml

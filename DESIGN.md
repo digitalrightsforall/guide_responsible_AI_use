@@ -100,9 +100,9 @@ shapes:
 
 - **品牌与识别**：中文品牌名「人机分寸指北」，英文全称 `A Field Guide to Safe and Responsible AI Use`，主标语「安全、负责任地使用 AI。」与页脚副标「善用 AI，知止有度。」。标志为橙针深绿字标的指北针（`#E96730` / `#C54B22`），与社区外链「普通人的数字权利 (`putongren.org`)」由 [`guide/src/brand.py`](guide/src/brand.py) 与 [`guide/assets/brand.css`](guide/assets/brand.css) 维护。
 - **三条阅读路径**：
-  1. **按章节顺序读**：[第一章 · 信息的分寸（数据与隐私）](site/chapters/privacy/index.html) → 风险小节 → 章末练习 → [第二章 · 信任的分寸（互动与影响）](site/chapters/judgment/index.html) → [第三章 · 授权的分寸（委托与控制）](site/chapters/control/index.html)。顶部菜单另设「全书目录」直达全书结构。
-  2. **手上有件事（按场景探索）**：[生活场景入口](site/scenarios/index.html) → 选择日常活动 → 回答一个具体问题 → 查看「继续 / 核验 / 限制 / 停止」行动页（两次选择直达结果，无需上传文件或填写隐私）。
-  3. **已经有担心（按风险探索）**：[风险排查](site/explore/index.html) → 按担心症状筛选 → 专题摘要；熟悉主题的读者可直达[风险图谱](site/risks/index.html)。
+  1. **按章节顺序读**：[第一章 · 信息的分寸（数据与隐私）](https://rai.putongren.org/chapters/privacy/) → 风险小节 → 章末练习 → [第二章 · 信任的分寸（互动与影响）](https://rai.putongren.org/chapters/judgment/) → [第三章 · 授权的分寸（委托与控制）](https://rai.putongren.org/chapters/control/)。顶部菜单另设「全书目录」直达全书结构。
+  2. **手上有件事（按场景探索）**：[生活场景入口](https://rai.putongren.org/scenarios/) → 选择日常活动 → 回答一个具体问题 → 查看「继续 / 核验 / 限制 / 停止」行动页（两次选择直达结果，无需上传文件或填写隐私）。
+  3. **已经有担心（按风险探索）**：[风险排查](https://rai.putongren.org/explore/) → 按担心症状筛选 → 专题摘要；熟悉主题的读者可直达[风险图谱](https://rai.putongren.org/risks/)。
 - **插画创作准则**：
   - 首页用静态跨页手册（[`manual.svg`](guide/assets/art/manual.svg)）交代核心取舍，场景页聚焦**作出决定之前的一刻**（先画清一个人、一件事、一个选择），机制图指明可干预环节。
   - 图中保留暂停、改选或退出的余地；拿掉插图正文仍成立，拿掉正文插图不得暗示“系统已经保护你”或“照做就绝对安全”。
@@ -235,7 +235,7 @@ shapes:
 - **行动页**：顶部单卡明示「继续 / 核验 / 限制 / 停止」结论框，随后分列「接下来怎么做 / 停下后怎么做」、紧急停止提醒（如有）、蓝灰「平台也有责任」模块、对应工具检查链接及「← 换一个回答 / 查看其他场景 →」出口。
 
 ### 4. 风险摘要卡（`.summary`）与独立证据页
-风险页标题下直接呈现 `.summary` 卡片（摘要前不放大幅插图）。以[邮箱与网盘授权范围](site/risks/control/permissions/index.html)为例：
+风险页标题下直接呈现 `.summary` 卡片（摘要前不放大幅插图）。以[邮箱与网盘授权范围](https://rai.putongren.org/risks/control/permissions/)为例，下列文字演示各字段的职责：
 
 | 字段位置 | 示例内容（来自 `guide/src/knowledge.py` `permissions`） |
 | :--- | :--- |
@@ -280,7 +280,7 @@ shapes:
 
 ## Implementation & Source Map
 
-当前指南源码位于 [`guide/`](guide/)，编译产物输出至根目录 [`site/`](site/)。
+当前指南源码位于 [`guide/`](guide/)，编译产物输出至根目录 `site/`（已纳入 `.gitignore`，由 Vercel 与 GitHub Pages 在部署时自动执行 `npm run build` 生成，线上站点：[rai.putongren.org](https://rai.putongren.org/)）。
 
 | 维护工作 | 对应源文件 |
 | :--- | :--- |

@@ -41,7 +41,7 @@
 2. 在 `guide/src/knowledge.py` 维护摘要、控制边界、证据和出处。实验轮数只解释研究设置。案例不能单独证明发生概率，模型差异需同时列明版本、任务和限制。
 3. `guide/src/content.py` 管理场景选项与工具，`guide/src/build.py` 管理行动分支和检查清单（`default-watch.json` 位于 `guide/data/default-watch.json`）。新增选项时同步检查 `routes.py` 中的答案标识、`build.py` 中的风险对应关系和 `guide/assets/app.js` 的搜索别名。
 4. 在 `guide/src/layout.py`、`guide/src/reading.py` 和 `guide/assets/guide.css`（及 `style.css` / `field.css` 等手写资源）维护页面结构和视觉规则。正式插画位于 `guide/assets/art/manual.svg` 和 `step-1.svg` 至 `step-3.svg`；编译产物统一输出至根目录 `site/`，不要手动修改 `site/` 下的生成文件。
-5. 在仓库根目录执行 `npm run build && npm test`（等价于 `python3 -B guide/src/build.py && python3 -B guide/src/verify.py && node scripts/validate-references.js`）。发布根目录整个 `site/` 目录；旧路径与新路径对照见 `guide/URL对照表.csv`。
+5. 在仓库根目录执行 `npm run build && npm test`（等价于 `python3 -B guide/src/build.py && python3 -B guide/src/verify.py && node scripts/validate-references.js`）。`site/` 目录已加入 `.gitignore`，部署时由 Vercel（`vercel.json`）与 GitHub Pages 在云端自动构建并发布整个 `site/`；旧路径与新路径对照见 `guide/URL对照表.csv`。
 
 ## 验证边界
 

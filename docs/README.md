@@ -24,7 +24,7 @@ skill-4-responsible-AI-use/
 │   ├── assets/                    # [源码] 手写 CSS、JS（app.js / bench.js）与 SVG/WebP 插画资源
 │   ├── data/                      # [源码] 产品核查维度（default-watch.json）
 │   └── URL对照表.csv               # 旧扁平文件名与现行分层路径对照表
-├── site/                          # [构建产物] 由 `npm run build` 自动生成并部署至 GitHub Pages / Vercel
+├── site/                          # [构建产物] 已加入 .gitignore，由 Vercel / GitHub Pages 云端构建部署（本地运行 npm run build 生成）
 ├── reference/                     # [核心档案] 上游研究文献台账（catalog.json / SCOPE_AND_SCHEMA.md / files / notes）
 ├── scripts/                       # 双向门禁校验（validate-references.js）与本地预览服务（serve.js）
 ├── docs/                          # 现行维护文档（guide-maintenance.md）、评测参考（eval/）与只读归档（archive/）

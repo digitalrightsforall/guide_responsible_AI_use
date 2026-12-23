@@ -54,7 +54,7 @@ Focused on real decisions at the prompt box and terminal, the guide organizes sa
 │   ├── assets/                     # Hand-authored CSS, JS (app.js, bench.js) & SVG/WebP art
 │   ├── data/default-watch.json     # Structured product default probes
 │   └── URL对照表.csv               # Legacy filename to hierarchical URL mapping
-├── site/                           # Compiled static site (deployed via Vercel & GitHub Pages)
+├── site/                           # Gitignored compiled output (built in cloud by Vercel & GitHub Pages)
 ├── reference/                      # Upstream research & standards registry (academic papers, preprints, laws)
 ├── scripts/
 │   ├── validate-references.js      # Bidirectional check across reference/ and guide/src/
@@ -65,6 +65,7 @@ Focused on real decisions at the prompt box and terminal, the guide organizes sa
 │   └── archive/                    # Read-only historical specs & prototype notes
 ├── .agents/skills/                 # Project skills (literature intake & humanizer)
 ├── AGENTS.md / DESIGN.md           # Agent guide & visual/UX design baseline
+├── vercel.json                     # Vercel cloud build & output configuration (`npm run build && npm test` -> `site`)
 └── package.json
 ```
 

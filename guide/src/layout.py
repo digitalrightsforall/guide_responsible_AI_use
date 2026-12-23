@@ -12,6 +12,13 @@ GUIDE_DIR = Path(__file__).resolve().parent.parent
 out = REPO_ROOT / 'site'
 out.mkdir(parents=True, exist_ok=True)
 logo=COMPASS
+SITE_NOTICE = (
+    '<div class="site-notice" role="note" aria-label="站点状态提示">'
+    '<div class="wrap site-notice-inner">'
+    '<span class="site-notice-tag">测试预览</span>'
+    '<span>当前项目正在迭代开发中，此为测试性线上页面，内容与排版将持续更新。</span>'
+    '</div></div>'
+)
 icons=['<path fill="#f6bf6c" d="M6 14h18l5 6h28v32H6z"/><g transform="rotate(-10 34 30)"><path fill="ivory" d="M17 9h34v33H17z"/><circle cx="40" cy="18" r="4" fill="#ed8757"/><path fill="#8cb5a3" d="M20 36l10-14 8 10 5-4 5 8z"/></g><path fill="#f6bf6c" d="M6 52l6-22h49l-5 22Z"/>',
 '<path fill="ivory" d="M8 8h36v46H8z"/><path d="M15 16h14M15 23h21M15 31h14M15 39h14"/><path stroke-width="8" d="M44 42l13 13"/><path stroke="#ed8757" stroke-width="4" d="M44 42l13 13"/><circle cx="36" cy="33" r="15" fill="#bcded8"/><path d="M29 33l5 5 9-10"/>',
 '<path fill="#9bc9bc" d="M24 29h34v22h-5v8l-10-8H24z"/><path fill="ivory" d="M6 10h42v30H23L11 49v-9H6z"/><path fill="#ed855b" d="M27 33C1 18 25 12 27 21 31 12 51 18 27 33Z"/>',
@@ -94,7 +101,7 @@ def page(k,t,body,n=1,extra='',index=True):
  desc=(re.sub('<[^>]+>','',intro[1]).strip() if intro else '') or SUBTITLE+'。从信息、信任和授权三个角度，判断何时核验、何时接手。'
  desc=escape(desc[:145])
  share=f'<meta name="description" content="{desc}"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">'
- (out/(k+'.html')).write_text(f'''<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">{robots}<title>{title}</title>{share}<link rel="icon" href="compass.svg"><link rel="stylesheet" href="style.css">{home_style}<link rel="stylesheet" href="field.css"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="brand.css"><script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script><script defer src="/_vercel/insights/script.js"></script><body data-kind="{kind(k)}" data-page="{k}"><a class="skip" href="#main">跳至正文</a><header id="top"><div class="wrap bar">{brand}<nav aria-label="主导航">{menu}</nav>{search}</div></header><main id="main" class="{'home' if home else 'wrap inner'}">{crumb}{body}</main><footer class="wrap site-end">{footer}</footer><script src="app.js"></script>{bench}</body></html>''')
+ (out/(k+'.html')).write_text(f'''<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">{robots}<title>{title}</title>{share}<link rel="icon" href="compass.svg"><link rel="stylesheet" href="style.css">{home_style}<link rel="stylesheet" href="field.css"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="brand.css"><script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script><script defer src="/_vercel/insights/script.js"></script><body data-kind="{kind(k)}" data-page="{k}"><a class="skip" href="#main">跳至正文</a>{SITE_NOTICE}<header id="top"><div class="wrap bar">{brand}<nav aria-label="主导航">{menu}</nav>{search}</div></header><main id="main" class="{'home' if home else 'wrap inner'}">{crumb}{body}</main><footer class="wrap site-end">{footer}</footer><script src="app.js"></script>{bench}</body></html>''')
 nav.extend([("contents","全书目录"),("benchmarks","测评对照")])
 def related(ids):return ''.join(row(units[j][0],units[j][2],streams[units[j][1]]+" · "+unit_docs[units[j][0]]['context']+" · "+unit_docs[units[j][0]]['level']+"风险") for j in ids)
 def feed(k):return link('feedback-'+k,'对这页有建议？写一份反馈草稿 →','feedback-note')

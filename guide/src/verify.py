@@ -25,6 +25,7 @@ def visit(path):
     seen.add(path)
     s=(root/path/'index.html').read_text()
     assert s.count('<h1>')==1,path
+    assert 'class="site-notice"' in s, (path, 'missing site notice banner')
     assert s.count('href="'+COMMUNITY+'"')==1 and COMMUNITY in s.split('<footer')[1],path
     assert NAME in s.split('<title>')[1].split('</title>')[0] and f'property="og:site_name" content="{NAME}"' in s,path
     assert s.count('<strong>'+NAME+'</strong>')==2,path
@@ -79,6 +80,7 @@ for k in refs:
     assert f'id="src-{k}"' in ev_page, ('missing evidence entry', k)
 
 rec_page = read('recovery')
+assert 'class="site-notice"' in rec_page, ('missing site notice banner', 'recovery')
 for rid in ['leak', 'deleted', 'billing', 'rights-harm']:
     assert f'id="{rid}"' in rec_page, ('missing recovery card', rid)
 

@@ -54,7 +54,7 @@ footer.wrap a{margin:0}
 .support-note strong{display:block;color:#163e34;margin-bottom:4px}
 body[data-page=evidence] .inner{max-width:1120px;width:min(90%,1120px)}
 .library-layout{display:grid;grid-template-columns:215px minmax(0,1fr);gap:44px;align-items:start}
-.library-nav{position:sticky;top:22px;display:grid;gap:4px;align-self:start}
+.library-nav{position:sticky;top:62px;display:grid;gap:4px;align-self:start}
 .library-nav .label{margin:8px 0 14px}
 .library-nav button{font-size:15px;border-radius:7px;padding:10px 13px;font-weight:550;display:flex;align-items:center;justify-content:space-between;gap:9px}
 .library-nav button:hover{background:#e7eee2}
@@ -136,6 +136,7 @@ body[data-page=evidence] .inner{max-width:1120px;width:min(90%,1120px)}
 }
 @media(max-width:410px){.incident-index a{font-size:14px;gap:5px}.incident-index span{display:none}.incident-index b{font-size:14px}}
 @media print{
+ .site-notice{display:none}
  body[data-page=finish] :is(header,footer,#print-card),body[data-page=finish] .inner>:not(.pocket){display:none}
  body[data-page=finish] .pocket{background:white;font-size:18px;border:1px solid #537365}
 }
@@ -246,3 +247,17 @@ footer.site-end .to-top{margin-top:7px}
 .choice-return a:hover{text-decoration:underline;text-underline-offset:4px}
 footer.wrap.site-end{grid-template-columns:1.5fr 1fr 1fr 1fr}
 @media(max-width:850px){footer.wrap.site-end{grid-template-columns:repeat(3,1fr)}}
+
+/* Persistent site-wide preview banner */
+.site-notice{position:sticky;top:0;z-index:30;background:#fcf0d5;color:#6e4017;border-bottom:1px solid #dfc9a2;font-size:14px;line-height:1.55}
+.site-notice-inner{width:min(90%,1220px);margin:auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 0;text-align:center}
+.site-notice-inner>span:last-child{min-width:0}
+.site-notice-tag{flex:none;display:inline-block;padding:2px 8px;border-radius:5px;background:#f6dfac;border:1px solid #d9bc82;color:#5c370c;font-size:12px;font-weight:700;letter-spacing:.06em;line-height:1.4}
+.skip{z-index:40}
+header#top,.inner [id]{scroll-margin-top:64px}
+.inner [id^=ref-]:target{scroll-margin-top:72px}
+@media(max-width:760px){
+ .site-notice{font-size:13px}
+ .site-notice-inner{justify-content:flex-start;align-items:flex-start;text-align:left;gap:8px;padding:7px 0}
+ .site-notice-tag{margin-top:1px}
+}

@@ -16,7 +16,8 @@ const validCategories = new Set([
   "confidential_data_leakage",
   "hallucination_false_citation",
   "copyright_ip_infringement",
-  "commercial_fraud_deception"
+  "commercial_fraud_deception",
+  "psychological_safety_dependence"
 ]);
 const validLifecycle = new Set(["input_risk", "output_risk", "execution_risk"]);
 const validSourceStatus = new Set(["primary_source", "secondary_media"]);
@@ -63,6 +64,11 @@ incidents.forEach((inc, idx) => {
   (inc.links?.countermeasure_skills || []).forEach(sId => {
     if (!validSkillIds.has(sId)) {
       errors.push(`${pfx} referenced countermeasure skill '${sId}' does not exist in items.json`);
+    }
+  });
+  (inc.links?.creator_compliance_skills || []).forEach(sId => {
+    if (!validSkillIds.has(sId)) {
+      errors.push(`${pfx} referenced creator_compliance_skills '${sId}' does not exist in items.json`);
     }
   });
 

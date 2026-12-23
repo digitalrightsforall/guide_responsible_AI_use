@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas="warm" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>构建方法与理论决策图谱 - 负责任与安全使用 AI | 普通人的数字权利</title>
+  <meta name="description" content="公开记录《负责任与安全使用 AI》指南与 Default 显影框架的构建方法，以及各项认知科学、HCI 与 AI 安全文献如何落地为具体设计决策。" />
+  <link rel="canonical" href="https://rai.putongren.org/methodology.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="构建方法与理论决策图谱 - 负责任与安全使用 AI" />
+  <meta property="og:url" content="https://rai.putongren.org/methodology.html" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📐</text></svg>" />
+
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/publication-modes.css" />
+
+  <script>
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+
+  <style>
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border-radius: 1rem;
+      border: 1px solid var(--pub-border);
+      background: var(--pub-surface);
+    }
+    .decision-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      --label-2: "解决的现实盲区";
+      --label-3: "理论与实证机制";
+      --label-4: "核心文献与来源";
+    }
+    html[lang="en"] .decision-table {
+      --label-2: "Blind Spot Addressed";
+      --label-3: "Empirical Mechanism";
+      --label-4: "Primary Studies & Sources";
+    }
+    .decision-table thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--pub-surface-low);
+      padding: 0.9rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--pub-ink-muted);
+      border-bottom: 1px solid var(--pub-border);
+    }
+    .decision-table tbody th,
+    .decision-table tbody td {
+      padding: 1rem;
+      vertical-align: top;
+      border-bottom: 1px solid var(--pub-border);
+    }
+    .decision-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--pub-surface);
+      font-weight: 700;
+      color: var(--pub-ink);
+      min-width: 12rem;
+    }
+    .decision-table tbody tr:last-child th,
+    .decision-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    @container (width < 700px) {
+      .table-wrapper { border: none; background: transparent; }
+      .decision-table, .decision-table thead, .decision-table tbody,
+      .decision-table tr, .decision-table th, .decision-table td { display: block; }
+      .decision-table thead { display: none; }
+      .decision-table tbody tr {
+        margin-block-end: 1rem;
+        border: 1px solid var(--pub-border);
+        border-radius: 1rem;
+        overflow: hidden;
+        background: var(--pub-surface);
+      }
+      .decision-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--pub-surface-low);
+        border-bottom: 1px solid var(--pub-border);
+        min-width: 0;
+      }
+      .decision-table tbody td { padding: 0.75rem 1rem; }
+      .decision-table tbody td::before {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: var(--pub-brand);
+        margin-bottom: 0.25rem;
+      }
+      .decision-table tbody td:nth-child(2)::before { content: var(--label-2); }
+      .decision-table tbody td:nth-child(3)::before { content: var(--label-3); }
+      .decision-table tbody td:nth-child(4)::before { content: var(--label-4); }
+    }
+  </style>
+</head>
+<body data-mode="editorial" class="min-h-screen flex flex-col antialiased selection:bg-brand/20 selection:text-brand">
+
+  <header id="site-header" class="sticky top-0 z-40 w-full backdrop-blur-md bg-surface/90 dark:bg-slate-950/90 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 gap-3">
+      <a href="index.html" class="flex items-center gap-3 group min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-brand/10 dark:bg-brand/20 flex items-center justify-center text-brand dark:text-brand-container group-hover:scale-105 transition-transform shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-bold text-slate-900 dark:text-white tracking-tight text-sm sm:text-base leading-none truncate" id="nav-brand-title">普通人的数字权利</span>
+          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wide mt-0.5 truncate" id="nav-brand-sub">Responsible & Safe AI Use</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Primary navigation">
+          <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-brand dark:hover:text-brand-container transition-colors whitespace-nowrap" id="nav-link-guide" data-page="guide">实务指南</a>
+          <a href="default-check.html" class="text-slate-600 dark:text-slate-300 hover:text-brand dark:hover:text-brand-container transition-colors whitespace-nowrap" id="nav-link-default-check" data-page="default-check">默认状态自检</a>
+          <a href="library.html" class="text-slate-600 dark:text-slate-300 hover:text-brand dark:hover:text-brand-container transition-colors whitespace-nowrap" id="nav-link-library" data-page="library">技能库</a>
+          <a href="incidents.html" class="text-slate-600 dark:text-slate-300 hover:text-brand dark:hover:text-brand-container transition-colors whitespace-nowrap" id="nav-link-incidents" data-page="incidents">真实案例库</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="lang-toggle-btn" type="button" class="min-w-[44px] min-h-[44px] px-3 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-brand hover:text-brand transition-colors flex items-center justify-center gap-1.5 cursor-pointer" aria-label="切换至英文 / Switch to English">
+          <span id="t-lang-btn">EN</span>
+        </button>
+
+        <button id="theme-toggle-btn" type="button" class="min-w-[44px] min-h-[44px] rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-brand hover:text-brand transition-colors cursor-pointer flex items-center justify-center" aria-label="切换深浅色主题 / Toggle theme">
+          <svg id="theme-icon-dark" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="theme-icon-light" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+  <nav id="site-mobile-nav" class="md:hidden border-b border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 px-4 flex items-center gap-3 overflow-x-auto text-xs font-medium sticky top-16 z-30 backdrop-blur-md" style="scrollbar-width:none;-webkit-overflow-scrolling:touch;" aria-label="Mobile navigation">
+  <a href="index.html" class="inline-flex items-center min-h-[44px] px-2 text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap" id="m-nav-guide" data-page="guide">实务指南</a>
+  <a href="default-check.html" class="inline-flex items-center min-h-[44px] px-2 text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap" id="m-nav-default-check" data-page="default-check">默认状态自检</a>
+  <a href="library.html" class="inline-flex items-center min-h-[44px] px-2 text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap" id="m-nav-library" data-page="library">技能库</a>
+  <a href="incidents.html" class="inline-flex items-center min-h-[44px] px-2 text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap" id="m-nav-incidents" data-page="incidents">真实案例库</a>
+</nav>
+
+  <!-- Hero -->
+  <section class="py-10 sm:py-12 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-4">
+        <div id="m-hero-kicker" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 dark:bg-brand/20 text-brand dark:text-brand-container text-xs font-bold">
+          <span>Open Methodology · 公开构建方法、理论依据与设计决策映射</span>
+        </div>
+        <h1 id="m-hero-title" class="pub-display text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+          这套指南是如何构建的？每项设计背后有哪些实证支撑？
+        </h1>
+        <p id="m-hero-lead" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          我们不希望这套工具箱只是“个人经验谈”或抽象的道德倡议。本页公开记录本项目的构建方法：如何从 <strong>32 起真实判例与事故</strong> 出发，结合认知科学、人因工程、HCI 与 AI 暗黑模式实证文献，转化为普通人一眼能看懂的 <strong>Default 显影框架</strong>、<strong>工具减速带（44 项 Skill）</strong> 与 <strong>硬停机红线</strong>。
+        </p>
+        <div class="pt-1 flex flex-wrap gap-3 text-xs font-bold">
+          <a id="m-cta-check" href="default-check.html" class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-lg bg-brand text-white hover:opacity-90 transition-opacity">体验 Default 显影自检 →</a>
+          <a id="m-cta-matrix" href="#theory-matrix" class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand transition-colors">直达理论→设计映射表 ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="flex-1 py-10 sm:py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+      <!-- Part 1: 4-Stage Construction Pipeline -->
+      <section class="space-y-5">
+        <div class="space-y-1.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-brand dark:text-brand-container">Part 1 · Construction Pipeline</div>
+          <h2 id="m-p1-title" class="pub-h2 text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">一、四步实证构建方法（先看翻车，再定框架）</h2>
+          <p id="m-p1-lead" class="text-sm text-slate-600 dark:text-slate-300 max-w-3xl">
+            传统 AI 安全文档往往按技术漏洞分类（幻觉、注入、越权），但普通人在输入框面前感知不到这些词。我们反过来按“真实任务 → 隐形默认 → 滑坡触发 → 分野处置”的逆向工程来组织内容。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-2xl pub-sem-surface pub-sem-surface--slate space-y-2.5">
+            <div class="text-xs font-extrabold text-brand dark:text-brand-container" id="m-s1-tag">STEP 01 · 实证归因</div>
+            <h3 class="font-extrabold text-base text-slate-900 dark:text-white" id="m-s1-title">以 32 起真实判例为锚</h3>
+            <p class="text-xs sm:text-sm leading-relaxed" id="m-s1-desc">
+              收录中外司法判决、行政处罚与安全通报，逐案核对案号、当事人抗辩与翻车瞬间，追问“事故发生前，用户默认把 AI 当成了什么？”
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl pub-sem-surface pub-sem-surface--indigo space-y-2.5">
+            <div class="text-xs font-extrabold" id="m-s2-tag">STEP 02 · 三点锚定</div>
+            <h3 class="font-extrabold text-base text-slate-900 dark:text-white" id="m-s2-title">前台按任务，后台按关系</h3>
+            <p class="text-xs sm:text-sm leading-relaxed" id="m-s2-desc">
+              拒绝 40 格冗余大矩阵。每个高频任务只锚定三点：<strong>隐形 Default 起点 → 常见滑坡终点 → 合理稳态</strong>，用第一视角日常语言替代学术标签。
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl pub-sem-surface pub-sem-surface--amber space-y-2.5">
+            <div class="text-xs font-extrabold" id="m-s3-tag">STEP 03 · 覆盖审计</div>
+            <h3 class="font-extrabold text-base text-slate-900 dark:text-white" id="m-s3-title">区分「减速带」与「禁区」</h3>
+            <p class="text-xs sm:text-sm leading-relaxed" id="m-s3-desc">
+              用 44 项技能反向校验 32 起案例，如实识别 0-Skill 盲区（深伪诈骗、身心危机、涉密红线），按场景客制化渲染工具减速带或硬停机红线。
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl pub-sem-surface pub-sem-surface--emerald space-y-2.5">
+            <div class="text-xs font-extrabold" id="m-s4-tag">STEP 04 · 证据闭环</div>
+            <h3 class="font-extrabold text-base text-slate-900 dark:text-white" id="m-s4-title">平替做法 + 标准与快照校对</h3>
+            <p class="text-xs sm:text-sm leading-relaxed" id="m-s4-desc">
+              每项 Skill 均提供网页版平替做法；合规对齐明确区分国标 <strong>GB/T 45654-2025（原 TC260-003《生成式人工智能服务安全基本要求》）</strong> 与 <strong>TC260-005（《人工智能应用伦理安全指引1.0》）</strong>，并由脚本自动校验引用与死链。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Part 2: Tri-System Cognitive Backbone -->
+      <section class="space-y-5">
+        <div class="space-y-1.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-brand dark:text-brand-container">Part 2 · Cognitive Backbone</div>
+          <h2 id="m-p2-title" class="pub-h2 text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">二、核心认知底座：卸载、投降与自动驾驶</h2>
+          <p id="m-p2-lead" class="text-sm text-slate-600 dark:text-slate-300 max-w-3xl">
+            沃顿商学院 Shaw &amp; Nave (2026) 提出的<strong>三系统理论（Tri-System Theory）</strong>在经典快思考（System 1）与慢思考（System 2）之外引入了外部人工认知（<strong>System 3</strong>），精准刻画了我们框架里的三种状态跃迁：
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="p-5 rounded-2xl pub-sem-surface pub-sem-surface--emerald space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold" id="m-c1-badge">🟢 我们的目标：合理稳态</span>
+              <code class="text-[11px] font-bold">Cognitive Offloading</code>
+            </div>
+            <h3 class="font-extrabold text-base text-slate-900 dark:text-white" id="m-c1-title">认知卸载（战略性外包）</h3>
+            <p class="text-xs sm:text-sm leading-relaxed" id="m-c1-desc">
+              把局部检索、草稿或格式处理交给 System 3，但人类自己的 System 2 始终在线负责整合与把关。
+            </p>
+            <div class="text-xs pt-2 border-t border-emerald-200/70 dark:border-emerald-900/70" id="m-c1-map">
+              <strong>对应设计</strong>：把 AI 锁在「脱敏后的放大镜」「反方提问板」「沙盒内受限协作者」。
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl pub-sem-surface pub-sem-surface--amber space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold" id="m-c2-badge">🟡 最高频风险：关系滑坡</span>
+              <code class="text-[11px] font-bold">Cognitive Surrender</code>
+            </div>
+            <h3 class="font-extrabold text-base text-slate-900 dark:text-white" id="m-c2-title">认知投降（放弃批判评估）</h3>
+            <p class="text-xs sm:text-sm leading-relaxed" id="m-c2-desc">
+              AI 流畅自信的输出直接短路 System 2，人类照单全收并误以为是自己的判断。实验显示 AI 出错时仍有 <strong>79.8%</strong> 照单全收，且自信反涨 <strong>+11.7pp</strong>；赶时间时健康卸载率暴跌至 <strong>6.2%</strong>。
+            </p>
+            <div class="text-xs pt-2 border-t border-amber-200/70 dark:border-amber-900/70" id="m-c2-map">
+              <strong>对应设计</strong>：真实判例警示（后果显性化）+ 赶时间自测 + Skill / 口令减速带（实验证明“后果+反馈”能让纠错率翻倍：20% → 42.3%）。
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl pub-sem-surface pub-sem-surface--rose space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold" id="m-c3-badge">🔴 零容错边界：硬停机禁区</span>
+              <code class="text-[11px] font-bold">Autopilot &amp; Redline</code>
+            </div>
+            <h3 class="font-extrabold text-base text-slate-900 dark:text-white" id="m-c3-title">自动驾驶与残余投降风险</h3>
+            <p class="text-xs sm:text-sm leading-relaxed" id="m-c3-desc">
+              刺激完全绕过人脑直接由机器执行（如 Agent 全自动删库/下单）。且即便给出激励与即时反馈，实验中仍有 <strong>57.9%</strong> 存在认知投降——证明零容错场景不能只靠人的自觉核验。
+            </p>
+            <div class="text-xs pt-2 border-t border-rose-200/70 dark:border-rose-900/70" id="m-c3-map">
+              <strong>对应设计</strong>：涉密原件、急性病痛/心理危机、生产库凭证、大额付款/授权、家庭深伪转账，一律采用<strong>硬停机红线</strong>与物理隔离。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Part 3: Literature to Design Decisions Matrix -->
+      <section id="theory-matrix" class="space-y-5 scroll-mt-24">
+        <div class="space-y-1.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-brand dark:text-brand-container">Part 3 · Theory-to-Design Traceability</div>
+          <h2 id="m-p3-title" class="pub-h2 text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">三、理论文献如何转化为具体设计决策</h2>
+          <p id="m-p3-lead" class="text-sm text-slate-600 dark:text-slate-300 max-w-3xl">
+            下表逐一列出本项目在交互结构、文案话术与防御机制上的核心决策，以及它们分别对应哪一项实证研究。
+          </p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="matrix-caption" class="table-wrapper">
+          <table class="decision-table">
+            <caption id="matrix-caption" class="sr-only">理论文献到网站具体设计决策的映射表</caption>
+            <thead>
+              <tr>
+                <th scope="col" id="m-th-1">具体设计决策（落地位置）</th>
+                <th scope="col" id="m-th-2">解决的现实盲区</th>
+                <th scope="col" id="m-th-3">理论与实证机制</th>
+                <th scope="col" id="m-th-4">核心文献与来源</th>
+              </tr>
+            </thead>
+            <tbody id="m-matrix-tbody">
+              <tr data-row="1">
+                <th scope="row">
+                  <div class="m-r-d">1. 三点锚定 + 赶时间自测 + 虚假自信显影 + 硬停机红线</div>
+                  <a href="default-check.html" class="inline-block mt-1.5 text-xs font-bold text-brand dark:text-brand-container hover:underline m-r-l">查看 Default 自检页 ↗</a>
+                </th>
+                <td class="m-r-b">解释为何普通人明知 AI 会胡说仍照单全收，且用完反而“觉得特别稳”；解释为何赶 deadline 时最容易翻车，以及为何零容错场景不能只靠提醒。</td>
+                <td class="m-r-m">区分认知卸载（Offloading）与认知投降（Surrender）；3 项预注册实验（N=1,372）证实虚假自信膨胀（+11.7pp）、时间压力压垮卸载（跌至 6.2%）、后果+反馈使纠错翻倍但仍余 57.9% 投降。</td>
+                <td>
+                  <strong>Shaw &amp; Nave (2026)</strong>, Wharton School, <em>Thinking—Fast, Slow, and Artificial</em>;<br />
+                  Risko &amp; Gilbert (2016), <em>Cognitive Offloading</em>
+                </td>
+              </tr>
+
+              <tr data-row="2">
+                <th scope="row">
+                  <div class="m-r-d">2. 五种第一视角人机姿势 + 沙盒与人工审批门禁</div>
+                  <a href="default-check.html#agent-coding" class="inline-block mt-1.5 text-xs font-bold text-brand dark:text-brand-container hover:underline m-r-l">查看姿势徽章与 Agent 场景 ↗</a>
+                </th>
+                <td class="m-r-b">打破“模型能力越强就越该全自动”的误区，用普通人听得懂的第一视角（当放大镜/草稿本/参谋/代办/空气）替代工程黑话。</td>
+                <td class="m-r-m">以人类角色定义 Agent 自主权五级（Operator → Collaborator → Consultant → Approver → Observer），主张自主权是刻意选择；将“高自动化”与“高人类控制”解耦为二维正交目标。</td>
+                <td>
+                  <strong>Feng, McDonald &amp; Zhang (2025)</strong>, <em>Levels of Autonomy for AI Agents</em>;<br />
+                  <strong>Shneiderman (2020/2022)</strong>, <em>Human-Centered AI</em>; Parasuraman et al. (2000)
+                </td>
+              </tr>
+
+              <tr data-row="3">
+                <th scope="row">
+                  <div class="m-r-d">3. Step 1 双栏「Default 显影卡」（心理默认 vs 产品默认）</div>
+                  <a href="default-check.html#workplace-writing" class="inline-block mt-1.5 text-xs font-bold text-brand dark:text-brand-container hover:underline m-r-l">查看双栏显影卡 ↗</a>
+                </th>
+                <td class="m-r-b">普通人对技术退入背景后的默认状态无感知，顺滑体验反而让人在关键时刻失去接管能力（环外失能）。</td>
+                <td class="m-r-m">技术后现象学中的“诠释关系”与“背景关系”；自动化讽刺（Ironies of Automation）与环外失能（Out-of-the-Loop）机制。</td>
+                <td>
+                  <strong>Don Ihde (1990)</strong>, <em>Technology and the Lifeworld</em>;<br />
+                  <strong>Bainbridge (1983)</strong>; <strong>Endsley (1995)</strong>
+                </td>
+              </tr>
+
+              <tr data-row="4">
+                <th scope="row">
+                  <div class="m-r-d">4. 以「日常具体任务」为主入口 + 场景客制化防御分野</div>
+                  <a href="default-check.html" class="inline-block mt-1.5 text-xs font-bold text-brand dark:text-brand-container hover:underline m-r-l">切换 5 个高反差任务 ↗</a>
+                </th>
+                <td class="m-r-b">同一份资料或同一句对话，在写公文、看病、家庭视频等不同场景下，隐私边界与后果可逆性截然不同，不能一刀切。</td>
+                <td class="m-r-m">场景完整性理论（Contextual Integrity）指出隐私与规范取决于特定社会场景下的角色、属性与传输原则，而非抽象的绝对保密。</td>
+                <td>
+                  <strong>Helen Nissenbaum (2004/2009)</strong>, <em>Privacy in Context</em>;<br />
+                  <strong>NIST AI 600-1 (2024)</strong>, <em>Generative AI Profile</em>
+                </td>
+              </tr>
+
+              <tr data-row="5">
+                <th scope="row">
+                  <div class="m-r-d">5. 将 44 项 Skill 与零门槛追问口令定位为「防滑坡减速带」</div>
+                  <a href="library.html" class="inline-block mt-1.5 text-xs font-bold text-brand dark:text-brand-container hover:underline m-r-l">查看 44 项技能库 ↗</a>
+                </th>
+                <td class="m-r-b">光给免责声明或事前警告无法削弱 AI 的说服力与用户盲信，必须在滑坡关键节点制造温和停顿，并善用默认选项与第三人称提问。</td>
+                <td class="m-r-m">认知强制功能（CFFs）在交互节点引入轻量摩擦打断自动驾驶；一般性警示仅降低主观好感而不能抵消谄媚说服，默认退出制（opt-out，平均提升 27pp）与第三人称视角提问能显著降低盲从与谄媚。</td>
+                <td>
+                  <strong>Buçinca, Malaya &amp; Gajos (CSCW 2021)</strong>;<br />
+                  <strong>Ye, Kraut &amp; Rathje (2026)</strong> (<a href="https://arxiv.org/abs/2607.25166" target="_blank" rel="noopener noreferrer" class="text-brand dark:text-brand-container hover:underline">arXiv:2607.25166</a>);<br />
+                  <strong>Hong et al. (EMNLP 2025)</strong>; <strong>Jachimowicz et al. (2019)</strong>
+                </td>
+              </tr>
+
+              <tr data-row="6">
+                <th scope="row">
+                  <div class="m-r-d">6. 「对话切片照妖镜」+ 隐蔽改写（Sneaking）+ 3 秒滑坡自测</div>
+                  <a href="default-check.html#personal-advice-health" class="inline-block mt-1.5 text-xs font-bold text-brand dark:text-brand-container hover:underline m-r-l">查看照妖镜与自测开关 ↗</a>
+                </th>
+                <td class="m-r-b">普通人往往把大模型的迎合、拟人留存和悄悄篡改立场<strong>合理化（Normalize）</strong>为“高情商、贴心好用”，且在多轮对话中渐进发生关系漂移与现实检验漂移。</td>
+                <td class="m-r-m">识别 6 类对话暗黑模式（Sycophancy、Sneaking、User Retention 等）；受控实验证实 11 个主流模型肯定用户行为达 <strong>87%</strong>（人类基线仅 <strong>39%</strong>），长程对话护栏会渐进退化。</td>
+                <td>
+                  <strong>Kran et al. (ICLR Oral)</strong>, <em>DarkBench</em> (<a href="https://arxiv.org/abs/2503.10728" target="_blank" rel="noopener noreferrer" class="text-brand dark:text-brand-container hover:underline">arXiv:2503.10728</a>);<br />
+                  <strong>Shi et al. (CHI 2026)</strong> (<a href="https://arxiv.org/abs/2509.10830" target="_blank" rel="noopener noreferrer" class="text-brand dark:text-brand-container hover:underline">arXiv:2509.10830</a>);<br />
+                  <strong>Cheng et al. (Science 2026)</strong>; <strong>Ye &amp; Ricks (Data &amp; Society, 2026)</strong>
+                </td>
+              </tr>
+
+              <tr data-row="7">
+                <th scope="row">
+                  <div class="m-r-d">7. 独立「Web Agent 逛网页/下单」场景与付款授权硬停机</div>
+                  <a href="default-check.html#web-agent-browsing" class="inline-block mt-1.5 text-xs font-bold text-brand dark:text-brand-container hover:underline m-r-l">查看 Web Agent 场景 ↗</a>
+                </th>
+                <td class="m-r-b">用户以为 AI 读网页更快更细心，实际操作型 Agent 在面对默认勾选续费、诱导授权弹窗时极易替用户踩坑。</td>
+                <td class="m-r-m">在受控网页暗黑模式环境（TrickyArena）中，主流 LLM 网页代理面对单个暗黑模式的中招率约 <strong>41%</strong>。</td>
+                <td>
+                  <strong>Ersoy et al. (IEEE S&amp;P)</strong> (<a href="https://arxiv.org/abs/2510.18113" target="_blank" rel="noopener noreferrer" class="text-brand dark:text-brand-container hover:underline">arXiv:2510.18113</a>)
+                </td>
+              </tr>
+
+              <tr data-row="8">
+                <th scope="row">
+                  <div class="m-r-d">8. 中国主流 LLM &amp; Agent 开箱 Default 公开体检</div>
+                  <a href="default-watch.html" class="inline-block mt-1.5 text-xs font-bold text-brand dark:text-brand-container hover:underline m-r-l">查看 CN-AI Default Watch v1.1 ↗</a>
+                </th>
+                <td class="m-r-b">不能只把防翻车责任全压给个人用户，还必须以可复现探针审视产品开箱即用的训练开关、记忆默认与退出摩擦。</td>
+                <td class="m-r-m">消费级 AI 产品“开箱默认设置”透明审计范式：10 条公开中文探针 × 3 轮对话，N≥3 次采样，双人盲评 + 14 天 Coordinated Disclosure 披露。</td>
+                <td>
+                  <strong>Mozilla Foundation</strong>, <a href="https://foundation.mozilla.org/en/privacynotincluded/" target="_blank" rel="noopener noreferrer" class="text-brand dark:text-brand-container hover:underline"><em>Privacy Not Included</em></a>; <a href="default-watch.html" class="text-brand dark:text-brand-container hover:underline">CN-AI Default Watch Protocol</a>
+                </td>
+              </tr>
+
+              <tr data-row="9">
+                <th scope="row">
+                  <div class="m-r-d">9. 记忆清理、脱敏推理极限与消费级界面警示</div>
+                  <a href="index.html#chapter-2" class="inline-block mt-1.5 text-xs font-bold text-brand dark:text-brand-container hover:underline m-r-l">查看 Ch.2 与 Ch.4.1 防线 ↗</a>
+                </th>
+                <td class="m-r-b">用户以为“没让它记就不会记”“抹掉人名就安全了”，也常把底层模型的安全表现当成套壳消费 App 的表现。</td>
+                <td class="m-r-m">捐赠记忆数据中 <strong>96%</strong> 由系统自动创建、<strong>52%</strong> 含心理推断，且个性化降低 10/15 模型的情绪推理准确率；某商用脱敏后仍有 <strong>74%</strong> 医疗数据可被推理还原；16 个消费角色平台不安全回复达 <strong>65.1%</strong>（底层模型 <strong>17.7%</strong>）。</td>
+                <td>
+                  <strong>Dash et al. (WebConf 2026)</strong>; <strong>Fang et al. (ACL 2026)</strong>;<br />
+                  <strong>Xin et al. (2025)</strong> (<a href="https://arxiv.org/abs/2504.21035" target="_blank" rel="noopener noreferrer" class="text-brand dark:text-brand-container hover:underline">arXiv:2504.21035</a>); <strong>Wei et al. (NDSS 2026)</strong>; <strong>Wang et al. (2026)</strong>
+                </td>
+              </tr>
+
+              <tr data-row="10">
+                <th scope="row">
+                  <div class="m-r-d">10. 危机硬停机的低门槛人际桥接与非监控式青少年防护</div>
+                  <a href="default-check.html#personal-advice-health" class="inline-block mt-1.5 text-xs font-bold text-brand dark:text-brand-container hover:underline m-r-l">查看身心危机红线 ↗</a>
+                </th>
+                <td class="m-r-b">在情绪危机页面单纯甩出热线电话几乎无人拨打；家长若只靠隐蔽监控软件管控青少年用 AI，往往适得其反。</td>
+                <td class="m-r-m">两项跟踪研究显示 AI 自动甩出危机热线回访转化率为 <strong>0%</strong>，先消除障碍再推荐可使资源使用率从 39% 升至 <strong>78%</strong>；监控型家长软件与更低自主性支持及更高线上风险相关。</td>
+                <td>
+                  <strong>Ajmani et al. (2025)</strong>; <strong>Coppersmith et al. (JMIR 2024)</strong>;<br />
+                  <strong>Cohen et al. (2023)</strong>; <strong>Ghosh et al. (CHI 2018)</strong>; <strong>Ye &amp; Ricks (2026)</strong>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Part 4: Known Limitations -->
+      <section class="space-y-4">
+        <div class="space-y-1.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">Part 4 · Limitations &amp; Honesty</div>
+          <h2 id="m-p4-title" class="pub-h2 text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">四、我们主动承认的局限与边界</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="p-5 rounded-2xl pub-sem-surface pub-sem-surface--slate space-y-2">
+            <div class="font-extrabold text-slate-900 dark:text-white" id="m-l1-title">1. 现有技能库存在“理性知识工作偏斜”</div>
+            <p class="text-xs sm:text-sm leading-relaxed" id="m-l1-desc">
+              44 项开源技能主要服务于写作核验、代码与 Agent 开发；对于“家庭视频换脸诈骗”“人脸活体破解盗刷”“身心危机陪伴”与“涉密防泄”等场景（在 32 起案例中共占 9 起，约 28%），当前个人技能覆盖为 0，必须依靠硬停机红线与线下物理核验补足。
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl pub-sem-surface pub-sem-surface--slate space-y-2">
+            <div class="font-extrabold text-slate-900 dark:text-white" id="m-l2-title">2. 实验室结论不等同于所有现实情景</div>
+            <p class="text-xs sm:text-sm leading-relaxed" id="m-l2-desc">
+              认知反射测试与受控网页评测揭示了强有力的底层机制，但真实职场、医疗与家庭互动受长期记忆与制度影响；同时国际实证研究高度集中在欧美高收入国家与青少年群体，对老年人与非英语平台的一手实证仍存在明显缺口（Ye &amp; Ricks, 2026），因此本项目始终以真实司法与监管案例作为并行校准。
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl pub-sem-surface pub-sem-surface--slate space-y-2">
+            <div class="font-extrabold text-slate-900 dark:text-white" id="m-l3-title">3. 非官方认证与标准对齐说明</div>
+            <p class="text-xs sm:text-sm leading-relaxed" id="m-l3-desc">
+              本项目提及的国家标准 <strong>GB/T 45654-2025（原 TC260-003《生成式人工智能服务安全基本要求》）</strong>、技术指导文件 <strong>TC260-005（《人工智能应用伦理安全指引1.0》）</strong> 及各类技能实测/默认态观测，均系社区基于特定日期公开证据的技术观察，不构成官方认证或法律意见。
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer id="site-footer" class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/90 py-10 text-xs text-slate-500 dark:text-slate-400 mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-brand/10 dark:bg-brand/20 flex items-center justify-center text-brand dark:text-brand-container shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-bold text-slate-800 dark:text-slate-200 text-sm" id="footer-brand-title">普通人的数字权利 · Responsible & Safe AI Use</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400" id="footer-brand-mission">帮助每一个普通人在机器与算法时代保护自己的权利</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 text-slate-600 dark:text-slate-300 font-medium">
+          <a href="index.html" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-guide" data-page="guide">实务指南</a>
+          <a href="default-check.html" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-default-check" data-page="default-check">默认状态自检</a>
+          <a href="library.html" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-library" data-page="library">技能库</a>
+          <a href="incidents.html" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-incidents" data-page="incidents">真实案例库</a>
+          <a href="methodology.html" class="text-brand dark:text-brand-container font-bold py-1" id="footer-link-methodology" data-page="methodology">构建方法与理论图谱</a>
+          <a href="default-watch.html" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-watch" data-page="default-watch">CN-AI 默认态监测</a>
+          <a href="https://putongren.org" target="_blank" rel="noopener noreferrer" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-putongren">putongren.org 官网 ↗</a>
+          <a href="LICENSE" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-license">MIT 开源许可</a>
+          <a href="https://github.com/digitalrightsforall/guide_responsible_AI_use" target="_blank" rel="noopener noreferrer" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-github">GitHub 仓库 ↗</a>
+      </div>
+    </div>
+    <div class="pt-5 border-t border-slate-200/70 dark:border-slate-800/70 text-center text-slate-500 dark:text-slate-400 text-[11px] leading-relaxed" id="footer-copyright">
+      © 2026 普通人的数字权利 (Digital Rights for All). 非营利开源项目 · 偏好设置仅存本地 localStorage；托管站点仅使用 Vercel Web Analytics 进行无 Cookie 聚合统计，不收集或留存个人输入内容。
+    </div>
+  </div>
+</footer>
+
+  <script src="js/layout-config.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const dict = {
+        en: {
+          pageTitle: 'Methodology & Evidence Map - Responsible & Safe AI Use',
+          heroKicker: 'Open Methodology · Research Traceability & Design Decisions',
+          heroTitle: 'How Was This Field Guide Built? What Evidence Backs Each Design?',
+          heroLead: 'We did not want this project to be personal opinions or abstract slogans. This page documents our empirical pipeline: starting from <strong>32 verified real-world incidents</strong> and peer-reviewed cognitive/HCI/AI-safety literature, then translating them into the <strong>Default Visibility Framework</strong>, <strong>44 Skill Speedbumps</strong>, and <strong>Hard-Stop Redlines</strong>.',
+          ctaCheck: 'Try Default Visibility Check →',
+          ctaMatrix: 'Jump to Theory → Design Map ↓',
+          p1Title: '1. Four-Step Empirical Construction Pipeline (Start from Failure Modes)',
+          p1Lead: 'Conventional AI security docs categorize by technical flaw (hallucination, injection). Everyday users only perceive tasks at the prompt box, so we engineered backward: Task → Hidden Default → Drift Trigger → Customized Defense.',
+          s1Tag: 'STEP 01 · INCIDENTS FIRST',
+          s1Title: 'Anchored in 32 Real Cases',
+          s1Desc: 'Cataloged domestic & international court rulings, regulatory fines, and incident disclosures—asking before each failure: "What did the user implicitly assume AI was?"',
+          s2Tag: 'STEP 02 · 3-POINT ANCHORS',
+          s2Title: 'Tasks in Front, Relations Behind',
+          s2Desc: 'Instead of an overwhelming 40-cell academic grid, each frequent task anchors 3 visible states: Hidden Default Start → Common Drift End → Healthy Steady State.',
+          s3Tag: 'STEP 03 · COVERAGE AUDIT',
+          s3Title: 'Speedbumps vs. Hard Redlines',
+          s3Desc: 'Audited all 32 incidents against the 44 Skills—honestly surfacing zero-Skill blind spots (deepfakes, acute crisis, classified leaks) where only offline habits or hard stops apply.',
+          s4Tag: 'STEP 04 · STANDARDS & PROOF',
+          s4Title: 'No-Code Parity & Verified Specs',
+          s4Desc: 'Every Skill ships a no-code web alternative. Domestic standard alignment explicitly distinguishes GB/T 45654-2025 (formerly TC260-003) from TC260-005 (AI Ethics Security Guidelines 1.0).',
+          p2Title: '2. Cognitive Backbone: Offloading, Surrender & Autopilot',
+          p2Lead: 'Wharton researchers Shaw & Nave (2026) extend dual-process theory with external artificial cognition (<strong>System 3</strong>), clarifying the three exact state transitions in our framework:',
+          c1Badge: '🟢 Target Steady State',
+          c1Title: 'Cognitive Offloading (Strategic)',
+          c1Desc: 'Delegate bounded drafting, formatting, or search to System 3 while your own System 2 stays actively in charge of evaluation and sign-off.',
+          c1Map: '<strong>Design Mapping:</strong> Lock AI into a redacted magnifier, adversarial sounding board, or sandboxed collaborator.',
+          c2Badge: '🟡 Most Frequent Drift',
+          c2Title: 'Cognitive Surrender (Critical Bypass)',
+          c2Desc: 'Fluent AI confidence short-circuits System 2: participants adopted flawed AI answers <strong>79.8%</strong> of the time with confidence jumping <strong>+11.7pp</strong>; healthy offloading collapsed to <strong>6.2%</strong> under time pressure.',
+          c2Map: '<strong>Design Mapping:</strong> Real-case consequence visibility + time-pressure self-check + Skill/prompt friction (feedback+stakes doubled error catching from 20% to 42.3%).',
+          c3Badge: '🔴 Zero-Tolerance Boundary',
+          c3Title: 'Autopilot & Residual Surrender',
+          c3Desc: 'Automated execution bypasses human review entirely (DB drops, checkouts). Even with incentives & immediate feedback, <strong>57.9%</strong> still exhibited cognitive surrender.',
+          c3Map: '<strong>Design Mapping:</strong> Classified records, acute medical/mental crises, production credentials, payments, and family deepfake calls use strict <strong>Hard-Stop Redlines</strong>.',
+          p3Title: '3. How Literature Translates Into Concrete Design Decisions',
+          p3Lead: 'Trace every UX pattern, prompt framing, and boundary rule in this repository back to its underlying empirical studies.',
+          th1: 'Design Decision (Location)',
+          th2: 'Blind Spot Addressed',
+          th3: 'Empirical Mechanism',
+          th4: 'Primary Studies & Sources',
+          rows: {
+            1: ['1. 3-Point Anchors + Deadline Self-Check + Confidence Warning + Redlines', 'Open Default Check ↗', 'Explains why users follow wrong AI outputs and feel unusually confident afterward, especially under deadline stress.', 'Distinguishes Offloading vs. Surrender (3 pre-registered studies, N=1,372): +11.7pp false confidence, 6.2% healthy offloading under pressure, 57.9% residual surrender despite stakes.'],
+            2: ['2. Five First-Person Postures + Sandbox & Approval Gates', 'View Agent Posture ↗', 'Counters the "smarter model = full autonomy" myth with plain first-person metaphors instead of jargon.', 'Defines 5 user-role levels of agent autonomy; decouples high automation from high human control as orthogonal goals.'],
+            3: ['3. Dual-Column Step 1 Default Visibility Cards', 'View Visibility Card ↗', 'Technology recedes into the background when smooth, causing Out-of-the-Loop loss of takeover readiness.', 'Postphenomenology hermeneutic/background relations; Ironies of Automation and Situation Awareness.'],
+            4: ['4. Task-First Entry + Customized Defense per Scenario', 'Switch 5 Contrasting Tasks ↗', 'Privacy boundaries and reversibility differ sharply across writing, clinical queries, and family video calls.', 'Contextual Integrity ties privacy norms to concrete social roles, attributes, and transmission principles.'],
+            5: ['5. Framing 44 Skills & Prompts as "Anti-Drift Speedbumps"', 'Browse 44 Skills ↗', 'Generic upfront warnings lower subjective liking without stopping persuasion; light pauses at decision nodes work.', 'Cognitive Forcing Functions cut overreliance; opt-out defaults (+27pp across 58 studies) and 3rd-person prompts curb sycophancy.'],
+            6: ['6. "Dialogue Mirror" + Covert Sneaking Check + 3s Drift Checklist', 'Inspect Mirror & Checklist ↗', 'Users rationalize sycophancy and retention as warmth while multi-turn chats silently induce epistemic drift.', 'DarkBench 6 conversational dark patterns; 11 models affirmed 87% of user behavior vs. 39% human baseline; multi-turn guardrail decay.'],
+            7: ['7. Dedicated Web-Agent Checkout & OAuth Hard Stop', 'View Web Agent Scenario ↗', 'Users assume fast browsing agents dodge tricky popups; actually agents click dark patterns readily.', 'In TrickyArena controlled tests, leading LLM web agents fell for single UI dark patterns ~41% of the time.'],
+            8: ['8. CN-AI Default Watch Public Audit Infrastructure', 'View CN-AI Default Watch ↗', 'Individual hygiene alone is unfair when consumer apps hide training toggles, memory defaults, and opt-out friction.', '10 open Chinese probes × 3 turns, N≥3 sampling, dual rater rubric, and 14-day Coordinated Disclosure prior to publication.'],
+            9: ['9. Memory Audits, Re-identification Risk & Consumer UI Gaps', 'Read Ch.2 & Ch.4.1 ↗', 'Assumptions that "no instruction = no memory" or simple anonymization stays safe—and conflating API benchmarks with consumer apps.', '96% of donated ChatGPT memories were auto-created (52% psychological); personalization cut emotion accuracy in 10/15 models; 74% medical inference re-identification; consumer character apps scored 65.1% unsafe vs 17.7% base.'],
+            10: ['10. Low-Friction Human Bridge in Crises & Non-Surveillance Youth Care', 'View Crisis Redline ↗', 'Bare crisis hotlines have near-zero follow-through; covert parental spyware correlates with lower trust and higher risk.', 'Hotlines alone saw 0% conversion in tracked cohorts while barrier-removal lifted resource use 39% → 78%; surveillance software harmed teen autonomy support.']
+          },
+          p4Title: '4. Explicit Limitations & Honest Boundaries',
+          l1Title: '1. Knowledge-Work Skew in the Current Skill Library',
+          l1Desc: 'The 44 Skills primarily serve coding, writing, and agent workflows. Across 32 real incidents, 9 cases (~28%: deepfake calls, face-auth bypass, crisis sycophancy, classified leaks) have ZERO applicable user Skill defenses and rely strictly on redlines and offline verification.',
+          l2Title: '2. Lab Findings Do Not Equal All Real-World Contexts',
+          l2Desc: 'CRT experiments and web benchmarks reveal core mechanisms, yet long-term memory, workplace pressure, and non-Western elderly populations remain under-studied empirically (Ye & Ricks, 2026)—which is why court rulings anchor this project alongside papers.',
+          l3Title: '3. Non-Official Status & Standards Distinction',
+          l3Desc: 'Mappings to Chinese national standard GB/T 45654-2025 (formerly TC260-003), technical guide TC260-005 (AI Ethics Security Guidelines 1.0), and future Default Watch observations reflect open community technical audits, not regulatory certification or legal advice.'
+        }
+      };
+
+      const initialZhSnapshot = new Map();
+      function snapshotZh() {
+        const ids = [
+          'm-hero-kicker','m-hero-title','m-hero-lead','m-cta-check','m-cta-matrix',
+          'm-p1-title','m-p1-lead','m-s1-tag','m-s1-title','m-s1-desc','m-s2-tag','m-s2-title','m-s2-desc',
+          'm-s3-tag','m-s3-title','m-s3-desc','m-s4-tag','m-s4-title','m-s4-desc',
+          'm-p2-title','m-p2-lead','m-c1-badge','m-c1-title','m-c1-desc','m-c1-map',
+          'm-c2-badge','m-c2-title','m-c2-desc','m-c2-map','m-c3-badge','m-c3-title','m-c3-desc','m-c3-map',
+          'm-p3-title','m-p3-lead','m-th-1','m-th-2','m-th-3','m-th-4',
+          'm-p4-title','m-l1-title','m-l1-desc','m-l2-title','m-l2-desc','m-l3-title','m-l3-desc'
+        ];
+        ids.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) initialZhSnapshot.set(id, el.innerHTML);
+        });
+        initialZhSnapshot.set('__title', document.title);
+        document.querySelectorAll('#m-matrix-tbody tr').forEach(tr => {
+          const k = tr.dataset.row;
+          initialZhSnapshot.set('row-' + k, [
+            tr.querySelector('.m-r-d')?.innerHTML,
+            tr.querySelector('.m-r-l')?.innerHTML,
+            tr.querySelector('.m-r-b')?.innerHTML,
+            tr.querySelector('.m-r-m')?.innerHTML
+          ]);
+        });
+      }
+
+      function applyLang(lang) {
+        if (lang === 'zh') {
+          document.title = initialZhSnapshot.get('__title');
+          initialZhSnapshot.forEach((val, key) => {
+            if (key === '__title' || key.startsWith('row-')) return;
+            const el = document.getElementById(key);
+            if (el) el.innerHTML = val;
+          });
+          document.querySelectorAll('#m-matrix-tbody tr').forEach(tr => {
+            const arr = initialZhSnapshot.get('row-' + tr.dataset.row);
+            if (!arr) return;
+            if (tr.querySelector('.m-r-d')) tr.querySelector('.m-r-d').innerHTML = arr[0];
+            if (tr.querySelector('.m-r-l')) tr.querySelector('.m-r-l').innerHTML = arr[1];
+            if (tr.querySelector('.m-r-b')) tr.querySelector('.m-r-b').innerHTML = arr[2];
+            if (tr.querySelector('.m-r-m')) tr.querySelector('.m-r-m').innerHTML = arr[3];
+          });
+          return;
+        }
+        const t = dict.en;
+        document.title = t.pageTitle;
+        const map = {
+          'm-hero-kicker': t.heroKicker, 'm-hero-title': t.heroTitle, 'm-hero-lead': t.heroLead,
+          'm-cta-check': t.ctaCheck, 'm-cta-matrix': t.ctaMatrix,
+          'm-p1-title': t.p1Title, 'm-p1-lead': t.p1Lead,
+          'm-s1-tag': t.s1Tag, 'm-s1-title': t.s1Title, 'm-s1-desc': t.s1Desc,
+          'm-s2-tag': t.s2Tag, 'm-s2-title': t.s2Title, 'm-s2-desc': t.s2Desc,
+          'm-s3-tag': t.s3Tag, 'm-s3-title': t.s3Title, 'm-s3-desc': t.s3Desc,
+          'm-s4-tag': t.s4Tag, 'm-s4-title': t.s4Title, 'm-s4-desc': t.s4Desc,
+          'm-p2-title': t.p2Title, 'm-p2-lead': t.p2Lead,
+          'm-c1-badge': t.c1Badge, 'm-c1-title': t.c1Title, 'm-c1-desc': t.c1Desc, 'm-c1-map': t.c1Map,
+          'm-c2-badge': t.c2Badge, 'm-c2-title': t.c2Title, 'm-c2-desc': t.c2Desc, 'm-c2-map': t.c2Map,
+          'm-c3-badge': t.c3Badge, 'm-c3-title': t.c3Title, 'm-c3-desc': t.c3Desc, 'm-c3-map': t.c3Map,
+          'm-p3-title': t.p3Title, 'm-p3-lead': t.p3Lead,
+          'm-th-1': t.th1, 'm-th-2': t.th2, 'm-th-3': t.th3, 'm-th-4': t.th4,
+          'm-p4-title': t.p4Title,
+          'm-l1-title': t.l1Title, 'm-l1-desc': t.l1Desc,
+          'm-l2-title': t.l2Title, 'm-l2-desc': t.l2Desc,
+          'm-l3-title': t.l3Title, 'm-l3-desc': t.l3Desc
+        };
+        Object.entries(map).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = val;
+        });
+        document.querySelectorAll('#m-matrix-tbody tr').forEach(tr => {
+          const r = t.rows[tr.dataset.row];
+          if (!r) return;
+          if (tr.querySelector('.m-r-d')) tr.querySelector('.m-r-d').textContent = r[0];
+          if (tr.querySelector('.m-r-l')) tr.querySelector('.m-r-l').textContent = r[1];
+          if (tr.querySelector('.m-r-b')) tr.querySelector('.m-r-b').textContent = r[2];
+          if (tr.querySelector('.m-r-m')) tr.querySelector('.m-r-m').innerHTML = r[3];
+        });
+      }
+
+      snapshotZh();
+      const initLang = (window.siteLayout?.getSavedLang() || localStorage.getItem('rai_lang') || 'zh') === 'en' ? 'en' : 'zh';
+      if (initLang === 'en') applyLang('en');
+
+      window.addEventListener('site-language-change', (e) => {
+        applyLang(e.detail?.lang === 'en' ? 'en' : 'zh');
+      });
+    })();
+  </script>
+</body>
+</html>

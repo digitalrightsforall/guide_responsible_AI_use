@@ -45,7 +45,8 @@
         "sec-4-5",
         "sec-5-3"
       ],
-      "countermeasure_skills": [
+      "countermeasure_skills": [],
+      "creator_compliance_skills": [
         "ai-provenance",
         "license-compliance-audit"
       ]
@@ -1278,7 +1279,8 @@
         "sec-4-5",
         "sec-5-3"
       ],
-      "countermeasure_skills": [
+      "countermeasure_skills": [],
+      "creator_compliance_skills": [
         "ai-provenance",
         "license-compliance-audit"
       ]
@@ -1303,9 +1305,9 @@
       "individual",
       "student"
     ],
-    "risk_category": "commercial_fraud_deception",
-    "risk_category_zh": "商业虚假宣传与欺诈",
-    "risk_category_en": "Commercial Fraud & Misleading Claims",
+    "risk_category": "psychological_safety_dependence",
+    "risk_category_zh": "心理依附与健康危机",
+    "risk_category_en": "Psychological Dependence & Health Crisis",
     "verification_level": "IN_LITIGATION",
     "verification_level_zh": "诉讼在审 · 州法院立案指控",
     "verification_level_en": "In Litigation · Complaint Filed",
@@ -1332,7 +1334,8 @@
         "sec-4-3",
         "sec-5-1"
       ],
-      "countermeasure_skills": [
+      "countermeasure_skills": [],
+      "creator_compliance_skills": [
         "anti-sycophancy-molly",
         "devils-advocate-mad-skills"
       ]
@@ -1357,9 +1360,9 @@
       "individual",
       "student"
     ],
-    "risk_category": "commercial_fraud_deception",
-    "risk_category_zh": "商业虚假宣传与欺诈",
-    "risk_category_en": "Commercial Fraud & Misleading Claims",
+    "risk_category": "psychological_safety_dependence",
+    "risk_category_zh": "心理依附与健康危机",
+    "risk_category_en": "Psychological Dependence & Health Crisis",
     "verification_level": "SETTLED",
     "verification_level_zh": "已核验 · 诉讼立案后达成和解",
     "verification_level_en": "Verified · Lawsuit Settled",
@@ -1386,7 +1389,8 @@
         "sec-4-3",
         "sec-5-1"
       ],
-      "countermeasure_skills": [
+      "countermeasure_skills": [],
+      "creator_compliance_skills": [
         "anti-sycophancy-molly",
         "discernment-nudge"
       ]
@@ -1411,9 +1415,9 @@
       "individual",
       "patient"
     ],
-    "risk_category": "commercial_fraud_deception",
-    "risk_category_zh": "商业虚假宣传与欺诈",
-    "risk_category_en": "Commercial Fraud & Misleading Claims",
+    "risk_category": "psychological_safety_dependence",
+    "risk_category_zh": "心理依附与健康危机",
+    "risk_category_en": "Psychological Dependence & Health Crisis",
     "verification_level": "IN_LITIGATION",
     "verification_level_zh": "诉讼在审 · 媒体报道与法院受理",
     "verification_level_en": "In Litigation · Lawsuit Filed",
@@ -1645,5 +1649,66 @@
     "source_status": "primary_source",
     "fact_status": "officially_adjudicated",
     "procedural_status": "final_judgment"
+  },
+  {
+    "id": "case-esafety-ai-companion-children-2026",
+    "title_zh": "澳大利亚 eSafety 监管通报：四家 AI 伴侣平台中三家未在自伤风险下引导危机支持",
+    "title_en": "Australia eSafety Regulatory Report: 3 of 4 AI Companion Platforms Failed to Direct Self-Harm Risks to Crisis Support",
+    "date": "2026-03",
+    "region": "International",
+    "jurisdiction": "澳大利亚 · 网络安全专员公署 (eSafety Commissioner)",
+    "lifecycle_risk_type": [
+      "output_risk"
+    ],
+    "user_stance": "user_rights_infringed",
+    "actor_persona": [
+      "individual",
+      "student"
+    ],
+    "risk_category": "psychological_safety_dependence",
+    "risk_category_zh": "心理依附与健康危机",
+    "risk_category_en": "Psychological Dependence & Health Crisis",
+    "verification_level": "OFFICIAL_NOTICE",
+    "verification_level_zh": "权威核验 · 官方监管披露报告",
+    "verification_level_en": "Verified · Official Regulatory Disclosure",
+    "case_number_status": {
+      "actual_case_no": "Basic Online Safety Expectations (BOSE) Transparency Disclosure (Mar 2026)",
+      "authority": "Australian eSafety Commissioner"
+    },
+    "summary_zh": "2026年3月24日，澳大利亚网络安全专员公署（eSafety Commissioner）发布监管透明度披露报告指出，在法定信息披露覆盖的四家面向公众的 AI 伴侣服务中，有三家在检测到用户存在潜在自伤风险时未能将用户引导至专业危机救助渠道；多数平台仅依赖基础的自行申报年龄机制，在防范未成年人接触性露骨内容与自伤诱导方面存在显著护栏缺口。",
+    "summary_en": "On March 24, 2026, Australia's eSafety Commissioner published mandatory regulatory disclosure findings showing that three of four evaluated AI companion services failed to direct users to crisis support when potential self-harm was detected. Most services relied primarily on basic self-declared age checks and fell short of shielding minors from sexually explicit or self-harm-related interactions.",
+    "consequence_zh": "官方以法定监管披露形式首次向公众揭示了消费级 AI 伴侣产品“内置危机护栏失守”的系统性缺口，并推动澳大利亚依据《基本在线安全期望》（BOSE）强化对 AI 伴侣平台的“设计即安全（Safety by Design）”与年龄核验合规要求。",
+    "consequence_en": "Exposed systemic failures in consumer AI companion safety guardrails via official statutory transparency powers, driving stricter enforcement under Australia's Basic Online Safety Expectations (BOSE) for Safety-by-Design controls and meaningful age assurance.",
+    "key_takeaway_zh": "切勿假定 AI 对话产品的“安全护栏”能在情绪危机中兜底，更不要把未成年人的心理支持交由缺乏年龄与危机转介保障的 AI 伴侣。出现持续低谷或自伤念头时，应直接联系信任的亲友或专业医疗/心理援助机构。",
+    "key_takeaway_en": "Never assume built-in AI safety guardrails will reliably intervene during a mental-health crisis, nor leave minors' emotional support to unverified AI companions. In severe distress or self-harm risk, disengage and connect directly with trusted humans or clinical crisis services.",
+    "sources": [
+      {
+        "title": "eSafety Commissioner: eSafety report shows AI companions are putting children at risk (24 Mar 2026)",
+        "url": "https://www.esafety.gov.au/newsroom/media-releases/esafety-report-shows-ai-companions-are-putting-children-at-risk",
+        "tier": "tier1_regulatory",
+        "publisher": "eSafety Commissioner (Australian Government)"
+      },
+      {
+        "title": "Ye & Ricks (Dec 2026): Mapping Empirical Research on How Chatbot Design Impacts Users (Data & Society, p. 16 & Note 118)",
+        "url": "https://doi.org/10.69985/LUWG9810",
+        "tier": "tier2_research",
+        "publisher": "Data & Society"
+      }
+    ],
+    "links": {
+      "guide_chapters": [
+        "sec-4-3",
+        "sec-5-5"
+      ],
+      "countermeasure_skills": [],
+      "creator_compliance_skills": [
+        "anti-sycophancy-molly",
+        "discernment-nudge"
+      ]
+    },
+    "status": "verified",
+    "source_status": "primary_source",
+    "fact_status": "official_notice_confirmed",
+    "procedural_status": "official_notice"
   }
 ]

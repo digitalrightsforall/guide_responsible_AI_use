@@ -174,6 +174,7 @@ let currentCategory = "all";
 let currentTiming = "all";
 let searchQuery = "";
 let itemsData = [];
+let incidentsBySkillId = {};
 
 // Initialize
 document.addEventListener("DOMContentLoaded", async () => {
@@ -202,12 +203,23 @@ function toggleTheme() {
 // Load Data with cache-busting
 async function loadItems() {
   try {
-    const response = await fetch("data/items.json");
-    itemsData = await response.json();
+    const [itemsRes, incRes] = await Promise.all([
+      fetch("data/items.json"),
+      fetch("data/incidents.json")
+    ]);
+    itemsData = await itemsRes.json();
+    const incidents = await incRes.json();
+    incidentsBySkillId = {};
+    (Array.isArray(incidents) ? incidents : []).forEach((inc) => {
+      (inc.links?.countermeasure_skills || []).forEach((sid) => {
+        if (!incidentsBySkillId[sid]) incidentsBySkillId[sid] = [];
+        incidentsBySkillId[sid].push(inc);
+      });
+    });
     updateFilterCounts();
     renderCards();
   } catch (error) {
-    console.error("Failed to load items.json:", error);
+    console.error("Failed to load items.json / incidents.json:", error);
   }
 }
 
@@ -285,34 +297,32 @@ function setupEventListeners() {
     });
   });
 
-  // Modal event listeners
-  document.getElementById("modal-close")?.addEventListener("click", closeModal);
-  document.getElementById("detail-modal")?.addEventListener("click", (e) => {
-    if (e.target.id === "detail-modal") closeModal();
-  });
+  // Native dialog Safari closedBy fallback & hash cleanup
+  const addDialogDismissFallback = (dlg, onClose) => {
+    if (!dlg) return;
+    if (onClose) dlg.addEventListener("close", onClose);
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      dlg.addEventListener("click", (e) => {
+        if (e.target !== dlg) return;
+        const rect = dlg.getBoundingClientRect();
+        const inContent = (
+          rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
+          rect.left <= e.clientX && e.clientX <= rect.left + rect.width
+        );
+        if (!inContent) dlg.close();
+      });
+    }
+  };
 
-  // Status guide modal event listeners
-  document.getElementById("status-guide-close")?.addEventListener("click", closeStatusGuide);
-  document.getElementById("status-guide-confirm")?.addEventListener("click", closeStatusGuide);
-  document.getElementById("status-guide-modal")?.addEventListener("click", (e) => {
-    if (e.target.id === "status-guide-modal") closeStatusGuide();
-  });
+  addDialogDismissFallback(document.getElementById("detail-modal"), cleanSkillHash);
+  addDialogDismissFallback(document.getElementById("status-guide-modal"));
+
   document.addEventListener("click", (e) => {
     if (e.target.closest(".status-guide-trigger")) {
       openStatusGuide();
     }
   });
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      const guideModal = document.getElementById("status-guide-modal");
-      if (guideModal && guideModal.style.display === "flex") {
-        closeStatusGuide();
-      } else {
-        closeModal();
-      }
-    }
-  });
   window.addEventListener("hashchange", checkUrlAndOpenModal);
   window.addEventListener("popstate", checkUrlAndOpenModal);
 }
@@ -514,6 +524,10 @@ function renderCard(item) {
 
   const isReady = (item.status?.stage || "").includes("开箱即用") || (item.status?.stage || "").includes("Ready");
   const readyClass = isReady ? "card-ready" : "";
+  const linkedIncidents = incidentsBySkillId[item.id] || [];
+  const linkedIncBadge = linkedIncidents.length > 0
+    ? `<button type="button" data-details="${item.id}" class="entity-incident cursor-pointer" title="${isZh ? '点击查看关联的真实案例详情' : 'View linked real-world incidents'}">⚖️ ${isZh ? `关联 ${linkedIncidents.length} 起真实判例` : `${linkedIncidents.length} Linked Case${linkedIncidents.length > 1 ? 's' : ''}`}</button>`
+    : "";
 
   return `
     <div class="skill-card ${readyClass} flex flex-col justify-between p-6 sm:p-7 space-y-6">
@@ -524,7 +538,10 @@ function renderCard(item) {
             <span class="text-[10px] font-bold text-brand uppercase tracking-wider block">
               ${categoryTitle}
             </span>
-            ${stageBadge ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${escapeHtml(stageBadge)}</span>` : ''}
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${linkedIncBadge}
+              ${stageBadge ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${escapeHtml(stageBadge)}</span>` : ''}
+            </div>
           </div>
           <h3 class="text-lg font-black text-slate-900 dark:text-white leading-tight">
             <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition-colors inline-flex items-center gap-1.5 group">
@@ -715,22 +732,17 @@ function openStatusGuide() {
   if (confirmBtn) confirmBtn.textContent = t.statusGuideClose;
 
   body.innerHTML = getStatusGuideHtml(currentLang);
-  modal.style.display = "flex";
-  requestAnimationFrame(() => modal.classList.add("active"));
-  document.body.classList.add("overflow-hidden");
+  if (!modal.open) {
+    modal.showModal();
+  }
 }
 
 function closeStatusGuide() {
   const modal = document.getElementById("status-guide-modal");
   if (!modal) return;
-  modal.classList.remove("active");
-  setTimeout(() => {
-    modal.style.display = "none";
-    const detailModal = document.getElementById("detail-modal");
-    if (!detailModal || detailModal.style.display === "none") {
-      document.body.classList.remove("overflow-hidden");
-    }
-  }, 150);
+  if (modal.open) {
+    modal.close();
+  }
 }
 
 // Modal Controllers
@@ -745,9 +757,27 @@ function checkUrlAndOpenModal() {
   } catch (e) {
     console.error("Error reading URL search params:", e);
   }
-  // 2. Check Hash (#skill=...)
-  if (!skillId && window.location.hash.startsWith("#skill=")) {
-    skillId = window.location.hash.replace("#skill=", "");
+  const rawHash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+  const categoryHashes = ["feed-to-ai", "answers-to-trust", "when-not-to-listen", "can-publish-directly"];
+  if (!skillId && rawHash && categoryHashes.includes(rawHash)) {
+    const catBtn = document.querySelector(`[data-cat="${rawHash}"]`);
+    if (catBtn) {
+      document.querySelectorAll("[data-cat]").forEach((b) => b.classList.remove("active-cat"));
+      catBtn.classList.add("active-cat");
+      currentCategory = rawHash;
+      currentTiming = "all";
+      document.querySelectorAll("[data-timing]").forEach((b) => b.classList.remove("active-timing"));
+      document.querySelector('[data-timing="all"]')?.classList.add("active-timing");
+      renderCards();
+      document.getElementById("category-filter-group")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+  }
+  // 2. Check Hash (#skill=... or #<id>)
+  if (!skillId && rawHash.startsWith("skill=")) {
+    skillId = rawHash.slice(6);
+  } else if (!skillId && rawHash && itemsData.some((it) => it.id === rawHash)) {
+    skillId = rawHash;
   }
   if (skillId) {
     openModal(skillId);
@@ -1104,6 +1134,23 @@ function openModal(id) {
           </div>
         `;
       })()}
+      ${(() => {
+        const linked = incidentsBySkillId[item.id] || [];
+        if (!linked.length) return "";
+        const heading = isZh
+          ? `⚖️ 本技能可直接对症防范的 ${linked.length} 起真实判例与事故：`
+          : `⚖️ ${linked.length} Real-World Incident(s) Preventable with This Skill:`;
+        const linksHtml = linked.map((inc) => {
+          const title = isZh ? (inc.title_zh || inc.title_en || inc.id) : (inc.title_en || inc.title_zh || inc.id);
+          return `<a href="incidents.html#${encodeURIComponent(inc.id)}" class="entity-incident"><span>⚖️ ${escapeHtml(title)} ↗</span></a>`;
+        }).join("");
+        return `
+          <div class="p-4 rounded-2xl pub-sem-surface pub-sem-surface--amber space-y-2 text-xs">
+            <h4 class="font-bold text-xs sm:text-sm">${heading}</h4>
+            <div class="flex flex-wrap gap-2">${linksHtml}</div>
+          </div>
+        `;
+      })()}
     `;
   }
 
@@ -1172,22 +1219,15 @@ function openModal(id) {
     });
   });
 
-  modal.style.display = "flex";
-  requestAnimationFrame(() => modal.classList.add("active"));
-  document.body.classList.add("overflow-hidden");
+  if (!modal.open) {
+    modal.showModal();
+  }
   if (window.location.hash !== `#skill=${item.id}`) {
     history.replaceState(null, null, `#skill=${item.id}`);
   }
 }
 
-function closeModal() {
-  const modal = document.getElementById("detail-modal");
-  if (!modal) return;
-  modal.classList.remove("active");
-  setTimeout(() => {
-    modal.style.display = "none";
-    document.body.classList.remove("overflow-hidden");
-  }, 150);
+function cleanSkillHash() {
   try {
     const url = new URL(window.location.href);
     let changed = false;
@@ -1207,4 +1247,12 @@ function closeModal() {
       history.replaceState(null, null, window.location.pathname + window.location.search);
     }
   }
+}
+
+function closeModal() {
+  const modal = document.getElementById("detail-modal");
+  if (modal && modal.open) {
+    modal.close();
+  }
+  cleanSkillHash();
 }

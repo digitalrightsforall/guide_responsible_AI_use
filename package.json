@@ -4,10 +4,10 @@
   "description": "Curated directory of authentic open-source SKILL.md packages for responsible and safe AI use (Digital Rights for All / putongren.org).",
   "main": "site/index.html",
   "scripts": {
-    "test": "node -c site/js/*.js scripts/*.js && node scripts/verify-data.js && node scripts/verify-guide.js",
+    "test": "node scripts/check-syntax.js && node scripts/verify-data.js && node scripts/verify-guide.js && node scripts/validate-incidents.js && node scripts/validate-references.js && node scripts/verify-scenarios.js",
     "test:remote": "node scripts/verify-remote.js",
     "build:guide": "node scripts/build-guide.js",
-    "build": "node scripts/build-guide.js && node scripts/generate-readmes.js && node scripts/sync-layout.js",
+    "build": "node scripts/build-guide.js && node scripts/generate-readmes.js && node scripts/sync-layout.js && npm run build:css",
     "sync:layout": "node scripts/sync-layout.js",
     "serve": "node scripts/serve.js",
     "build:css": "npx tailwindcss -i site/css/input.css -o site/css/tailwind.css --minify",

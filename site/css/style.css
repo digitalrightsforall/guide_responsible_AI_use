@@ -2,8 +2,6 @@
    Aligned with putongren.org / DESIGN.md
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
 :root {
   /* Brand Primary: Purple */
   --primary: #5e40e0;
@@ -320,18 +318,7 @@ body {
   color: #ffffff !important;
 }
 
-/* Detail Modal Animations & Focus */
-#detail-modal {
-  transition: opacity 0.2s ease-in-out;
-}
-
-#detail-modal.active {
-  display: flex !important;
-}
-
-#detail-modal .modal-panel {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease-in-out;
-}
+/* Native dialog transitions use publication-modes.css */
 
 /* Guide Specific Styles - Harmonized Purple Reading Progress Bar (F-09) */
 .guide-progress-bar {
@@ -1017,26 +1004,7 @@ body {
   border-top: 3px solid #059669;
 }
 
-/* Guide Modal — enter animation */
-#guide-modal {
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-#guide-modal.modal-open {
-  opacity: 1;
-}
-
-#guide-modal .modal-panel {
-  transform: translateY(12px) scale(0.98);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
-  opacity: 0;
-}
-
-#guide-modal.modal-open .modal-panel {
-  transform: translateY(0) scale(1);
-  opacity: 1;
-}
+/* Native <dialog> handles guide modal state via publication-modes.css */
 
 /* Firefox fallback: progress bar via JS width (when scroll-driven animations unsupported) */
 @supports not (animation-timeline: scroll()) {

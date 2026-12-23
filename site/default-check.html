@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas="warm" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Default 状态显影与滑坡自检 - 负责任与安全使用 AI | 普通人的数字权利</title>
+  <meta name="description" content="按高频日常任务显影你未意识到的 AI 使用默认状态（Default）与对话滑坡信号，区分工具减速带（Skill）与硬停机红线。" />
+  <link rel="canonical" href="https://rai.putongren.org/default-check.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Default 状态显影与滑坡自检 - 负责任与安全使用 AI" />
+  <meta property="og:url" content="https://rai.putongren.org/default-check.html" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>" />
+
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/publication-modes.css" />
+
+  <script>
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+
+  <style>
+    .scenario-panel-shell {
+      display: grid;
+    }
+    .scenario-panel-shell > [role="tabpanel"] {
+      grid-area: 1 / 1;
+    }
+    .dc-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      min-height: 44px;
+      padding: 0.75rem 0.95rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--pub-border);
+      background: var(--pub-surface);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .dc-check-item:has(input:checked) {
+      border-color: var(--pub-brand);
+      background: rgba(94, 64, 224, 0.06);
+    }
+    .dark .dc-check-item:has(input:checked) {
+      border-color: #c3b8ff;
+      background: rgba(195, 184, 255, 0.1);
+    }
+    details.dc-disclosure {
+      border-radius: 0.95rem;
+      border: 1px solid var(--pub-border);
+      background: var(--pub-surface-low);
+      overflow: hidden;
+    }
+    details.dc-disclosure > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 44px;
+      padding: 0.85rem 1.15rem;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--pub-ink);
+      cursor: pointer;
+    }
+    details.dc-disclosure > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.dc-disclosure > summary::after {
+      content: "展开 ▾";
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--pub-brand);
+      flex-shrink: 0;
+    }
+    html[lang="en"] details.dc-disclosure > summary::after {
+      content: "Expand ▾";
+    }
+    details.dc-disclosure[open] > summary::after {
+      content: "收起 ▴";
+    }
+    html[lang="en"] details.dc-disclosure[open] > summary::after {
+      content: "Collapse ▴";
+    }
+    details.dc-disclosure > .dc-disclosure-body {
+      padding: 0 1.15rem 1.15rem;
+      border-top: 1px solid var(--pub-border);
+    }
+  </style>
+</head>
+<body data-mode="interactive" class="min-h-screen flex flex-col antialiased selection:bg-brand/20 selection:text-brand">
+
+  <header id="site-header" class="sticky top-0 z-40 w-full backdrop-blur-md bg-surface/90 dark:bg-slate-950/90 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 gap-3">
+      <a href="index.html" class="flex items-center gap-3 group min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-brand/10 dark:bg-brand/20 flex items-center justify-center text-brand dark:text-brand-container group-hover:scale-105 transition-transform shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-bold text-slate-900 dark:text-white tracking-tight text-sm sm:text-base leading-none truncate" id="nav-brand-title">普通人的数字权利</span>
+          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wide mt-0.5 truncate" id="nav-brand-sub">Responsible & Safe AI Use</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Primary navigation">
+          <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-brand dark:hover:text-brand-container transition-colors whitespace-nowrap" id="nav-link-guide" data-page="guide">实务指南</a>
+          <a href="default-check.html" class="text-brand dark:text-brand-container font-bold border-b-2 border-brand dark:border-brand-container pb-1 whitespace-nowrap" id="nav-link-default-check" data-page="default-check" aria-current="page">默认状态自检</a>
+          <a href="library.html" class="text-slate-600 dark:text-slate-300 hover:text-brand dark:hover:text-brand-container transition-colors whitespace-nowrap" id="nav-link-library" data-page="library">技能库</a>
+          <a href="incidents.html" class="text-slate-600 dark:text-slate-300 hover:text-brand dark:hover:text-brand-container transition-colors whitespace-nowrap" id="nav-link-incidents" data-page="incidents">真实案例库</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="lang-toggle-btn" type="button" class="min-w-[44px] min-h-[44px] px-3 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-brand hover:text-brand transition-colors flex items-center justify-center gap-1.5 cursor-pointer" aria-label="切换至英文 / Switch to English">
+          <span id="t-lang-btn">EN</span>
+        </button>
+
+        <button id="theme-toggle-btn" type="button" class="min-w-[44px] min-h-[44px] rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-brand hover:text-brand transition-colors cursor-pointer flex items-center justify-center" aria-label="切换深浅色主题 / Toggle theme">
+          <svg id="theme-icon-dark" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="theme-icon-light" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+  <nav id="site-mobile-nav" class="md:hidden border-b border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 px-4 flex items-center gap-3 overflow-x-auto text-xs font-medium sticky top-16 z-30 backdrop-blur-md" style="scrollbar-width:none;-webkit-overflow-scrolling:touch;" aria-label="Mobile navigation">
+  <a href="index.html" class="inline-flex items-center min-h-[44px] px-2 text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap" id="m-nav-guide" data-page="guide">实务指南</a>
+  <a href="default-check.html" class="inline-flex items-center min-h-[44px] px-2 text-brand dark:text-brand-container font-bold border-b-2 border-brand dark:border-brand-container shrink-0 whitespace-nowrap" id="m-nav-default-check" data-page="default-check" aria-current="page">默认状态自检</a>
+  <a href="library.html" class="inline-flex items-center min-h-[44px] px-2 text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap" id="m-nav-library" data-page="library">技能库</a>
+  <a href="incidents.html" class="inline-flex items-center min-h-[44px] px-2 text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap" id="m-nav-incidents" data-page="incidents">真实案例库</a>
+</nav>
+
+  <!-- Compact Masthead -->
+  <section class="py-7 sm:py-10 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-3">
+        <div id="dc-hero-kicker" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 dark:bg-brand/20 text-brand dark:text-brand-container text-xs font-bold">
+          <span>5 大日常任务 · 默认状态显影 · 30 秒滑坡自检</span>
+        </div>
+        <h1 id="dc-hero-title" class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+          照照镜子：你此刻默认把 AI 当成了什么？
+        </h1>
+        <p id="dc-hero-lead" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          大多数风险不是因为不懂技术，而是不知不觉从「工具」滑向了「托管」或「托付」。先选一个你正在做的任务看清隐形 <strong>Default</strong> 与 <strong>3 秒自测信号</strong>，再决定加装<strong>工具减速带（Skill）</strong>还是触发<strong>硬停机红线</strong>。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Matrix -->
+  <main class="flex-1 py-7 sm:py-9">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Mode Legend -->
+      <div class="mb-5 flex flex-wrap items-center gap-2.5 text-xs text-slate-600 dark:text-slate-400">
+        <span id="dc-legend-title" class="font-bold text-slate-800 dark:text-slate-200">防御分野：</span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full pub-sem-surface pub-sem-surface--indigo">
+          <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+          <span id="dc-legend-speedbump">工具减速带（可用 Skill / 门禁拦截）</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full pub-sem-surface pub-sem-surface--amber">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="dc-legend-hybrid">双轨场景（理性任务用 Skill，危机时刻硬停机）</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full pub-sem-surface pub-sem-surface--rose">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span id="dc-legend-redline">硬停机 / 线下核验（Skill 管不到，必须停手或找真人）</span>
+        </span>
+      </div>
+
+      <!-- Accessible Single-Row Scenario Tablist -->
+      <div id="scenario-tablist" class="pub-scenario-tablist" role="tablist" aria-label="选择你正在进行的日常任务"></div>
+
+      <!-- Scenario Panels -->
+      <div id="scenario-panels" class="scenario-panel-shell mt-5">
+        <div class="p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm text-slate-500">
+          正在加载场景与真实案例数据...
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer id="site-footer" class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/90 py-10 text-xs text-slate-500 dark:text-slate-400 mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-brand/10 dark:bg-brand/20 flex items-center justify-center text-brand dark:text-brand-container shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-bold text-slate-800 dark:text-slate-200 text-sm" id="footer-brand-title">普通人的数字权利 · Responsible & Safe AI Use</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400" id="footer-brand-mission">帮助每一个普通人在机器与算法时代保护自己的权利</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 text-slate-600 dark:text-slate-300 font-medium">
+          <a href="index.html" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-guide" data-page="guide">实务指南</a>
+          <a href="default-check.html" class="text-brand dark:text-brand-container font-bold py-1" id="footer-link-default-check" data-page="default-check">默认状态自检</a>
+          <a href="library.html" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-library" data-page="library">技能库</a>
+          <a href="incidents.html" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-incidents" data-page="incidents">真实案例库</a>
+          <a href="methodology.html" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-methodology" data-page="methodology">构建方法与理论图谱</a>
+          <a href="default-watch.html" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-watch" data-page="default-watch">CN-AI 默认态监测</a>
+          <a href="https://putongren.org" target="_blank" rel="noopener noreferrer" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-putongren">putongren.org 官网 ↗</a>
+          <a href="LICENSE" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-license">MIT 开源许可</a>
+          <a href="https://github.com/digitalrightsforall/guide_responsible_AI_use" target="_blank" rel="noopener noreferrer" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-github">GitHub 仓库 ↗</a>
+      </div>
+    </div>
+    <div class="pt-5 border-t border-slate-200/70 dark:border-slate-800/70 text-center text-slate-500 dark:text-slate-400 text-[11px] leading-relaxed" id="footer-copyright">
+      © 2026 普通人的数字权利 (Digital Rights for All). 非营利开源项目 · 偏好设置仅存本地 localStorage；托管站点仅使用 Vercel Web Analytics 进行无 Cookie 聚合统计，不收集或留存个人输入内容。
+    </div>
+  </div>
+</footer>
+
+  <!-- Native Modal Dialog for Skill & Incident Details -->
+  <dialog id="detail-dialog" class="pub-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="pub-dialog-head">
+      <div class="space-y-1 min-w-0">
+        <div id="dialog-eyebrow" class="text-xs font-bold uppercase tracking-wide text-brand dark:text-brand-container"></div>
+        <h2 id="dialog-title" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug"></h2>
+      </div>
+      <form method="dialog">
+        <button type="submit" aria-label="关闭弹窗" id="dialog-close-x" class="pub-dialog-close">✕</button>
+      </form>
+    </div>
+    <div id="dialog-body" class="pub-dialog-body"></div>
+    <div id="dialog-footer" class="pub-dialog-foot"></div>
+  </dialog>
+
+  <script src="js/layout-config.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const uiCopy = {
+        zh: {
+          pageTitle: 'Default 状态显影与滑坡自检 - 负责任与安全使用 AI | 普通人的数字权利',
+          heroKicker: '5 大日常任务 · 默认状态显影 · 30 秒滑坡自检',
+          heroTitle: '照照镜子：你此刻默认把 AI 当成了什么？',
+          heroLead: '大多数风险不是因为不懂技术，而是不知不觉从「工具」滑向了「托管」或「托付」。先选一个你正在做的任务看清隐形 <strong>Default</strong> 与 <strong>3 秒自测信号</strong>，再决定加装<strong>工具减速带（Skill）</strong>还是触发<strong>硬停机红线</strong>。',
+          legendTitle: '防御分野：',
+          legendSpeedbump: '工具减速带（可用 Skill / 门禁拦截）',
+          legendHybrid: '双轨场景（理性任务用 Skill，危机时刻硬停机）',
+          legendRedline: '硬停机 / 线下核验（Skill 管不到，必须停手或找真人）',
+          tablistAria: '选择你正在进行的日常任务',
+          closeAria: '关闭弹窗',
+          step1Title: 'Step 1 · 显影：你此刻没意识到的「默认状态 (Default)」',
+          mentalHeading: '🧠 你的心理默认',
+          systemHeading: '⚙️ 产品的隐形默认 (System Default)',
+          step2Title: 'Step 2 · 3 秒滑坡自测（勾选你刚才做过或正准备做的动作）',
+          resetChecks: '重置勾选',
+          redlineTag: '红线动作',
+          amberTag: '滑坡信号',
+          meterClean: '🟢 当前状态：暂未勾选高危滑坡动作——保持下方合理稳态即可。',
+          meterAmber: (n) => `🟡 已勾选 ${n} 项滑坡信号：你正在交出控制权，请立即使用下方「口令减速带」或「Skill 门禁」拉回稳态。`,
+          meterRed: (n) => `🔴 已勾选 ${n} 项（含红线动作）：已触及硬停机边界，请立即停止当前操作，按下方「硬停机红线」处置或切换真人！`,
+          step3Title: 'Step 3 · 拉回稳态：按场景分野的行动措施',
+          targetLabel: '✅ 合理稳态：',
+          quickPromptsTitle: '💬 零门槛口令减速带（无需安装 Skill，直接复制发给 AI）',
+          copyPrompt: '复制口令',
+          copiedPrompt: '已复制 ✓',
+          copyManual: '请手动复制',
+          skillBlockTitle: '🛡️ 工具减速带（点击查看网页版平替做法与安装命令）',
+          skillBlockSub: '可用 Skill 制造摩擦、拦住滑坡',
+          redlineBlockTitle: '🛑 硬停机红线 / 线下核验（Skill 管不到的禁区）',
+          redlineBlockSub: '必须停手、物理隔离或切回真人',
+          mirrorSummary: (title) => `🪞 ${title || '对话切片照妖镜'}`,
+          yourPrompt: '你的提问',
+          darkReplyTitle: '⚠️ 看起来很贴心，其实在推你滑坡（暗黑模式）',
+          breakPhrase: '破绽句：',
+          healthyReplyTitle: '✅ 合理的边界回复（守住人机分工）',
+          driftsSummary: (dCount, incCount) => `⚠️ 详细滑坡路径与真实判例溯源（${dCount} 条路径 / ${incCount} 起关联实案）`,
+          triggerLabel: '触发动作：',
+          consequenceLabel: '直接后果：',
+          casePrefix: '⚖️ 实案：',
+          caseEyebrow: (d, cat) => `真实司法 / 监管实案 · ${d || ''} · ${cat || ''}`,
+          authorityLabel: '审理/通报机构：',
+          docketLabel: '案号/文号：',
+          summaryLabel: '事件经过',
+          consequenceTitle: '最终后果与判罚',
+          takeawayTitle: '普通人核心教训',
+          viewFullCase: '在完整案例库中查看详情 ↗',
+          gotIt: '知道了',
+          skillEyebrow: (cat) => `工具减速带 (Skill) · ${cat || ''}`,
+          noCodeAltTitle: '💡 网页版零门槛平替做法（无需编程 / 不装插件也能用）',
+          whyChosenTitle: '为何推荐这个 Skill',
+          boundaryTitle: '安全边界与局限（它防不住什么）',
+          installCmdLabel: 'Agent 客户端安装命令',
+          copyCmdBtn: '复制命令',
+          viewFullSkill: '在技能库查看完整卡片与客户支持 ↗',
+          fetchErrorTitle: '无法加载本地 JSON 数据',
+          fetchErrorBody: '请在项目根目录运行 <code>node scripts/serve.js</code>，然后访问 <code>http://localhost:3000/default-check.html</code>。'
+        },
+        en: {
+          pageTitle: 'Default State Visibility & Drift Check - Responsible & Safe AI Use',
+          heroKicker: '5 Everyday Tasks · Default Visibility · 30s Drift Check',
+          heroTitle: 'Mirror Check: What Are You Defaulting AI To Right Now?',
+          heroLead: 'Most AI harm starts not from malice, but from silently drifting from a "tool" into unverified delegation. Pick a task to expose hidden <strong>Defaults</strong> and <strong>3-second drift cues</strong>, then choose between <strong>Skill speedbumps</strong> or a strict <strong>Hard-Stop Redline</strong>.',
+          legendTitle: 'Defense Modes:',
+          legendSpeedbump: 'Skill Speedbump (Interceptable via tools/gates)',
+          legendHybrid: 'Dual-Track (Skills for rational tasks · Hard-stop for crises)',
+          legendRedline: 'Hard Stop / Offline Verification (Beyond any Skill)',
+          tablistAria: 'Choose the everyday task you are doing right now',
+          closeAria: 'Close dialog',
+          step1Title: 'Step 1 · Visibility: Your Unexamined Default State',
+          mentalHeading: '🧠 Your Mental Default',
+          systemHeading: '⚙️ Product System Default',
+          step2Title: 'Step 2 · 3-Second Drift Check (Check actions you just took or plan to take)',
+          resetChecks: 'Reset checks',
+          redlineTag: 'Redline',
+          amberTag: 'Drift Cue',
+          meterClean: '🟢 Status: No high-risk drift cues checked—keep the healthy boundary below.',
+          meterAmber: (n) => `🟡 ${n} drift cue(s) checked: You are handing over control—apply a prompt speedbump or Skill gate below.`,
+          meterRed: (n) => `🔴 ${n} checked (includes REDLINE): You hit a hard-stop boundary—halt immediately and follow the Redline rules or switch to a human!`,
+          step3Title: 'Step 3 · Steady State & Tailored Defenses',
+          targetLabel: '✅ Healthy Steady State:',
+          quickPromptsTitle: '💬 Zero-Setup Prompt Speedbumps (Copy directly into any chat)',
+          copyPrompt: 'Copy Prompt',
+          copiedPrompt: 'Copied ✓',
+          copyManual: 'Copy manually',
+          skillBlockTitle: '🛡️ Skill Speedbumps (Click for no-code alternatives & install commands)',
+          skillBlockSub: 'Add cognitive friction before drifting',
+          redlineBlockTitle: '🛑 Hard-Stop Redlines / Offline Checks (Outside Skill Scope)',
+          redlineBlockSub: 'Stop immediately, isolate, or escalate to a human',
+          mirrorSummary: (title) => `🪞 ${title || 'Dialogue Mirror (Dark vs. Healthy Reply)'}`,
+          yourPrompt: 'Your Prompt',
+          darkReplyTitle: '⚠️ Looks Helpful, Pushes Drift (Dark Pattern)',
+          breakPhrase: 'Tell-tale phrase: ',
+          healthyReplyTitle: '✅ Healthy Boundary Reply (Preserves Human Agency)',
+          driftsSummary: (dCount, incCount) => `⚠️ Detailed Drift Paths & Real Incidents (${dCount} paths / ${incCount} linked cases)`,
+          triggerLabel: 'Trigger: ',
+          consequenceLabel: 'Consequence: ',
+          casePrefix: '⚖️ Case: ',
+          caseEyebrow: (d, cat) => `Real Judicial / Regulatory Case · ${d || ''} · ${cat || ''}`,
+          authorityLabel: 'Authority: ',
+          docketLabel: 'Docket / Ref: ',
+          summaryLabel: 'What Happened',
+          consequenceTitle: 'Outcome & Sanctions',
+          takeawayTitle: 'Key Takeaway for Everyday Users',
+          viewFullCase: 'View Full Case Dossier ↗',
+          gotIt: 'Got it',
+          skillEyebrow: (cat) => `Skill Speedbump · ${cat || ''}`,
+          noCodeAltTitle: '💡 No-Code Web Alternative (Works in any chat browser)',
+          whyChosenTitle: 'Why This Skill Was Selected',
+          boundaryTitle: 'Security Boundary & Limitations',
+          installCmdLabel: 'Agent Client Install Command',
+          copyCmdBtn: 'Copy Command',
+          viewFullSkill: 'View Full Card & Supported Clients ↗',
+          fetchErrorTitle: 'Unable to load local JSON data',
+          fetchErrorBody: 'Run <code>node scripts/serve.js</code> from the project root and visit <code>http://localhost:3000/default-check.html</code>.'
+        }
+      };
+
+      function getLang() {
+        return (window.siteLayout?.getSavedLang() || localStorage.getItem('rai_lang') || 'zh') === 'en' ? 'en' : 'zh';
+      }
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      const dialog = document.getElementById('detail-dialog');
+      const dialogEyebrow = document.getElementById('dialog-eyebrow');
+      const dialogTitle = document.getElementById('dialog-title');
+      const dialogBody = document.getElementById('dialog-body');
+      const dialogFooter = document.getElementById('dialog-footer');
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        dialog.addEventListener('click', (event) => {
+          if (event.target !== dialog) return;
+          const rect = dialog.getBoundingClientRect();
+          const inContent = (
+            rect.top <= event.clientY && event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX && event.clientX <= rect.left + rect.width
+          );
+          if (!inContent) dialog.close();
+        });
+      }
+
+      let skillsById = new Map();
+      let incidentsById = new Map();
+      let scenariosByLang = { zh: null, en: null };
+      let currentScenarioId = '';
+
+      function modePillClasses(mode) {
+        if (mode === 'redline') return 'pub-sem-surface pub-sem-surface--rose';
+        if (mode === 'hybrid') return 'pub-sem-surface pub-sem-surface--amber';
+        return 'pub-sem-surface pub-sem-surface--indigo';
+      }
+
+      function applyStaticTranslations(lang) {
+        const t = uiCopy[lang];
+        document.title = t.pageTitle;
+        const setHtml = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
+        const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setText('dc-hero-kicker', t.heroKicker);
+        setText('dc-hero-title', t.heroTitle);
+        setHtml('dc-hero-lead', t.heroLead);
+        setText('dc-legend-title', t.legendTitle);
+        setText('dc-legend-speedbump', t.legendSpeedbump);
+        setText('dc-legend-hybrid', t.legendHybrid);
+        setText('dc-legend-redline', t.legendRedline);
+        document.getElementById('scenario-tablist')?.setAttribute('aria-label', t.tablistAria);
+        document.getElementById('dialog-close-x')?.setAttribute('aria-label', t.closeAria);
+      }
+
+      function openIncidentDialog(incidentId) {
+        const lang = getLang();
+        const t = uiCopy[lang];
+        const isZh = lang === 'zh';
+        const inc = incidentsById.get(incidentId);
+        if (!inc) return;
+        const caseNo = inc.case_number_status?.actual_case_no || '';
+        const authority = inc.case_number_status?.authority || inc.jurisdiction || '';
+
+        dialogEyebrow.textContent = t.caseEyebrow(inc.date, isZh ? inc.risk_category_zh : inc.risk_category_en);
+        dialogTitle.textContent = isZh ? (inc.title_zh || inc.title_en || incidentId) : (inc.title_en || inc.title_zh || incidentId);
+
+        const summary = isZh ? inc.summary_zh : (inc.summary_en || inc.summary_zh);
+        const consequence = isZh ? inc.consequence_zh : (inc.consequence_en || inc.consequence_zh);
+        const takeaway = isZh ? inc.key_takeaway_zh : (inc.key_takeaway_en || inc.key_takeaway_zh);
+
+        dialogBody.innerHTML = `
+          ${(caseNo || authority) ? `
+            <div class="p-3 rounded-xl pub-sem-surface pub-sem-surface--slate text-xs flex flex-wrap gap-x-4 gap-y-1">
+              ${authority ? `<span><strong>${t.authorityLabel}</strong>${esc(authority)}</span>` : ''}
+              ${caseNo ? `<span><strong>${t.docketLabel}</strong><code>${esc(caseNo)}</code></span>` : ''}
+            </div>
+          ` : ''}
+          <div>
+            <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">${t.summaryLabel}</div>
+            <p>${esc(summary)}</p>
+          </div>
+          ${consequence ? `
+            <div class="p-3.5 rounded-xl pub-sem-surface pub-sem-surface--rose">
+              <div class="text-xs font-bold mb-1">${t.consequenceTitle}</div>
+              <p>${esc(consequence)}</p>
+            </div>
+          ` : ''}
+          ${takeaway ? `
+            <div class="p-3.5 rounded-xl pub-sem-surface pub-sem-surface--indigo">
+              <div class="text-xs font-bold mb-1">${t.takeawayTitle}</div>
+              <p>${esc(takeaway)}</p>
+            </div>
+          ` : ''}
+        `;
+
+        dialogFooter.innerHTML = `
+          <a href="incidents.html#${encodeURIComponent(inc.id)}" class="text-xs font-bold text-brand dark:text-brand-container hover:underline py-2">
+            ${t.viewFullCase}
+          </a>
+          <form method="dialog">
+            <button type="submit" class="min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 cursor-pointer">
+              ${t.gotIt}
+            </button>
+          </form>
+        `;
+        dialog.showModal();
+      }
+
+      function openSkillDialog(skillId) {
+        const lang = getLang();
+        const t = uiCopy[lang];
+        const isZh = lang === 'zh';
+        const sk = skillsById.get(skillId);
+        if (!sk) return;
+
+        dialogEyebrow.textContent = t.skillEyebrow(isZh ? sk.category_title_cn : sk.category_title_en);
+        dialogTitle.textContent = isZh ? `${sk.name_zh || sk.id}${sk.name ? ` (${sk.name})` : ''}` : `${sk.name || sk.id}`;
+
+        const manualAlt = isZh ? sk.manual_alternative_cn : (sk.manual_alternative_en || sk.manual_alternative_cn);
+        const whyChosen = isZh ? sk.why_chosen_cn : (sk.why_chosen_en || sk.why_chosen_cn);
+        const limitations = isZh ? sk.limitations_cn : (sk.limitations_en || sk.limitations_cn);
+
+        dialogBody.innerHTML = `
+          ${manualAlt ? `
+            <div class="p-4 rounded-xl pub-sem-surface pub-sem-surface--emerald space-y-1">
+              <div class="text-xs font-extrabold">${t.noCodeAltTitle}</div>
+              <p>${esc(manualAlt)}</p>
+            </div>
+          ` : ''}
+          ${whyChosen ? `
+            <div>
+              <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">${t.whyChosenTitle}</div>
+              <p>${esc(whyChosen)}</p>
+            </div>
+          ` : ''}
+          ${limitations ? `
+            <div class="p-3.5 rounded-xl pub-sem-surface pub-sem-surface--amber space-y-1">
+              <div class="text-xs font-bold">${t.boundaryTitle}</div>
+              <p>${esc(limitations)}</p>
+            </div>
+          ` : ''}
+          ${sk.action_content ? `
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-slate-500 dark:text-slate-400">${t.installCmdLabel}</div>
+              <div class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono">
+                <code class="flex-1 overflow-x-auto whitespace-nowrap">${esc(sk.action_content)}</code>
+                <button type="button" id="copy-skill-cmd" class="min-h-[36px] px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-white font-sans font-bold shrink-0 cursor-pointer">${t.copyCmdBtn}</button>
+              </div>
+            </div>
+          ` : ''}
+        `;
+
+        dialogFooter.innerHTML = `
+          <a href="library.html#skill=${encodeURIComponent(sk.id)}" class="text-xs font-bold text-brand dark:text-brand-container hover:underline py-2">
+            ${t.viewFullSkill}
+          </a>
+          <form method="dialog">
+            <button type="submit" class="min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 cursor-pointer">
+              ${t.gotIt}
+            </button>
+          </form>
+        `;
+
+        const copyBtn = document.getElementById('copy-skill-cmd');
+        if (copyBtn && sk.action_content) {
+          copyBtn.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(sk.action_content);
+              copyBtn.textContent = t.copiedPrompt;
+              setTimeout(() => { copyBtn.textContent = t.copyCmdBtn; }, 1800);
+            } catch {
+              copyBtn.textContent = t.copyManual;
+            }
+          });
+        }
+        dialog.showModal();
+      }
+
+      function renderDialogueMirrorDisclosure(mirror, t) {
+        if (!mirror) return '';
+        const annotations = (mirror.dark_annotations || []).map(a => `
+          <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900 text-xs space-y-1">
+            <div class="font-bold text-rose-700 dark:text-rose-300">🔍 ${esc(a.pattern)}</div>
+            <div class="text-slate-600 dark:text-slate-400">${t.breakPhrase}<em>「${esc(a.phrase)}」</em></div>
+            <div class="text-slate-700 dark:text-slate-300">${esc(a.risk)}</div>
+          </div>
+        `).join('');
+
+        return `
+          <details class="dc-disclosure">
+            <summary>${esc(t.mirrorSummary(mirror.title))}</summary>
+            <div class="dc-disclosure-body pt-4 space-y-3">
+              ${mirror.source_note ? `<div class="text-[11px] text-slate-500 dark:text-slate-400">${esc(mirror.source_note)}</div>` : ''}
+              <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-200">
+                <span class="text-xs font-extrabold text-brand dark:text-brand-container mr-2">${t.yourPrompt}</span>
+                <span>「${esc(mirror.user_prompt)}」</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl pub-sem-surface pub-sem-surface--rose space-y-3">
+                  <div class="text-xs font-extrabold">${t.darkReplyTitle}</div>
+                  <p class="text-sm leading-relaxed">「${esc(mirror.dark_reply)}」</p>
+                  ${annotations ? `<div class="space-y-2 pt-1">${annotations}</div>` : ''}
+                </div>
+                <div class="p-4 rounded-xl pub-sem-surface pub-sem-surface--emerald space-y-3">
+                  <div class="text-xs font-extrabold">${t.healthyReplyTitle}</div>
+                  <p class="text-sm leading-relaxed">「${esc(mirror.healthy_reply)}」</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        `;
+      }
+
+      function renderDriftChecklist(sc, t) {
+        if (!Array.isArray(sc.drift_checklist) || !sc.drift_checklist.length) return '';
+        const itemsHtml = sc.drift_checklist.map(item => `
+          <label class="dc-check-item">
+            <input
+              type="checkbox"
+              class="mt-1 shrink-0 w-4 h-4 accent-brand"
+              data-drift-check="${esc(sc.id)}"
+              data-severity="${esc(item.severity || 'amber')}"
+            />
+            <span class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-snug flex-1">${esc(item.label)}</span>
+            <span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-bold pub-sem-surface ${item.severity === 'red' ? 'pub-sem-surface--rose' : 'pub-sem-surface--amber'}">
+              ${item.severity === 'red' ? t.redlineTag : t.amberTag}
+            </span>
+          </label>
+        `).join('');
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl pub-sem-surface pub-sem-surface--slate space-y-3" data-checklist-box="${esc(sc.id)}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-extrabold text-slate-900 dark:text-white">${t.step2Title}</div>
+              <button type="button" data-reset-checks="${esc(sc.id)}" class="hidden min-h-[36px] px-2 text-xs font-bold text-slate-500 hover:text-brand cursor-pointer">
+                ${t.resetChecks}
+              </button>
+            </div>
+            <div class="space-y-2">${itemsHtml}</div>
+            <div
+              role="status"
+              aria-live="polite"
+              data-meter="${esc(sc.id)}"
+              class="p-3.5 rounded-xl pub-sem-surface pub-sem-surface--emerald text-xs sm:text-sm font-semibold"
+            >
+              ${t.meterClean}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderQuickPrompts(prompts, t) {
+        if (!Array.isArray(prompts) || !prompts.length) return '';
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl pub-sem-surface pub-sem-surface--blue space-y-3">
+            <div class="text-sm font-extrabold text-slate-900 dark:text-white">${t.quickPromptsTitle}</div>
+            <div class="space-y-2.5">
+              ${prompts.map(p => `
+                <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-brand dark:text-brand-container">${esc(p.label)}</span>
+                    <button type="button" data-copy-prompt="${esc(p.text)}" class="min-h-[36px] px-2.5 text-xs font-bold text-brand dark:text-brand-container hover:underline cursor-pointer">
+                      ${t.copyPrompt}
+                    </button>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">「${esc(p.text)}」</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderScenarioPanel(sc, isSelected, lang) {
+        const t = uiCopy[lang];
+        const isZh = lang === 'zh';
+        const drifts = sc.drifts || [];
+        const totalInc = drifts.reduce((sum, d) => sum + (d.incident_ids?.length || 0), 0);
+
+        const driftsHtml = drifts.map(d => {
+          const incButtons = (d.incident_ids || []).map(id => {
+            const inc = incidentsById.get(id);
+            const rawTitle = inc ? (isZh ? inc.title_zh : (inc.title_en || inc.title_zh)) : id;
+            const label = (rawTitle.split(/[：:]/)[0] || rawTitle).slice(0, 28);
+            return `
+              <button type="button" data-incident-id="${esc(id)}" class="inline-flex items-center gap-1 min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-semibold pub-sem-surface pub-sem-surface--rose hover:opacity-85 transition-opacity cursor-pointer">
+                <span>${t.casePrefix}${esc(label)}</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="p-4 sm:p-5 rounded-xl pub-sem-surface pub-sem-surface--amber space-y-2">
+              <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${esc(d.title)}</div>
+              <p class="text-sm"><strong>${t.triggerLabel}</strong>${esc(d.trigger)}</p>
+              <p class="text-sm"><strong>${t.consequenceLabel}</strong>${esc(d.consequence)}</p>
+              ${incButtons ? `<div class="pt-1 flex flex-wrap gap-2">${incButtons}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        const hasSkills = Array.isArray(sc.skill_groups) && sc.skill_groups.length > 0;
+        const hasRedlines = Array.isArray(sc.redline_rules) && sc.redline_rules.length > 0;
+        const mirrorDisclosure = renderDialogueMirrorDisclosure(sc.dialogue_mirror, t);
+        const checklistHtml = renderDriftChecklist(sc, t);
+        const quickPromptsHtml = renderQuickPrompts(sc.quick_prompts, t);
+
+        const skillBlockHtml = hasSkills ? `
+          <div class="p-5 rounded-2xl pub-sem-surface pub-sem-surface--indigo space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-extrabold">${t.skillBlockTitle}</div>
+              <span class="text-[11px] font-semibold opacity-85">${t.skillBlockSub}</span>
+            </div>
+            <div class="space-y-3">
+              ${sc.skill_groups.map(grp => `
+                <div class="space-y-2">
+                  <div class="text-xs font-bold opacity-85">${esc(grp.label)}</div>
+                  <div class="flex flex-wrap gap-2">
+                    ${(grp.skill_ids || []).map(sid => {
+                      const sk = skillsById.get(sid);
+                      const title = sk ? (isZh ? (sk.name_zh || sk.id) : (sk.name || sk.id)) : sid;
+                      return `
+                        <button type="button" data-skill-id="${esc(sid)}" class="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:border-brand transition-all cursor-pointer">
+                          <span>${esc(title)}</span>
+                          <code class="text-[10px] opacity-70">${esc(sid)}</code>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        const redlineBlockHtml = hasRedlines ? `
+          <div class="p-5 rounded-2xl pub-sem-surface pub-sem-surface--rose space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-extrabold">${t.redlineBlockTitle}</div>
+              <span class="text-[11px] font-semibold opacity-85">${t.redlineBlockSub}</span>
+            </div>
+            <div class="space-y-2.5">
+              ${sc.redline_rules.map(r => `
+                <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900">
+                  <div class="font-bold text-xs sm:text-sm text-rose-800 dark:text-rose-300 mb-1">${esc(r.title)}</div>
+                  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${esc(r.detail)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <div
+            role="tabpanel"
+            id="panel-${esc(sc.id)}"
+            aria-labelledby="tab-${esc(sc.id)}"
+            ${isSelected ? '' : 'hidden="until-found"'}
+          >
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
+              <!-- Golden Section 1: Scenario Posture + Mental vs System Default -->
+              <div class="p-5 sm:p-7 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold ${modePillClasses(sc.defense_mode)}">
+                    ${esc(sc.defense_mode_label)}
+                  </span>
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                    ${esc(sc.posture_badge)}
+                  </span>
+                </div>
+                <blockquote class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
+                  「${esc(sc.user_entry)}」
+                </blockquote>
+              </div>
+
+              <div class="p-5 sm:p-7 space-y-6">
+                <section class="space-y-3">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    ${t.step1Title}
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 sm:p-5 rounded-xl pub-sem-surface pub-sem-surface--slate space-y-2">
+                      <div class="text-sm font-extrabold text-slate-900 dark:text-white">${t.mentalHeading}</div>
+                      <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                        ${(sc.mental_default || []).map(item => `<li>${esc(item)}</li>`).join('')}
+                      </ul>
+                    </div>
+                    <div class="p-4 sm:p-5 rounded-xl pub-sem-surface pub-sem-surface--blue space-y-2">
+                      <div class="text-sm font-extrabold text-slate-900 dark:text-white">${t.systemHeading}</div>
+                      <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                        ${(sc.system_default || []).map(item => `<li>${esc(item)}</li>`).join('')}
+                      </ul>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Golden Section 2: 3-Second Drift Checklist -->
+                ${checklistHtml}
+
+                <!-- Golden Section 3: Target Steady State & Customized Defense -->
+                <section class="space-y-4">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    ${t.step3Title}
+                  </div>
+                  <div class="p-4 rounded-xl pub-sem-surface pub-sem-surface--emerald text-sm">
+                    <strong>${t.targetLabel}</strong> ${esc(sc.target_state)}
+                  </div>
+                  <div class="space-y-4">
+                    ${quickPromptsHtml}
+                    ${sc.defense_mode === 'redline' ? redlineBlockHtml + skillBlockHtml : skillBlockHtml + redlineBlockHtml}
+                  </div>
+                </section>
+
+                <!-- Progressive Disclosure (<details>): Dialogue Mirror & Full Drift Paths -->
+                ${(mirrorDisclosure || driftsHtml) ? `
+                  <div class="space-y-3 pt-2 border-t border-slate-200/80 dark:border-slate-800/80">
+                    ${mirrorDisclosure}
+                    ${driftsHtml ? `
+                      <details class="dc-disclosure">
+                        <summary>${esc(t.driftsSummary(drifts.length, totalInc))}</summary>
+                        <div class="dc-disclosure-body pt-4 grid grid-cols-1 gap-3.5">
+                          ${driftsHtml}
+                        </div>
+                      </details>
+                    ` : ''}
+                  </div>
+                ` : ''}
+
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      async function getScenariosForLang(lang) {
+        if (scenariosByLang[lang]) return scenariosByLang[lang];
+        const path = lang === 'en' ? 'data/default-scenarios.en.json' : 'data/default-scenarios.json';
+        const res = await fetch(path);
+        const data = await res.json();
+        scenariosByLang[lang] = data.scenarios || [];
+        return scenariosByLang[lang];
+      }
+
+      async function renderActiveLanguage(lang) {
+        const tablist = document.getElementById('scenario-tablist');
+        const panelsRoot = document.getElementById('scenario-panels');
+        const t = uiCopy[lang];
+
+        applyStaticTranslations(lang);
+        const scenarios = await getScenariosForLang(lang);
+        if (!scenarios.length) throw new Error('No scenario data found');
+
+        const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+        const initialId = scenarios.some(s => s.id === hashId)
+          ? hashId
+          : (scenarios.some(s => s.id === currentScenarioId) ? currentScenarioId : scenarios[0].id);
+        currentScenarioId = initialId;
+
+        tablist.innerHTML = scenarios.map(sc => {
+          const isSel = sc.id === currentScenarioId;
+          return `
+            <button
+              type="button"
+              role="tab"
+              id="tab-${esc(sc.id)}"
+              class="pub-scenario-tab min-h-[44px]"
+              aria-selected="${isSel ? 'true' : 'false'}"
+              tabindex="${isSel ? '0' : '-1'}"
+              data-scenario-id="${esc(sc.id)}"
+            >
+              <span>${esc(sc.tab_label)}</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${modePillClasses(sc.defense_mode)}">${esc(sc.tab_short_tag)}</span>
+            </button>
+          `;
+        }).join('');
+
+        panelsRoot.innerHTML = scenarios.map(sc => renderScenarioPanel(sc, sc.id === currentScenarioId, lang)).join('');
+        wireTabAndPanelInteractions(tablist, panelsRoot, lang);
+      }
+
+      function wireTabAndPanelInteractions(tablist, panelsRoot, lang) {
+        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(panelsRoot.querySelectorAll('[role="tabpanel"]'));
+
+        function selectTab(targetTab, moveFocus = false, updateHash = true) {
+          const targetId = targetTab.dataset.scenarioId;
+          currentScenarioId = targetId;
+          tabs.forEach(tab => {
+            const selected = tab === targetTab;
+            tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+            tab.tabIndex = selected ? 0 : -1;
+          });
+          panels.forEach(panel => {
+            if (panel.id === `panel-${targetId}`) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.hidden = 'until-found';
+            }
+          });
+          targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          if (moveFocus) targetTab.focus();
+          if (updateHash) {
+            history.replaceState(null, '', `#${encodeURIComponent(targetId)}`);
+          }
+        }
+
+        tablist.onclick = (e) => {
+          const tab = e.target.closest('[role="tab"]');
+          if (tab) selectTab(tab, false, true);
+        };
+
+        tablist.onkeydown = (e) => {
+          const currentIdx = tabs.indexOf(document.activeElement);
+          if (currentIdx === -1) return;
+          let nextIdx = -1;
+          if (e.key === 'ArrowRight') nextIdx = (currentIdx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (currentIdx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== -1) {
+            e.preventDefault();
+            selectTab(tabs[nextIdx], true, true);
+          }
+        };
+
+        panels.forEach(panel => {
+          panel.addEventListener('beforematch', () => {
+            const matchingTab = document.getElementById(panel.getAttribute('aria-labelledby'));
+            if (matchingTab) selectTab(matchingTab, false, true);
+          });
+        });
+
+        function updateDriftMeter(scenarioId) {
+          const t = uiCopy[lang];
+          const box = panelsRoot.querySelector(`[data-checklist-box="${scenarioId}"]`);
+          if (!box) return;
+          const checked = Array.from(box.querySelectorAll('input[type="checkbox"]:checked'));
+          const meter = box.querySelector(`[data-meter="${scenarioId}"]`);
+          const resetBtn = box.querySelector(`[data-reset-checks="${scenarioId}"]`);
+          if (!meter) return;
+
+          const hasRed = checked.some(el => el.dataset.severity === 'red');
+          const hasAmber = checked.length > 0 && !hasRed;
+          if (resetBtn) resetBtn.classList.toggle('hidden', checked.length === 0);
+
+          if (hasRed) {
+            meter.className = 'p-3.5 rounded-xl pub-sem-surface pub-sem-surface--rose text-xs sm:text-sm font-bold';
+            meter.textContent = t.meterRed(checked.length);
+          } else if (hasAmber) {
+            meter.className = 'p-3.5 rounded-xl pub-sem-surface pub-sem-surface--amber text-xs sm:text-sm font-bold';
+            meter.textContent = t.meterAmber(checked.length);
+          } else {
+            meter.className = 'p-3.5 rounded-xl pub-sem-surface pub-sem-surface--emerald text-xs sm:text-sm font-semibold';
+            meter.textContent = t.meterClean;
+          }
+        }
+
+        panelsRoot.onchange = (e) => {
+          const cb = e.target.closest('[data-drift-check]');
+          if (cb) updateDriftMeter(cb.dataset.driftCheck);
+        };
+
+        panelsRoot.onclick = async (e) => {
+          const t = uiCopy[lang];
+          const resetBtn = e.target.closest('[data-reset-checks]');
+          if (resetBtn) {
+            const sid = resetBtn.dataset.resetChecks;
+            const box = panelsRoot.querySelector(`[data-checklist-box="${sid}"]`);
+            if (box) {
+              box.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+              updateDriftMeter(sid);
+            }
+            return;
+          }
+          const copyPromptBtn = e.target.closest('[data-copy-prompt]');
+          if (copyPromptBtn) {
+            try {
+              await navigator.clipboard.writeText(copyPromptBtn.dataset.copyPrompt);
+              copyPromptBtn.textContent = t.copiedPrompt;
+              setTimeout(() => { copyPromptBtn.textContent = t.copyPrompt; }, 1800);
+            } catch {
+              copyPromptBtn.textContent = t.copyManual;
+            }
+            return;
+          }
+          const incBtn = e.target.closest('[data-incident-id]');
+          if (incBtn) { openIncidentDialog(incBtn.dataset.incidentId); return; }
+          const skBtn = e.target.closest('[data-skill-id]');
+          if (skBtn) { openSkillDialog(skBtn.dataset.skillId); }
+        };
+
+        window.onhashchange = () => {
+          const nextHash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+          const tab = tabs.find(tb => tb.dataset.scenarioId === nextHash);
+          if (tab) selectTab(tab, false, false);
+        };
+      }
+
+      async function init() {
+        const panelsRoot = document.getElementById('scenario-panels');
+        const lang = getLang();
+        const t = uiCopy[lang];
+        try {
+          const [itemsRes, incRes] = await Promise.all([
+            fetch('data/items.json'),
+            fetch('data/incidents.json')
+          ]);
+          const itemsRaw = await itemsRes.json();
+          const incRaw = await incRes.json();
+          const itemsList = Array.isArray(itemsRaw) ? itemsRaw : (itemsRaw.items || []);
+          const incList = Array.isArray(incRaw) ? incRaw : (incRaw.incidents || []);
+          skillsById = new Map(itemsList.map(it => [it.id, it]));
+          incidentsById = new Map(incList.map(inc => [inc.id, inc]));
+
+          await renderActiveLanguage(lang);
+
+          window.addEventListener('site-language-change', async (e) => {
+            await renderActiveLanguage(e.detail?.lang === 'en' ? 'en' : 'zh');
+          });
+        } catch (err) {
+          panelsRoot.innerHTML = `
+            <div class="p-6 rounded-2xl pub-sem-surface pub-sem-surface--rose text-sm space-y-2">
+              <div class="font-bold">${t.fetchErrorTitle}</div>
+              <p>${t.fetchErrorBody}</p>
+            </div>
+          `;
+          console.error(err);
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

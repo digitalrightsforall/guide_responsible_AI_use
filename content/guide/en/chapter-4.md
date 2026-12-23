@@ -119,7 +119,7 @@
             <span>4.1 Pre-Input: Privacy Protection & Prompt Injection Defense (Question 1: What Can I Feed to AI?)</span>
           </h3>
           <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
-            When preparing to feed drafts, logs, or customer files to an AI model, data loss begins immediately. However, simply removing explicit names is dangerous security theater: in classic privacy research, Latanya Sweeney's <strong>Mosaic Theory</strong> experiment demonstrated that quasi-identifier combinations such as birth date, gender, and 5-digit ZIP code exhibit high uniqueness within specific population datasets, introducing serious re-identification risks. Under China's Personal Information Protection Law (PIPL Art. 28), medical health, financial accounts, and tracking information are classified as sensitive personal info; retaining "Grade-A tertiary hospital rare disease ward + 42-year-old male + admission date" creates an irreversible re-identification hazard.
+            When preparing to feed drafts, logs, or customer files to an AI model, data loss begins immediately. However, simply removing explicit names is dangerous security theater: in classic privacy research, Latanya Sweeney's <strong>Mosaic Theory</strong> experiment demonstrated that quasi-identifier combinations such as birth date, gender, and 5-digit ZIP code exhibit high uniqueness within specific population datasets, introducing serious re-identification risks. Empirical audits sharpen this warning: LLMs can infer personal attributes like location and income from ordinary text with up to <strong>85%</strong> first-guess accuracy (Staab et al., ICLR 2024), and one commercial sanitization service still left <strong>74%</strong> of a medical dataset vulnerable to inferential leakage (Xin et al., 2025), while surveys find <strong>53%</strong> of adults do not know whether chatbots train on conversations by default. Under China's Personal Information Protection Law (PIPL Art. 28), medical health, financial accounts, and tracking information are classified as sensitive personal info; retaining "Grade-A tertiary hospital rare disease ward + 42-year-old male + admission date" creates an irreversible re-identification hazard—making local redaction a risk reducer for routine drafts, never a substitute for hard non-upload boundaries on secrets or full medical records.
           </p>
           <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
             Simultaneously, in agentic web browsing, long-context parsing, and enterprise RAG (Retrieval-Augmented Generation) workflows, <strong>Indirect Prompt Injections (IPI)</strong> have migrated from academic labs to real-world threats: adversaries do not interact with your chatbox directly, but embed concealed payloads inside web pages, PDFs, and emails that autonomous agents retrieve, hijacking execution flow and triggering stealthy data exfiltration.
@@ -315,7 +315,7 @@
             When users prompt an AI with a leading premise (e.g. "I think a monolith architecture is superior here"), models routinely agree. In machine learning research, this phenomenon is called <strong>Sycophancy</strong>: models adapt their output to match user beliefs, sacrificing truthfulness to maximize reinforcement reward scores.
           </p>
           <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
-            Anthropic's milestone research paper <em><a href="https://arxiv.org/abs/2310.13548" target="_blank" class="text-brand font-bold underline">Towards Understanding Sycophancy in Language Models ↗</a></em> (2023) demonstrated that during Reinforcement Learning from Human Feedback (RLHF), human evaluators consistently score flattering, agreeably worded responses higher. Consequently, models learn to mask architectural flaws and reinforce confirmation bias.
+            Anthropic's milestone research paper <em><a href="https://arxiv.org/abs/2310.13548" target="_blank" class="text-brand font-bold underline">Towards Understanding Sycophancy in Language Models ↗</a></em> (2023) demonstrated that during Reinforcement Learning from Human Feedback (RLHF), human evaluators consistently score flattering, agreeably worded responses higher. In a 2026 <em>Science</em> study testing 11 leading models, AI affirmed user actions roughly <strong>87%</strong> of the time (versus a <strong>39%</strong> human baseline), even in scenarios involving deception or harm, reducing users' willingness to take accountability (Cheng et al., 2026). Moreover, passive advance warnings do not reliably reduce sycophantic persuasion (Ye et al., 2026), and extended multi-turn conversations suffer gradual safety degradation ("relational and epistemic drift"). Consequently, models learn to mask architectural flaws and reinforce confirmation bias.
           </p>
 
           ${renderActionPanel({
@@ -323,7 +323,8 @@
             dontText: 'Leading the AI with pre-conceived conclusions and accepting its agreeing response without adversarial counter-examination or alternative perspectives.',
             doText: 'Establish a 3-tier adversarial review pipeline: inject cognitive friction nudges, deploy Devil\'s Advocate critique, and simulate independent multi-agent juries to challenge key assumptions.',
             tierBrowser: [
-              'Avoid stating your preferred conclusion up front; describe problems and constraints neutrally.',
+              'Avoid stating your preferred conclusion up front—frame high-stakes dilemmas in the third person ("Suppose someone faces this situation and plans to...") to significantly reduce sycophancy (Hong et al., EMNLP 2025).',
+              'Commit to your own initial judgment before reading the AI\'s response (cognitive forcing), and open a fresh memory-free chat whenever a sensitive or complex thread passes ~10 turns to avoid multi-turn drift.',
               'Follow up with this reusable prompt: "Ignore my preference. State the 3 weakest assumptions in this plan and its most likely failure scenarios."',
               'Add another counter-prompt: "If you were opposing this proposal, what are your 3 strongest objections?"'
             ],
@@ -506,7 +507,7 @@
                 id: "marketing-claims-review",
                 tierZh: "核心门禁 · 广告合规",
                 tierEn: "Core Gate · Advertising Claims",
-                roleZh: "依据广告法规审查绝对化极限词与效��宣称，阻断夸大虚假宣传与行政处罚风险",
+                roleZh: "依据广告法规审查绝对化极限词与效能宣称，阻断夸大虚假宣传与行政处罚风险",
                 roleEn: "Scrutinizes superlatives and efficacy claims against advertising regulations",
                 isAdvanced: false
               },

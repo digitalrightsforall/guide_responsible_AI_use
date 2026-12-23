@@ -33,27 +33,63 @@
         </div>
 
         <div class="prose max-w-none text-slate-700 dark:text-slate-300 space-y-4">
-          <!-- 30s Quick Action Card for Everyday Citizens (Flat Divided Layout) -->
+          <!-- 30s Quick Action Card: 4 Default Switches -->
           <div class="p-5 rounded-2xl bg-gradient-to-r from-brand/10 via-brand/5 to-transparent border border-brand/20 space-y-3 my-2">
             <div class="flex items-center gap-2 font-bold text-sm text-brand dark:text-brand-container">
               <span class="text-xl">⚡</span>
-              <span>First Step to Digital Self-Defense: 30-Second Quick Start (Do These 3 Things First)</span>
+              <span>First Step to Digital Self-Defense: Flip These 4 Default Switches in 30 Seconds</span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-brand/15 pt-1 text-xs">
-              <div class="py-2 sm:py-0 sm:px-3 first:pl-0 space-y-1">
-                <span class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1">1. Turn off "Training"</span>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">In your AI client's Settings, disable "Improve model for everyone" to prevent unreleased drafts from being absorbed into training corpora.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1 text-xs">
+              <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-brand/15 space-y-1">
+                <span class="font-bold text-slate-800 dark:text-slate-100 block">1. Turn Off "Training"</span>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Disable "Improve the model for everyone" in Settings so unpublished drafts don't enter shared training sets.</p>
               </div>
-              <div class="py-2 sm:py-0 sm:px-3 space-y-1">
-                <span class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1">2. Audit "Memory"</span>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Regularly review Settings &gt; Memory. Deleting a chat conversation does NOT wipe memory entries—purge them individually.</p>
+              <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-brand/15 space-y-1">
+                <span class="font-bold text-slate-800 dark:text-slate-100 block">2. Audit &amp; Purge "Memory"</span>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Deleting chats does NOT delete Memory! Open Settings &gt; Memory regularly to purge auto-extracted profiles (96% are auto-created).</p>
               </div>
-              <div class="py-2 sm:py-0 sm:px-3 last:pr-0 space-y-1">
-                <span class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1">3. Verify Before You Hand Off</span>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Before sharing AI outputs, manually double-check citations, statutory references, and names against authoritative sources.</p>
+              <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-brand/15 space-y-1">
+                <span class="font-bold text-slate-800 dark:text-slate-100 block">3. Disable Public Share Links</span>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Never create public share links for conversations with internal work or personal context to prevent search-engine indexing.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-brand/15 space-y-1">
+                <span class="font-bold text-slate-800 dark:text-slate-100 block">4. Lock Execution &amp; 127.0.0.1</span>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Keep Auto-approve terminal execution OFF; bind local open-weight models strictly to <code>127.0.0.1</code> rather than <code>0.0.0.0</code>.</p>
               </div>
             </div>
           </div>
+
+          <!-- 1-Page No-Code Pocket Card -->
+          <details class="adaptive-details group p-4 sm:p-5 rounded-2xl bg-emerald-50/75 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-900/50 space-y-3 my-3 shadow-xs">
+            <summary class="font-bold text-sm text-emerald-900 dark:text-emerald-200 flex items-center justify-between cursor-pointer list-none select-none">
+              <span class="flex items-center gap-2">
+                <span>🪪</span>
+                <span>1-Page Everyday AI Pocket Card (Zero Code / No Plugins Needed)</span>
+              </span>
+              <span class="adaptive-toggle-hint text-[11px] text-brand font-medium shrink-0">
+                <span class="group-open:hidden">Expand Card ⬇</span>
+                <span class="hidden group-open:inline">Collapse Card ⬆</span>
+              </span>
+            </summary>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/70 dark:border-emerald-900/50 space-y-1">
+                <div class="font-bold text-slate-900 dark:text-white">① Web Redaction + Mandatory Fact Check</div>
+                <p>Keep real names, bank IDs, confidential org files out of cloud chats using placeholders like <code>[Company A]</code>; verify every DOI, legal docket, and stat on official databases before hand-off.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/70 dark:border-emerald-900/50 space-y-1">
+                <div class="font-bold text-slate-900 dark:text-white">② Anti-Sneaking Audit Prompt</div>
+                <p>After any AI polish or summary, ask: <em>"Compare side-by-side with my original text and list 3 places where you deleted, softened, or shifted my reservations."</em></p>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/70 dark:border-emerald-900/50 space-y-1">
+                <div class="font-bold text-slate-900 dark:text-white">③ Anti-Deepfake Hang-Up &amp; Callback</div>
+                <p>Even if a relative's voice and face look real on video, any urgent transfer request means hang up immediately, call back on their saved number, and check your offline family passphrase.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/70 dark:border-emerald-900/50 space-y-1">
+                <div class="font-bold text-slate-900 dark:text-white">④ Local Model 127.0.0.1 Bind + Quick Check</div>
+                <p>Force local Ollama/vLLM servers to listen on <code>127.0.0.1</code> only. Unsure where the boundary lies right now? <a href="default-check.html" class="font-bold text-brand hover:underline">Run the 30-sec Default Check →</a></p>
+              </div>
+            </div>
+          </details>
 
           <p class="leading-relaxed">
             Before typing a single word into the blinking prompt, security boundaries have already been negotiated. Many believe clicking "Delete Chat" or toggling off history provides immunity. However, underlying architecture reveals an <strong>"Illusion of Control"</strong>—hiding views on the UI does not equal complete server-side destruction.
@@ -64,7 +100,7 @@
             <summary class="font-bold text-sm text-amber-900 dark:text-amber-300 flex items-center justify-between cursor-pointer list-none select-none">
               <span class="flex items-center gap-2">
                 <span>⚠️</span>
-                <span>Why Deleting Chats Isn't Enough (6 Hidden Retention Truths)</span>
+                <span>Why Deleting Chats Isn't Enough (7 Hidden Retention & Interface Truths)</span>
               </span>
               <span class="adaptive-toggle-hint text-[11px] text-brand font-medium shrink-0">
                 <span class="group-open:hidden">Expand Truths ⬇</span>
@@ -74,10 +110,11 @@
             <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2 pl-4 list-disc pt-2 leading-relaxed">
               <li><strong>Opting Out of Training ≠ Immediate Deletion</strong>: In Kimi and Doubao, opting out only stops future conversations from optimizing weights; historical chats remain indefinitely on servers. Doubao chat clearing does not cascade-delete extracted memory.</li>
               <li><strong>Turning On Privacy Mode ≠ Absolute Zero Retention</strong>: In Trae IDE, Privacy Mode guarantees conversations and outputs are not used for training, but code snippets are temporarily uploaded to compute vector embeddings for whole-codebase indexing. Furthermore, <strong>logging out automatically disables Privacy Mode</strong>!</li>
-              <li><strong>Disabling Memory ≠ Deleting Existing Memory</strong>: Doubao, WorkBuddy, and ChatGPT decouple historical memory storage. Toggling off the Memory feature only halts new memory extraction; previously captured facts remain active unless purged manually.</li>
+              <li><strong>Disabling Memory ≠ Deleting Existing Memory</strong>: Doubao, WorkBuddy, and ChatGPT decouple historical memory storage. Toggling off the Memory feature only halts new memory extraction; previously captured facts remain active unless purged manually. In 2,050 memory entries donated by 80 ChatGPT users, <strong>96%</strong> were created automatically without user request and <strong>52%</strong> contained psychological inferences (Dash et al., WebConf 2026); moreover, adding a memory profile lowered emotional-reasoning accuracy in <strong>10 of 15</strong> tested models (Fang et al., ACL 2026).</li>
               <li><strong>Deleting Source Chat ≠ Cascade-Deleting Associated Memories</strong>: Deleting the original conversation where a memory was formed does not wipe the synthesized memory entry. You must purge it in dedicated Memory settings.</li>
               <li><strong>Deleting Conversation ≠ Deleting Uploaded Knowledge Files</strong>: In Dify, FastGPT, and ChatGPT Projects, backend document stores and vector embeddings are decoupled from ephemeral chat sessions. Deleting a chat leaves knowledge embeddings intact.</li>
               <li><strong>Cybersecurity Law Art. 21 (6-Month Rule) ≠ Saving Full Chat Transcripts for 6 Months</strong>: Statutory Chinese mandates require retaining <strong>"network operation and cybersecurity logs"</strong> for &ge; 6 months, not the full text of user prompts or private code. Never let platforms use compliance as an excuse for unbounded data hoards.</li>
+              <li><strong>Consumer Interfaces & Character Apps ≠ Base Model Safety</strong>: Wrapping an underlying model inside a consumer UI or third-party character app frequently degrades safety guardrails. An NDSS 2026 audit of 16 consumer character platforms found unsafe responses in <strong>65.1%</strong> of interactions compared with <strong>17.7%</strong> for their base models, while ChatGPT, Claude, and Gemini scored an average of <strong>3.4 percentage points</strong> lower across 9 bias and sycophancy benchmarks on consumer interfaces than via developer APIs (Wang et al., 2026).</li>
             </ul>
           </details>
 

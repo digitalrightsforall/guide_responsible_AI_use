@@ -15,7 +15,7 @@ const i18n = {
     heroBadge: "普通人的数字权利 · 真实事件与判例库",
     heroTitle: "生成式 AI 使用者真实案件与责任事件库",
     heroHighlight: "警惕滥用致责，捍卫使用者合法权益",
-    heroSubtitle: "收录 31 起已定位公开来源的 AI 使用风险事件，涵盖生效裁判、行政处罚、官方通报、在审诉讼、厂商披露与媒体调查。提供案号文号、事实研判与开源自卫防范技能。",
+    heroSubtitle: "收录 32 起已定位公开来源的 AI 使用风险事件，涵盖生效裁判、行政处罚、官方通报、在审诉讼、厂商披露与媒体调查。提供案号文号、事实研判与开源自卫防范技能。",
     heroGuideLink: "阅读《实务指南》深入系统性防范流水线 →",
     heroLibraryLink: "探索 44 项开源防范技能包 →",
 
@@ -39,6 +39,11 @@ const i18n = {
     stanceAll: "全部立场",
     stanceInfringed: "🛡️ 使用者权益受损",
     stanceSanctioned: "🚨 违规使用被追责",
+    btnRedlineOnlyLabel: "🛑 仅看无个人 Skill 红线案",
+    distSanctionedLabel: "违规追责",
+    distInfringedLabel: "权益受损",
+    redlineBadgeText: "🛑 无个人 Skill · 属硬停机/线下红线",
+    creatorSkillsLabel: "开发者 / 平台侧合规参考技能（非受害者自防）：",
 
     filterRegionTitle: "法域与地域 (Jurisdiction & Region)",
     regionAll: "全部法域",
@@ -51,6 +56,7 @@ const i18n = {
     catHallucination: "📚 司法文献与事实幻觉",
     catIp: "🎙️ 声音/肖像/版权越界",
     catFraud: "📢 商业虚假宣传与欺诈",
+    catPsych: "🧠 心理依附与健康危机",
 
     filterLifecycleTitle: "生命周期环节 (Lifecycle Stage)",
     lifeAll: "全部环节",
@@ -99,7 +105,7 @@ const i18n = {
     heroBadge: "Digital Rights for All · Real-World AI Incidents",
     heroTitle: "Real-World AI Incidents & Accountability Casebook",
     heroHighlight: "Guarding User Rights & Preventing Accountability Failures",
-    heroSubtitle: "Curating 31 public-record AI risk incidents across finalized judgments, regulatory enforcement, state security notices, active lawsuits, vendor incidents, and investigative reports. Complete with case citations and open-source defenses.",
+    heroSubtitle: "Curating 32 public-record AI risk incidents across finalized judgments, regulatory enforcement, state security notices, active lawsuits, vendor incidents, and investigative reports. Complete with case citations and open-source defenses.",
     heroGuideLink: "Read the Practical Field Guide for defensive pipelines →",
     heroLibraryLink: "Explore 44 Curated Open-Source Skills →",
 
@@ -123,6 +129,11 @@ const i18n = {
     stanceAll: "All Stances",
     stanceInfringed: "🛡️ User Rights Harmed",
     stanceSanctioned: "🚨 Irresponsible Use Penalized",
+    btnRedlineOnlyLabel: "🛑 Zero-Skill Redlines Only",
+    distSanctionedLabel: "Penalized",
+    distInfringedLabel: "Rights Harmed",
+    redlineBadgeText: "🛑 Zero User Skill · Hard-Stop / Offline Redline",
+    creatorSkillsLabel: "Platform / Creator Compliance Reference (Not Victim Defense):",
 
     filterRegionTitle: "Jurisdiction & Region",
     regionAll: "All Jurisdictions",
@@ -135,6 +146,7 @@ const i18n = {
     catHallucination: "📚 Judicial Citation & Fact Hallucination",
     catIp: "🎙️ Voice, Portrait & Copyright Infringement",
     catFraud: "📢 Commercial False Advertising & Fraud",
+    catPsych: "🧠 Psychological Dependence & Health Crisis",
 
     filterLifecycleTitle: "Lifecycle Stage",
     lifeAll: "All Stages",
@@ -172,7 +184,7 @@ const i18n = {
   }
 };
 
-let currentLang = localStorage.getItem("lang") || "zh";
+let currentLang = localStorage.getItem("rai_lang") || "zh";
 let incidentsData = [];
 let itemsById = {};
 
@@ -181,6 +193,7 @@ const currentFilters = {
   region: "all",
   category: "all",
   lifecycle: "all",
+  redlineOnly: false,
   search: ""
 };
 
@@ -202,7 +215,7 @@ function toggleTheme() {
 // Language Management
 function toggleLanguage() {
   currentLang = currentLang === "zh" ? "en" : "zh";
-  localStorage.setItem("lang", currentLang);
+  localStorage.setItem("rai_lang", currentLang);
   document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
   updateStaticTexts();
   updateFilterCounts();
@@ -222,6 +235,7 @@ function updateStaticTexts() {
     "stat-lifecycle-sub", "banner-shield-title", "banner-shield-desc",
     "banner-ruler-title", "banner-ruler-desc", "filter-stance-title",
     "filter-region-title", "filter-category-title", "filter-lifecycle-title",
+    "btn-redline-only-label", "dist-sanctioned-label", "dist-infringed-label",
     "btn-reset-filters", "footer-link-guide", "footer-link-library", "footer-link-incidents",
     "m-nav-guide", "m-nav-library", "m-nav-incidents"
   ];
@@ -251,6 +265,7 @@ function updateStaticTexts() {
     "btn-cat-hallucination": t.catHallucination,
     "btn-cat-ip": t.catIp,
     "btn-cat-fraud": t.catFraud,
+    "btn-cat-psych": t.catPsych,
     "btn-life-all": t.lifeAll,
     "btn-life-input": t.lifeInput,
     "btn-life-output": t.lifeOutput,
@@ -309,7 +324,8 @@ function updateFilterCounts() {
       confidential_data_leakage: 0,
       hallucination_false_citation: 0,
       copyright_ip_infringement: 0,
-      commercial_fraud_deception: 0
+      commercial_fraud_deception: 0,
+      psychological_safety_dependence: 0
     },
     lifecycle: { all: incidentsData.length, input_risk: 0, output_risk: 0, execution_risk: 0 }
   };
@@ -326,6 +342,7 @@ function updateFilterCounts() {
     else if (cat === "hallucination_false_citation") counts.category.hallucination_false_citation++;
     else if (cat === "copyright_ip_infringement") counts.category.copyright_ip_infringement++;
     else if (cat === "commercial_fraud_deception" || cat === "consumer_fraud_bias") counts.category.commercial_fraud_deception++;
+    else if (cat === "psychological_safety_dependence") counts.category.psychological_safety_dependence++;
 
     (inc.lifecycle_risk_type || []).forEach(lr => {
       if (counts.lifecycle[lr] !== undefined) counts.lifecycle[lr]++;
@@ -341,6 +358,24 @@ function updateFilterCounts() {
   updateCountBadge("#btn-stance-infringed .filter-count", counts.stance.user_rights_infringed);
   updateCountBadge("#btn-stance-sanctioned .filter-count", counts.stance.irresponsible_user_sanctioned);
 
+  const redlineCount = incidentsData.filter(i => !(i.links?.countermeasure_skills?.length)).length;
+  const redlineCountEl = document.getElementById("redline-only-count");
+  if (redlineCountEl) redlineCountEl.textContent = redlineCount;
+
+  const totalStance = counts.stance.irresponsible_user_sanctioned + counts.stance.user_rights_infringed;
+  if (totalStance > 0) {
+    const pctSanctioned = ((counts.stance.irresponsible_user_sanctioned / totalStance) * 100).toFixed(2);
+    const pctInfringed = (100 - parseFloat(pctSanctioned)).toFixed(2);
+    const segSanctioned = document.getElementById("dist-seg-sanctioned");
+    const segInfringed = document.getElementById("dist-seg-infringed");
+    const sCountEl = document.getElementById("dist-sanctioned-count");
+    const iCountEl = document.getElementById("dist-infringed-count");
+    if (segSanctioned) segSanctioned.style.width = `${pctSanctioned}%`;
+    if (segInfringed) segInfringed.style.width = `${pctInfringed}%`;
+    if (sCountEl) sCountEl.textContent = counts.stance.irresponsible_user_sanctioned;
+    if (iCountEl) iCountEl.textContent = counts.stance.user_rights_infringed;
+  }
+
   updateCountBadge("#btn-region-all .filter-count", counts.region.all);
   updateCountBadge("#btn-region-domestic .filter-count", counts.region.Domestic);
   updateCountBadge("#btn-region-international .filter-count", counts.region.International);
@@ -350,6 +385,7 @@ function updateFilterCounts() {
   updateCountBadge("#btn-cat-hallucination .filter-count", counts.category.hallucination_false_citation);
   updateCountBadge("#btn-cat-ip .filter-count", counts.category.copyright_ip_infringement);
   updateCountBadge("#btn-cat-fraud .filter-count", counts.category.commercial_fraud_deception);
+  updateCountBadge("#btn-cat-psych .filter-count", counts.category.psychological_safety_dependence);
 
   updateCountBadge("#btn-life-all .filter-count", counts.lifecycle.all);
   updateCountBadge("#btn-life-input .filter-count", counts.lifecycle.input_risk);
@@ -391,6 +427,10 @@ function filterAndRender() {
       } else if (inc.risk_category !== currentFilters.category) {
         return false;
       }
+    }
+    // Redline-only orthogonal filter
+    if (currentFilters.redlineOnly && (inc.links?.countermeasure_skills?.length || 0) > 0) {
+      return false;
     }
     // Lifecycle filter
     if (currentFilters.lifecycle !== "all") {
@@ -472,9 +512,9 @@ function renderIncidents(list) {
 
     const skillPills = (inc.links?.countermeasure_skills || []).map(sId => {
       const sk = itemsById[sId];
-      const skTitle = sk ? (isZh ? (sk.title_zh || sk.id) : (sk.title_en || sk.id)) : sId;
+      const skTitle = sk ? (isZh ? (sk.name_zh || sk.title_zh || sk.name || sk.id) : (sk.name || sk.id)) : sId;
       return `
-        <a href="library.html?skill=${sId}" target="_blank" rel="noopener noreferrer" class="inline-skill-pill text-[11px]" title="${isZh ? '在技能库中查看详情' : 'View in Skill Library'}">
+        <a href="library.html#skill=${encodeURIComponent(sId)}" target="_blank" rel="noopener noreferrer" class="inline-skill-pill text-[11px]" title="${isZh ? '在技能库中查看详情' : 'View in Skill Library'}">
           <span>🛡️ ${escapeHtml(skTitle)}</span>
         </a>
       `;
@@ -568,8 +608,8 @@ function renderIncidents(list) {
               ${skillPills}
             </div>
           ` : `
-            <div class="flex flex-wrap items-center gap-1 text-[10px] text-amber-700/90 dark:text-amber-400/90 font-medium">
-              <span>⚠️ ${isZh ? '不可依赖软件插件 · 严格执行人工/离线红线' : 'Strict offline protocol required (no plugin can prevent this)'}</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="entity-redline">${t.redlineBadgeText}</span>
             </div>
           `}
 
@@ -589,7 +629,7 @@ function renderIncidents(list) {
 
 // Copy Deep Link
 function copyIncidentLink(id) {
-  const url = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(id)}`;
+  const url = `${window.location.origin}${window.location.pathname}#${encodeURIComponent(id)}`;
   navigator.clipboard.writeText(url).then(() => {
     alert(i18n[currentLang].linkCopied);
   }).catch(() => {
@@ -609,7 +649,7 @@ function openIncidentModal(incidentId, updateHistory = true) {
   const t = i18n[currentLang];
 
   if (updateHistory) {
-    history.replaceState(null, "", `?id=${encodeURIComponent(incidentId)}`);
+    history.replaceState(null, "", `#${encodeURIComponent(incidentId)}`);
   }
 
   // Badges
@@ -686,9 +726,19 @@ function openIncidentModal(incidentId, updateHistory = true) {
   // Countermeasure Skills
   const skillButtonsHtml = (inc.links?.countermeasure_skills || []).map(sId => {
     const sk = itemsById[sId];
-    const label = sk ? (isZh ? (sk.title_zh || sk.id) : (sk.title_en || sk.id)) : sId;
+    const label = sk ? (isZh ? (sk.name_zh || sk.title_zh || sk.name || sk.id) : (sk.name || sk.id)) : sId;
     return `
-      <a href="library.html?skill=${sId}" target="_blank" rel="noopener noreferrer" class="inline-skill-pill text-xs">
+      <a href="library.html#skill=${encodeURIComponent(sId)}" target="_blank" rel="noopener noreferrer" class="inline-skill-pill text-xs">
+        <span>🛡️ ${escapeHtml(label)} ↗</span>
+      </a>
+    `;
+  }).join("");
+
+  const creatorSkillButtonsHtml = (inc.links?.creator_compliance_skills || []).map(sId => {
+    const sk = itemsById[sId];
+    const label = sk ? (isZh ? (sk.name_zh || sk.title_zh || sk.name || sk.id) : (sk.name || sk.id)) : sId;
+    return `
+      <a href="library.html#skill=${encodeURIComponent(sId)}" target="_blank" rel="noopener noreferrer" class="inline-skill-pill text-xs">
         <span>🛡️ ${escapeHtml(label)} ↗</span>
       </a>
     `;
@@ -764,13 +814,19 @@ function openIncidentModal(incidentId, updateHistory = true) {
     </div>
 
     <!-- Countermeasure Skills -->
-    <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40 space-y-2">
-      <h4 class="text-xs font-bold text-indigo-900 dark:text-indigo-300">
+    <div class="p-4 rounded-2xl pub-sem-surface pub-sem-surface--indigo space-y-2">
+      <h4 class="text-xs font-bold">
         ${t.modalSkillsLabel}
       </h4>
       <div class="flex flex-wrap gap-2 pt-0.5">
-        ${skillButtonsHtml || (isZh ? '<span class="text-xs text-amber-800 dark:text-amber-300 font-medium">⚠️ 本案属于法定合规红线或外部音视频伪造欺诈，无任何客户端插件可单方免疫，必须严格执行人工离线核验或坚决禁止录入。</span>' : '<span class="text-xs text-amber-800 dark:text-amber-300 font-medium">⚠️ Operational Red Line: No client-side plugin can grant immunity; strict offline protocol or input prohibition is required.</span>')}
+        ${skillButtonsHtml || `<span class="entity-redline">${t.redlineBadgeText}</span>`}
       </div>
+      ${creatorSkillButtonsHtml ? `
+        <details class="pt-2 border-t border-indigo-200/60 dark:border-indigo-900/50 text-xs">
+          <summary class="cursor-pointer font-semibold text-slate-600 dark:text-slate-300 select-none">${t.creatorSkillsLabel}</summary>
+          <div class="flex flex-wrap gap-2 pt-2">${creatorSkillButtonsHtml}</div>
+        </details>
+      ` : ''}
     </div>
 
     <!-- Primary Source Links -->
@@ -798,15 +854,10 @@ function openIncidentModal(incidentId, updateHistory = true) {
     </div>
   `;
 
-  // Show modal
-  modal.style.display = "flex";
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      modal.classList.add("modal-open");
-    });
-  });
-  modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
+  // Show native dialog
+  if (!modal.open) {
+    modal.showModal();
+  }
   setTimeout(() => {
     document.getElementById("incident-modal-close")?.focus();
   }, 50);
@@ -815,20 +866,17 @@ function openIncidentModal(incidentId, updateHistory = true) {
 function closeIncidentModal() {
   const modal = document.getElementById("incident-modal");
   if (!modal) return;
-  modal.classList.remove("modal-open");
-  modal.setAttribute("aria-hidden", "true");
-  setTimeout(() => {
-    modal.style.display = "none";
-  }, 220);
-  document.body.style.overflow = "";
-  history.replaceState(null, "", window.location.pathname);
+  if (modal.open) {
+    modal.close();
+  }
+  history.replaceState(null, "", window.location.pathname + window.location.search);
 }
 
 // Deep Linking Check
 function checkDeepLink() {
   const urlParams = new URLSearchParams(window.location.search);
   const paramId = urlParams.get("id");
-  const hashId = window.location.hash.slice(1);
+  const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ""));
   const targetId = paramId || hashId;
 
   if (targetId) {
@@ -851,7 +899,14 @@ function resetAllFilters() {
   currentFilters.region = "all";
   currentFilters.category = "all";
   currentFilters.lifecycle = "all";
+  currentFilters.redlineOnly = false;
   currentFilters.search = "";
+
+  const redlineBtn = document.getElementById("btn-redline-only");
+  if (redlineBtn) {
+    redlineBtn.classList.remove("active");
+    redlineBtn.setAttribute("aria-pressed", "false");
+  }
 
   const searchInput = document.getElementById("search-input");
   if (searchInput) searchInput.value = "";
@@ -877,9 +932,12 @@ function setupEventListeners() {
   // Listen to unified language toggle from layout.js
   window.addEventListener("site-language-change", (e) => {
     currentLang = e.detail.lang;
-    updateLanguageUI();
+    updateStaticTexts();
+    updateFilterCounts();
     filterAndRender();
   });
+
+  window.addEventListener("hashchange", checkDeepLink);
 
   // Search Input
   const searchInput = document.getElementById("search-input");
@@ -913,20 +971,53 @@ function setupEventListeners() {
   wireFilterGroup("cat-filter-group", "category", "data-category");
   wireFilterGroup("life-filter-group", "lifecycle", "data-lifecycle");
 
+  // Orthogonal Redline Toggle Pill
+  const redlineBtn = document.getElementById("btn-redline-only");
+  if (redlineBtn) {
+    redlineBtn.addEventListener("click", () => {
+      currentFilters.redlineOnly = !currentFilters.redlineOnly;
+      redlineBtn.setAttribute("aria-pressed", currentFilters.redlineOnly ? "true" : "false");
+      redlineBtn.classList.toggle("active", currentFilters.redlineOnly);
+      filterAndRender();
+    });
+  }
+
+  // Clickable Two-Segment Stance Partition Bar
+  document.getElementById("stance-partition-bar")?.addEventListener("click", (e) => {
+    const seg = e.target.closest("[data-stance-target]");
+    if (!seg) return;
+    const targetStance = seg.dataset.stanceTarget;
+    const nextStance = currentFilters.stance === targetStance ? "all" : targetStance;
+    currentFilters.stance = nextStance;
+    document.querySelectorAll("#stance-filter-group .filter-btn").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-stance") === nextStance);
+    });
+    filterAndRender();
+  });
+
   // Reset Filters Button
   document.getElementById("btn-reset-filters")?.addEventListener("click", resetAllFilters);
 
-  // Modal Close
-  document.getElementById("incident-modal-close")?.addEventListener("click", closeIncidentModal);
-  document.getElementById("incident-modal")?.addEventListener("click", (e) => {
-    if (e.target.id === "incident-modal") closeIncidentModal();
-  });
-
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closeIncidentModal();
+  // Native Dialog cleanups + Safari closedBy fallback
+  const modal = document.getElementById("incident-modal");
+  if (modal) {
+    modal.addEventListener("close", () => {
+      if (window.location.hash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    });
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      modal.addEventListener("click", (e) => {
+        if (e.target !== modal) return;
+        const rect = modal.getBoundingClientRect();
+        const inContent = (
+          rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
+          rect.left <= e.clientX && e.clientX <= rect.left + rect.width
+        );
+        if (!inContent) modal.close();
+      });
     }
-  });
+  }
 }
 
 // Initialization

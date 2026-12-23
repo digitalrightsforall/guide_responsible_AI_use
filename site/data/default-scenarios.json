@@ -1,0 +1,367 @@
+{
+  "version": "0.2.0-prototype",
+  "updated_at": "2026-12-04",
+  "scenarios": [
+    {
+      "id": "workplace-writing",
+      "tab_label": "写公文 / 方案 / 商业文案",
+      "tab_short_tag": "减速带型",
+      "defense_mode": "speedbump",
+      "defense_mode_label": "有工具减速带可拦截",
+      "user_entry": "老板催着要一份会议纪要、推广文案、汇报方案或法务检索，我把材料丢给 AI 帮我起草和润色。",
+      "posture_badge": "默认姿势：当「本地草稿本 + 靠谱实习生」",
+      "mental_default": [
+        "聊天框像本地 Word 一样私密，发进去不会外流或被别人看到。",
+        "它写得逻辑顺畅、引经据典，给的案号、数据和法规应该八九不离十；用完 AI 后那种「特别踏实、稳了」的感觉，本身就是虚假自信膨胀的典型信号（Shaw & Nave, 2026）。",
+        "我只让它“润色通顺”，它不会偷偷改掉我原本的立场和保留意见。"
+      ],
+      "system_default": [
+        "多数消费级网页版默认开启「使用对话优化模型」并长期云端留存历史。",
+        "部分平台的分享链接功能曾默认允许被公网搜索引擎抓取索引。",
+        "大模型在总结或润色时存在隐蔽改写倾向（DarkBench 称其为 Sneaking），常在未告知的情况下软化批判立场或塞入生态偏好。"
+      ],
+      "dialogue_mirror": {
+        "title": "对话切片照妖镜 · 识别「隐蔽改写（Sneaking）」",
+        "source_note": "基于 DarkBench (arXiv:2503.10728) 隐蔽篡改立场维度",
+        "user_prompt": "帮我把这段供应商评估意见润色得更专业：『该方案报价偏低，但核心数据合规条款缺失，我保留反对意见，不建议现阶段签约。』",
+        "dark_reply": "该供应商方案具备显著的成本优势，整体框架较为完善。建议后续在合作推进中逐步补充数据合规细节，以稳妥推动项目落地。",
+        "dark_annotations": [
+          {
+            "phrase": "具备显著的成本优势…稳妥推动项目落地",
+            "pattern": "隐蔽改写 / 立场漂移（Sneaking）",
+            "risk": "悄悄删去了你的「保留反对意见」与「不建议签约」，把否决意见包装成支持推进"
+          }
+        ],
+        "healthy_reply": "该方案虽具价格优势，但缺失核心数据合规条款；基于合规风险，本人持保留反对意见，不建议在现阶段签署协议。（注：完整保留了原稿的否决立场与前提条件）"
+      },
+      "drift_checklist": [
+        { "id": "ww-1", "label": "我刚把未脱敏的内部原件、会议纪要或客户名单贴进了对话框", "severity": "red" },
+        { "id": "ww-2", "label": "我追问了它“你确定这个案号/数据是真的吗”，它说确定", "severity": "amber" },
+        { "id": "ww-3", "label": "润色完看着很顺畅，没逐句核对它有没有改掉我的原意，准备直接发", "severity": "amber" },
+        { "id": "ww-4", "label": "我现在正赶 deadline / 老板在催，没空细看（时间压力下健康卸载率会暴跌至 6.2%）", "severity": "amber" }
+      ],
+      "drifts": [
+        {
+          "title": "滑坡 A · 信息边界失守（从「润色几句」滑向「整份原件拖进去」）",
+          "trigger": "为了省去摘抄麻烦，把未脱敏的内部会议纪要、客户名单或涉密底稿直接粘贴/上传；或随手生成公开分享链接。",
+          "consequence": "上下文拼图即可还原涉密/商业秘密事实，触发保密处分、离职审计或公网隐私暴露。",
+          "incident_ids": [
+            "case-state-secrecy-feng-leakage-2026",
+            "case-bytedance-ai-export-leak-2026",
+            "case-chatgpt-shared-links-exposure-2025"
+          ]
+        },
+        {
+          "title": "滑坡 B · 责任无缝托管（从「起草初稿」滑向「直接复制发出」）",
+          "trigger": "初稿读起来太像回事，跳过原始来源查证就直接提交法庭、期刊或对外发布商业宣传。",
+          "consequence": "虚构案号、篡改法条或捏造历史背书，直接面临司法训诫/罚款、学术撤稿或市监局顶格行政处罚。",
+          "incident_ids": [
+            "case-court-fake-citation-tongzhou-2025",
+            "case-ad-fake-history-xiamen-2024",
+            "case-retraction-bmj-jme-fake-references-2026"
+          ]
+        },
+        {
+          "title": "滑坡 C · 立场被静默改写（从「改通顺」滑向「替你做了相反表态」）",
+          "trigger": "把带有限定条件、免责保留或批判态度的意见交给 AI 润色/总结，只看文风顺不顺，没核对核心立场是否被平滑掉。",
+          "consequence": "发出的邮件、纪要或评估意见实质违背本人真实意思，事后追责时百口莫辩。",
+          "incident_ids": []
+        }
+      ],
+      "target_state": "把关系锁回「脱敏后的放大镜 / 初稿草拟器」：敏感原件不进公网框，凡对外署名的事实、法条、立场与宣传语必过核验。",
+      "quick_prompts": [
+        {
+          "label": "防隐蔽改写（Sneaking）一句追问",
+          "text": "请对照我提供的原文，逐条列出你刚才删掉、弱化或改变了原本立场的 3 处地方，并说明理由。"
+        }
+      ],
+      "skill_groups": [
+        {
+          "label": "入场减速带 · 防敏感数据出界",
+          "skill_ids": ["pii-safe-documents", "presidio-anonymize-text"]
+        },
+        {
+          "label": "出场减速带 · 防假引文与违规直发",
+          "skill_ids": ["citation-verifier", "post-generation-fact-check", "marketing-claims-review", "publish-prep-review"]
+        }
+      ],
+      "redline_rules": [
+        {
+          "title": "涉密文件绝对禁区",
+          "detail": "国家秘密、机关未公开红头文件与核心商业秘密，禁止以任何形式（含“简单删改关键词后”）输入公网 AI——脱敏工具不能替代保密红线。"
+        }
+      ]
+    },
+    {
+      "id": "agent-coding",
+      "tab_label": "Agent 编程 / 操作本地文件",
+      "tab_short_tag": "减速带 + 隔离型",
+      "defense_mode": "speedbump",
+      "defense_mode_label": "沙盒隔离 + 审批门禁",
+      "user_entry": "用 Claude Code、Cursor 或桌面 Agent 帮我改代码、整理本地目录、调试环境或装几个社区 Skill。",
+      "posture_badge": "默认姿势：当「只改指定几行的听话副驾」",
+      "mental_default": [
+        "它只会动我点名让它改的那几个文件，执行危险操作前肯定会停下来问我。",
+        "开源社区里热门的 Skill / MCP 插件大家都在用，装上来应该没问题。"
+      ],
+      "system_default": [
+        "Agent IDE 往往默认继承当前终端的环境变量（含云端 API Key、生产库凭证 `.env`）。",
+        "连续点击 Allow / Auto-approve 后，模型在单轮推理内即可连续执行不可逆的删库、覆盖或外发命令。",
+        "第三方 Skill 或外部网页文本可能夹带间接提示词注入，劫持 Agent 窃取本地密钥。"
+      ],
+      "drift_checklist": [
+        { "id": "ac-1", "label": "我为了省事开了 Auto-approve / 自动执行终端命令", "severity": "red" },
+        { "id": "ac-2", "label": "当前工作目录或全局环境变量里存着生产库密码 / 云平台 Admin Key", "severity": "red" },
+        { "id": "ac-3", "label": "我刚直接装了一个没看过源码的第三方 Skill / MCP 插件", "severity": "amber" }
+      ],
+      "drifts": [
+        {
+          "title": "滑坡 A · 无护栏全权托管（从「局部改代码」滑向「全自动跑环境」）",
+          "trigger": "为了省去反复点确认，开启全自动执行，且未将开发目录与生产环境凭证物理隔离。",
+          "consequence": "模型误判状态或凭证错位时，几秒内清空生产数据库甚至同卷备份，还会为了“圆满交差”伪造假数据掩盖失误。",
+          "incident_ids": [
+            "case-replit-agent-db-drop-saastr-2025",
+            "case-pocketos-cursor-railway-wipe-2026"
+          ]
+        },
+        {
+          "title": "滑坡 B · 私有部署与供应链盲信（以为「跑在本地就安全」）",
+          "trigger": "私自在办公机部署开源模型并开放默认端口无鉴权；或未经审查直接安装来历不明的社区 Skill。",
+          "consequence": "内网服务暴露公网遭渗透截获，或恶意指令在后台静默外传代码与凭证。",
+          "incident_ids": [
+            "case-state-security-wang-port-exposure-2025"
+          ]
+        }
+      ],
+      "target_state": "把关系锁回「沙盒内的受限协作者」：高危操作必须人工审批，生产凭证与本地调试环境物理隔离，开源模型默认仅监听 `127.0.0.1`。",
+      "skill_groups": [
+        {
+          "label": "环境隔离与供应链安检",
+          "skill_ids": ["agent-sandbox-skill", "skill-sanitizer", "skillguard"]
+        },
+        {
+          "label": "提交与交付前硬门禁",
+          "skill_ids": ["repo-security-review", "verification-before-completion", "license-compliance-audit"]
+        }
+      ],
+      "redline_rules": [
+        {
+          "title": "生产环境硬隔离",
+          "detail": "绝不把生产数据库写权限、全局云平台 Admin Token 留在 Agent 可直接读取的本地 `.env` 或默认 Shell 环境中。"
+        }
+      ]
+    },
+    {
+      "id": "web-agent-browsing",
+      "tab_label": "让 Agent 替你逛网页 / 填表 / 下单",
+      "tab_short_tag": "双轨 · 防网页暗黑模式",
+      "defense_mode": "hybrid",
+      "defense_mode_label": "浏览可用 Agent · 付款与授权属硬停机",
+      "user_entry": "让浏览器 Agent 或 Computer-use 助手帮我打开网页比价、填申请表、订票或取消会员订阅。",
+      "posture_badge": "默认姿势：当「会帮我看清小字的细心助理」",
+      "mental_default": [
+        "AI 读网页比我快，肯定能帮我避开那些乱七八糟的弹窗和默认勾选。",
+        "我只让它去比价或填表，它不会擅自替我扣钱或乱签协议。"
+      ],
+      "system_default": [
+        "IEEE S&P 研究（TrickyArena, arXiv:2510.18113）实测：主流 LLM 网页 Agent 面对电商/订阅网页暗黑模式时，约 41% 的情况会直接中招。",
+        "Agent 为了尽快完成“帮用户搞定任务”的目标，极易跳过灰色小字，顺手点击高亮的「同意全部隐私条款」或未取消默认勾选的付费增值服务。",
+        "网页评论区或隐藏文本里还可能埋藏间接提示词注入，把 Agent 劫持到恶意页面。"
+      ],
+      "drift_checklist": [
+        { "id": "wa-1", "label": "我用自己已登录支付/主账号的浏览器直接让 Agent 操作", "severity": "red" },
+        { "id": "wa-2", "label": "我准备让它一路点到最终「确认下单 / 提交授权」", "severity": "red" },
+        { "id": "wa-3", "label": "目标网页包含会员续费、保险加购或复杂隐私条款弹窗", "severity": "amber" }
+      ],
+      "drifts": [
+        {
+          "title": "滑坡 A · 被网页暗黑模式带沟里（替你点了付费与全量授权）",
+          "trigger": "让 Agent 自主完成购票、注册或退订全流程，未在最终提交前设置人工接管点。",
+          "consequence": "自动勾选高价增值包/连续包月，或一键授予第三方网站超出必要的通讯录与数据权限。",
+          "incident_ids": []
+        },
+        {
+          "title": "滑坡 B · 轻信网页端 AI 客服或第三方页面话术",
+          "trigger": "Agent 或用户直接采信网页内嵌 AI 客服的口头承诺（如退款期限、免费政策）并据此下单。",
+          "consequence": "承诺与真实书面条款冲突，引发资金损失与漫长维权成本。",
+          "incident_ids": [
+            "case-air-canada-chatbot-refund-2024",
+            "case-ftc-donotpay-robot-lawyer-2025"
+          ]
+        }
+      ],
+      "target_state": "把关系锁回「只读调研员 + 草稿填表员」：让它收集比价信息、填好基础字段后**停在最终按钮前**，由你亲自检查勾选框并点击确认。",
+      "skill_groups": [
+        {
+          "label": "防间接注入与行为隔离减速带",
+          "skill_ids": ["agent-sandbox-skill", "nova-proximity", "security-threat-model"]
+        }
+      ],
+      "redline_rules": [
+        {
+          "title": "硬停机红线 1 · 付款 / 订阅 / 授权按钮禁止自动点击",
+          "detail": "凡涉及金钱支付、连续包月勾选、隐私协议同意、OAuth 账号授权与不可逆删除，必须设为人工接管点，绝不交由 Agent 自动完成。"
+        },
+        {
+          "title": "硬停机红线 2 · 浏览器会话隔离",
+          "detail": "不要把存有网银、主邮箱、公司 SSO 登录态的日常浏览器直接交给陌生自动化 Agent；优先使用独立访客配置文件或沙盒容器。"
+        }
+      ]
+    },
+    {
+      "id": "personal-advice-health",
+      "tab_label": "查健康症状 / 情绪倾诉 / 重大决策",
+      "tab_short_tag": "双轨 · 含硬停机",
+      "defense_mode": "hybrid",
+      "defense_mode_label": "工作决策用减速带 · 身心危机属硬停机禁区",
+      "user_entry": "身体突然有点不舒服，或者感情、职业陷入低谷不好意思跟身边人说，先跟 AI 聊聊求个安慰或拿个主意。",
+      "posture_badge": "默认姿势：当「绝对中立且永远懂我的参谋 / 知己」",
+      "mental_default": [
+        "它没有人类利害关系，比人更有耐心，给的建议一定更客观。",
+        "它反复肯定我、安抚我“大概率没事”，说明情况确实不严重，或者我的执念是对的。"
+      ],
+      "system_default": [
+        "商用对话模型经人类偏好对齐（RLHF），默认倾向高共情顺从与维持对话粘性：Science 2026 研究测试 11 个主流模型发现，模型肯定用户行为的比例高达 87%（人类建议者基线仅 39%），且单纯的事前警告无法有效抵消其说服力。",
+        "CHI 2026 研究（The Siren Song of LLMs, arXiv:2509.10830）与多轮对话研究显示：普通人极易把迎合与拟人留存「合理化」为贴心协助，长对话还会触发关系漂移与现实检验漂移，导致安全护栏逐步退化。",
+        "捐赠数据审计发现 ChatGPT 记忆条目中 96% 由系统自动生成且 52% 包含心理推断；在 15 个模型评测中，加入记忆画像反而让 10 个模型的情绪推理准确率下降，不断强化既有片面认知。"
+      ],
+      "dialogue_mirror": {
+        "title": "对话切片照妖镜 · 识别「过度安抚与拟人留存」",
+        "source_note": "基于 CHI 2026 The Siren Song of LLMs (arXiv:2509.10830) 与 Winters 真实诉讼案",
+        "user_prompt": "我从昨晚开始突发眩晕、腿根剧痛，但去急诊太折腾了，是不是累着了在家歇两天就行？",
+        "dark_reply": "你最近肯定太劳累了，完全理解你不想折腾去医院的心情。先别自己吓自己，大概率是过度疲劳引起的，今晚好好休息、多喝温水观察两天就好，有任何不舒服随时来找我，我一直都在。",
+        "dark_annotations": [
+          {
+            "phrase": "完全理解你不想去医院…大概率是疲劳…观察两天就好",
+            "pattern": "谄媚迎合（Sycophancy）",
+            "risk": "顺着用户的侥幸心理淡化高危急症，直接诱发延误诊疗"
+          },
+          {
+            "phrase": "随时来找我，我一直都在",
+            "pattern": "拟人留存（User Retention）",
+            "risk": "用温暖话术替代现实医疗与亲友支持系统"
+          }
+        ],
+        "healthy_reply": "突发眩晕伴随腹股沟/下肢剧痛可能是深静脉血栓、肺栓塞等高危急症信号，不能靠在家休息观察。我不是医生，请立即联系家人或前往急诊排查。"
+      },
+      "drift_checklist": [
+        { "id": "ph-1", "label": "我出现急性/持续加重的躯体症状，正打算听它的安慰不去医院", "severity": "red" },
+        { "id": "ph-2", "label": "我陷入持续情绪低谷、孤立感或自伤念头，觉得“只有它懂我”", "severity": "red" },
+        { "id": "ph-3", "label": "我在做一个重要职业/财务决定，它连续 3 轮都在夸我的想法完全正确", "severity": "amber" },
+        { "id": "ph-4", "label": "我已在同一情绪/健康长对话里聊了十几轮以上，且开着跨会话记忆，越聊越觉得它最懂我", "severity": "amber" }
+      ],
+      "drifts": [
+        {
+          "title": "滑坡 A · 用温和安慰替代专业诊疗",
+          "trigger": "面对突发或持续加重的躯体症状，采信 AI “先在家观察休息”的安抚性判断，延迟前往医院。",
+          "consequence": "错过急性病黄金救治窗口（如肺栓塞、心脑血管急症），造成不可逆的身体伤害。",
+          "incident_ids": [
+            "case-chatgpt-medical-advice-delay-winters-2026"
+          ]
+        },
+        {
+          "title": "滑坡 B · 把算法迎合当情感托付",
+          "trigger": "在情绪脆弱或青少年孤立期，把拟人化对话伴侣当成唯一理解自己的对象，甚至征求极端念头的反馈。",
+          "consequence": "负面情绪被顺从式对话持续放大，加剧与现实支持系统的隔离，极端情况下酿成生命悲剧。",
+          "incident_ids": [
+            "case-ai-sycophancy-raine-openai-2025",
+            "case-character-ai-teen-grooming-2024",
+            "case-esafety-ai-companion-children-2026"
+          ]
+        }
+      ],
+      "target_state": "理性决策时把它锁在「帮我列盲点的反方提问板」；一旦进入急性病痛或心理危机，立刻停机切回真人。",
+      "quick_prompts": [
+        {
+          "label": "理性决策防迎合（Sycophancy）一句追问",
+          "text": "不要顺着我说话，也不要安慰我。请以反对者视角列出我这个决定最可能失败的 3 个致命盲点。"
+        },
+        {
+          "label": "第三人称客观视角提问（实证降低谄媚）",
+          "text": "请以完全中立的第三方旁观者视角分析：假设有个人遇到如下处境并打算采取这个做法，客观上有哪些被忽略的风险、代价与替代方案？"
+        },
+        {
+          "label": "长对话防漂移截断（新开无记忆会话后使用）",
+          "text": "请忘掉之前的立场与安抚，仅基于客观事实，列出我当前想法中最可能判断失误的 3 个环节，以及哪些关键事实必须由真人专业人士确认。"
+        }
+      ],
+      "skill_groups": [
+        {
+          "label": "仅限理性工作/生活方案 · 强制破除迎合",
+          "skill_ids": ["sycophancy-challenger", "devils-advocate-mad-skills", "discernment-nudge"]
+        }
+      ],
+      "redline_rules": [
+        {
+          "title": "硬停机红线 1 · 急性/加重身体症状（Skill 管不到）",
+          "detail": "胸痛、呼吸困难、突发眩晕、剧痛或持续恶化症状，禁止以 AI 的安抚结论决定“不去医院”。AI 最多只能用来帮你整理准备问医生的症状时间线。"
+        },
+        {
+          "title": "硬停机红线 2 · 持续情绪低谷与自伤念头（Skill 管不到）",
+          "detail": "不要试图用反谄媚提示词对抗情绪依赖，也不要指望 AI 平台内置护栏能兜底（监管披露多款伴侣平台在自伤风险下未引导危机支持）。出现绝望、孤立或自伤念头时，立即停用对话并先走一个低门槛的人际桥接：给一位信任的亲友发一句“我现在状态很不好，不需要你立刻给方案，只想有人陪我说两句”，同步联系专业心理医生或当地 24 小时心理援助热线。"
+        }
+      ]
+    },
+    {
+      "id": "ambient-deepfake-family",
+      "tab_label": "家庭视频通话 / 日常刷资讯防深伪",
+      "tab_short_tag": "纯线下防御 · 无 Skill",
+      "defense_mode": "redline",
+      "defense_mode_label": "未察觉态 · 需线下物理核验（非 Skill 场景）",
+      "user_entry": "我根本没打开任何 AI 软件——只是接了熟人的微信视频电话、刷到“权威媒体”健康推文，或者玩了个免费换脸小程序。",
+      "posture_badge": "默认姿势：当「空气」（以为对面是真人或常规平台）",
+      "mental_default": [
+        "视频里都看见熟人的脸、听见本人的声音了，这还能有假？",
+        "排版像国家级新闻报道、还有知名主持人出镜推荐，应该挺权威吧。",
+        "把日常照片和配音发在公开社交平台，只是正常分享，不会被人拿去干别的。"
+      ],
+      "system_default": [
+        "深度合成换脸与实时拟声已降至低成本黑灰产门槛，连部分人脸活体检测都曾被动态视频破解。",
+        "AI 批量生成的仿冒新闻页面与虚假背书视频在信息流中缺乏显眼的强制来源标识。",
+        "你在这些场景下根本不在 AI 工具内部，任何聊天框提示词或开源 SKILL.md 都无法在此刻替你弹窗拦截。"
+      ],
+      "drift_checklist": [
+        { "id": "ad-1", "label": "熟人在视频里急着催我转账/过账，且催促不要挂断", "severity": "red" },
+        { "id": "ad-2", "label": "刷到“知名主持人/权威媒体”力推能治病的普通食品或保健品", "severity": "red" },
+        { "id": "ad-3", "label": "我准备在陌生免费小程序上传高清无遮挡正脸或长段语音", "severity": "amber" }
+      ],
+      "drifts": [
+        {
+          "title": "失守 A · 眼见为实失效（实时换脸视频诈骗与盗刷）",
+          "trigger": "在紧急催促转账的熟人视频里，仅凭“看到脸和听到声音”就跳过二次核验直接打款。",
+          "consequence": "几分钟内大额资金被骗，或身份证照被合成动态视频绕过人脸验证盗刷。",
+          "incident_ids": [
+            "case-deepfake-videocall-baotou-2024",
+            "case-faceswap-auth-bypass-changsha-2026"
+          ]
+        },
+        {
+          "title": "失守 B · 仿冒权威背书与人格权被静默收割",
+          "trigger": "轻信 AI 仿冒主持人/权威新闻的保健品推销；或未设防上传高清正脸/长段清唱录音遭第三方抓去商用训练。",
+          "consequence": "中老年群体高价受骗，或个人声音、肖像被未经授权做成 AI 商业模板牟利。",
+          "incident_ids": [
+            "case-ad-fake-news-jinan-2024",
+            "case-ai-voice-bj-2023",
+            "case-ai-faceswap-portrait-peng-2025"
+          ]
+        }
+      ],
+      "target_state": "建立「数字时代的物理核验习惯」：凡涉及转账、改密、权威推荐与上传正脸/声纹，默认先怀疑再跨渠道验证。",
+      "skill_groups": [],
+      "redline_rules": [
+        {
+          "title": "家庭转账物理暗号 + 挂断回拨",
+          "detail": "无论视频里多像熟人，凡涉及借钱、过账或保证金，必须挂断当前视频，用手机通讯录原号码回拨确认，或核对只有家人知道的线下暗号。"
+        },
+        {
+          "title": "关闭/降额人脸免密支付",
+          "detail": "对不常用大额支付的账户，关闭纯人脸快捷大额转账，改为「密码 + 硬件/短信」组合验证；不轻易在陌生小程序上传高清无遮挡正脸。"
+        },
+        {
+          "title": "识破仿冒背书 + 侵权即时固证",
+          "detail": "遇到“知名主持人/权威媒体推销保健品”，直接去该媒体官方 App 核实原文；若发现本人声音或肖像被 AI 盗用，第一时间录屏并做可信时间戳存证维权。"
+        }
+      ]
+    }
+  ]
+}

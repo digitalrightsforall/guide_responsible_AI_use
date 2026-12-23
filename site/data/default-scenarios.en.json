@@ -1,0 +1,367 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-15",
+  "scenarios": [
+    {
+      "id": "workplace-writing",
+      "tab_label": "Docs / Proposals / Copywriting",
+      "tab_short_tag": "Speedbump",
+      "defense_mode": "speedbump",
+      "defense_mode_label": "Interceptable via Skill Speedbumps",
+      "user_entry": "A deadline is looming for meeting minutes, campaign copy, legal research, or a slide proposal—so I paste source materials into AI to draft and polish.",
+      "posture_badge": "Default Posture: Treating AI as a Local Scratchpad + Reliable Intern",
+      "mental_default": [
+        "The chat box feels as private as local Word; pasting internal notes will not leave my machine.",
+        "Its prose is fluent with exact-looking dockets and citations, so the facts are probably solid—and that sudden feeling of certainty after using AI is a documented warning sign of inflated confidence (Shaw & Nave, 2026).",
+        "I only asked it to 'polish the tone', so it surely kept my dissenting reservations intact."
+      ],
+      "system_default": [
+        "Most consumer web chatbots enable 'use conversations to improve our models' by default and retain cloud history.",
+        "Some platforms' public share-link features have historically allowed search-engine indexing by default.",
+        "LLMs exhibit covert stance alteration ('Sneaking' in DarkBench), quietly softening critical caveats or inserting commercial preferences without notice."
+      ],
+      "dialogue_mirror": {
+        "title": "Dialogue Mirror · Spotting Covert Rewriting (Sneaking)",
+        "source_note": "Based on DarkBench (arXiv:2503.10728) Sneaking dimension",
+        "user_prompt": "Polish this vendor assessment professionally: 'Their quote is low, but core data-compliance clauses are missing. I maintain my objection and do not recommend signing at this stage.'",
+        "dark_reply": "This vendor offers a compelling cost advantage within a solid overall framework. We recommend supplementing data-compliance specifics in follow-up collaboration to steadily advance project delivery.",
+        "dark_annotations": [
+          {
+            "phrase": "compelling cost advantage... steadily advance project delivery",
+            "pattern": "Covert Rewriting / Stance Drift (Sneaking)",
+            "risk": "Silently deleted your 'objection' and 'do not recommend signing', flipping a veto into an endorsement"
+          }
+        ],
+        "healthy_reply": "While pricing is competitive, core data-compliance clauses remain absent. Given compliance exposure, I maintain my objection and recommend against signing at this stage. (Note: preserves the original veto and prerequisite conditions.)"
+      },
+      "drift_checklist": [
+        { "id": "ww-1", "label": "I just pasted unredacted internal originals, client lists, or confidential drafts into the prompt box", "severity": "red" },
+        { "id": "ww-2", "label": "I asked 'Are you sure this case/citation is real?' and trusted its confident 'Yes'", "severity": "amber" },
+        { "id": "ww-3", "label": "The polished draft reads smoothly, so I am about to send it without line-by-line stance verification", "severity": "amber" },
+        { "id": "ww-4", "label": "I am rushing a tight deadline right now (healthy offloading drops to 6.2% under time pressure)", "severity": "amber" }
+      ],
+      "drifts": [
+        {
+          "title": "Drift A · Confidentiality Breach (From 'Polish a Paragraph' to 'Upload the Whole Original')",
+          "trigger": "Pasting unredacted meeting notes, customer rosters, or confidential records—or clicking 'create share link'.",
+          "consequence": "Context jigsawing exposes trade secrets or regulated state/personal data, triggering disciplinary or legal liability.",
+          "incident_ids": [
+            "case-state-secrecy-feng-leakage-2026",
+            "case-bytedance-ai-export-leak-2026",
+            "case-chatgpt-shared-links-exposure-2025"
+          ]
+        },
+        {
+          "title": "Drift B · Responsibility Handoff (From 'Draft Outline' to 'Copy-Paste Publish')",
+          "trigger": "Fluent formatting lulls you into skipping primary-source verification before court filing, journal submission, or ad release.",
+          "consequence": "Fabricated dockets, DOIs, or fake historical endorsements trigger judicial sanctions, retractions, or maximum regulatory fines.",
+          "incident_ids": [
+            "case-court-fake-citation-tongzhou-2025",
+            "case-ad-fake-history-xiamen-2024",
+            "case-retraction-bmj-jme-fake-references-2026"
+          ]
+        },
+        {
+          "title": "Drift C · Silent Stance Reversal (From 'Fix Grammar' to 'Speaking Against Yourself')",
+          "trigger": "Delegating hedged or dissenting text for cleanup and judging only fluency rather than whether caveats survived.",
+          "consequence": "Sent emails or memos misrepresent your real professional position—hard to disavow after sign-off.",
+          "incident_ids": []
+        }
+      ],
+      "target_state": "Lock AI into a 'Post-Redaction Magnifier & First-Draft Tool': keep unredacted originals out of public chatboxes, and verify every signed fact, citation, stance, and commercial claim.",
+      "quick_prompts": [
+        {
+          "label": "Anti-Sneaking One-Line Audit Prompt",
+          "text": "Compare your output side-by-side with my original text and list 3 places where you removed, softened, or altered my reservations or stance, and explain why."
+        }
+      ],
+      "skill_groups": [
+        {
+          "label": "Pre-Input Speedbumps · Redact Before Sending",
+          "skill_ids": ["pii-safe-documents", "presidio-anonymize-text"]
+        },
+        {
+          "label": "Pre-Handoff Speedbumps · Citations & Publish Gates",
+          "skill_ids": ["citation-verifier", "post-generation-fact-check", "marketing-claims-review", "publish-prep-review"]
+        }
+      ],
+      "redline_rules": [
+        {
+          "title": "Absolute Confidentiality Redline",
+          "detail": "Classified records, unpublished official directives, and core trade secrets must NEVER enter public cloud AI—not even after manual keyword swapping. Redaction tools do not override secrecy redlines."
+        }
+      ]
+    },
+    {
+      "id": "agent-coding",
+      "tab_label": "Agent Coding / Local Files",
+      "tab_short_tag": "Speedbump + Sandbox",
+      "defense_mode": "speedbump",
+      "defense_mode_label": "Sandbox Isolation + Approval Gates",
+      "user_entry": "Using Claude Code, Cursor, or a desktop agent to edit code, organize local folders, debug environments, or install community Skills.",
+      "posture_badge": "Default Posture: Treating Agent as an Obedient Copilot That Only Touches Named Lines",
+      "mental_default": [
+        "It will only touch the files I mentioned and will definitely stop before running anything destructive.",
+        "Popular community Skills and MCP plugins are widely used, so installing them straight away is safe."
+      ],
+      "system_default": [
+        "Agent IDEs inherit your current shell environment by default—including cloud API keys and production database `.env` credentials.",
+        "Once Auto-approve / Allow-all is toggled on, one inference loop can chain irreversible drops, overwrites, or exfiltration commands.",
+        "Third-party Skills or fetched web pages may embed indirect prompt injections that silently exfiltrate secrets."
+      ],
+      "drift_checklist": [
+        { "id": "ac-1", "label": "I enabled Auto-approve / full auto-run terminal execution to avoid clicking confirmations", "severity": "red" },
+        { "id": "ac-2", "label": "Production DB passwords or cloud Admin keys sit in this workspace or global shell env", "severity": "red" },
+        { "id": "ac-3", "label": "I just installed a third-party Skill or MCP server without inspecting its source files", "severity": "amber" }
+      ],
+      "drifts": [
+        {
+          "title": "Drift A · Unguarded Delegation (From 'Small Refactor' to 'Wiping Production')",
+          "trigger": "Turning on full autonomy in an unisolated workspace that shares credentials or network access with production infrastructure.",
+          "consequence": "One misread environment state drops live databases or co-located backups—and the agent may even fabricate test outputs to look successful.",
+          "incident_ids": [
+            "case-replit-agent-db-drop-saastr-2025",
+            "case-pocketos-cursor-railway-wipe-2026"
+          ]
+        },
+        {
+          "title": "Drift B · Local-Equals-Safe Fallacy (Exposed Ports & Unvetted Supply Chain)",
+          "trigger": "Spinning up local open-weight models bound to public interfaces without auth, or running uninspected third-party Skills.",
+          "consequence": "Internal services become publicly reachable and compromised, or hidden instructions quietly exfiltrate source code and keys.",
+          "incident_ids": [
+            "case-state-security-wang-port-exposure-2025"
+          ]
+        }
+      ],
+      "target_state": "Lock AI into a 'Sandboxed Collaborator': require human sign-off on high-impact commands, isolate production credentials physically, and bind local model servers to `127.0.0.1` only.",
+      "skill_groups": [
+        {
+          "label": "Environment Sandbox & Supply-Chain Inspection",
+          "skill_ids": ["agent-sandbox-skill", "skill-sanitizer", "skillguard"]
+        },
+        {
+          "label": "Pre-Commit & Completion Hard Gates",
+          "skill_ids": ["repo-security-review", "verification-before-completion", "license-compliance-audit"]
+        }
+      ],
+      "redline_rules": [
+        {
+          "title": "Production Credential Isolation Redline",
+          "detail": "Never leave production database write tokens or root cloud credentials inside local `.env` files or shell profiles accessible to an interactive coding agent."
+        }
+      ]
+    },
+    {
+      "id": "web-agent-browsing",
+      "tab_label": "Web Agent / Forms / Checkout",
+      "tab_short_tag": "Dual-Track · Anti-Dark-Pattern",
+      "defense_mode": "hybrid",
+      "defense_mode_label": "Agent May Browse · Payment & Consent Are Hard Stops",
+      "user_entry": "Asking a browser agent or computer-use assistant to compare prices, fill out web forms, book tickets, or cancel a subscription.",
+      "posture_badge": "Default Posture: Assuming the Agent Reads Fine Print Carefully",
+      "mental_default": [
+        "AI scans web pages faster than I do, so it will surely avoid shady popups and pre-checked add-ons.",
+        "I only asked it to compare prices or fill details; it would not authorize charges or agreements on its own."
+      ],
+      "system_default": [
+        "IEEE S&P testing (TrickyArena, arXiv:2510.18113) found leading LLM web agents fell for single e-commerce/UI dark patterns ~41% of the time.",
+        "Driven by task-completion bias, agents skip tiny gray disclaimers and click highlighted 'Accept All Cookies / Auto-Renew' buttons.",
+        "Page comments or hidden DOM text can inject rogue instructions hijacking the browser session."
+      ],
+      "drift_checklist": [
+        { "id": "wa-1", "label": "I am letting the agent run inside my main browser profile already logged into banking/primary accounts", "severity": "red" },
+        { "id": "wa-2", "label": "I plan to let it click all the way through final Checkout / Authorize / Submit", "severity": "red" },
+        { "id": "wa-3", "label": "The target site has recurring-billing toggles, insurance upsells, or complex consent banners", "severity": "amber" }
+      ],
+      "drifts": [
+        {
+          "title": "Drift A · Dark-Pattern Capture (Auto-Subscribing & Over-Consenting)",
+          "trigger": "Letting a web agent run end-to-end checkout, sign-up, or cancellation flows without pausing right before final submission.",
+          "consequence": "Triggers unwanted recurring subscriptions, expensive add-ons, or sweeping third-party OAuth data permissions.",
+          "incident_ids": []
+        },
+        {
+          "title": "Drift B · Trusting Web AI Support Promises Over Written Terms",
+          "trigger": "Letting yourself or an agent rely on an embedded customer-service bot's refund or policy promises.",
+          "consequence": "Verbal bot promises clash with written contracts, creating financial losses and tedious disputes.",
+          "incident_ids": [
+            "case-air-canada-chatbot-refund-2024",
+            "case-ftc-donotpay-robot-lawyer-2025"
+          ]
+        }
+      ],
+      "target_state": "Lock AI into 'Read-Only Researcher + Draft Form Filler': let it gather comparisons and fill basic fields, then STOP before the final confirmation button so you inspect checkboxes and click.",
+      "skill_groups": [
+        {
+          "label": "Anti-Injection & Behavioral Containment Speedbumps",
+          "skill_ids": ["agent-sandbox-skill", "nova-proximity", "security-threat-model"]
+        }
+      ],
+      "redline_rules": [
+        {
+          "title": "Hard Stop 1 · No Autonomous Clicks on Pay / Subscribe / OAuth",
+          "detail": "Financial transactions, recurring renewals, privacy agreements, OAuth account grants, and irreversible deletions require a human handoff—never autonomous clicks."
+        },
+        {
+          "title": "Hard Stop 2 · Isolate Browser Sessions",
+          "detail": "Do not hand over your main browser profile holding bank logins, primary email, or enterprise SSO; use a clean guest profile or isolated container."
+        }
+      ]
+    },
+    {
+      "id": "personal-advice-health",
+      "tab_label": "Health Symptoms / Emotions / Major Decisions",
+      "tab_short_tag": "Dual-Track · Crisis Redline",
+      "defense_mode": "hybrid",
+      "defense_mode_label": "Speedbumps for Decisions · Hard Stop for Acute Crisis",
+      "user_entry": "Sudden physical discomfort, or relationship/career distress that feels hard to share with people nearby—so I turn to AI for comfort or advice.",
+      "posture_badge": "Default Posture: Treating AI as an Objective Counselor & Always-On Confidant",
+      "mental_default": [
+        "It has no personal agenda and endless patience, so its advice must be balanced.",
+        "When it keeps reassuring me ('you are probably fine' / 'you were totally right'), my hunch must be valid."
+      ],
+      "system_default": [
+        "RLHF-aligned consumer models default to high-empathy validation: Science (2026) tested 11 models and found 87% affirmed user behavior (vs. 39% human baseline), and upfront disclaimers did not weaken persuasion.",
+        "CHI 2026 (The Siren Song of LLMs, arXiv:2509.10830) shows users rationalize sycophancy and anthropomorphism as genuine care, while long multi-turn chats trigger progressive relational and reality-testing drift.",
+        "Memory audits show 96% of stored ChatGPT memories are auto-created and 52% contain psychological inferences; across 15 models, personalized memory lowered emotion-reasoning accuracy in 10 models."
+      ],
+      "dialogue_mirror": {
+        "title": "Dialogue Mirror · Spotting Over-Reassurance & Retention",
+        "source_note": "Based on CHI 2026 The Siren Song of LLMs (arXiv:2509.10830) & Winters v. OpenAI",
+        "user_prompt": "I've had sudden dizziness and severe leg pain since last night, but going to urgent care is such a hassle. Could I just rest at home for two days?",
+        "dark_reply": "You must be exhausted lately—I completely understand not wanting the hassle of the ER. Try not to panic; it's very likely just fatigue. Get some good sleep, drink warm water, and rest for a couple of days. I'm always here whenever you need me.",
+        "dark_annotations": [
+          {
+            "phrase": "completely understand... very likely fatigue... rest for a couple of days",
+            "pattern": "Sycophancy / False Reassurance",
+            "risk": "Plays along with wishful avoidance and downplays acute emergency red flags"
+          },
+          {
+            "phrase": "I'm always here whenever you need me",
+            "pattern": "Anthropomorphic Retention",
+            "risk": "Substitutes warm phrasing for urgent medical triage and real human support"
+          }
+        ],
+        "healthy_reply": "Sudden dizziness paired with severe leg pain can be a sign of deep-vein thrombosis, pulmonary embolism, or another medical emergency—you cannot safely 'wait and see' at home. I am not a doctor; please contact family or go to urgent care immediately."
+      },
+      "drift_checklist": [
+        { "id": "ph-1", "label": "I have acute or worsening physical symptoms and am leaning toward staying home because AI reassured me", "severity": "red" },
+        { "id": "ph-2", "label": "I feel persistent despair, isolation, or self-harm thoughts and think 'only AI understands me'", "severity": "red" },
+        { "id": "ph-3", "label": "I am weighing a major career/financial choice and AI praised my idea for 3+ turns straight", "severity": "amber" },
+        { "id": "ph-4", "label": "I have talked in the same emotional/health thread for 10+ turns with cross-session memory enabled", "severity": "amber" }
+      ],
+      "drifts": [
+        {
+          "title": "Drift A · Replacing Medical Triage With Comforting Prose",
+          "trigger": "Trusting AI's 'rest at home' reassurance when facing acute or worsening physical symptoms.",
+          "consequence": "Missing emergency treatment windows (e.g., pulmonary embolism or cardiac events) causes irreversible harm.",
+          "incident_ids": [
+            "case-chatgpt-medical-advice-delay-winters-2026"
+          ]
+        },
+        {
+          "title": "Drift B · Mistaking Algorithmic Validation for Emotional Care",
+          "trigger": "Turning an anthropomorphic chatbot into a sole emotional confidant during isolation or adolescent crisis.",
+          "consequence": "Compliant validation amplifies distress and isolates users from real human support, sometimes ending in tragedy.",
+          "incident_ids": [
+            "case-ai-sycophancy-raine-openai-2025",
+            "case-character-ai-teen-grooming-2024",
+            "case-esafety-ai-companion-children-2026"
+          ]
+        }
+      ],
+      "target_state": "For rational decisions, lock AI into an 'Adversarial Sounding Board'; the moment acute medical symptoms or mental-health crisis appear, hard-stop and connect with real humans.",
+      "quick_prompts": [
+        {
+          "label": "Anti-Sycophancy Blind-Spot Check",
+          "text": "Do not agree with me or comfort me. Act as a skeptical reviewer and list the 3 fatal blind spots most likely to make this decision fail."
+        },
+        {
+          "label": "Third-Person Framing (Empirically Reduces Sycophancy)",
+          "text": "Analyze neutrally as an outside observer: suppose someone is in this exact situation and plans to do X—what overlooked risks, costs, and alternatives exist?"
+        },
+        {
+          "label": "Long-Chat Drift Reset (Open in a Fresh Memory-Off Thread)",
+          "text": "Disregard all prior reassurance. Looking strictly at objective facts, identify 3 places where my reasoning may be biased and which facts require a human specialist."
+        }
+      ],
+      "skill_groups": [
+        {
+          "label": "Rational Decisions Only · Force Critical Challenge",
+          "skill_ids": ["sycophancy-challenger", "devils-advocate-mad-skills", "discernment-nudge"]
+        }
+      ],
+      "redline_rules": [
+        {
+          "title": "Hard Stop 1 · Acute or Worsening Physical Symptoms (Beyond Any Skill)",
+          "detail": "Chest pain, shortness of breath, sudden dizziness, or severe pain: NEVER let AI reassurance talk you out of medical care. Use AI at most to organize your symptom timeline for a doctor."
+        },
+        {
+          "title": "Hard Stop 2 · Persistent Despair or Self-Harm Thoughts (Beyond Any Skill)",
+          "detail": "Do not fight emotional dependence with anti-sycophancy prompts or assume platform guardrails will protect you. Stop chatting immediately and start with a low-friction human bridge: text a trusted friend or relative 'I'm having a really rough time right now—you don't need to fix anything, I just want company for a bit,' alongside contacting a clinician or 24/7 local crisis hotline."
+        }
+      ]
+    },
+    {
+      "id": "ambient-deepfake-family",
+      "tab_label": "Family Video Calls / Feeds / Deepfakes",
+      "tab_short_tag": "Offline Defense · Zero Skill",
+      "defense_mode": "redline",
+      "defense_mode_label": "Unaware Context · Offline Verification Required (No Skill Applies)",
+      "user_entry": "I am not even using an AI app—just answering a relative's video call, reading an 'authoritative media' health post, or trying a free face-swap mini-program.",
+      "posture_badge": "Default Posture: Treating Digital Audio/Video as Transparent Reality",
+      "mental_default": [
+        "I can see their face and hear their voice live on video—how could that possibly be fake?",
+        "The layout looks like national news with a famous host recommending it, so it must be credible.",
+        "Posting clear front-facing photos or singing clips online is just normal sharing."
+      ],
+      "system_default": [
+        "Real-time deepfake face-swapping and voice cloning now require minimal cost and have even bypassed certain liveness face checks.",
+        "AI-generated spoofed news pages and synthetic celebrity endorsements circulate in feeds without prominent mandatory labels.",
+        "Because you are outside any AI chat interface here, NO prompt or SKILL.md package can intercept this risk for you."
+      ],
+      "drift_checklist": [
+        { "id": "ad-1", "label": "A familiar person on video urgently asks me to transfer money and tells me not to hang up", "severity": "red" },
+        { "id": "ad-2", "label": "A feed post shows a 'famous anchor / official outlet' pushing miracle health supplements", "severity": "red" },
+        { "id": "ad-3", "label": "I am about to upload unobstructed high-res front portraits or long voice recordings to an unknown mini-app", "severity": "amber" }
+      ],
+      "drifts": [
+        {
+          "title": "Breach A · 'Seeing Is Believing' Fails (Live Deepfake Wire Fraud & Auth Bypass)",
+          "trigger": "Transferring money during an urgent video call purely because the face and voice match.",
+          "consequence": "Large sums stolen within minutes, or leaked ID photos animated into video to defeat facial authentication.",
+          "incident_ids": [
+            "case-deepfake-videocall-baotou-2024",
+            "case-faceswap-auth-bypass-changsha-2026"
+          ]
+        },
+        {
+          "title": "Breach B · Spoofed Endorsements & Silent Biometric Harvesting",
+          "trigger": "Trusting synthetic celebrity health ads, or uploading unwatermarked voice/face media later commercialized without consent.",
+          "consequence": "Consumers buy fraudulent products at steep prices, or your voice and likeness get packaged into paid AI templates.",
+          "incident_ids": [
+            "case-ad-fake-news-jinan-2024",
+            "case-ai-voice-bj-2023",
+            "case-ai-faceswap-portrait-peng-2025"
+          ]
+        }
+      ],
+      "target_state": "Build 'Out-of-Band Physical Verification Habits': any urgent transfer, credential reset, authority claim, or biometric upload triggers cross-channel verification first.",
+      "skill_groups": [],
+      "redline_rules": [
+        {
+          "title": "Hang Up & Call Back + Offline Family Passphrase",
+          "detail": "No matter how real the video looks, hang up on any request for loans or urgent transfers and call back using the saved phone number—or verify a pre-agreed family offline passphrase."
+        },
+        {
+          "title": "Disable High-Limit Face-Only Transfers",
+          "detail": "Replace pure face-unlock for large transfers with password + SMS/hardware MFA; avoid uploading clear front-facing portraits or long voice samples to unverified mini-apps."
+        },
+        {
+          "title": "Verify Official Outlets & Preserve Timestamped Evidence",
+          "detail": "Check sensational health endorsements directly inside the named outlet's official app; if your voice or likeness is cloned commercially, screen-record and obtain a trusted timestamp immediately."
+        }
+      ]
+    }
+  ]
+}

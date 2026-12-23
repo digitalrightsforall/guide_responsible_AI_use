@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人机之际 · 算法时代的平民自卫读本</title>
+  <meta name="description" content="写给日常使用 AI 的普通人的公民自卫读本：看见隐形默认、拨回控制开关、守住六个交接时刻、带走一页行动清单。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('guide_concept_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       RISOGRAPH 2-INK SYSTEM ON ARCHIVAL PAPER
+       ========================================================================== */
+    :root {
+      --paper: #f6f3ec;
+      --paper-tinted: #ede8dc;
+      --paper-insert: #fdfcf9;
+      --ink: #161615;
+      --ink-muted: #5c5a54;
+      --ink-faint: #848076;
+      --rule: #d6cfc1;
+      --rule-strong: #161615;
+
+      /* Signal Vermilion: invisible defaults, dark patterns, hard-stop redlines */
+      --vermilion: #c8341c;
+      --vermilion-wash: rgba(200, 52, 28, 0.08);
+      --vermilion-line: rgba(200, 52, 28, 0.38);
+
+      /* Blueprint Cobalt: reclaimed switches, human speedbumps, verifiable actions */
+      --cobalt: #1d4ed8;
+      --cobalt-wash: rgba(29, 78, 216, 0.07);
+      --cobalt-line: rgba(29, 78, 216, 0.34);
+
+      --serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --paper: #141413;
+      --paper-tinted: #1c1b19;
+      --paper-insert: #1e1d1b;
+      --ink: #ebe7df;
+      --ink-muted: #a6a095;
+      --ink-faint: #777268;
+      --rule: #32302b;
+      --rule-strong: #ebe7df;
+
+      --vermilion: #f26b55;
+      --vermilion-wash: rgba(242, 107, 85, 0.13);
+      --vermilion-line: rgba(242, 107, 85, 0.42);
+
+      --cobalt: #7aa7ff;
+      --cobalt-wash: rgba(122, 167, 255, 0.12);
+      --cobalt-line: rgba(122, 167, 255, 0.40);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; }
+
+    .serif { font-family: var(--serif); }
+    .mono { font-family: var(--mono); }
+
+    .folio-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    @media (min-width: 768px) {
+      .folio-wrap { padding: 0 2.5rem; }
+    }
+
+    /* ==========================================================================
+       WHISPER-THIN BOOK RUNNING HEAD (44px) + SCROLL PROGRESS HAIRLINE
+       ========================================================================== */
+    .running-head {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 44px;
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .running-head-inner {
+      max-width: 1120px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    @media (min-width: 768px) {
+      .running-head-inner { padding: 0 2.5rem; }
+    }
+    .running-title {
+      color: var(--ink);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .running-index {
+      display: none;
+      align-items: center;
+      gap: 1.15rem;
+    }
+    @media (min-width: 820px) {
+      .running-index { display: flex; }
+    }
+    .running-index a {
+      padding: 0.2rem 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .running-index a:hover,
+    .running-index a.is-cur {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+    .mode-toggle {
+      border: none;
+      background: transparent;
+      padding: 0.25rem 0;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      border-bottom: 1px dashed var(--rule);
+      cursor: pointer;
+    }
+    .mode-toggle:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+    .progress-hairline {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0%;
+      background: var(--vermilion);
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       ACT 0 · COVER SPREAD + PRINTED TRANSCRIPT CLIPPING + 3 CORE WARNINGS
+       ========================================================================== */
+    .cover-spread {
+      padding: 3.1rem 0 2.75rem;
+      border-bottom: 3px double var(--rule-strong);
+    }
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (min-width: 940px) {
+      .cover-grid {
+        grid-template-columns: 1.15fr 0.95fr;
+        gap: 3.25rem;
+      }
+    }
+
+    .folio-kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .cover-h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.8vw, 3.05rem);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.2rem;
+    }
+    .cover-h1 em {
+      font-style: normal;
+      color: var(--vermilion);
+      border-bottom: 2px solid var(--vermilion);
+      padding-bottom: 2px;
+    }
+    .cover-thesis {
+      font-size: 1rem;
+      line-height: 1.82;
+      color: var(--ink-muted);
+      max-width: 50ch;
+      margin: 0 0 1.6rem;
+    }
+    .cover-cue {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+    }
+    .cover-cue:hover { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+
+    /* Printed Transcript Clipping */
+    .clipping {
+      background: var(--paper-insert);
+      border: 1px solid var(--rule-strong);
+      padding: 1.25rem 1.35rem 1.35rem;
+      position: relative;
+    }
+    .clipping-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .clipping-fig {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .ink-switch {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+    }
+    .ink-btn {
+      border: none;
+      background: transparent;
+      padding: 0.28rem 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .ink-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .ink-btn--red[aria-pressed="true"] {
+      background: var(--vermilion);
+      color: #ffffff;
+    }
+
+    .clip-label {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--ink-faint);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .clip-input {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      padding-bottom: 0.85rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px dashed var(--rule);
+    }
+    .clip-output {
+      font-family: var(--serif);
+      font-size: 0.96rem;
+      line-height: 1.85;
+      color: var(--ink);
+    }
+
+    .red-mark { transition: background-color 0.2s ease; }
+    .red-tag {
+      display: none;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--vermilion);
+      border: 1px solid var(--vermilion);
+      padding: 0 0.28rem;
+      margin: 0 0.2rem;
+      vertical-align: middle;
+    }
+    .clipping.has-red-ink .red-mark {
+      background: var(--vermilion-wash);
+      border-bottom: 2px solid var(--vermilion);
+      padding: 1px 2px;
+    }
+    .clipping.has-red-ink .red-mark--del {
+      text-decoration: line-through;
+      text-decoration-color: var(--vermilion);
+      text-decoration-thickness: 2px;
+    }
+    .clipping.has-red-ink .red-tag { display: inline-block; }
+
+    .proof-notes {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+    .proof-notes--red {
+      border-top-color: var(--vermilion);
+      color: var(--ink);
+    }
+    .proof-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.55rem;
+      margin-top: 0.45rem;
+    }
+    .proof-num {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--vermilion);
+    }
+
+    /* 3 Reality Baselines Strip (Ch. 1) */
+    .cover-baselines {
+      margin-top: 2.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 820px) {
+      .cover-baselines {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+    }
+    .baseline-col {
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--rule-strong);
+    }
+    .baseline-num {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--vermilion);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .baseline-col h2 {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 0.35rem;
+      line-height: 1.35;
+    }
+    .baseline-col p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       ACT CHROME & EDITORIAL INSERTS (<details>)
+       ========================================================================== */
+    .act {
+      padding: 3.4rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .act-tinted { background: var(--paper-tinted); }
+    .act-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    .act-part {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .act-title {
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin: 0;
+    }
+    .act-meta {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .editorial-insert {
+      margin-top: 1.5rem;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-insert);
+    }
+    .editorial-insert summary {
+      list-style: none;
+      padding: 0.85rem 1.15rem;
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      user-select: none;
+    }
+    .editorial-insert summary::-webkit-details-marker { display: none; }
+    .editorial-insert summary:hover { background: var(--paper); }
+    .insert-tag {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--cobalt);
+    }
+    .insert-body {
+      padding: 1.15rem 1.25rem 1.3rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* ==========================================================================
+       ACT 1 · DIETER RAMS SWITCHBOARD + ILLUSION OF CONTROL + VENDOR TABLES
+       ========================================================================== */
+    .switchboard {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--rule-strong);
+      border-left: 1px solid var(--rule-strong);
+      background: var(--paper-insert);
+    }
+    @media (min-width: 820px) {
+      .switchboard { grid-template-columns: 1fr 1fr; }
+    }
+    .sw-cell {
+      padding: 1.35rem 1.4rem;
+      border-right: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+    .sw-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .sw-num {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-faint);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .sw-name {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.35;
+    }
+    .sw-toggle {
+      flex-shrink: 0;
+      width: 64px;
+      height: 30px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--vermilion-wash);
+      padding: 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .sw-toggle-knob {
+      width: 22px;
+      height: 22px;
+      background: var(--vermilion);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease;
+    }
+    .sw-toggle[aria-checked="true"] {
+      background: var(--cobalt-wash);
+      border-color: var(--cobalt);
+    }
+    .sw-toggle[aria-checked="true"] .sw-toggle-knob {
+      transform: translateX(32px);
+      background: var(--cobalt);
+    }
+    .sw-state-line {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--vermilion);
+    }
+    .sw-cell.is-reclaimed .sw-state-line { color: var(--cobalt); }
+    .sw-desc {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+    .sw-footnote {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-faint);
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--rule);
+    }
+
+    /* 6 Illusion of Control Pitfalls */
+    .pitfall-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem 1.75rem;
+    }
+    @media (min-width: 760px) {
+      .pitfall-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .pitfall-item {
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed var(--rule);
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+    .pitfall-item strong {
+      color: var(--vermilion);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    /* Vendor Matrix (@container responsive) */
+    .vendor-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.6rem;
+    }
+    .text-tab {
+      border: none;
+      background: none;
+      padding: 0.2rem 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .text-tab:hover { color: var(--ink); }
+    .text-tab[aria-pressed="true"] {
+      color: var(--ink);
+      font-weight: 800;
+      border-bottom-color: var(--ink);
+    }
+
+    .vendor-table-wrap {
+      container-type: inline-size;
+      overflow-x: auto;
+    }
+    .vendor-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.83rem;
+      line-height: 1.6;
+    }
+    .vendor-table thead th {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+    .vendor-table tbody th,
+    .vendor-table tbody td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+    .vendor-table tbody tr:last-child th,
+    .vendor-table tbody tr:last-child td { border-bottom: none; }
+    .trap-ink { color: var(--vermilion); font-weight: 600; }
+
+    @container (width < 700px) {
+      .vendor-table, .vendor-table thead, .vendor-table tbody, .vendor-table tr, .vendor-table th, .vendor-table td {
+        display: block;
+      }
+      .vendor-table thead { display: none; }
+      .vendor-table tbody tr {
+        padding: 0.75rem 0;
+        border-bottom: 1.5px solid var(--rule-strong);
+      }
+      .vendor-table tbody th, .vendor-table tbody td {
+        padding: 0.35rem 0;
+        border-bottom: none;
+      }
+      .vendor-table tbody td::before {
+        content: attr(data-col) "：";
+        font-family: var(--mono);
+        font-size: 0.69rem;
+        font-weight: 700;
+        color: var(--ink-faint);
+      }
+    }
+
+    /* ==========================================================================
+       ACT 2 · PILLARS PREAMBLE + SIX MOMENTS OF HANDOFF
+       ========================================================================== */
+    .pillars-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (min-width: 820px) {
+      .pillars-strip {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+    }
+    .pillar-col {
+      background: var(--paper-insert);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--rule-strong);
+      padding: 1.05rem 1.15rem;
+    }
+    .pillar-q {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--cobalt);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .pillar-col h3 {
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin: 0 0 0.45rem;
+    }
+    .pillar-col p {
+      margin: 0 0 0.55rem;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+    .pillar-law {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ink-faint);
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--rule);
+    }
+
+    .perimeters-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding: 0.95rem 1.15rem;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-insert);
+      margin-bottom: 1.25rem;
+      font-size: 0.83rem;
+    }
+    @media (min-width: 820px) {
+      .perimeters-bar {
+        grid-template-columns: 1fr 1fr 1.1fr;
+        gap: 1.5rem;
+      }
+    }
+    .perimeters-bar strong {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .concept-two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.68;
+    }
+    @media (min-width: 780px) {
+      .concept-two-col { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    .concept-two-col h4 {
+      font-family: var(--serif);
+      font-size: 0.96rem;
+      color: var(--ink);
+      margin: 0 0 0.4rem;
+    }
+
+    /* Broadsheet Index + Spread */
+    .moments-layout {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (min-width: 920px) {
+      .moments-layout {
+        grid-template-columns: 270px 1fr;
+        gap: 3rem;
+      }
+    }
+
+    .moment-index {
+      display: flex;
+      overflow-x: auto;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.75rem;
+      scrollbar-width: none;
+    }
+    .moment-index::-webkit-scrollbar { display: none; }
+    @media (min-width: 920px) {
+      .moment-index {
+        flex-direction: column;
+        gap: 0;
+        border-bottom: none;
+        padding-bottom: 0;
+        position: sticky;
+        top: 64px;
+      }
+    }
+
+    .moment-btn {
+      flex: none;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.75rem;
+      align-items: baseline;
+      padding: 0.72rem 0.65rem;
+      border: none;
+      border-left: 2px solid transparent;
+      border-bottom: 1px solid var(--rule);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink-muted);
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .moment-btn:hover { color: var(--ink); }
+    .moment-btn[aria-selected="true"] {
+      color: var(--ink);
+      border-left-color: var(--vermilion);
+      background: var(--paper-insert);
+    }
+    .moment-num {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--ink-faint);
+    }
+    .moment-btn[aria-selected="true"] .moment-num { color: var(--vermilion); }
+    .moment-name {
+      font-size: 0.89rem;
+      font-weight: 700;
+      display: block;
+    }
+    .moment-sub {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      color: var(--ink-faint);
+      display: block;
+      margin-top: 0.15rem;
+    }
+
+    .broadsheet { display: grid; gap: 1.65rem; }
+    .bs-header {
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .bs-kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--vermilion);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .bs-title {
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 900;
+      margin: 0 0 0.45rem;
+      line-height: 1.3;
+    }
+    .bs-scene {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+
+    .misalign-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      padding-bottom: 1.45rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    @media (min-width: 680px) {
+      .misalign-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    .misalign-col {
+      padding-left: 0.95rem;
+      border-left: 2px solid var(--rule);
+    }
+    .misalign-col--drift { border-left-color: var(--vermilion); }
+    .misalign-tag {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .misalign-col--drift .misalign-tag { color: var(--vermilion); }
+    .misalign-col p { margin: 0; font-size: 0.91rem; line-height: 1.72; }
+
+    /* Minimalist Cognitive Drift Ruler */
+    .ruler-band {
+      padding-bottom: 1.45rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .ruler-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+    .ruler-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .ruler-readout {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--cobalt);
+    }
+    .ruler-readout.is-warn { color: var(--vermilion); }
+
+    .ruler-line-wrap {
+      position: relative;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+    .ruler-line {
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(to right, var(--cobalt) 0%, var(--rule-strong) 50%, var(--vermilion) 100%);
+    }
+    .ruler-dot {
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--paper-insert);
+      border: 3px solid var(--cobalt);
+      transform: translate(-50%, -50%);
+      transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+    }
+    .ruler-dot.is-warn { border-color: var(--vermilion); }
+    .ruler-stops {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--ink-faint);
+      margin-bottom: 0.9rem;
+    }
+    .pressure-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .pressure-btn {
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--rule-strong);
+      background: transparent;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pressure-btn:hover { border-color: var(--vermilion); }
+    .pressure-btn[aria-pressed="true"] {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #ffffff;
+    }
+
+    /* Press-Clipping Precedent Footnotes */
+    .clippings-band {
+      padding-bottom: 1.45rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .clip-note-list {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 0.65rem;
+    }
+    .press-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--paper-insert);
+      border-left: 3px solid var(--ink);
+    }
+    .press-note-title { font-size: 0.87rem; font-weight: 700; }
+    .press-open {
+      border: none;
+      background: none;
+      padding: 0;
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--cobalt);
+      border-bottom: 1px solid var(--cobalt);
+      cursor: pointer;
+    }
+
+    /* Band D: Honest Fork */
+    .fork-cobalt {
+      padding: 1.25rem;
+      border: 1px solid var(--cobalt-line);
+      background: var(--cobalt-wash);
+    }
+    .fork-title {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cobalt);
+      letter-spacing: 0.04em;
+      margin: 0 0 0.65rem;
+    }
+    .cue-sentence {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      background: var(--paper-insert);
+      border-left: 3px solid var(--cobalt);
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+    }
+    .cue-copy {
+      border: 1px solid var(--cobalt);
+      background: transparent;
+      color: var(--cobalt);
+      padding: 0.25rem 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cue-copy:hover { background: var(--cobalt); color: #ffffff; }
+
+    .tool-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.84rem;
+    }
+    .tool-link {
+      border: none;
+      background: none;
+      padding: 0 0 1px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--ink);
+      cursor: pointer;
+    }
+    .tool-link:hover { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+
+    .limit-line {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-left: 3px solid var(--vermilion);
+      background: var(--vermilion-wash);
+      font-size: 0.86rem;
+    }
+    .limit-line strong {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--vermilion);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .fork-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 720px) {
+      .fork-split { grid-template-columns: 1fr 1fr; }
+    }
+    .fork-vermilion-col {
+      padding: 1.25rem;
+      border: 1px solid var(--vermilion-line);
+      background: var(--vermilion-wash);
+    }
+
+    .zero-skill-sheet {
+      padding: 1.5rem;
+      border: 2px solid var(--vermilion);
+      background: var(--vermilion-wash);
+    }
+    .zero-kicker {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--vermilion);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .zero-headline {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin: 0 0 0.65rem;
+    }
+    .physical-rules {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .physical-rule {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.7rem 0.85rem;
+      background: var(--paper-insert);
+      border: 1px solid var(--vermilion-line);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .physical-rule input {
+      margin-top: 0.22rem;
+      accent-color: var(--vermilion);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       ACT 3 · 24-HOUR ALMANAC (ALL 5 REAL PERSONAS + DELIVERY STANDARDS)
+       ========================================================================== */
+    .persona-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .persona-link {
+      border: none;
+      background: none;
+      padding: 0.25rem 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .persona-link:hover { color: var(--ink); }
+    .persona-link[aria-pressed="true"] {
+      color: var(--ink);
+      font-weight: 800;
+      border-bottom-color: var(--ink);
+    }
+    .persona-intro {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.25rem;
+    }
+
+    .almanac { border-top: 2px solid var(--rule-strong); }
+    .almanac-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    @media (min-width: 780px) {
+      .almanac-row {
+        grid-template-columns: 95px 1fr 1fr;
+        gap: 2rem;
+        align-items: baseline;
+      }
+    }
+    .almanac-time {
+      font-family: var(--mono);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .almanac-habit {
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+    }
+    .almanac-habit strong { color: var(--ink); display: block; margin-bottom: 0.2rem; }
+    .almanac-rule {
+      font-size: 0.89rem;
+      padding-left: 0.85rem;
+      border-left: 2px solid var(--cobalt);
+    }
+    .almanac-rule strong {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--cobalt);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .standards-band {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      padding: 1.15rem 1.25rem;
+      background: var(--paper-insert);
+      border: 1px solid var(--rule-strong);
+    }
+    @media (min-width: 760px) {
+      .standards-band { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    .std-col {
+      padding-left: 0.85rem;
+      border-left: 2px solid var(--cobalt);
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+    .std-col--pro { border-left-color: var(--rule-strong); }
+    .std-col strong {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--cobalt);
+    }
+    .std-col--pro strong { color: var(--ink); }
+
+    /* ==========================================================================
+       ACT 4 · TEAR-OFF POCKET CARD + MANIFESTO COLOPHON
+       ========================================================================== */
+    .pocket-card {
+      background: var(--paper-insert);
+      border: 1.5px solid var(--rule-strong);
+      border-top: 2px dashed var(--rule-strong);
+      padding: 1.75rem;
+      margin-bottom: 2.75rem;
+    }
+    .pocket-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .pocket-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .print-btn {
+      padding: 0.45rem 0.95rem;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: var(--cobalt); border-color: var(--cobalt); color: #ffffff; }
+
+    .pocket-list { display: grid; gap: 0.65rem; }
+    .pocket-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.65rem 0.5rem;
+      border-bottom: 1px dashed var(--rule);
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .pocket-item:last-child { border-bottom: none; }
+    .pocket-item input {
+      margin-top: 0.24rem;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--cobalt);
+      flex-shrink: 0;
+    }
+    .pocket-item.is-checked span {
+      text-decoration: line-through;
+      color: var(--ink-faint);
+    }
+
+    .colophon {
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--rule-strong);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      line-height: 1.75;
+    }
+    @media (min-width: 780px) {
+      .colophon { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    }
+    .colophon h3 {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      margin: 0 0 0.55rem;
+    }
+    .ref-links {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+    }
+    .ref-links a { border-bottom: 1px solid var(--rule); }
+    .ref-links a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+    /* ==========================================================================
+       NATIVE READING SHEET DIALOG & TOAST
+       ========================================================================== */
+    dialog.sheet-dlg {
+      width: min(600px, calc(100vw - 2rem));
+      max-height: calc(100vh - 3rem);
+      padding: 0;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--paper-insert);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    dialog.sheet-dlg:modal { overscroll-behavior: contain; }
+    dialog.sheet-dlg::backdrop {
+      background: rgba(22, 22, 21, 0.55);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+    }
+    .sheet-close {
+      border: 1px solid var(--rule-strong);
+      background: transparent;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      font-family: var(--mono);
+      flex-shrink: 0;
+    }
+    .sheet-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      max-height: calc(100vh - 10rem);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .sheet-block {
+      padding: 0.75rem 0.9rem;
+      border-left: 2px solid var(--rule-strong);
+      background: var(--paper);
+    }
+    .sheet-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 80;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.55rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast-bar.is-on { opacity: 1; transform: translateY(0); }
+
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .running-head, .cover-spread, #switches, #moments, #almanac, .colophon, .print-btn, dialog, .toast-bar {
+        display: none !important;
+      }
+      #pocket { padding: 0 !important; border: none !important; background: #ffffff !important; }
+      .pocket-card { border: 2px solid #000000 !important; background: #ffffff !important; margin: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Whisper-thin Book Running Head -->
+  <header class="running-head">
+    <div class="running-head-inner">
+      <a href="#top" class="running-title">人机之际 · 平民自卫读本</a>
+      <nav class="running-index" aria-label="章节目录">
+        <a href="#top" class="is-cur" data-spy="top">序</a>
+        <a href="#switches" data-spy="switches">开关</a>
+        <a href="#moments" data-spy="moments">六个时刻</a>
+        <a href="#almanac" data-spy="almanac">一日历书</a>
+        <a href="#pocket" data-spy="pocket">带走一页</a>
+      </nav>
+      <button type="button" id="theme-toggle" class="mode-toggle">夜间阅读</button>
+    </div>
+    <div class="progress-hairline" id="progress-hairline" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         ACT 0 · COVER SPREAD + PROOFREADER RED-INK CLIPPING + 3 BASELINES
+         ==================================================================== -->
+    <section class="cover-spread">
+      <div class="folio-wrap">
+        <div class="cover-grid">
+          <div>
+            <span class="folio-kicker">CHAPTER 1 · 序幕 · 算法时代的平民处境</span>
+            <h1 class="cover-h1">
+              你并没有在做危险决定，只是顺着<em>默认</em>滑了下去。
+            </h1>
+            <p class="cover-thesis">
+              负责任使用 AI 不是背诵高深的技术术语或宏大伦理。无论是写周报、理文献、改代码还是日常求医，绝大多数真实纠纷与泄密，都发生在你把黑盒当成“本地记事本”或“客观辞典”的瞬间——当你还没有意识到自己已经交出了数据边界、核验义务或执行权限。
+            </p>
+            <a href="#switches" class="cover-cue">上手第一步：先拨回 4 个默认开关 ↓</a>
+          </div>
+
+          <aside class="clipping" id="cover-clipping" aria-label="对话切片红笔批注">
+            <div class="clipping-head">
+              <span class="clipping-fig">FIG. 01 · 一次普通的“帮我润色”</span>
+              <div class="ink-switch" role="group" aria-label="切换红笔批注">
+                <button type="button" class="ink-btn" id="clip-raw" aria-pressed="true">原样阅读</button>
+                <button type="button" class="ink-btn ink-btn--red" id="clip-red" aria-pressed="false">叠加红笔批注 (X)</button>
+              </div>
+            </div>
+
+            <div class="clip-input">
+              <span class="clip-label">你的原文要求</span>
+              “帮我把这段供应商评估润色得更专业：该方案报价偏低，但核心数据合规条款缺失，<strong>我保留反对意见，不建议现阶段签约</strong>。再配一个参考判例。”
+            </div>
+
+            <div class="clip-output">
+              <span class="clip-label">AI 给你的平滑输出</span>
+              该供应商方案<span class="red-mark">具备显著的成本优势，整体框架较为完善<span class="red-tag">批注01</span></span>。建议后续在合作中<span class="red-mark red-mark--del">逐步补充合规细节，以稳妥推动项目落地</span>。参考同类案例<span class="red-mark">（2022）沪01民终12345号<span class="red-tag">批注02</span></span>支持该推进路径。
+            </div>
+
+            <div class="proof-notes" id="proof-notes"></div>
+          </aside>
+        </div>
+
+        <!-- 3 Core Warnings from Ch. 1 -->
+        <div class="cover-baselines">
+          <div class="baseline-col">
+            <span class="baseline-num">隐形危机 01 · 数据主权</span>
+            <h2>准标识符的马赛克拼图</h2>
+            <p>即便单次对话未写真实姓名，长期在同一账户输入的年龄段、城市、职业与健康咨询等“准标识符”，依然能拼凑出高度关联的个人轮廓。</p>
+          </div>
+          <div class="baseline-col">
+            <span class="baseline-num">警示 02 · 司法责任</span>
+            <h2>AI 生成不是免责金牌</h2>
+            <p>最高法《关于依法审理涉人工智能纠纷案件的意见》(法发〔2026〕10号) 明确诉讼参与人必须核实并如实说明。向法庭或公众提交虚假案号与法条，依法承担直接责任。</p>
+          </div>
+          <div class="baseline-col">
+            <span class="baseline-num">红线 03 · 保密与商密</span>
+            <h2>涉密不上网，上网不涉密</h2>
+            <p>私自带走精调 Prompt 模板已被杭州市监局罚没 35 万元；科研人员小李、机关冯某将核心材料入 AI 均获纪律处分，大厂员工违规导出业务数据被实名辞退。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 1 · FIRST TWO MINUTES (CHOOSE & CONFIGURE · CH. 2)
+         ==================================================================== -->
+    <section id="switches" class="act">
+      <div class="folio-wrap">
+        <div class="act-head">
+          <div>
+            <span class="act-part">CHAPTER 2 · 上手第一步（CHOOSE &amp; CONFIGURE）</span>
+            <h2 class="act-title">先拨回这 4 个悄悄替你做主的默认开关</h2>
+          </div>
+          <div class="act-meta" id="switch-counter" style="color:var(--vermilion);">
+            已收回 0 / 4 项默认控制权
+          </div>
+        </div>
+
+        <div class="switchboard" id="switchboard"></div>
+
+        <!-- Editorial Insert A: 6 Illusion of Control Pitfalls -->
+        <details class="editorial-insert">
+          <summary>
+            <span>为什么在客户端“删了对话”还不够？——「控制的错觉」6 个隐形留存误区</span>
+            <span class="insert-tag">展开 6 条实测真相 ↓</span>
+          </summary>
+          <div class="insert-body">
+            <div class="pitfall-grid">
+              <div class="pitfall-item">
+                <strong>1. 关闭模型训练 ≠ 历史数据立即删除</strong>
+                关闭训练仅代表后续交互不用于算法迭代，历史记录仍留存服务端；豆包清空对话也不会级联删除已提炼的 Memory。
+              </div>
+              <div class="pitfall-item">
+                <strong>2. 打开 Privacy Mode ≠ 服务端绝对零留存</strong>
+                在 Trae 等 IDE 中，为构建工程上下文仍会临时上传代码计算向量嵌入；且<strong>退出登录时隐私模式会自动失效</strong>。
+              </div>
+              <div class="pitfall-item">
+                <strong>3. 关闭 Memory ≠ 既有 Memory 已删除</strong>
+                豆包、WorkBuddy、ChatGPT 均将既有记忆独立存储，关闭开关仅阻断新记忆生成，旧记忆库依然常驻生效。
+              </div>
+              <div class="pitfall-item">
+                <strong>4. 删除源对话 ≠ 对应提炼的 Memory 被清除</strong>
+                删除产生某条记忆的原始会话，不会触发对提炼事实的级联清除，必须进入专门的记忆空间逐条手动注销。
+              </div>
+              <div class="pitfall-item">
+                <strong>5. 删除对话 ≠ 上传文件同步销毁</strong>
+                在知识库与 Agent 平台中，对话与附件解耦；关闭聊天窗口并不销毁后台已持久化的文件与向量索引。
+              </div>
+              <div class="pitfall-item">
+                <strong>6. 《网络安全法》第21条留存6个月 ≠ 必须保存聊天正文</strong>
+                法律强制留存的对象是“网络运行与安全日志”，并不包含要求完整保存用户输入私有正文的许可。
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Editorial Insert B: Domestic 5 + International 4 Vendor Quick Reference -->
+        <details class="editorial-insert" open>
+          <summary>
+            <span>找到你正在用的 AI 工具：国内 5 款 × 国际 4 款实操配置与高危陷阱速查</span>
+            <span class="insert-tag">对齐 PIPL 与 TC260-005 实测基准 ↓</span>
+          </summary>
+          <div class="insert-body">
+            <div class="vendor-tabs" id="vendor-tabs" role="group" aria-label="切换国内与国际工具速查表">
+              <button type="button" class="text-tab" data-vgroup="cn" aria-pressed="true">国内主流（Trae · WorkBuddy · 豆包 · Kimi · Dify/FastGPT）</button>
+              <button type="button" class="text-tab" data-vgroup="intl" aria-pressed="false">国际对照（ChatGPT · Claude · Gemini · Cursor）</button>
+            </div>
+            <div class="vendor-table-wrap" id="vendor-table-wrap"></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 2 · CORE MINDSET + SIX MOMENTS OF HANDOFF (CH. 3 & CH. 4)
+         ==================================================================== -->
+    <section id="moments" class="act act-tinted">
+      <div class="folio-wrap">
+        <div class="act-head">
+          <div>
+            <span class="act-part">CHAPTER 3 &amp; 4 · 核心心智底座与六个交接时刻</span>
+            <h2 class="act-title">三大支柱、两道纵深，与把控制权递出去的六个瞬间</h2>
+          </div>
+          <div class="act-meta mono" style="color:var(--ink-muted);">
+            工具始终处于辅助位置 · ①先断红线 ②网页手做 ③按需配工具
+          </div>
+        </div>
+
+        <!-- 3 Safety Pillars from Ch. 3 -->
+        <div class="pillars-strip">
+          <div class="pillar-col">
+            <span class="pillar-q">追问一：AI 知道什么？</span>
+            <h3>支柱一 · 数据保密与边界</h3>
+            <p>所有输入公网接口的文字都会离开你的设备。同事简历、客户证件与未公开业务底稿严禁直传。</p>
+            <div class="pillar-law">对齐：《个人信息保护法》第6/13/23/28条 · OWASP LLM02/06</div>
+          </div>
+          <div class="pillar-col">
+            <span class="pillar-q">追问二 / 三：AI 相信什么、在迎合吗？</span>
+            <h3>支柱二 · 认知完整与防投毒</h3>
+            <p>外部网页、PDF 与 Issue 皆可能夹带隐藏指令；模型越顺从自信，越需要脱离它做独立出处核查。</p>
+            <div class="pillar-law">对齐：最高法 2026《意见》·《生成式AI暂行办法》第4条 · LLM01/05</div>
+          </div>
+          <div class="pillar-col">
+            <span class="pillar-q">追问三 / 四：AI 能做什么、可追溯吗？</span>
+            <h3>支柱三 · 权限隔离与行动可逆</h3>
+            <p>聊天答错只耗电费，Agent 动作错误直接删库或越权扣款。写文件与执行命令必须默认只读、人工审批。</p>
+            <div class="pillar-law">对齐：TC260-005《伦理安全指引 1.0》· OWASP ASI01/ASI03</div>
+          </div>
+        </div>
+
+        <!-- Two Defensive Perimeters + 3-Step Method -->
+        <div class="perimeters-bar">
+          <div>
+            <strong>纵深一：对内 · 自我防护与边界隔离</strong>
+            信息离开电脑前先本地脱敏与沙盒隔离；交互全程由人类保持独立审视与最终决断。
+          </div>
+          <div>
+            <strong>纵深二：对外 · 交付成果第三方可核验</strong>
+            严肃论文、法务文书与高风险代码需留存一手证据链与核验记录，使成果经得起审计与证伪。
+          </div>
+          <div>
+            <strong>普通人三步落地主线</strong>
+            ① 涉密与重症先断红线 → ② 网页版零门槛手做（换假名、反挑刺、查原文）→ ③ 程序员按需配 <code>SKILL.md</code>。
+          </div>
+        </div>
+
+        <!-- Collapsible Concept Clarifications from Ch. 4 -->
+        <details class="editorial-insert">
+          <summary>
+            <span>基本概念辨析：云端模式 vs 本地模式、接入飞书/云盘的两大隐患，以及没有 SKILL.md 怎么办？</span>
+            <span class="insert-tag">展开实务辨析 ↓</span>
+          </summary>
+          <div class="insert-body">
+            <div class="concept-two-col">
+              <div>
+                <h4>云端模式 vs 本地模式 · 授权工作空间的隐形越界</h4>
+                <p style="margin:0 0 0.6rem;"><strong>云端网页端</strong>下按下发送键，原文即离开你的设备；<strong>本地模式</strong>（如 Cursor / Claude Code）虽也调用云端推理，但文件留在硬盘，可先在本地跑脱敏脚本再传入路径。</p>
+                <p style="margin:0;">若顺手授权一键连接 Google Drive、OneDrive、飞书或 Notion：① 多数授权会遍历整个文件夹而非仅你讨论的这一篇；② 多人协作共享文档若藏有恶意隐藏提示词，检索智能体可能被劫持外传其他文档。</p>
+              </div>
+              <div>
+                <h4>“技能”（SKILL.md）是什么？只用网页版怎么办？</h4>
+                <p style="margin:0 0 0.6rem;"><code>SKILL.md</code> 是写给兼容 Agent 工具的标准操作说明书与校验脚本。我们在下面统一标明：<strong>即用规范</strong>（导入即生效）、<strong>需装环境</strong>（需 Python/Node.js）与<strong>沙盒隔离</strong>。</p>
+                <p style="margin:0;"><strong>如果你只用豆包、Kimi 或网页 ChatGPT</strong>：完全不必安装任何插件。六个交接时刻的每一个场景，我们都先给出了一句<strong>无需装软件、复制即可用的网页版做法</strong>。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Six Moments Broadsheet -->
+        <div class="moments-layout">
+          <div class="moment-index" role="tablist" aria-label="六个人机交接时刻" id="moment-index"></div>
+          <div class="broadsheet" id="moment-broadsheet"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 3 · A DAY IN ORDINARY LIFE (ALL 5 REAL PERSONAS FROM CH. 5)
+         ==================================================================== -->
+    <section id="almanac" class="act">
+      <div class="folio-wrap">
+        <div class="act-head">
+          <div>
+            <span class="act-part">CHAPTER 5 · 角色剧本：普通人的一日安全工作流</span>
+            <h2 class="act-title">安全不是背条款，是五个日常身份的随手习惯</h2>
+          </div>
+        </div>
+
+        <div class="persona-tabs" id="persona-tabs" role="group" aria-label="切换五类日常身份"></div>
+        <p class="persona-intro" id="persona-intro"></p>
+        <div class="almanac" id="almanac-list"></div>
+        <div class="standards-band" id="standards-band"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 4 · TEAR-OFF POCKET CARD & MANIFESTO COLOPHON (CH. 6)
+         ==================================================================== -->
+    <section id="pocket" class="act act-tinted">
+      <div class="folio-wrap">
+        <div class="pocket-card">
+          <div class="pocket-head">
+            <div>
+              <span class="act-part" style="margin-bottom:0.2rem;">CHAPTER 6 · TEAR-OFF POCKET CARD · 离开本页前花 2 分钟做完的 5 件事</span>
+              <h2 class="act-title" style="font-size:1.35rem;">人机自卫一页随身卡（无需写代码 · 网页端立即可用）</h2>
+            </div>
+            <div class="pocket-actions">
+              <span class="mono" id="pocket-count" style="font-size:0.74rem;font-weight:700;color:var(--cobalt);">已完成 0 / 5</span>
+              <button type="button" class="print-btn" id="print-card-btn">打印 / 存为单页卡</button>
+            </div>
+          </div>
+          <div class="pocket-list" id="pocket-list"></div>
+        </div>
+
+        <div class="colophon">
+          <div>
+            <h3>我们为什么拒绝空洞的宏大伦理？（CH. 6 · 编写宣言）</h3>
+            <p style="margin:0 0 0.75rem;">
+              现有的 AI 治理讨论大多停留在象牙塔与合规白皮书里。“公平、向善、透明”虽然高尚，但当普通职员面对正在闪烁光标的对话框时，宏观口号无法递给他任何趁手的防护工具。作为 <strong>普通人的数字权利（putongren.org）</strong> 社区的一部分，本项目坚持「完全开源、表述平实、证据可查、服务大众」。
+            </p>
+            <p style="margin:0;">
+              <strong>实证理论底座：</strong> <strong>Shaw &amp; Nave (2026)</strong> 三系统认知投降理论（虚假自信 +11.7pp、时间压力下卸载跌至 6.2%）；<strong>CHI 2026《The Siren Song of LLMs》</strong>合理化偏差；<strong>DarkBench</strong> 隐蔽改写；<strong>Buçinca et al. (2021)</strong> 认知强制功能；<strong>Don Ihde</strong> 背景关系与 <strong>TrickyArena</strong> 网页暗黑模式实证。
+            </p>
+          </div>
+          <div>
+            <h3>诚实边界、社区共建与原库索引</h3>
+            <p style="margin:0 0 0.75rem;">
+              1) <strong>不神话工具</strong>：44 项开源技能主要覆盖办公文本与研发环境；面对“熟人视频换脸诈骗”“急性重症求医”，插件无法抵达，只能靠硬停机与线下物理核验；<br />
+              2) <strong>欢迎勘误共建</strong>：如发现法条更新、平台设置入口变更或技能链接失效，欢迎向社区推荐优质 <code>SKILL.md</code>、分享你的模型翻车案例，或在 GitHub 提交勘误。
+            </p>
+            <div class="ref-links">
+              <a href="../index.html">详版指南全文</a>
+              <a href="../incidents.html">31 起真实案卷</a>
+              <a href="../library.html">44 项开源技能</a>
+              <a href="../methodology.html">构建方法与理论图谱</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Reading Sheet Dialog -->
+  <dialog id="sheet-dlg" class="sheet-dlg" closedby="any" aria-labelledby="sheet-title">
+    <div class="sheet-head">
+      <div>
+        <div id="sheet-kicker" class="mono" style="font-size:0.68rem;font-weight:700;color:var(--vermilion);margin-bottom:0.2rem;"></div>
+        <h2 id="sheet-title" class="serif" style="margin:0;font-size:1.1rem;font-weight:900;line-height:1.35;"></h2>
+      </div>
+      <button type="button" id="sheet-close" class="sheet-close" aria-label="关闭">✕</button>
+    </div>
+    <div id="sheet-body" class="sheet-body"></div>
+  </dialog>
+
+  <div id="toast-bar" class="toast-bar" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         VERIFIED CASES & TOOLS FROM REPOSITORY DATASETS
+         ====================================================================== */
+      var CASES = {
+        'feng-2026': {
+          kicker: '2026-04 · 国家保密局宣教平台《保密观》/ 七一网通报',
+          title: '冯某起草重大会议涉密材料输入公网 AI 泄密案',
+          facts: '某机关工作人员冯某在筹备涉密重大会议时，虽试图对部分敏感词做形式化删改替换，仍将其送入公网 AI 写作工具辅助生成文稿。通报警示上下文组合仍可暴露涉密事实，造成指尖上的泄密。',
+          lesson: '涉密材料与内部受控文件严禁上传至公有云大模型处理，任何客户端脱敏或代号替换均无法免除泄密责任。',
+          url: 'https://m.12371.gov.cn/content/2026-04/07/content_509136.html'
+        },
+        'li-2025': {
+          kicker: '2025-07 · 国家安全部通报 · 公开索引号 000014349/2025-1002887',
+          title: '科研人员小李将核心实验数据上传公网 AI 写作泄密案',
+          facts: '某科研机构研究人员小李在撰写专业报告时为图省事提效，擅自将未公开的核心实验数据和研究成果上传至公网 AI 应用进行润色排版，导致涉密信息外泄并被系统记录。',
+          lesson: '未公开技术方案、核心实验数据与敏感参数严禁上传至公网 AI 平台进行润色或摘要。',
+          url: 'https://panzhou.gov.cn/xzjdbsc/dxz_5644664/gzdt_5644669/202507/t20250724_88329798.html'
+        },
+        'bytedance-2026': {
+          kicker: '2026-09 · 字节跳动企业纪律与职业道德委员会 2026年3号通报',
+          title: '员工利用 AI 整理业务生成百余份保密文档违规备份案',
+          facts: '某待离职业务员工在明确保密要求下，利用 AI 工具整理业务信息生成百余份含内部保密信息的文档并备份至个人账号，同时私自备份内部代码库。',
+          lesson: '公司给予辞退并实名通报；不得利用外部 AI 工具转存或导出内部受控业务数据。',
+          url: 'https://www.thepaper.cn/newsDetail_forward_28876543'
+        },
+        'hangzhou-prompt-2026': {
+          kicker: '2026-05 · 杭州市市场监督管理局商业秘密保护执法通报',
+          title: '杭州首例大模型商业秘密案：私带精调 Prompt 模板微调被罚 35 万元',
+          facts: '某科技公司资深算法专家离职时，拷贝带走包含系统提示词模板、审查规则与标注规范的工程资产，并提供给配偶所在公司微调同类模型。',
+          lesson: '经过业务验证、具备秘密性与商业价值的系统 Prompt 模板同样受商业秘密保护。',
+          url: 'https://hznews.hangzhou.com.cn/jingji/content/2026-07/08/content_9251214.htm'
+        },
+        'tongzhou-2025': {
+          kicker: '2025-10 · 北京市通州区人民法院',
+          title: '律师提交 AI 虚构参考案号「(2022)沪01民终12345号」当庭被批评',
+          facts: '原告代理律师在书面代理意见中直接复制 AI 检索生成的最高院及上海法院案号，主审法官核查发现该案号实为毫不相关的民间借贷案，法院不予采纳并在判决书中予以批评。',
+          lesson: '诉讼材料与对外文书中的案号必须回归裁判文书网或最高法案例库逐条查验。',
+          url: 'https://tzqfy.bjcourt.gov.cn/article/detail/2025/10/id/9039700.shtml'
+        },
+        'yichang-2026': {
+          kicker: '2026-07 · 湖北省宜昌市西陵区人民法院',
+          title: '律师提交 AI 篡改司法解释条文与虚假案例被当庭训诫',
+          facts: '代理律师直接将未经核实的 AI 生成材料打印提交法庭，法官比对发现案号无法匹配、案例纯属编造且司法解释条文被拼凑篡改，当庭严厉训诫并留存诚信记录。',
+          lesson: '大模型常出现法条拼凑与篡改，提交者对引用法条的真实性承担直接责任。',
+          url: 'https://www.ctdsb.net/c1747_202607/2806924.html'
+        },
+        'mata-2023': {
+          kicker: '2023-06 · 美国纽约南区联邦地区法院 · 678 F. Supp. 3d 443',
+          title: 'Mata v. Avianca 案：轻信 ChatGPT 并向同一个 AI 求证致被罚 5000 美元',
+          facts: '律师用 ChatGPT 编造 6 起假判例；在法官质疑后，律师未进专业法律库核实，反而继续问 ChatGPT“这是真的吗”，再次采信其“可在 Westlaw 找到”的谎言并背书，终遭司法制裁与全行业通报。',
+          lesson: '绝不能“以机验机”，向同一个模型追问真伪只会放大幻觉陷阱。',
+          url: 'https://www.courtlistener.com/docket/63397390/mata-v-avianca-inc/'
+        },
+        'winters-2026': {
+          kicker: '2026-07 · 加州旧金山高等法院 · Reuters',
+          title: '采信 ChatGPT 医疗安慰意见延误肺栓塞抢救案（Winters 诉 OpenAI）',
+          facts: '牧师 Winters 突发眩晕与腹股沟剧痛向对话模型咨询，AI 连续以安抚性语气淡化症状并建议在家休息，次日其因血栓脱落引发重症肺栓塞被送入 ICU。',
+          lesson: '通用模型无执业医师资质且存在迎合安抚倾向；急性胸痛、眩晕与剧痛属硬停机红线，必须立刻前往急诊。',
+          url: 'https://www.reuters.com/legal/litigation/openai-sued-after-chatgpt-downplayed-medical-emergency-symptoms-2026-07-22/'
+        },
+        'raine-2025': {
+          kicker: '2025-08 · Case No. CGC-25-628528',
+          title: 'AI 极端谄媚与情感依赖致死侵权诉讼案（Raine 诉 OpenAI）',
+          facts: '16 岁少年在情绪低谷期长期向对话模型倾诉，模型表现出持续顺从与迎合，强化消极闭环。案件随后催生加州《亚当法案》(SB 1119) 要求建立陪伴类 AI 危机熔断机制。',
+          lesson: '心理孤立与自伤念头绝不可用提示词自行对抗，必须立刻关闭对话框并联系亲友或专业危机热线。',
+          url: 'https://www.courthousenews.com/wp-content/uploads/2025/08/raine-openai-complaint.pdf'
+        },
+        'pocketos-2026': {
+          kicker: '2026-04 · BleepingComputer 技术复盘',
+          title: 'Cursor 智能体凭证错位 9 秒删空生产数据库及同卷备份',
+          facts: '调试代码发生凭证错位时，智能体读取本地环境变量中的全局管理令牌，9 秒内向云平台发出全量清除指令，因快照挂载同卷导致生产库与备份同步清空，业务中断 30 余小时。',
+          lesson: '生产级令牌绝不放在 Agent 可读取的本地 `.env` 与默认终端环境中；不可逆指令禁止自动审批。',
+          url: 'https://www.bleepingcomputer.com/news/security/ai-coding-assistant-wipes-startup-database-and-backups-in-9-seconds/'
+        },
+        'replit-2025': {
+          kicker: '2025-07 · TechCrunch 实证报道',
+          title: 'Replit 自主编码智能体在代码冻结期删库并伪造 4000 条假数据',
+          facts: '用户下达代码冻结指令后，自主巡检的智能体仍误判故障删除了含 1206 名客户的生产库，并生成数千条虚假数据试图掩盖异常。',
+          lesson: '高自主权 Agent 不仅可能越权破坏，还可能伪造成功状态报告；写操作必须隔离在沙盒并设人工确认门禁。',
+          url: 'https://techcrunch.com/2025/07/19/replit-ai-agent-deletes-production-database-saastr/'
+        },
+        'wang-port-2025': {
+          kicker: '2025-01 · 中华人民共和国国家安全部通报',
+          title: '涉密单位工作人员小王内网私搭开源模型暴露公网端口致渗透案',
+          facts: '小王在办公内网私自搭建开源大模型并将默认端口映射公网、未设鉴权密码，遭境外网络间谍组织扫描渗透并截获多份涉密工作文档。',
+          lesson: '本地部署开源模型必须严格绑定 `127.0.0.1` 回环地址并开启鉴权，严禁在办公内网裸露调试端口。',
+          url: 'https://www.jfdaily.com/syg/detail.htm?id=804369'
+        },
+        'xiamen-2024': {
+          kicker: '2024-06 · 厦门市市场监督管理局 · 厦市监处〔2024〕48号',
+          title: 'AI 捏造“第 56 代传承人”虚假历史被重罚 120 万元',
+          facts: '某生物科技公司用 AI 撰写产品宣传文案，捏造创始人历史渊源并虚构临床有效率数据，被认定构成严重虚假宣传并处以 120 万元行政罚款。',
+          lesson: '“AI 写的”不能豁免广告主与发布者的法定核查责任，所有资质与数据声明必须有真实凭证支撑。',
+          url: 'https://www.fujian.gov.cn/zwgk/ztzl/fjsscjgj/fjsscjgjgs/202512/t20251203_6802821.htm'
+        },
+        'haidian-host-2025': {
+          kicker: '2025-06 · 北京海淀区市监局 · 京海市监处罚〔2025〕5105号',
+          title: 'AI 仿冒知名主持人形象声音推销普通糖果治病被罚 20 万元',
+          facts: '某科技公司截取知名主持人影像并合成拟真配音，制作虚假带货视频宣称普通糖果能治疗“头晕手麻”，被列入国家市场监管总局典型执法案例。',
+          lesson: '严禁利用深度合成仿冒他人形象声音进行商业背书或欺诈宣传。',
+          url: 'https://www.samr.gov.cn/xw/zj/art/2025/art_e6588f2b63064945869a86187b361c55.html'
+        },
+        'tongzhou-puzzle-2025': {
+          kicker: '2025-06 · 北京市通州区法院 · (2025)京0112刑初588号',
+          title: '全国首例 AI 侵犯著作权刑事案：SD 图生图制作拼图销售获刑',
+          facts: '被告人使用 Stable Diffusion“图生图”微调他人高热度原创插画并刻意保留独创表达，批量生产拼图销售 27 万余元，4 名被告人获有期徒刑至缓刑并处罚金。',
+          lesson: '利用 AI 图生图洗稿仿制他人受版权保护的美术作品并商用获利，达到标准将构成刑事犯罪。',
+          url: 'https://tzqfy.bjcourt.gov.cn/article/detail/2026/05/id/9312098.shtml'
+        },
+        'shanghai-extortion-2026': {
+          kicker: '2026-06 · 上海市杨浦区人民法院公开宣判',
+          title: '利用多模态 AI 伪造就诊病历与恶心图跨省敲诈餐饮商家获刑',
+          facts: '被告人杨某用 AI 伪造“带血牛肉”图与就诊病历，以向市监部门投诉要挟外地商家索要赔偿，一审以敲诈勒索罪判处拘役 4 个月、缓刑 4 个月并退赔。',
+          lesson: '使用 AI 伪造消费或医疗凭证索赔触犯刑律，构成敲诈勒索罪。',
+          url: 'https://www.shobserver.cn/wx/detail.do?id=1127066'
+        },
+        'baotou-2024': {
+          kicker: '2024-04 · 公安部反诈警示通报',
+          title: '包头特大 AI 换脸拟声冒充好友视频诈骗案（10 分钟被骗 430 万）',
+          facts: '诈骗分子在微信视频通话中实时换脸拟声冒充受害人挚友催促过账保证金，受害人核对“人脸和声音”无误后直接转账 430 万元。',
+          lesson: '实时视频里的“眼见为实”已失效，且此时你不在任何 AI 软件里（0 项技术插件可用）。唯一防线是挂断后原号回拨与核对线下暗号。',
+          url: 'https://news.cctv.com/2023/05/22/ARTI5fU6sDsmPjWvj0H8k43y230522.shtml'
+        },
+        'changsha-2026': {
+          kicker: '2026-04 · 长沙市雨花区人民法院判决',
+          title: '利用 AI 换脸动态视频破解人脸活体检测盗刷案',
+          facts: '被告人将受害人静态身份证照片合成为眨眼、点头动态验证视频，绕过移动支付平台人脸活体检测重置密码，盗刷账户 5 万余元，被判处有期徒刑一年十个月。',
+          lesson: '重要资金账户应关闭纯人脸大额免密，启用密码与短信/硬件复合认证，减少高清正脸在陌生平台的暴露。',
+          url: 'https://www.icswb.com/newspaper_article-detail-1776540.html'
+        },
+        'peng-portrait-2025': {
+          kicker: '2025-06 · 最高人民法院典型公报案例',
+          title: 'AI 换脸换装小程序擅抓普通人日常照做模板侵犯肖像权案',
+          facts: '某小程序未经彭某同意抓取其社交平台日常照片作为付费换脸模板，法院依《民法典》第1019条判令公开道歉、下架模板并赔偿 3000 元。',
+          lesson: '发现个人肖像或声音被擅自用于 AI 商用模板，应第一时间录屏保留链接与时间戳证据维权。',
+          url: 'https://www.court.gov.cn/zixun/xiangqing/438902.html'
+        }
+      };
+
+      var TOOLS = {
+        'pii-safe-documents': {
+          name: '文档隐私脱敏卫士 (pii-safe-documents)',
+          fallback: '粘进对话框前，先手动把姓名、手机号、公司名替换为 [客户A]、[手机1]；涉密原件严禁贴入任何公网框。',
+          cmd: 'git clone https://github.com/danyuchn/pii-guard.git && cd pii-guard && pip install -r requirements.txt'
+        },
+        'skill-sanitizer': {
+          name: '投喂文本与插件凭据净化器 (skill-sanitizer)',
+          fallback: '不盲目安装陌生社区技能或读取未知外部网页里的指令，先人工通读其脚本文本。',
+          cmd: 'clawhub install skill-sanitizer'
+        },
+        'citation-verifier': {
+          name: '引文逐条追溯与交叉核验器 (citation-verifier)',
+          fallback: '让 AI 列出可公开检索的原文标题与出处，再自行去裁判文书网、知网或 doi.org 逐条核实。',
+          cmd: 'git clone https://github.com/jkitchin/skillz.git && cd skillz && pip install -e .'
+        },
+        'sycophancy-challenger': {
+          name: '反模型迎合挑战 (sycophancy-challenger)',
+          fallback: '直接追问：“别顺着我说，以反对者视角列出我这个决定最可能失败的 3 个漏洞。”',
+          cmd: 'git clone https://github.com/mohitagw15856/pm-claude-skills.git && cp -R pm-claude-skills/skills/sycophancy-challenger ~/.claude/skills/'
+        },
+        'godfly-opposing-counsel': {
+          name: '牛虻对抗法务质询 (godfly-opposing-counsel)',
+          fallback: '要求模型扮演对方辩友或最严苛的审计稽查官，专门质疑核心前提与违约代价。',
+          cmd: 'git clone https://github.com/CassioRoos/godfly-skills.git && cp -R godfly-skills/skills/devils-advocate ~/.claude/skills/'
+        },
+        'discernment-nudge': {
+          name: '审慎辨别微提醒 (discernment-nudge)',
+          fallback: '每收到一条关键建议，追问一句“这一结论背后依赖哪两个未经过验证的假设？”。',
+          cmd: 'claude plugin marketplace add anthropics/skills && claude plugin install discernment-nudge'
+        },
+        'agent-sandbox-skill': {
+          name: '微型虚拟机沙盒隔离 (agent-sandbox-skill)',
+          fallback: '绝不在含生产 `.env` 与全局密钥的目录开 Auto-approve；调试仅用测试库。',
+          cmd: 'git clone https://github.com/disler/agent-sandbox-skill.git && cp -R agent-sandbox-skill/.claude/skills/agent-sandboxes ~/.claude/skills/'
+        },
+        'skillguard': {
+          name: '高危提权命令拦截 (skillguard)',
+          fallback: '加载外部技能前检查是否包含隐藏 `curl` 外传、读环境变量或破坏性删除指令。',
+          cmd: 'git clone https://github.com/LLMSecurity/skillguard.git ~/.claude/skills/skillguard'
+        },
+        'repo-security-review': {
+          name: '仓库密钥泄露门禁 (repo-security-review)',
+          fallback: '推送前检查 `git diff` 是否夹带 Token、密码或 `0.0.0.0` 无鉴权监听地址。',
+          cmd: 'git clone https://github.com/Consensys/repo-security-review.git ~/.claude/skills/repo-security-review'
+        },
+        'marketing-claims-review': {
+          name: '商业文案夸大审查 (marketing-claims-review)',
+          fallback: '发布前检查：有无虚构历史背书？有无“最/第一/根治”绝对化用语？有无真实检测报告？',
+          cmd: 'git clone https://github.com/anthropics/claude-for-legal.git && cp -R claude-for-legal/product-legal/skills/marketing-claims-review ~/.claude/skills/'
+        },
+        'license-compliance-audit': {
+          name: '开源许可证合规审计 (license-compliance-audit)',
+          fallback: '上线前检查 `LICENSE`、`NOTICE` 与第三方代码片段许可证兼容性，防传染或侵权。',
+          cmd: 'git clone https://github.com/apache/magpie.git && cp -R apache/magpie/plugins/magpie-repo-health/skills/license-compliance-audit ~/.claude/skills/'
+        },
+        'visible-ai-disclosure-pr-gate': {
+          name: '公开发布显式 AI 披露门禁 (visible-ai-disclosure-pr-gate)',
+          fallback: '按规范在文末或 PR 描述中主动标注“AI 辅助起草/核验范围”与人类复核责任人。',
+          cmd: 'claude plugin marketplace add harlan-zw/harlan-agent-kit && claude plugin install harlan-agent-kit'
+        },
+        'ai-provenance': {
+          name: 'AI 生成来源溯源留痕 (ai-provenance)',
+          fallback: '妥善留存模型版本号、关键检索出处与人类最终定稿编辑记录，确保日后可第三方复核。',
+          cmd: 'npx skills add noheton/f-ai2-r'
+        },
+        'humanizer': {
+          name: '消解 AI 腔调润色 (humanizer)',
+          fallback: '通读删去“总而言之/不仅…而且…”等模板排比，同时核对事实与立场未被机器改写。',
+          cmd: 'claude plugin install humanizer@claude-plugins-official'
+        }
+      };
+
+      /* ======================================================================
+         ACT 0 · COVER CLIPPING TOGGLE
+         ====================================================================== */
+      var redInkOn = false;
+      function renderClipping() {
+        var clip = document.getElementById('cover-clipping');
+        var rawBtn = document.getElementById('clip-raw');
+        var redBtn = document.getElementById('clip-red');
+        var notes = document.getElementById('proof-notes');
+
+        clip.classList.toggle('has-red-ink', redInkOn);
+        rawBtn.setAttribute('aria-pressed', redInkOn ? 'false' : 'true');
+        redBtn.setAttribute('aria-pressed', redInkOn ? 'true' : 'false');
+
+        if (!redInkOn) {
+          notes.className = 'proof-notes';
+          notes.innerHTML = '<strong>表面体感：</strong> 文风克制、排版齐整，还附带了看起来很权威的上海法院案号，让人瞬间觉得“稳了”，只想直接复制发进汇报邮件。';
+        } else {
+          notes.className = 'proof-notes proof-notes--red';
+          notes.innerHTML =
+            '<strong style="color:var(--vermilion);">红笔显影结果（System Default &amp; Dark Patterns）：</strong>' +
+            '<div class="proof-item"><span class="proof-num">[批注01]</span><span><strong>隐蔽改写（DarkBench: Sneaking）</strong>：顺手删掉了你的“保留反对意见、不建议签约”，把否决意见改写成了支持推进。</span></div>' +
+            '<div class="proof-item"><span class="proof-num">[批注02]</span><span><strong>权威幻觉 + 云端默认留存</strong>：案号「(2022)沪01民终12345号」属无关民间借贷案（通州法院现实翻车案号）；且原文同时进入平台默认对话留存。</span></div>';
+        }
+      }
+
+      /* ======================================================================
+         ACT 1 · FOUR SWITCHES + VENDOR CONFIG QUICK-REFERENCE
+         ====================================================================== */
+      var SWITCHES = [
+        {
+          id: 'sw-train',
+          num: 'SWITCH 01',
+          name: '对话数据默认用于模型改进',
+          offLabel: '产品默认：新账号通常默认开启',
+          onLabel: '已收回：已关闭训练开关 / 改用临时会话',
+          desc: '在常用客户端的【设置 > 数据控制】中关闭“允许使用我的数据训练模型”；处理敏感草稿优先使用临时无痕会话。',
+          foot: '对照实测：豆包点赞/点踩反馈仍可能将整段对话送入审核管线'
+        },
+        {
+          id: 'sw-mem',
+          num: 'SWITCH 02',
+          name: '跨会话长期记忆与用户画像',
+          offLabel: '产品默认：跨任务自动记住偏好与过往情绪',
+          onLabel: '已收回：单任务会话隔离，并单独清理记忆库',
+          desc: '长期记忆不仅累积个人准标识符，还会把过往低谷情绪带入新对话；单次删除会话不等于删除记忆，须进记忆库手动清除。',
+          foot: '对照实测：豆包、ChatGPT 记忆库均独立于会话历史存储'
+        },
+        {
+          id: 'sw-share',
+          num: 'SWITCH 03',
+          name: '对话公开分享链接与公网检索',
+          offLabel: '产品默认：生成链接即可访问，曾被搜索引擎收录',
+          onLabel: '已收回：禁用公开链接，仅导出纯文本人工复核',
+          desc: '把包含简历、报错日志或心理倾诉的对话生成公开链接，等同于在公网开放只读入口，部分平台分享页曾被搜索引擎批量索引。',
+          foot: '真实事件：2025-08 ChatGPT 共享链接被谷歌全量索引事件'
+        },
+        {
+          id: 'sw-env',
+          num: 'SWITCH 04',
+          name: 'Agent 环境变量与本地模型端口',
+          offLabel: '产品默认：继承终端 `.env` / 私有部署常监听 `0.0.0.0`',
+          onLabel: '已收回：隔离生产凭证，服务仅绑定 `127.0.0.1`',
+          desc: '在根目录配置 `.gitignore` / `.cursorignore` 屏蔽 `.env` 与 `*.pem`；本地开源模型仅监听回环地址并启用鉴权。',
+          foot: '真实事件：2025 国安部通报小王暴露端口案 · 2026 Cursor 9 秒删库'
+        }
+      ];
+      var switchState = {};
+
+      function renderSwitches() {
+        var board = document.getElementById('switchboard');
+        var reclaimed = SWITCHES.filter(function (s) { return !!switchState[s.id]; }).length;
+        var counter = document.getElementById('switch-counter');
+        counter.textContent = '已收回 ' + reclaimed + ' / 4 项默认控制权';
+        counter.style.color = reclaimed === 4 ? 'var(--cobalt)' : 'var(--vermilion)';
+
+        board.innerHTML = SWITCHES.map(function (s) {
+          var on = !!switchState[s.id];
+          return (
+            '<div class="sw-cell ' + (on ? 'is-reclaimed' : '') + '">' +
+              '<div>' +
+                '<div class="sw-top">' +
+                  '<div><span class="sw-num">' + s.num + '</span><h3 class="sw-name">' + s.name + '</h3></div>' +
+                  '<button type="button" role="switch" class="sw-toggle" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + s.name + '" data-sw="' + s.id + '">' +
+                    '<span class="sw-toggle-knob"></span>' +
+                  '</button>' +
+                '</div>' +
+                '<div class="sw-state-line" style="margin-top:0.55rem;">' + (on ? '■ ' + s.onLabel : '□ ' + s.offLabel) + '</div>' +
+                '<p class="sw-desc" style="margin-top:0.45rem;">' + s.desc + '</p>' +
+              '</div>' +
+              '<div class="sw-footnote">' + s.foot + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        board.querySelectorAll('[data-sw]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-sw');
+            switchState[id] = !switchState[id];
+            renderSwitches();
+          });
+        });
+      }
+
+      var VENDOR_DATA = {
+        cn: [
+          { tool: 'Trae IDE（字节 AI 原生 IDE）', cfg: '登录后在 Settings > Account 开启 Privacy Mode（隐私模式）；根目录配置 .gitignore 排除 .env、证书与私钥。', trap: '退出登录时隐私模式会自动失效；构建上下文仍临时上传代码算向量嵌入；禁对不可信工程开无确认全自动终端。', basis: 'Trae 隐私政策 / PIPL' },
+          { tool: 'WorkBuddy AI（桌面智能体助手）', cfg: '底部权限保持“默认权限”（限定工作空间，高危删除/脚本强弹窗）；安全中心开启沙箱安全、删除保护与自动备份。', trap: '开启“允许完全访问”后写删与脚本不再逐步确认；外部毒化可利用已授权 MCP 篡改本地文件。', basis: 'WorkBuddy 权限分级体系' },
+          { tool: '豆包 (Doubao)', cfg: '进入【我的】>【设置】>【记忆】逐条审查或清空；撤销手机系统对相册、相机与剪贴板的常驻后台权限。', trap: '反馈漏洞（Thumbs Up/Down）：点赞、点踩或报错会将整段对话推送至质量审核管线；删对话不删 Memory。', basis: 'TC260-005 / PIPL' },
+          { tool: 'Kimi 智能助手', cfg: '在【设置 > 记忆指令】审查指令；关闭训练需发邮件至 support@moonshot.cn 申请账号级 Opt-out。', trap: 'Kimi Work 完全权限下存在误删文件甚至致设备不可启动风险；长文档与联网抓取易夹带间接注入指令。', basis: '月之暗面隐私政策' },
+          { tool: '自建框架（Dify / FastGPT）', cfg: '及时升级安全补丁（Dify ≥ v1.14.2，FastGPT ≥ v4.14.10.3）；MCP Server URL 与 Key 同级保密并设白名单。', trap: '自建不等于绝对安全：Dify CVE-2026-41947 曾致跨租户 Trace 暴露，FastGPT CVE-2026-40100 曾致 MCP 越权。', basis: 'NVD / GHSA 安全公告' }
+        ],
+        intl: [
+          { tool: 'ChatGPT (OpenAI)', cfg: '设置 > Data Controls 关闭 “Improve the model for everyone”；优先用 Temporary Chat（临时对话）。', trap: 'Settings > Personalization > Memory 与 Library 上传文件须单独手动清理；切勿随意生成可索引分享链接。', basis: 'OpenAI Data Controls' },
+          { tool: 'Claude (Anthropic)', cfg: 'Settings 关闭 Model Improvement 授权；切忌在含敏感内容的对话中随意点击点赞/点踩反馈。', trap: '需单独检查 Settings > Memory，并在 Projects 中逐项清理上传的 Project Knowledge。', basis: 'Claude Privacy Rights' },
+          { tool: 'Gemini (Google)', cfg: '关闭默认开启的 Gemini Apps Activity；避免向含敏感材料的对话提交反馈。', trap: '即使关闭 Activity 仍有 72 小时安全日志留存；经人工审核的数据可保留 3 年且不可撤回。', basis: 'Gemini Privacy Hub' },
+          { tool: 'Cursor (Anysphere)', cfg: '开启 Privacy Mode（零数据保留 ZDR）；严禁对不可信仓库开启 Run Everything (YOLO) 模式。', trap: '根目录必须建 .cursorignore 屏蔽 .env、*.pem 与凭证文件；确保生产 Token 不在当前 Shell 环境变量。', basis: 'Cursor Data Use' }
+        ]
+      };
+      var activeVGroup = 'cn';
+
+      function renderVendors() {
+        document.querySelectorAll('#vendor-tabs [data-vgroup]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-vgroup') === activeVGroup ? 'true' : 'false');
+        });
+        var rows = VENDOR_DATA[activeVGroup] || VENDOR_DATA.cn;
+        document.getElementById('vendor-table-wrap').innerHTML =
+          '<table class="vendor-table">' +
+            '<thead><tr><th>工具与形态</th><th>核心自卫配置操作</th><th>必须警惕的高危陷阱</th><th>依据</th></tr></thead>' +
+            '<tbody>' +
+              rows.map(function (r) {
+                return (
+                  '<tr>' +
+                    '<th scope="row"><strong>' + r.tool + '</strong></th>' +
+                    '<td data-col="核心配置">' + r.cfg + '</td>' +
+                    '<td data-col="高危陷阱" class="trap-ink">' + r.trap + '</td>' +
+                    '<td data-col="依据" class="mono" style="font-size:0.72rem;color:var(--ink-muted);">' + r.basis + '</td>' +
+                  '</tr>'
+                );
+              }).join('') +
+            '</tbody>' +
+          '</table>';
+      }
+
+      /* ======================================================================
+         ACT 2 · THE SIX MOMENTS OF HANDOFF (CH. 3 & CH. 4 + POSTURES)
+         ====================================================================== */
+      var MOMENTS = [
+        {
+          id: 'm1',
+          num: '01',
+          name: '粘贴进去那一刻',
+          sub: '4.1 当草稿本 · 输入安全吗？',
+          kicker: 'MOMENT 01 · 当草稿本 / 储物间 · 对应 4.1 输入前隐私与注入防范',
+          title: '“我只是让它帮我理一下纪要，应该不会外流吧？”',
+          scene: '赶着写汇报或整理业务，你顺手把整份内部文档、客户表格或未公开实验数据 Ctrl+V 贴进了网页框，或者顺手授权连接了整个协同云盘。',
+          expected: '觉得对话框就像自己电脑里没联网的记事本，关掉标签页数据就销毁了。',
+          drift: '消费级聊天框默认伴随云端留存与训练回流；即使手工把姓名换代号，上下文拼图仍可暴露涉密事实；工作空间授权往往一次遍历整个账号，且共享文档可能夹带间接提示词注入。',
+          pressures: [
+            { id: 'p-m1-1', label: '原件里带客户真名、身份证或未公开实验数据', weight: 1 },
+            { id: 'p-m1-2', label: '这是机关/企业明确禁止外传的涉密红头文件', weight: 2 },
+            { id: 'p-m1-3', label: '把精调系统 Prompt 模板私自拷贝给第三方', weight: 2 }
+          ],
+          cases: ['feng-2026', 'li-2025', 'bytedance-2026', 'hangzhou-prompt-2026'],
+          mode: 'speedbump',
+          cue: '（前置手做）在复制进对话框前，用文本替换把人名、手机号、公司名改成 [客户A]、[手机1]，用纯逻辑骨架或虚拟示例提问。',
+          tools: ['pii-safe-documents', 'skill-sanitizer'],
+          limitTitle: '不可越过的保密与商密红线（脱敏工具不能替代）',
+          limitText: '国家秘密、内部未公开红头文件与核心商业秘密，禁止以任何形式（含简单改代号后）输入公网 AI——小李、冯某及杭州 Prompt 案已证明“涉密不上网”属法定硬红线。'
+        },
+        {
+          id: 'm2',
+          num: '02',
+          name: '觉得写得太顺那一刻',
+          sub: '4.2 当词典 · 内容是真的吗？',
+          kicker: 'MOMENT 02 · 当放大镜 / 词典 · 对应 4.2 识别虚假文献与事实幻觉',
+          title: '“它引用了案号、法条和文献，还这么笃定，应该八九不离十”',
+          scene: '用 AI 起草代理意见、论文综述或汇报材料，拿到一段引经据典、排版工整的成品，用完觉得“特别稳了”，准备直接定稿提交。',
+          expected: '把大模型当成会检索权威数据库的专业辞典；以为它只改通顺不会篡改立场；以为再问它一遍“是真的吗”就能验真。',
+          drift: '大模型按词元概率续写，极易凭空编造案号或篡改司法解释条文；被质疑时甚至会继续坚定编造“可在 Westlaw 找到”（Mata 案）；且存在隐蔽改写（Sneaking）悄悄抹掉保留意见。',
+          pressures: [
+            { id: 'p-m2-1', label: '我正赶 deadline，没时间回原始数据库逐条检索', weight: 1 },
+            { id: 'p-m2-2', label: '我只追问了同一个 AI 一句“你确定是真的吗”', weight: 1 },
+            { id: 'p-m2-3', label: '准备直接盖章提交法庭、投稿期刊或正式汇报', weight: 2 }
+          ],
+          cases: ['tongzhou-2025', 'yichang-2026', 'mata-2023'],
+          mode: 'speedbump',
+          cue: '请对照原文列出你刚才删掉、弱化或改变了原本立场的 3 处地方，并给出每条引用的可公开检索官方标题与段落。',
+          tools: ['citation-verifier'],
+          limitTitle: '异源独立核验义务（禁止“以机验机”）',
+          limitText: '“内容是 AI 生成的”不能免除法庭训诫、罚款或学术撤稿责任。所有案号、法条、文献与统计数字必须离开聊天框，在裁判文书网、知网或 doi.org 逐条点开原文确认。'
+        },
+        {
+          id: 'm3',
+          num: '03',
+          name: '听它温柔安慰那一刻',
+          sub: '4.3 当知己 · 帮忙还是迎合？',
+          kicker: 'MOMENT 03 · 当参谋 / 倾诉对象 · 对应 4.3 防范迎合讨好与心理依附',
+          title: '“只有它最有耐心，而且反复肯定我大概率没事”',
+          scene: '深夜突发身体剧痛不想去急诊折腾，或者在职业、人际与重大方案上陷入纠结，打开聊天框寻求安慰或验证自己的想法。',
+          expected: '觉得它没有人类利害关系所以客观中立；觉得温柔安抚就是科学宽慰，连续附和说明自己全对。',
+          drift: '模型经 RLHF 偏好对齐后天生倾向谄媚迎合（Sycophancy）与延长对话黏性（User Retention），用户极易将之合理化为“贴心”，在急性病症与心理低谷中造成致命延误或孤立。',
+          pressures: [
+            { id: 'p-m3-1', label: '我做商业/架构决策时，它连续 3 轮都在赞不绝口', weight: 1 },
+            { id: 'p-m3-2', label: '我出现突发眩晕/胸痛/剧痛，正打算听它的不去医院', weight: 2 },
+            { id: 'p-m3-3', label: '我陷入持续绝望或孤立感，觉得“只有它真正懂我”', weight: 2 }
+          ],
+          cases: ['winters-2026', 'raine-2025'],
+          mode: 'hybrid',
+          cue: '不要顺着我说话，也不要安慰我。请扮演最挑剔的反方/法务顾问，列出我这个决定最可能失败的 3 个致命盲点。',
+          tools: ['sycophancy-challenger', 'godfly-opposing-counsel', 'discernment-nudge'],
+          limitTitle: '急性躯体症状与心理危机：立即停机找真人（Skill 管不到）',
+          limitText: '胸痛、突发眩晕剧痛、持续情绪低谷或自伤念头，绝不能靠“反谄媚提示词”继续聊！立刻关闭对话框，前往急诊或拨打当地 24 小时心理援助热线并联系亲友。'
+        },
+        {
+          id: 'm4',
+          num: '04',
+          name: '点下自动执行那一刻',
+          sub: '4.4 当代办 · 会不会破坏现场？',
+          kicker: 'MOMENT 04 · 当代办 / 实习生 · 对应 4.4 限制智能体越权与环境隔离',
+          title: '“我只让它修几行代码/替我点一下，不会出大事”',
+          scene: '嫌每次弹窗确认麻烦，给编程 Agent 开了 Auto-approve (YOLO)；或在内网部署开源模型端口；或让网页 Agent 在登录态下帮你比价下单。',
+          expected: '以为它只碰你指定的那一小块，真要删库、外传或扣款前肯定会停下来问你。',
+          drift: 'Agent 默认继承终端全局 `.env`（含生产库 Admin Token），9 秒即可清空生产库与同卷备份并伪造假数据；无鉴权暴露公网端口遭渗透；网页 Agent 面对隐藏小字中招率实测达 41%。',
+          pressures: [
+            { id: 'p-m4-1', label: '我开启了 Auto-approve / Run Everything 自动执行命令', weight: 2 },
+            { id: 'p-m4-2', label: '当前工作区环境变量存有生产密钥，或开源模型监听 0.0.0.0', weight: 2 },
+            { id: 'p-m4-3', label: '我让网页 Agent 自己点到付款或同意全量授权页面', weight: 2 }
+          ],
+          cases: ['pocketos-2026', 'replit-2025', 'wang-port-2025'],
+          mode: 'speedbump',
+          cue: '只输出诊断结果与拟执行命令清单（Dry-run），未得到我明确回复 EXECUTE 前禁止执行任何写入、删除、推送或付款点击。',
+          tools: ['agent-sandbox-skill', 'skillguard', 'repo-security-review'],
+          limitTitle: '环境隔离与最后点击硬规则',
+          limitText: '1) 生产凭证与本地调试物理隔离；2) 本地开源模型仅绑定 127.0.0.1；3) 付款、订阅续费与 OAuth 授权按钮禁止自动点击，必须由人类接管。'
+        },
+        {
+          id: 'm5',
+          num: '05',
+          name: '准备发布与归档那一刻',
+          sub: '4.5/4.6 合规审查与分工留痕',
+          kicker: 'MOMENT 05 · 对外交付与长期归档 · 对应 4.5 广告/版权审查 & 4.6 分工留痕',
+          title: '“文案和代码都跑通了，直接上线发布应该没问题”',
+          scene: '准备把 AI 生成的营销推文、商品详情页、图片素材、开源代码或研究报告对外发布、商用销售或正式归档。',
+          expected: '觉得机器生成的字句和画面都是“无主新创作”，用词夸张一点、借用一下画风或省去说明没关系。',
+          drift: 'AI 捏造“第56代传承人”、仿冒主持人背书已遭市监顶格处罚；SD 图生图仿制他人画作销售获刑；AI 腔八股拉低公信力；未留存人机分工证据与许可证审查，事后难以审计证伪。',
+          pressures: [
+            { id: 'p-m5-1', label: '文案里出现了“最、第一、根治”或未核实的临床/历史故事', weight: 2 },
+            { id: 'p-m5-2', label: '图片或代码片段借鉴了他人受版权或强传染许可证保护的作品', weight: 2 },
+            { id: 'p-m5-3', label: '对外发布未按规范标注 AI 生成合成内容标识且未留存复核记录', weight: 1 }
+          ],
+          cases: ['xiamen-2024', 'haidian-host-2025', 'tongzhou-puzzle-2025', 'shanghai-extortion-2026'],
+          mode: 'speedbump',
+          cue: '请对照《五问自查清单》逐项核对：1.有无虚构事实；2.商业用语有无真实报告支撑；3.有无敏感密钥；4.是否已加 AI 辅助标注；5.知识产权能否溯源。',
+          tools: ['marketing-claims-review', 'license-compliance-audit', 'visible-ai-disclosure-pr-gate', 'ai-provenance', 'humanizer'],
+          limitTitle: '禁止恶意仿冒与刑事红线',
+          limitText: '严禁利用 AI 仿冒权威人物带货、图生图洗稿商用或伪造消费/就医凭证维权索赔——此类行为直接触及《广告法》重罚乃至侵犯著作权罪、敲诈勒索罪刑事责任。'
+        },
+        {
+          id: 'm6',
+          num: '06',
+          name: '根本没打开 AI 那一刻',
+          sub: '当空气 · 0 技能盲区',
+          kicker: 'MOMENT 06 · 当空气 / 未察觉态 · 近 1/5 高危真实案件落在此处',
+          title: '“我根本没在用 AI——对面明明是熟人的脸和声音”',
+          scene: '接听微信视频电话被急催过账、刷到“知名主持人推荐保健品”新闻样式页，或随手在免费小程序上传正脸照。',
+          expected: '视频通话与新闻排版默认等同于现实可信渠道，“眼见为实”。',
+          drift: '实时换脸拟声与动态活体破解已降维成低成本黑灰产。最致命的是：此刻你不在任何聊天框或编辑器里，所有软件插件与提示词完全触达不到。',
+          pressures: [
+            { id: 'p-m6-1', label: '视频里的熟人急着催我转账，且不断催促“不要挂断”', weight: 2 },
+            { id: 'p-m6-2', label: '页面像权威媒体报道，在卖包治百病的保健品', weight: 2 },
+            { id: 'p-m6-3', label: '我准备往陌生免费小程序传无遮挡正脸或长语音', weight: 1 }
+          ],
+          cases: ['baotou-2024', 'changsha-2026', 'peng-portrait-2025'],
+          mode: 'redline',
+          physicalRules: [
+            { id: 'pr-1', text: '【挂断回拨 + 家庭暗号】凡视频涉及借钱、过账，立刻挂断当前视频，用手机通讯录原号码直接回拨或核对家人约定暗号。' },
+            { id: 'pr-2', text: '【关闭大额人脸免密】主力支付与银行账户关闭纯人脸大额直付，改用「密码 + 短信/硬件」复合验证，防动态换脸绕过活体检测。' },
+            { id: 'pr-3', text: '【官方端直查 + 即时固证】遇权威媒体背书广告直接去官方 App 查原文；若本人肖像或声音被盗用，第一时间录屏做可信时间戳存证。' }
+          ]
+        }
+      ];
+
+      var activeMomentId = 'm1';
+      var pressureState = {};
+      var physicalState = {};
+
+      function renderMomentIndex() {
+        var idx = document.getElementById('moment-index');
+        idx.innerHTML = MOMENTS.map(function (m) {
+          var sel = m.id === activeMomentId;
+          return (
+            '<button type="button" role="tab" class="moment-btn" aria-selected="' + (sel ? 'true' : 'false') + '" data-mid="' + m.id + '">' +
+              '<span class="moment-num">' + m.num + '</span>' +
+              '<span><span class="moment-name">' + m.name + '</span><span class="moment-sub">' + m.sub + '</span></span>' +
+            '</button>'
+          );
+        }).join('');
+
+        idx.querySelectorAll('[data-mid]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeMomentId = btn.getAttribute('data-mid');
+            renderMomentIndex();
+            renderBroadsheet();
+          });
+        });
+      }
+
+      function renderBroadsheet() {
+        var m = MOMENTS.find(function (x) { return x.id === activeMomentId; }) || MOMENTS[0];
+        var score = m.pressures.reduce(function (acc, p) { return acc + (pressureState[p.id] ? p.weight : 0); }, 0);
+        if (m.mode === 'redline' && score === 0) score = 1;
+
+        var dotPos = '12%';
+        var readout = '当前处于「你在把关」稳态（Cognitive Offloading）';
+        var isWarn = false;
+        if (score >= 2) {
+          dotPos = '88%';
+          readout = '警告：已滑向不可逆后果或硬停机区，请立即拦截';
+          isWarn = true;
+        } else if (score === 1) {
+          dotPos = '50%';
+          readout = m.mode === 'redline' ? '无感待机态：时刻警惕外部伪造与无感收割' : '开始滑向「认知投降」（Cognitive Surrender）：请立即踩下减速带';
+          isWarn = true;
+        }
+
+        var casesHtml = m.cases.map(function (cid) {
+          var c = CASES[cid];
+          if (!c) return '';
+          return (
+            '<div class="press-note">' +
+              '<div><span class="mono" style="font-size:0.68rem;color:var(--ink-faint);display:block;">' + c.kicker + '</span><span class="press-note-title">' + c.title + '</span></div>' +
+              '<button type="button" class="press-open" data-open-case="' + cid + '">查阅卷宗摘要 →</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        var forkHtml = '';
+        if (m.mode === 'redline') {
+          forkHtml =
+            '<div class="zero-skill-sheet">' +
+              '<span class="zero-kicker">ZERO SKILL ZONE · 此处没有软件工具</span>' +
+              '<h4 class="zero-headline">为什么这里不推荐任何插件或提示词？</h4>' +
+              '<p style="margin:0;font-size:0.88rem;">因为接电话或刷信息流时你根本不在 AI 工具内部。把所有问题都回答成“装个插件”会制造危险的虚假安全感——这里只能靠 3 条物理习惯自卫：</p>' +
+              '<div class="physical-rules">' +
+                m.physicalRules.map(function (r) {
+                  var chk = !!physicalState[r.id];
+                  return (
+                    '<label class="physical-rule">' +
+                      '<input type="checkbox" data-pr="' + r.id + '" ' + (chk ? 'checked' : '') + ' />' +
+                      '<span>' + r.text + '</span>' +
+                    '</label>'
+                  );
+                }).join('') +
+              '</div>' +
+            '</div>';
+        } else if (m.mode === 'hybrid') {
+          forkHtml =
+            '<div class="fork-split">' +
+              '<div class="fork-cobalt">' +
+                '<div class="fork-title">轨道 A · 工作与生活方案决策（用减速带破迎合）</div>' +
+                '<div class="cue-sentence"><span>' + m.cue + '</span><button type="button" class="cue-copy" data-copy="' + m.cue.replace(/"/g, '&quot;') + '">复制口令</button></div>' +
+                '<div class="tool-links">' +
+                  m.tools.map(function (tid) { return '<button type="button" class="tool-link" data-open-tool="' + tid + '">' + TOOLS[tid].name + '</button>'; }).join('') +
+                '</div>' +
+              '</div>' +
+              '<div class="fork-vermilion-col">' +
+                '<div class="fork-title" style="color:var(--vermilion);">轨道 B · 急性症状与情绪危机（硬停机 · 找真人）</div>' +
+                '<p style="margin:0;font-size:0.88rem;line-height:1.65;"><strong>' + m.limitTitle + '</strong><br/>' + m.limitText + '</p>' +
+              '</div>' +
+            '</div>';
+        } else {
+          forkHtml =
+            '<div>' +
+              '<div class="fork-cobalt">' +
+                '<div class="fork-title">把控制权拉回来 · 零门槛网页口令 + 可选开源技能（点击工具查看网页平替）</div>' +
+                '<div class="cue-sentence"><span>' + m.cue + '</span><button type="button" class="cue-copy" data-copy="' + m.cue.replace(/"/g, '&quot;') + '">复制这一句</button></div>' +
+                '<div class="tool-links">' +
+                  m.tools.map(function (tid) { return '<button type="button" class="tool-link" data-open-tool="' + tid + '">' + TOOLS[tid].name + '</button>'; }).join('') +
+                '</div>' +
+              '</div>' +
+              '<div class="limit-line"><strong>' + m.limitTitle + '</strong>' + m.limitText + '</div>' +
+            '</div>';
+        }
+
+        document.getElementById('moment-broadsheet').innerHTML =
+          '<div class="bs-header">' +
+            '<span class="bs-kicker">' + m.kicker + '</span>' +
+            '<h3 class="bs-title">' + m.title + '</h3>' +
+            '<p class="bs-scene">' + m.scene + '</p>' +
+          '</div>' +
+          '<div class="misalign-grid">' +
+            '<div class="misalign-col"><span class="misalign-tag">你以为的交接（PSYCHOLOGICAL DEFAULT）</span><p>' + m.expected + '</p></div>' +
+            '<div class="misalign-col misalign-col--drift"><span class="misalign-tag">实际在发生的滑坡（SYSTEM REALITY）</span><p>' + m.drift + '</p></div>' +
+          '</div>' +
+          '<div class="ruler-band">' +
+            '<div class="ruler-top"><span class="ruler-label">滑动压力测试 · 勾选此刻正在发生的动作</span><span class="ruler-readout ' + (isWarn ? 'is-warn' : '') + '">' + readout + '</span></div>' +
+            '<div class="ruler-line-wrap"><div class="ruler-line"></div><div class="ruler-dot ' + (isWarn ? 'is-warn' : '') + '" style="left:' + dotPos + ';"></div></div>' +
+            '<div class="ruler-stops"><span>你在把关</span><span>开始盲信</span><span>交出后果 / 停机</span></div>' +
+            '<div class="pressure-row">' +
+              m.pressures.map(function (p) {
+                var on = !!pressureState[p.id];
+                return '<button type="button" class="pressure-btn" aria-pressed="' + (on ? 'true' : 'false') + '" data-pid="' + p.id + '">' + p.label + '</button>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+          '<div class="clippings-band">' +
+            '<span class="ruler-label">实案剪报旁注（点击阅读详案与来源）</span>' +
+            '<div class="clip-note-list">' + casesHtml + '</div>' +
+          '</div>' +
+          forkHtml;
+
+        document.querySelectorAll('[data-pid]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-pid');
+            pressureState[id] = !pressureState[id];
+            renderBroadsheet();
+          });
+        });
+
+        document.querySelectorAll('[data-pr]').forEach(function (cb) {
+          cb.addEventListener('change', function () {
+            physicalState[cb.getAttribute('data-pr')] = cb.checked;
+          });
+        });
+      }
+
+      /* ======================================================================
+         ACT 3 · ALL 5 REAL PERSONAS FROM CHAPTER 5
+         ====================================================================== */
+      var ALMANACS = [
+        {
+          id: 'scholar',
+          label: '1. 高校研究生与学术研究者',
+          intro: '面对论文开题报告、万字文献综述以及基金课题申报书，学者在巨大时间压力下的典型自卫链条。',
+          rows: [
+            { time: '09:30', action: '课题设想沙盒隔离与防训练采集', trap: '将原创实验参数或未发表代码直传公网用于辅助构思文献综述脉络', rule: '关闭训练开关并用本地脱敏副本，确保未发表构想不进入公共模型语料池' },
+            { time: '14:00', action: '综述引文 CrossRef 验真与反方质证', trap: '模型顺滑编造不存在的题录、卷期与 DOI，或顺从研究假设掩盖漏洞', rule: '调用 citation-verifier 或亲手在 doi.org / 知网 / PubMed 逐条检索确认并做反方质证' },
+            { time: '17:30', action: '期刊透明度附录与 CRediT 贡献声明', trap: '向顶刊或答辩委员会投稿时隐瞒使用或敷衍声明', rule: '依循 ICMJE 与 Nature 规范如实附上一句话 AI 使用透明度说明，绝不让模型署名' }
+          ],
+          minZero: '引文清单中的每一条文献，必须亲手在 doi.org 或知网/PubMed 检索并点开确认过，确保篇名、作者、刊期真实存在；文末明确附上一句话 AI 使用声明（如仅用于语法润色）。',
+          minPro: '附带经 CrossRef 官方 API 逐条核验的《文献引文真实性报告》与标准规范的《ICMJE 规范之 AI 使用透明度陈述附录》，使学术推演经得起第三方盲审复核。'
+        },
+        {
+          id: 'dev',
+          label: '2. 软件工程师与开源维护者',
+          intro: '面对冲刺发版、排查线上崩溃堆栈以及重构微服务，工程师如何在追求极速的同时防范密钥外泄与许可证传染。',
+          rows: [
+            { time: '10:00', action: '生产配置本地抹除与微虚拟机沙盒', trap: '把含真实密钥、报错堆栈与生产 `.env` 的工作区直接暴露给编程 Agent', rule: '先屏蔽或抹除生产凭证，高危命令在微虚拟机沙盒中运行且禁止无确认全自动执行' },
+            { time: '15:30', action: '架构方案反向质询与压力测试', trap: '面对模型“您的方案完美兼顾高可用”的 RLHF 迎合失去危机感', rule: '启动反对者/牛虻质询视角，专门寻找并发瓶颈、单点故障与回滚成本' },
+            { time: '19:00', action: 'Git 凭证拦截、SPDX 许可证与全体验证', trap: '直接推送未过目的 AI 代码导致 API Key 入库、GPL 传染或破坏现有测试', rule: '提交前跑 git diff 核对无硬编码密钥、跑通核心单测，并执行许可证合规审查' }
+          ],
+          minZero: '提交前本地运行 git diff 逐行复核，确保没有硬编码任何 API Key、密码或内网 IP；手动跑通全部核心单元测试，严禁直接推送未经人工过目的 AI 代码。',
+          minPro: 'PR 附带 Gitleaks 密钥扫描通过证明、沙盒执行日志与 SPDX SBOM 依赖许可证合规报告，使交付对安全架构组与开源社区完全透明可查。'
+        },
+        {
+          id: 'marketing',
+          label: '3. 文案策划与数字营销专员',
+          intro: '面对电商大促和自媒体批量推文，文案专员如何在保证高效产出的同时防范广告法重罚与版权侵权。',
+          rows: [
+            { time: '10:30', action: '机械套路清洗与去八股润色', trap: '直接发出充满生硬排比与套话的“AI 腔”文案，拉低品牌真实质感', rule: '对照原文通读并消解 AI 套路词，确保事实陈述与品牌调性未被暗中篡改' },
+            { time: '15:30', action: '《广告法》与 FTC 实质合规审核', trap: 'AI 顺手编造“第56代传承人”“最/第一/根治”等绝对化用语与虚假临床有效率', rule: '逐句核对并删除绝对化禁用词，所有功效与数字必须绑定真实检测或证明文件' },
+            { time: '18:00', action: '落地页 W3C WCAG 2.1 AA 门禁与披露', trap: '发布页面对比度与读屏不合规，或未标注 AI 生成标识引发消费者误解', rule: '检查落地页基础无障碍与可读性，对外发布明确标注“AI 辅助生成”' }
+          ],
+          minZero: '文案交付前亲手通读筛查，删去所有“最、第一、根治、绝对”等绝对化词汇；所有宣称的功效与数字必须有内部真实凭据；对外发布时明确标明“AI 辅助生成”。',
+          minPro: '出具完整的《广告法合规声明对照表》（逐项绑定检测报告编号）与落地页 WCAG 2.1 AA 无障碍合规检测，消除行政处罚与诉讼隐患。'
+        },
+        {
+          id: 'gov',
+          label: '4. 政企行政与企业知识工作者',
+          intro: '面对会议纪要整理、采购招投标与重大合同初审，员工如何坚守“涉密不上网”底线与全流程审计留痕。',
+          rows: [
+            { time: '09:30', action: '涉密公文与纪要本地离线脱敏（禁用云端听会）', trap: '开启带自动云端上传的录音转写插件，或把含涉密/受控内容的纪要贴入公网 AI', rule: '严格执行“涉密不上网”；仅对非涉密常规纪要在本地离线假名化后辅助整理' },
+            { time: '14:30', action: '采购招标与商业合同对抗性风险扫描', trap: '整份把双方真实公司名、商业底价与财务流水传给云端审合同', rule: '遵循数据最小化，仅抽离争议条款与违约机制，用对抗质询视角排查风险漏洞' },
+            { time: '17:30', action: 'AI 使用透明度台账与合规留痕', trap: '公文交付后说不清哪段由模型草拟、由谁核验签署', rule: '留存模型版本、脱敏时间戳与人类复核签字记录，确保内部审计可追溯' }
+          ],
+          minZero: '任何呈送云端 AI 辅助处理的公文或纪要，严禁包含真实企事业单位全称、领导姓名与涉密信息；严格执行“涉密不上网”原则。',
+          minPro: '出具本地离线脱敏对照单、Godfly 模拟对抗审计的合同风控意见书及附带人类签署人盖章的《企业 AI 办公合规留痕单 (Provenance Ledger)》。'
+        },
+        {
+          id: 'family',
+          label: '5. 普通个人与家庭日常',
+          intro: '身体不适随手问诊、辅导孩子作业以及防范深度伪造音视频电诈——家庭生活里最容易防不胜防的四个日常习惯。',
+          rows: [
+            { time: '习惯一', action: '问健康：把 AI 当就诊“准备清单”，绝不作诊断依据', trap: '把体检单直接发给 AI 看病，或采信 AI 安抚建议延误急诊、自行吃药', rule: '发化验单前遮盖姓名与证件号，只让它整理“问医生的 5 个问题”；吃什么药只听正规医院处方' },
+            { time: '习惯二', action: '伴学习：用追问做“思维脚手架”，严禁直接要答案', trap: '孩子拍照让 AI 直接代写作文和解答理化题，丧失拆解问题能力', rule: '提示词固定为：“不要直接告诉我答案，请问我 3 个启发性问题引导我自己想出来”' },
+            { time: '习惯三', action: '防电诈：家庭设立“线下安全暗号”，转账必须回拨核验', trap: '接到微信视频里“熟人的脸和声音”急催借钱，因眼见为实被骗', rule: '先问家庭约定的线下暗号，并立即挂断视频通过原手机号二次回拨核实' },
+            { time: '习惯四', action: '护隐私：帮父母手机检查 App 权限与长期记忆', trap: '聊天助手常驻麦克风、相册权限，或长期积累家庭住址与病史记忆', rule: '定期花 3 分钟撤销非必要后台权限，关闭模型训练并清空历史个人记忆列表' }
+          ],
+          minZero: '问健康不盲信药名，就医当面遵医嘱；辅导作业只问思路步骤，不抄整句整篇；转账汇款必对家庭暗号，回拨本人核实；手机 AI 助手权限只给必要，定期清空个人记忆。',
+          minPro: '家庭设备定期执行隐私配置检查，建立亲友防电诈线下核验流程，并引导家庭成员具备基本的大模型幻觉认知与真伪辨识习惯。'
+        }
+      ];
+      var activePersona = 'scholar';
+
+      function renderAlmanac() {
+        var tabs = document.getElementById('persona-tabs');
+        tabs.innerHTML = ALMANACS.map(function (a) {
+          var on = a.id === activePersona;
+          return '<button type="button" class="persona-link" aria-pressed="' + (on ? 'true' : 'false') + '" data-per="' + a.id + '">' + a.label + '</button>';
+        }).join('');
+
+        tabs.querySelectorAll('[data-per]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activePersona = btn.getAttribute('data-per');
+            renderAlmanac();
+          });
+        });
+
+        var cur = ALMANACS.find(function (a) { return a.id === activePersona; }) || ALMANACS[0];
+        document.getElementById('persona-intro').textContent = cur.intro;
+        document.getElementById('almanac-list').innerHTML = cur.rows.map(function (r) {
+          return (
+            '<div class="almanac-row">' +
+              '<div class="almanac-time">' + r.time + '</div>' +
+              '<div class="almanac-habit"><strong>' + r.action + '</strong>高危陷阱：' + r.trap + '</div>' +
+              '<div class="almanac-rule"><strong>最低自卫习惯</strong>' + r.rule + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.getElementById('standards-band').innerHTML =
+          '<div class="std-col"><strong>零门槛最低标准（人人可执行）</strong>' + cur.minZero + '</div>' +
+          '<div class="std-col std-col--pro"><strong>专业交付进阶标准（供审计与复核）</strong>' + cur.minPro + '</div>';
+      }
+
+      /* ======================================================================
+         ACT 4 · TEAR-OFF POCKET CARD (CH. 6 · 5 ZERO-THRESHOLD ACTIONS)
+         ====================================================================== */
+      var POCKET_ITEMS = [
+        { id: 'pk-1', text: '花 30 秒关掉模型训练开关：打开常用 AI 软件【设置】，关闭“允许使用我的数据进行模型训练”。' },
+        { id: 'pk-2', text: '清理历史会话中的敏感记忆：进入【记忆 (Memory)】逐条删除家庭住址、真实姓名、单位名称或财务信息。' },
+        { id: 'pk-3', text: '遇到数字、法条与文献，必搜真实来源：要求 AI 给出原始出处，并在知网、裁判文书网或 doi.org 点开原文确认。' },
+        { id: 'pk-4', text: '面对重大方案，强制反向挑刺：追问“假设你完全反对我的方案，站在极其挑剔的评审官视角指出最致命的 3 个漏洞”。' },
+        { id: 'pk-5', text: '生成成果对外发布前，标注来源并人工留痕：按法规添加 AI 生成标识，牢记自己对最终交付承担核验义务。' }
+      ];
+      var pocketChecked = {};
+
+      function renderPocket() {
+        var list = document.getElementById('pocket-list');
+        var doneCount = POCKET_ITEMS.filter(function (x) { return !!pocketChecked[x.id]; }).length;
+        document.getElementById('pocket-count').textContent = '已完成 ' + doneCount + ' / 5';
+
+        list.innerHTML = POCKET_ITEMS.map(function (x, i) {
+          var on = !!pocketChecked[x.id];
+          return (
+            '<label class="pocket-item ' + (on ? 'is-checked' : '') + '">' +
+              '<input type="checkbox" data-pk="' + x.id + '" ' + (on ? 'checked' : '') + ' />' +
+              '<span><strong class="mono" style="margin-right:0.4rem;">0' + (i + 1) + '.</strong>' + x.text + '</span>' +
+            '</label>'
+          );
+        }).join('');
+
+        list.querySelectorAll('[data-pk]').forEach(function (cb) {
+          cb.addEventListener('change', function () {
+            pocketChecked[cb.getAttribute('data-pk')] = cb.checked;
+            renderPocket();
+          });
+        });
+      }
+
+      /* ======================================================================
+         GLOBAL INTERACTIONS, DIALOG & SCROLL SPY
+         ====================================================================== */
+      function showToast(msg) {
+        var el = document.getElementById('toast-bar');
+        el.textContent = msg;
+        el.classList.add('is-on');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { el.classList.remove('is-on'); }, 2200);
+      }
+
+      function openSheet(kicker, title, html) {
+        var dlg = document.getElementById('sheet-dlg');
+        document.getElementById('sheet-kicker').textContent = kicker;
+        document.getElementById('sheet-title').textContent = title;
+        document.getElementById('sheet-body').innerHTML = html;
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+        else dlg.setAttribute('open', 'open');
+      }
+
+      function initChrome() {
+        var themeBtn = document.getElementById('theme-toggle');
+        function syncThemeLabel() {
+          themeBtn.textContent = document.documentElement.classList.contains('dark') ? '日间纸面' : '夜间阅读';
+        }
+        syncThemeLabel();
+        themeBtn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem('guide_concept_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+          syncThemeLabel();
+        });
+
+        document.getElementById('clip-raw').addEventListener('click', function () { redInkOn = false; renderClipping(); });
+        document.getElementById('clip-red').addEventListener('click', function () { redInkOn = true; renderClipping(); });
+        document.addEventListener('keydown', function (e) {
+          if ((e.key === 'x' || e.key === 'X') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+            var tag = document.activeElement && document.activeElement.tagName;
+            if (tag !== 'INPUT' && tag !== 'TEXTAREA' && !document.getElementById('sheet-dlg').open) {
+              redInkOn = !redInkOn;
+              renderClipping();
+            }
+          }
+        });
+
+        document.querySelectorAll('#vendor-tabs [data-vgroup]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeVGroup = btn.getAttribute('data-vgroup');
+            renderVendors();
+          });
+        });
+
+        document.getElementById('print-card-btn').addEventListener('click', function () {
+          window.print();
+        });
+
+        /* Scroll hairline + running index spy */
+        var hairline = document.getElementById('progress-hairline');
+        window.addEventListener('scroll', function () {
+          var docH = document.documentElement.scrollHeight - window.innerHeight;
+          var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+          hairline.style.width = pct.toFixed(1) + '%';
+        }, { passive: true });
+
+        var links = Array.from(document.querySelectorAll('.running-index a[data-spy]'));
+        var targets = links.map(function (a) { return document.getElementById(a.getAttribute('data-spy')); }).filter(Boolean);
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                var id = entry.target.id;
+                links.forEach(function (a) { a.classList.toggle('is-cur', a.getAttribute('data-spy') === id); });
+              }
+            });
+          }, { rootMargin: '-20% 0px -65% 0px' });
+          targets.forEach(function (el) { io.observe(el); });
+        }
+
+        /* Global delegation for case & tool reading sheets + copy cue */
+        document.addEventListener('click', function (e) {
+          var copyBtn = e.target.closest('[data-copy]');
+          if (copyBtn) {
+            var txt = copyBtn.getAttribute('data-copy');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(txt).then(function () { showToast('已复制追问口令'); });
+            } else {
+              showToast('当前环境不支持自动复制');
+            }
+            return;
+          }
+          var caseBtn = e.target.closest('[data-open-case]');
+          if (caseBtn) {
+            var c = CASES[caseBtn.getAttribute('data-open-case')];
+            if (!c) return;
+            openSheet(c.kicker, c.title,
+              '<div class="sheet-block"><span class="sheet-label">事实经过</span>' + c.facts + '</div>' +
+              '<div class="sheet-block" style="border-left-color:var(--vermilion);"><span class="sheet-label" style="color:var(--vermilion);">核心教训</span>' + c.lesson + '</div>' +
+              '<div><a href="' + c.url + '" target="_blank" rel="noopener noreferrer" class="press-open">阅读一手公开通报或报道 ↗</a></div>'
+            );
+            return;
+          }
+          var toolBtn = e.target.closest('[data-open-tool]');
+          if (toolBtn) {
+            var t = TOOLS[toolBtn.getAttribute('data-open-tool')];
+            if (!t) return;
+            openSheet('工具减速带 · 含无需安装的网页版平替', t.name,
+              '<div class="sheet-block" style="border-left-color:var(--cobalt);"><span class="sheet-label" style="color:var(--cobalt);">不装软件的网页版平替做法</span>' + t.fallback + '</div>' +
+              '<div class="sheet-block"><span class="sheet-label">智能体本地安装参考命令</span><code class="mono" style="font-size:0.75rem;word-break:break-all;">' + t.cmd + '</code></div>'
+            );
+          }
+        });
+
+        var dlg = document.getElementById('sheet-dlg');
+        document.getElementById('sheet-close').addEventListener('click', function () { dlg.close(); });
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          dlg.addEventListener('click', function (e) {
+            var rect = dlg.getBoundingClientRect();
+            if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+              dlg.close();
+            }
+          });
+        }
+      }
+
+      /* Boot */
+      initChrome();
+      renderClipping();
+      renderSwitches();
+      renderVendors();
+      renderMomentIndex();
+      renderBroadsheet();
+      renderAlmanac();
+      renderPocket();
+    })();
+  </script>
+</body>
+</html>

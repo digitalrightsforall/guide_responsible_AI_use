@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="scroll-smooth">
+<html lang="zh-CN" data-canvas="warm" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,8 +13,8 @@
   <meta property="og:site_name" content="普通人的数字权利 · Responsible & Safe AI Use" />
   <meta property="og:title" content="负责任与安全使用 AI 实务指南 - 普通人的数字权利" />
   <meta property="og:description" content="用 44 项开源技能与 6 大核心工作流场景，系统解构如何在大模型时代保护个人数据主权与职业诚信。" />
-  <link rel="canonical" href="https://putongren.org/guide_responsible_AI_use/" />
-  <meta property="og:url" content="https://putongren.org/guide_responsible_AI_use/" />
+  <link rel="canonical" href="https://rai.putongren.org/" />
+  <meta property="og:url" content="https://rai.putongren.org/" />
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -24,13 +24,10 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>" />
   
   <link rel="stylesheet" href="css/tailwind.css" />
-  <!-- Google Fonts: Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Global Custom Styles -->
   <link rel="stylesheet" href="css/style.css?v=1791877552129" />
+  <link rel="stylesheet" href="css/publication-modes.css" />
 
   <!-- Inline Script for Theme to Avoid FOUC -->
   <script>
@@ -49,123 +46,132 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-brand/20 selection:text-brand">
+<body data-mode="editorial" class="min-h-screen flex flex-col antialiased selection:bg-brand/20 selection:text-brand">
 
   <!-- Reading Progress Bar -->
   <div id="reading-progress" class="guide-progress-bar" style="width: 0%;" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-  <header id="site-header" class="sticky top-0 z-50 w-full nav-glass">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-      <!-- Logo & Title -->
-      <a href="index.html" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand/10 dark:bg-brand/20 flex items-center justify-center transition-transform group-hover:scale-105 text-brand shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <header id="site-header" class="sticky top-0 z-40 w-full backdrop-blur-md bg-surface/90 dark:bg-slate-950/90 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 gap-3">
+      <a href="index.html" class="flex items-center gap-3 group min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-brand/10 dark:bg-brand/20 flex items-center justify-center text-brand dark:text-brand-container group-hover:scale-105 transition-transform shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             <path d="M9 12l2 2 4-4"/>
           </svg>
         </div>
-        <div>
-          <div class="font-extrabold text-sm sm:text-lg text-slate-900 dark:text-white tracking-tight leading-none mb-1">
-            <span id="nav-brand-title">负责任与安全使用 AI</span>
-          </div>
-          <div class="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400">
-            <span id="nav-brand-sub">普通人的数字权利 社区共建</span>
-          </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-bold text-slate-900 dark:text-white tracking-tight text-sm sm:text-base leading-none truncate" id="nav-brand-title">普通人的数字权利</span>
+          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wide mt-0.5 truncate" id="nav-brand-sub">Responsible & Safe AI Use</span>
         </div>
       </a>
 
-      <!-- Desktop Nav Items -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
-        <a href="index.html" class="nav-link-animated active text-brand font-bold" id="nav-link-guide" data-page="guide">实务指南</a>
-        <a href="library.html" class="nav-link-animated hover:text-brand dark:hover:text-white" id="nav-link-library" data-page="library">技能库</a>
-        <a href="incidents.html" class="nav-link-animated hover:text-brand dark:hover:text-white" id="nav-link-incidents" data-page="incidents">真实案例库</a>
-        <a href="https://putongren.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-brand transition-colors text-slate-500 dark:text-slate-400">
-          <span id="nav-link-putongren">普通人的数字权利 官网</span>
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Primary navigation">
+          <a href="index.html" class="text-brand dark:text-brand-container font-bold border-b-2 border-brand dark:border-brand-container pb-1 whitespace-nowrap" id="nav-link-guide" data-page="guide" aria-current="page">实务指南</a>
+          <a href="default-check.html" class="text-slate-600 dark:text-slate-300 hover:text-brand dark:hover:text-brand-container transition-colors whitespace-nowrap" id="nav-link-default-check" data-page="default-check">默认状态自检</a>
+          <a href="library.html" class="text-slate-600 dark:text-slate-300 hover:text-brand dark:hover:text-brand-container transition-colors whitespace-nowrap" id="nav-link-library" data-page="library">技能库</a>
+          <a href="incidents.html" class="text-slate-600 dark:text-slate-300 hover:text-brand dark:hover:text-brand-container transition-colors whitespace-nowrap" id="nav-link-incidents" data-page="incidents">真实案例库</a>
       </nav>
 
-      <!-- Action Utilities -->
-      <div class="flex items-center gap-1.5 sm:gap-3">
-        <!-- Language Switcher -->
-        <button id="lang-toggle" class="min-h-[44px] min-w-[44px] px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-brand text-slate-700 dark:text-slate-200 transition-all flex items-center justify-center gap-1 shadow-xs cursor-pointer" aria-label="切换中英语言">
-          <svg class="w-3.5 h-3.5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
-          <span id="t-lang-btn">English</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="lang-toggle-btn" type="button" class="min-w-[44px] min-h-[44px] px-3 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-brand hover:text-brand transition-colors flex items-center justify-center gap-1.5 cursor-pointer" aria-label="切换至英文 / Switch to English">
+          <span id="t-lang-btn">EN</span>
         </button>
 
-        <!-- Dark Mode Toggle -->
-        <button id="theme-toggle" aria-label="Toggle theme" class="min-h-[44px] min-w-[44px] p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer flex items-center justify-center">
-          <svg class="w-4 h-4 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
-          <svg class="w-4 h-4 block dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+        <button id="theme-toggle-btn" type="button" class="min-w-[44px] min-h-[44px] rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-brand hover:text-brand transition-colors cursor-pointer flex items-center justify-center" aria-label="切换深浅色主题 / Toggle theme">
+          <svg id="theme-icon-dark" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="theme-icon-light" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
         </button>
-
-        <!-- GitHub -->
-        <a id="nav-github-link" href="https://github.com/digitalrightsforall/guide_responsible_AI_use" target="_blank" rel="noopener noreferrer" class="min-h-[44px] min-w-[44px] p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors flex items-center justify-center" title="GitHub Repository">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
       </div>
     </div>
-  </header>
-  <nav id="site-mobile-nav" class="md:hidden flex items-center justify-around py-2 px-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 text-xs font-bold shadow-xs sticky top-16 z-40" aria-label="移动端快捷导航">
-    <a href="index.html" class="text-brand font-extrabold flex items-center gap-1" id="m-nav-guide-link" data-page="guide">
-      <span id="m-nav-guide">实务指南</span>
-    </a>
-    <span class="text-slate-300 dark:text-slate-700">|</span>
-    <a href="library.html" class="text-slate-600 dark:text-slate-400 hover:text-brand flex items-center gap-1" id="m-nav-library-link" data-page="library">
-      <span id="m-nav-library">技能库</span>
-    </a>
-    <span class="text-slate-300 dark:text-slate-700">|</span>
-    <a href="incidents.html" class="text-slate-600 dark:text-slate-400 hover:text-brand flex items-center gap-1" id="m-nav-incidents-link" data-page="incidents">
-      <span id="m-nav-incidents">案例库</span>
-    </a>
-    <span class="text-slate-300 dark:text-slate-700">|</span>
-    <a href="https://putongren.org" target="_blank" rel="noopener noreferrer" class="text-slate-600 dark:text-slate-400 hover:text-brand flex items-center gap-1">
-      <span id="m-nav-putongren">官网 ↗</span>
-    </a>
-  </nav>
+  </div>
+</header>
+  <nav id="site-mobile-nav" class="md:hidden border-b border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 px-4 flex items-center gap-3 overflow-x-auto text-xs font-medium sticky top-16 z-30 backdrop-blur-md" style="scrollbar-width:none;-webkit-overflow-scrolling:touch;" aria-label="Mobile navigation">
+  <a href="index.html" class="inline-flex items-center min-h-[44px] px-2 text-brand dark:text-brand-container font-bold border-b-2 border-brand dark:border-brand-container shrink-0 whitespace-nowrap" id="m-nav-guide" data-page="guide" aria-current="page">实务指南</a>
+  <a href="default-check.html" class="inline-flex items-center min-h-[44px] px-2 text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap" id="m-nav-default-check" data-page="default-check">默认状态自检</a>
+  <a href="library.html" class="inline-flex items-center min-h-[44px] px-2 text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap" id="m-nav-library" data-page="library">技能库</a>
+  <a href="incidents.html" class="inline-flex items-center min-h-[44px] px-2 text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap" id="m-nav-incidents" data-page="incidents">真实案例库</a>
+</nav>
 
   <!-- Hero Header Section (Editorial Left-Aligned Layout - F-03) -->
-  <section class="relative py-10 sm:py-12 md:py-16 bg-gradient-to-b from-brand/4 via-transparent to-transparent border-b border-slate-200/80 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 dark:bg-brand/20 text-brand dark:text-brand-container text-xs font-bold tracking-wide hero-animate" id="hero-badge">
+  <!-- Compact Editorial Masthead + Default Quick-Check Bar + Persona Playlists -->
+  <section class="relative py-7 sm:py-9 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="max-w-3xl space-y-4">
+        <div class="pub-kicker" id="hero-badge">
           普通人的数字权利 · 实务行动指南
         </div>
-        <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight hero-animate" id="hero-title" style="animation-delay:0.05s">
+        <h1 class="pub-display text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight" id="hero-title">
           负责任与安全使用 AI：<br class="hidden sm:inline" /><span class="hand-drawn-underline" id="hero-title-highlight">普通人的实操指南</span>
         </h1>
-        <p class="text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed hero-animate" id="hero-subtitle" style="animation-delay:0.1s">
-          写给每天都在使用 AI 的普通人：先学会保护个人隐私与数据边界，再让工作成果经得起第三方核验。从日常对话防采集到生产成果防翻车的开源实操手册。
+        <p class="pub-lead text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed" id="hero-subtitle">
+          写给每天都在使用 AI 的普通人：先看清你未意识到的默认状态，再学会防采集、防盲信与让成果经得起第三方核验。
         </p>
 
-        <!-- Concise Data Metrics Bar (No emojis) -->
-        <div class="pt-2 flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-6 text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/70 dark:border-slate-800 pt-4">
+        <!-- Concise Meta Strip -->
+        <div class="pt-3 flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-6 text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/70 dark:border-slate-800">
           <div class="flex items-center gap-1.5 font-medium">
             <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
             <span id="meta-skills-count">44 项开源规范技能</span>
           </div>
           <div class="flex items-center gap-1.5 font-medium">
             <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
-            <span id="meta-scenarios">6 大核心工作流场景</span>
+            <span id="meta-scenarios">5 大高反差日常场景 · 32 起真实判例</span>
           </div>
           <div class="flex items-center gap-1.5 font-medium">
             <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
-            <span id="meta-read-time">建议阅读：快速上手 3 分钟 · 全文精读约 35 分钟</span>
+            <span id="meta-read-time">快速自检 30 秒 · 全文精读约 35 分钟</span>
           </div>
         </div>
 
-        <div class="pt-2 flex flex-wrap items-center gap-3">
-          <a href="#chapter-2" class="btn-primary px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2 font-bold shadow-xs">
-            <span id="hero-cta-playbook">30 秒安全速查 (第 2 章)</span>
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <div class="pt-1 flex flex-wrap items-center gap-3">
+          <a href="default-check.html" class="btn-primary min-h-[44px] px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2 font-bold shadow-xs">
+            <span id="hero-cta-default-check">30 秒默认状态自检</span>
+            <span aria-hidden="true">→</span>
           </a>
-          <a href="#chapter-1" class="px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-1.5 font-bold rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-brand hover:border-brand dark:hover:border-brand transition-colors">
-            <span id="hero-cta-start">从头阅读指南 (第 1 章)</span>
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+          <a href="#chapter-2" class="min-h-[44px] px-4 py-2.5 text-xs sm:text-sm inline-flex items-center gap-1.5 font-bold rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-brand hover:border-brand transition-colors">
+            <span id="hero-cta-playbook">4 个隐形开关 (第 2 章)</span>
           </a>
-          <a href="library.html" class="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-brand transition-colors group ml-1">
-            <span id="hero-cta-library">浏览 44 项实务技能库</span>
-            <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+          <a href="#chapter-1" class="min-h-[44px] px-3 py-2 text-xs sm:text-sm inline-flex items-center gap-1 font-bold text-slate-600 dark:text-slate-300 hover:text-brand transition-colors">
+            <span id="hero-cta-start">从第 1 章读起</span>
           </a>
+          <a href="library.html" class="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-brand dark:text-brand-container hover:underline ml-1">
+            <span id="hero-cta-library">浏览 44 项技能库 →</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 5-Pill Default Quick-Check Bar -->
+      <div class="p-4 rounded-2xl bg-white/85 dark:bg-slate-900/80 border border-slate-200/85 dark:border-slate-800 space-y-2.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400" id="quick-check-bar-title">
+          🎯 按你此刻正在做的事，30 秒直达「默认状态显影」：
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="default-check.html#workplace-writing" id="qc-pill-writing" class="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold pub-sem-surface pub-sem-surface--indigo hover:opacity-85 transition-opacity">📝 写公文/方案 ↗</a>
+          <a href="default-check.html#agent-coding" id="qc-pill-coding" class="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold pub-sem-surface pub-sem-surface--indigo hover:opacity-85 transition-opacity">💻 Agent 写代码/跑环境 ↗</a>
+          <a href="default-check.html#web-agent-browsing" id="qc-pill-web" class="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold pub-sem-surface pub-sem-surface--amber hover:opacity-85 transition-opacity">🛒 让 AI 逛网页/填表 ↗</a>
+          <a href="default-check.html#personal-advice-health" id="qc-pill-health" class="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold pub-sem-surface pub-sem-surface--amber hover:opacity-85 transition-opacity">🩺 查症状/情绪倾诉 ↗</a>
+          <a href="default-check.html#ambient-deepfake-family" id="qc-pill-family" class="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold pub-sem-surface pub-sem-surface--rose hover:opacity-85 transition-opacity">📞 熟人视频防深伪 ↗</a>
+        </div>
+      </div>
+
+      <!-- Reading Playlists by Persona -->
+      <div class="pub-playlist-bar !mb-0" aria-label="按身份选择阅读路径">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300" id="playlist-bar-title">📚 按身份选择推荐阅读路径 (Reading Playlists)：</span>
+        </div>
+        <div class="pub-playlist-pills" role="group" aria-labelledby="playlist-bar-title">
+          <button type="button" class="pub-playlist-btn min-h-[38px]" data-playlist="everyday" aria-pressed="true" id="pl-btn-everyday">🏠 普通日常用户</button>
+          <button type="button" class="pub-playlist-btn min-h-[38px]" data-playlist="scholar" aria-pressed="false" id="pl-btn-scholar">🎓 学者与高校师生</button>
+          <button type="button" class="pub-playlist-btn min-h-[38px]" data-playlist="writer" aria-pressed="false" id="pl-btn-writer">✍️ 职场与内容写作者</button>
+          <button type="button" class="pub-playlist-btn min-h-[38px]" data-playlist="developer" aria-pressed="false" id="pl-btn-developer">⚙️ 开发者与 Agent 用户</button>
+        </div>
+        <div id="playlist-recommendation" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 pt-1 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <!-- Populated dynamically by guide.js -->
         </div>
       </div>
     </div>
@@ -268,109 +274,98 @@
 
   </div>
 
-  <!-- Detail Modal for Inline Skill Pills -->
-  <div id="guide-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" style="display: none;">
-    <div class="modal-panel relative w-full max-w-3xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
-      <!-- Modal Header -->
-      <div class="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
-        <div>
-          <div class="flex flex-wrap items-center gap-2 mb-1.5">
-            <span id="modal-category" class="text-xs font-semibold text-slate-400"></span>
-            <span id="modal-timing-badge" class="text-xs font-medium text-slate-500 dark:text-slate-400"></span>
-          </div>
-          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight"></h3>
+  <!-- Native Detail Dialog for Inline Skill Pills -->
+  <dialog id="guide-modal" class="pub-dialog" closedby="any" aria-labelledby="modal-title">
+    <div class="pub-dialog-head">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span id="modal-category" class="text-xs font-semibold text-slate-400"></span>
+          <span id="modal-timing-badge" class="text-xs font-medium text-slate-500 dark:text-slate-400"></span>
         </div>
-        <button id="modal-close" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors" aria-label="关闭详情窗口">
+        <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight"></h3>
+      </div>
+      <form method="dialog">
+        <button id="modal-close" type="submit" class="pub-dialog-close" aria-label="关闭详情窗口">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
-      </div>
-
-      <!-- Modal Body Content -->
-      <div class="space-y-5 text-xs sm:text-sm" id="modal-body">
-        <!-- Populated dynamically by guide.js -->
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-        <div class="flex flex-wrap items-center gap-2">
-          <a id="modal-library-jump" href="library.html" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-brand hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            <span id="modal-library-jump-text">在技能库中查看并筛选</span>
-          </a>
-          <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-brand hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            <span id="modal-source-text">GitHub 源码</span>
-          </a>
-        </div>
-        <div>
-          <button id="modal-copy-btn" class="w-full sm:w-auto btn-primary px-5 py-2 text-xs flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
-            <span id="modal-copy-text">复制安装命令</span>
-          </button>
-        </div>
-      </div>
+      </form>
     </div>
-  </div>
 
-  <!-- Detail Modal for Inline Incident Pills -->
-  <div id="incident-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="incident-modal-title" aria-hidden="true" style="display: none;">
-    <div class="modal-panel relative w-full max-w-3xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
-      <!-- Modal Header -->
-      <div class="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
-        <div class="space-y-1.5 min-w-0 pr-2">
-          <div class="flex flex-wrap items-center gap-2" id="incident-modal-badges">
-            <!-- Populated dynamically -->
-          </div>
-          <h3 id="incident-modal-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug"></h3>
-        </div>
-        <button id="incident-modal-close" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors shrink-0" aria-label="关闭案件详情窗口">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    <div class="pub-dialog-body space-y-5 text-xs sm:text-sm" id="modal-body"></div>
+
+    <div class="pub-dialog-foot">
+      <div class="flex flex-wrap items-center gap-2">
+        <a id="modal-library-jump" href="library.html" class="min-h-[40px] px-3 sm:px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-brand hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <span id="modal-library-jump-text">在技能库中查看并筛选</span>
+        </a>
+        <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-brand hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span id="modal-source-text">GitHub 源码</span>
+        </a>
+      </div>
+      <div>
+        <button id="modal-copy-btn" type="button" class="w-full sm:w-auto btn-primary min-h-[44px] px-5 py-2 text-xs flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+          <span id="modal-copy-text">复制安装命令</span>
         </button>
       </div>
-
-      <!-- Modal Body Content -->
-      <div class="space-y-5 text-xs sm:text-sm" id="incident-modal-body">
-        <!-- Populated dynamically by guide.js -->
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800" id="incident-modal-footer">
-        <!-- Populated dynamically by guide.js -->
-      </div>
     </div>
-  </div>
+  </dialog>
+
+  <!-- Native Detail Dialog for Inline Incident Pills -->
+  <dialog id="incident-modal" class="pub-dialog" closedby="any" aria-labelledby="incident-modal-title">
+    <div class="pub-dialog-head">
+      <div class="space-y-1.5 min-w-0 pr-2">
+        <div class="flex flex-wrap items-center gap-2" id="incident-modal-badges"></div>
+        <h3 id="incident-modal-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug"></h3>
+      </div>
+      <form method="dialog">
+        <button id="incident-modal-close" type="submit" class="pub-dialog-close" aria-label="关闭案件详情窗口">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="pub-dialog-body space-y-5 text-xs sm:text-sm" id="incident-modal-body"></div>
+    <div class="pub-dialog-foot" id="incident-modal-footer"></div>
+  </dialog>
 
         <!-- Guide Logic Script -->
-  <footer id="site-footer" class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-12 text-xs text-slate-500 dark:text-slate-400 mt-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-lg bg-brand/10 dark:bg-brand/20 flex items-center justify-center text-brand shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <path d="M9 12l2 2 4-4"/>
-            </svg>
-          </div>
-          <div>
-            <div class="font-bold text-slate-800 dark:text-slate-200 text-sm" id="footer-brand-title">普通人的数字权利 · Responsible & Safe AI Use</div>
-            <div class="text-[11px] text-slate-400" id="footer-brand-mission">帮助每一个普通人在机器与算法时代保护自己的权利</div>
-          </div>
+  <footer id="site-footer" class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/90 py-10 text-xs text-slate-500 dark:text-slate-400 mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-brand/10 dark:bg-brand/20 flex items-center justify-center text-brand dark:text-brand-container shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
         </div>
-        <div class="flex flex-wrap gap-6 text-slate-600 dark:text-slate-300 font-medium">
-          <a href="index.html" class="text-brand font-bold" id="footer-link-guide" data-page="guide">实务指南</a>
-          <a href="library.html" class="hover:text-brand" id="footer-link-library" data-page="library">技能库</a>
-          <a href="incidents.html" class="hover:text-brand" id="footer-link-incidents" data-page="incidents">真实案例库</a>
-          <a href="https://putongren.org" target="_blank" rel="noopener noreferrer" class="hover:text-brand" id="footer-link-putongren">putongren.org 官网 ↗</a>
-          <a href="LICENSE" class="hover:text-brand" id="footer-link-license">MIT 开源许可</a>
-          <a href="https://github.com/digitalrightsforall/guide_responsible_AI_use" target="_blank" rel="noopener noreferrer" class="hover:text-brand" id="footer-link-github">GitHub 仓库 ↗</a>
+        <div>
+          <div class="font-bold text-slate-800 dark:text-slate-200 text-sm" id="footer-brand-title">普通人的数字权利 · Responsible & Safe AI Use</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400" id="footer-brand-mission">帮助每一个普通人在机器与算法时代保护自己的权利</div>
         </div>
       </div>
-      <div class="pt-6 border-t border-slate-100 dark:border-slate-900 text-center text-slate-400 text-[11px]" id="footer-copyright">
-        © 2026 普通人的数字权利 (Digital Rights for All). 本项目为非营利开源社区项目，精选现有开源工具，不提供任何商业收费服务。
+      <div class="flex flex-wrap gap-x-5 gap-y-2 text-slate-600 dark:text-slate-300 font-medium">
+          <a href="index.html" class="text-brand dark:text-brand-container font-bold py-1" id="footer-link-guide" data-page="guide">实务指南</a>
+          <a href="default-check.html" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-default-check" data-page="default-check">默认状态自检</a>
+          <a href="library.html" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-library" data-page="library">技能库</a>
+          <a href="incidents.html" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-incidents" data-page="incidents">真实案例库</a>
+          <a href="methodology.html" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-methodology" data-page="methodology">构建方法与理论图谱</a>
+          <a href="default-watch.html" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-watch" data-page="default-watch">CN-AI 默认态监测</a>
+          <a href="https://putongren.org" target="_blank" rel="noopener noreferrer" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-putongren">putongren.org 官网 ↗</a>
+          <a href="LICENSE" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-license">MIT 开源许可</a>
+          <a href="https://github.com/digitalrightsforall/guide_responsible_AI_use" target="_blank" rel="noopener noreferrer" class="hover:text-brand dark:hover:text-brand-container py-1" id="footer-link-github">GitHub 仓库 ↗</a>
       </div>
     </div>
-  </footer>
+    <div class="pt-5 border-t border-slate-200/70 dark:border-slate-800/70 text-center text-slate-500 dark:text-slate-400 text-[11px] leading-relaxed" id="footer-copyright">
+      © 2026 普通人的数字权利 (Digital Rights for All). 非营利开源项目 · 偏好设置仅存本地 localStorage；托管站点仅使用 Vercel Web Analytics 进行无 Cookie 聚合统计，不收集或留存个人输入内容。
+    </div>
+  </div>
+</footer>
 
+  <script src="js/layout-config.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/guide-content-cache.js"></script>
   <script src="js/guide.js?v=2026101901"></script>

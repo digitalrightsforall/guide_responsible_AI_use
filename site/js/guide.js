@@ -74,6 +74,90 @@ async function loadGuideContent() {
   }
 }
 
+let currentPlaylist = "everyday";
+
+const readingPlaylists = {
+  zh: {
+    everyday: {
+      summary: "日常防泄密、医疗/情绪红线与家庭防深伪最快路径：",
+      links: [
+        { label: "① 30 秒默认状态自检 ↗", href: "default-check.html" },
+        { label: "② 第 2 章 · 关掉 4 个隐形开关", href: "#chapter-2" },
+        { label: "③ 第 5.5 节 · 家庭防骗实操", href: "#sec-5-5" }
+      ]
+    },
+    scholar: {
+      summary: "防虚假文献/DOI 编造、保持独立批判思考与人机署名透明：",
+      links: [
+        { label: "① 写公文/研究默认自检 ↗", href: "default-check.html#workplace-writing" },
+        { label: "② 第 4.2 节 · 识别假引文与幻觉", href: "#sec-4-2" },
+        { label: "③ 第 5.1 节 · 学者与师生工作流", href: "#sec-5-1" }
+      ]
+    },
+    writer: {
+      summary: "防隐蔽改写（Sneaking）、去 AI 腔与广告合规交付门禁：",
+      links: [
+        { label: "① 写作与立场漂移照妖镜 ↗", href: "default-check.html#workplace-writing" },
+        { label: "② 第 4.5 节 · 发布前虚假宣传审查", href: "#sec-4-5" },
+        { label: "③ 第 5.3 节 · 创作者与营销流", href: "#sec-5-3" }
+      ]
+    },
+    developer: {
+      summary: "Agent 沙盒权限隔离、第三方 Skill 安检与本地 127.0.0.1 绑定：",
+      links: [
+        { label: "① Agent 编程默认自检 ↗", href: "default-check.html#agent-coding" },
+        { label: "② 第 4.4 节 · 限制越权与误删", href: "#sec-4-4" },
+        { label: "③ 第 5.2 节 · 工程师工作流", href: "#sec-5-2" }
+      ]
+    }
+  },
+  en: {
+    everyday: {
+      summary: "Fastest path for everyday privacy, medical/crisis redlines & deepfake defense:",
+      links: [
+        { label: "① 30s Default Check ↗", href: "default-check.html" },
+        { label: "② Ch. 2 · Flip 4 Default Switches", href: "#chapter-2" },
+        { label: "③ Sec. 5.5 · Family Daily Protocol", href: "#sec-5-5" }
+      ]
+    },
+    scholar: {
+      summary: "Guard against fabricated DOIs, cognitive surrender & attribution pitfalls:",
+      links: [
+        { label: "① Writing / Research Default Check ↗", href: "default-check.html#workplace-writing" },
+        { label: "② Sec. 4.2 · Fact & Citation Check", href: "#sec-4-2" },
+        { label: "③ Sec. 5.1 · Scholar Workflow", href: "#sec-5-1" }
+      ]
+    },
+    writer: {
+      summary: "Detect covert stance drift (Sneaking), humanize drafts & run publish gates:",
+      links: [
+        { label: "① Stance Drift Mirror ↗", href: "default-check.html#workplace-writing" },
+        { label: "② Sec. 4.5 · Ad & License Gate", href: "#sec-4-5" },
+        { label: "③ Sec. 5.3 · Writer Workflow", href: "#sec-5-3" }
+      ]
+    },
+    developer: {
+      summary: "Sandbox agent execution, inspect untrusted Skills & bind local servers to 127.0.0.1:",
+      links: [
+        { label: "① Coding Agent Default Check ↗", href: "default-check.html#agent-coding" },
+        { label: "② Sec. 4.4 · Sandbox & Least Privilege", href: "#sec-4-4" },
+        { label: "③ Sec. 5.2 · Engineer Workflow", href: "#sec-5-2" }
+      ]
+    }
+  }
+};
+
+function renderPlaylist() {
+  const container = document.getElementById("playlist-recommendation");
+  if (!container) return;
+  const langMap = readingPlaylists[currentLang] || readingPlaylists.zh;
+  const cfg = langMap[currentPlaylist] || langMap.everyday;
+  const linksHtml = cfg.links.map(l =>
+    `<a href="${l.href}" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-brand/10 hover:text-brand dark:hover:text-brand-container font-bold text-xs transition-colors">${escapeHtml(l.label)}</a>`
+  ).join("");
+  container.innerHTML = `<span class="font-medium text-slate-600 dark:text-slate-300">${escapeHtml(cfg.summary)}</span><div class="flex flex-wrap gap-2">${linksHtml}</div>`;
+}
+
 // Setup Event Listeners
 function setupEventListeners() {
   // Listen to unified language toggle from layout.js
@@ -82,14 +166,34 @@ function setupEventListeners() {
     updateUI();
   });
 
-  // Modal Close
-  document.getElementById("modal-close")?.addEventListener("click", closeModal);
-  document.getElementById("guide-modal")?.addEventListener("click", (e) => {
-    if (e.target.id === "guide-modal") closeModal();
+  // Reading Playlists selector
+  document.querySelectorAll(".pub-playlist-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentPlaylist = btn.dataset.playlist || "everyday";
+      document.querySelectorAll(".pub-playlist-btn").forEach(b => {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      renderPlaylist();
+    });
   });
-  document.getElementById("incident-modal-close")?.addEventListener("click", closeIncidentModal);
-  document.getElementById("incident-modal")?.addEventListener("click", (e) => {
-    if (e.target.id === "incident-modal") closeIncidentModal();
+
+  // Native Dialog Safari light-dismiss fallback & inline skill triggers inside incident dialog
+  const addDialogDismissFallback = (dlg) => {
+    if (!dlg || "closedBy" in HTMLDialogElement.prototype) return;
+    dlg.addEventListener("click", (e) => {
+      if (e.target !== dlg) return;
+      const rect = dlg.getBoundingClientRect();
+      const inContent = (
+        rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
+        rect.left <= e.clientX && e.clientX <= rect.left + rect.width
+      );
+      if (!inContent) dlg.close();
+    });
+  };
+  addDialogDismissFallback(document.getElementById("guide-modal"));
+  const incidentModal = document.getElementById("incident-modal");
+  addDialogDismissFallback(incidentModal);
+  incidentModal?.addEventListener("click", (e) => {
     const skillPill = e.target.closest(".inline-skill-pill");
     if (skillPill) {
       const skillId = skillPill.getAttribute("data-skill");
@@ -97,12 +201,6 @@ function setupEventListeners() {
         closeIncidentModal();
         openModal(skillId);
       }
-    }
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closeModal();
-      closeIncidentModal();
     }
   });
 
@@ -443,21 +541,11 @@ function openModal(skillId) {
   ghBtn.href = item.url;
   document.getElementById("modal-source-text").textContent = isZh ? "GitHub 源码" : "GitHub Source";
 
-  // Show modal with animation
-  modal.style.display = "flex";
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      modal.classList.add("modal-open");
-    });
-  });
-  modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-  // Focus trap: make non-modal content inert
+  // Show native dialog
   modal._triggerElement = document.activeElement;
-  document.querySelectorAll("body > *:not(#guide-modal)").forEach(el => {
-    el.setAttribute("inert", "");
-  });
-  // Focus first interactive element
+  if (!modal.open) {
+    modal.showModal();
+  }
   setTimeout(() => {
     document.getElementById("modal-close")?.focus();
   }, 50);
@@ -466,18 +554,10 @@ function openModal(skillId) {
 function closeModal() {
   const modal = document.getElementById("guide-modal");
   if (!modal) return;
-  modal.classList.remove("modal-open");
-  modal.setAttribute("aria-hidden", "true");
-  // Release focus trap
-  document.querySelectorAll("body > [inert]").forEach(el => {
-    el.removeAttribute("inert");
-  });
-  setTimeout(() => {
-    modal.style.display = "none";
-  }, 220);
-  document.body.style.overflow = "";
-  // Restore focus to trigger element
-  if (modal._triggerElement) {
+  if (modal.open) {
+    modal.close();
+  }
+  if (modal._triggerElement && typeof modal._triggerElement.focus === "function") {
     modal._triggerElement.focus();
   }
 }
@@ -633,18 +713,10 @@ function openIncidentModal(incidentId) {
     </div>
   `;
 
-  // Show modal
-  modal.style.display = "flex";
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      modal.classList.add("modal-open");
-    });
-  });
-  modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-  document.querySelectorAll("body > *:not(#incident-modal):not(#guide-modal)").forEach(el => {
-    el.setAttribute("inert", "");
-  });
+  // Show native dialog
+  if (!modal.open) {
+    modal.showModal();
+  }
   setTimeout(() => {
     document.getElementById("incident-modal-close")?.focus();
   }, 50);
@@ -653,15 +725,9 @@ function openIncidentModal(incidentId) {
 function closeIncidentModal() {
   const modal = document.getElementById("incident-modal");
   if (!modal) return;
-  modal.classList.remove("modal-open");
-  modal.setAttribute("aria-hidden", "true");
-  document.querySelectorAll("body > [inert]").forEach(el => {
-    el.removeAttribute("inert");
-  });
-  setTimeout(() => {
-    modal.style.display = "none";
-  }, 220);
-  document.body.style.overflow = "";
+  if (modal.open) {
+    modal.close();
+  }
 }
 
 function escapeHtml(str) {
@@ -698,16 +764,34 @@ function updateUI() {
   setText("t-lang-btn", t.tLangBtn);
 
   // Hero
+  const isZh = currentLang === "zh";
   setText("hero-badge", t.heroBadge);
-  setText("hero-title", t.heroTitle);
-  setText("hero-title-highlight", t.heroTitleHighlight);
+  setHtml(
+    "hero-title",
+    `${escapeHtml(t.heroTitle)}<br class="hidden sm:inline" /><span class="hand-drawn-underline" id="hero-title-highlight">${escapeHtml(t.heroTitleHighlight)}</span>`
+  );
   setText("hero-subtitle", t.heroSubtitle);
-  setText("meta-read-time", t.metaReadTime);
+  setText("meta-read-time", isZh ? "快速自检 30 秒 · 全文精读约 35 分钟" : "30s Default Check · ~35 mins Full Read");
   setText("meta-skills-count", t.metaSkillsCount);
-  setText("meta-scenarios", t.metaScenarios);
-  setText("hero-cta-playbook", t.heroCtaPlaybook);
-  setText("hero-cta-start", t.heroCtaStart);
-  setText("hero-cta-library", t.heroCtaLibrary);
+  setText("meta-scenarios", isZh ? "5 大高反差日常场景 · 32 起真实判例" : "5 Contrasting Daily Scenarios · 32 Real Incidents");
+  setText("hero-cta-default-check", isZh ? "30 秒默认状态自检" : "30s Default State Check");
+  setText("hero-cta-playbook", isZh ? "4 个隐形开关 (第 2 章)" : "4 Default Switches (Ch. 2)");
+  setText("hero-cta-start", isZh ? "从第 1 章读起" : "Start from Ch. 1");
+  setText("hero-cta-library", isZh ? "浏览 44 项技能库 →" : "Browse 44 Skills →");
+
+  setText("quick-check-bar-title", isZh ? "🎯 按你此刻正在做的事，30 秒直达「默认状态显影」：" : "🎯 Jump Straight to 30-Second Default Visibility by Task:");
+  setText("qc-pill-writing", isZh ? "📝 写公文/方案 ↗" : "📝 Docs & Proposals ↗");
+  setText("qc-pill-coding", isZh ? "💻 Agent 写代码/跑环境 ↗" : "💻 Agent Coding ↗");
+  setText("qc-pill-web", isZh ? "🛒 让 AI 逛网页/填表 ↗" : "🛒 Web Agent & Forms ↗");
+  setText("qc-pill-health", isZh ? "🩺 查症状/情绪倾诉 ↗" : "🩺 Health & Emotions ↗");
+  setText("qc-pill-family", isZh ? "📞 熟人视频防深伪 ↗" : "📞 Family Deepfake Defense ↗");
+
+  setText("playlist-bar-title", isZh ? "📚 按身份选择推荐阅读路径 (Reading Playlists)：" : "📚 Reading Playlists by Persona:");
+  setText("pl-btn-everyday", isZh ? "🏠 普通日常用户" : "🏠 Everyday User");
+  setText("pl-btn-scholar", isZh ? "🎓 学者与高校师生" : "🎓 Scholars & Students");
+  setText("pl-btn-writer", isZh ? "✍️ 职场与内容写作者" : "✍️ Writers & Marketers");
+  setText("pl-btn-developer", isZh ? "⚙️ 开发者与 Agent 用户" : "⚙️ Developers & Agents");
+  renderPlaylist();
 
   // TOC
   setText("toc-title", t.tocTitle);

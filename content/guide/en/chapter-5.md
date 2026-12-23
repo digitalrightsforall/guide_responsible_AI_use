@@ -198,6 +198,7 @@
             nearMissEn: 'Feeding abnormal lab metrics to models prompts alarming disease hypotheses and unwarranted medication advice, risking health; students copying entire essays forfeit problem-solving skills; scammers cloning family voices via social media audio deceive elderly relatives into emergency transfers.',
             cases: [
               makeIncidentPill('case-chatgpt-medical-advice-delay-winters-2026', 'ChatGPT Misleading Medical Advice Delayed Treatment Lawsuit ↗'),
+              makeIncidentPill('case-esafety-ai-companion-children-2026', 'Australia eSafety Report: 3/4 AI Companions Failed Crisis Referrals ↗'),
               makeIncidentPill('case-deepfake-videocall-baotou-2024', 'Baotou AI Face-Swap Video Call ¥4.3M Fraud ↗'),
               makeIncidentPill('case-faceswap-auth-bypass-changsha-2026', 'Changsha AI Face-Swap Facial Recognition Criminal Sentence ↗')
             ],
@@ -205,12 +206,12 @@
               {
                 time: 'Habit 1',
                 titleEn: 'Health Consults: Preparation Checklists, Not Diagnoses',
-                descEn: 'Use AI only to generate questions to ask your doctor; mask names and hospitals on lab reports; follow face-to-face physician prescriptions only, never AI drug dosage suggestions.'
+                descEn: 'Use AI only to generate questions to ask your doctor; mask names and hospitals on lab reports; follow face-to-face physician prescriptions only, never AI drug dosage suggestions. Note that roughly a third of heavy general-chatbot users drift into emotional confiding, yet follow-up studies show bare AI crisis-hotline links rarely convert (and regulators found 3 of 4 companion platforms missed self-harm referrals). In acute distress, take one low-friction human step: text a trusted friend or relative first, alongside contacting a doctor or helpline.'
               },
               {
                 time: 'Habit 2',
                 titleEn: 'Homework: Cognitive Scaffolding, Never Ready Answers',
-                descEn: 'Instruct the AI: "Do not give the answer; ask 3 guiding questions so I work it out myself." Use ' + makePill('discernment-nudge', 'discernment-nudge · Discernment Nudge') + ' to train critical thinking.'
+                descEn: 'Research shows children aged 6–10 detect AI-generated content no better than chance, 63.3% of youth asking AI for mental-health advice tell no one, and covert surveillance-style parental apps correlate with lower autonomy support and higher online risk (CHI \'18). Build transparent family agreements and co-use scaffolding instead: instruct the AI, "Do not give the answer; ask 3 guiding questions so I work it out myself," and use ' + makePill('discernment-nudge', 'discernment-nudge · Discernment Nudge') + ' to train critical thinking.'
               },
               {
                 time: 'Habit 3',

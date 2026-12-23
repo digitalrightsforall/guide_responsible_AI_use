@@ -1,6 +1,6 @@
-# Awesome Responsible AI Skills [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Vetted Skills](https://img.shields.io/badge/Vetted%20Skills-44%20Curated-8a2be2.svg)](https://rai.putongren.org/library.html) [![Case Law & Incidents](https://img.shields.io/badge/Judicial%20Cases-31%20Verified-rose.svg)](https://rai.putongren.org/incidents.html) [![Format: SKILL.md](https://img.shields.io/badge/Format-SKILL.md-success.svg)](https://agentskills.io) [![Remote Health](https://img.shields.io/badge/URLs%20Health-44%2F44%20Live-brightgreen.svg)](#-operational-status--verified-evidence-methodology) [![Community](https://img.shields.io/badge/Community-putongren.org-orange.svg)](https://putongren.org)
+# Awesome Responsible AI Skills [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Vetted Skills](https://img.shields.io/badge/Vetted%20Skills-44%20Curated-8a2be2.svg)](https://rai.putongren.org/library.html) [![Case Law & Incidents](https://img.shields.io/badge/Judicial%20Cases-32%20Verified-rose.svg)](https://rai.putongren.org/incidents.html) [![Format: SKILL.md](https://img.shields.io/badge/Format-SKILL.md-success.svg)](https://agentskills.io) [![Remote Health](https://img.shields.io/badge/URLs%20Health-44%2F44%20Live-brightgreen.svg)](#-operational-status--verified-evidence-methodology) [![Community](https://img.shields.io/badge/Community-putongren.org-orange.svg)](https://putongren.org)
 
-> A curated collection of **44 production-ready `SKILL.md` packages** and **31 authentic judicial & regulatory cases**, empowering everyday knowledge workers, researchers, developers, writers, and administrative staff to practice **Responsible and Safe AI Use**—protecting private data from silent harvesting, guarding against hallucinations and algorithmic sycophancy, and ensuring deliverables are verifiable by third parties.
+> A curated collection of **44 production-ready `SKILL.md` packages** and **32 authentic judicial & regulatory cases**, empowering everyday knowledge workers, researchers, developers, writers, and administrative staff to practice **Responsible and Safe AI Use**—protecting private data from silent harvesting, guarding against hallucinations and algorithmic sycophancy, and ensuring deliverables are verifiable by third parties.
 
 **English** | [中文版](README_CN.md) | 📖 [Practical Field Guide](https://rai.putongren.org/) | 🛡️ [Interactive Skill Library](https://rai.putongren.org/library.html) | ⚖️ [Incident & Case Law Database](https://rai.putongren.org/incidents.html)
 
@@ -17,7 +17,7 @@ Rather than staying as an abstract ethical manifesto, this project is built as a
   A responsive, searchable web catalog of **44 vetted open-source skills**. Filterable by the 4 Practical Questions and 4 workflow timings, with genuine client harness tags, transparent maturity indicators, and copyable installation commands.
 
 * ⚖️ **[The Real-World Incident & Case Law Database (真实判例与案例库)](https://rai.putongren.org/incidents.html)** (*Case Library / `site/incidents.html`*):
-  A curated repository of **31 authentic judicial judgments, regulatory penalties, and official security advisories** (including landmark AI voice infringement rulings, court reprimands for fabricated AI citations, AMR administrative fines for AI false advertising, and employee discipline for uploading confidential drafts). Each incident links directly to official case numbers, authentic source documents, and matching defensive skills.
+  A curated repository of **32 authentic judicial judgments, regulatory penalties, and official security advisories** (including landmark AI voice infringement rulings, court reprimands for fabricated AI citations, AMR administrative fines for AI false advertising, and employee discipline for uploading confidential drafts). Each incident links directly to official case numbers, authentic source documents, and matching defensive skills.
 
 * 💻 **[The Open-Source GitHub Repository](https://github.com/digitalrightsforall/guide_responsible_AI_use)** (*This Repo*):
   The canonical source of truth containing standardized data schemas (`site/data/items.json`, `site/data/incidents.json`), automated quality gate scripts, and local developer tooling.
@@ -58,7 +58,7 @@ Rather than debating abstract ethics, this project anchors responsible and safe 
 > 🌟 **Explore the Full Interactive Platform**:
 > - 📖 **[Read the Practical Field Guide](https://rai.putongren.org/)**: Deep narrative walking through 6 real-world workflow scenarios with clickable inline skill pills.
 > - 🛡️ **[Explore the Interactive Skill Library](https://rai.putongren.org/library.html)**: Instant search and filtering across all 44 skills, with genuine client harness tags and one-click install commands.
-> - ⚖️ **[Browse the Incident Database](https://rai.putongren.org/incidents.html)**: Review 31 authentic judicial rulings, administrative penalty notices, and official security advisories.
+> - ⚖️ **[Browse the Incident Database](https://rai.putongren.org/incidents.html)**: Review 32 authentic judicial rulings, administrative penalty notices, and official security advisories.
 
 ---
 
@@ -126,7 +126,7 @@ To ensure absolute transparency and banish obscure technical jargon, each skill 
 │   │   └── incidents.js        # Incident library category filter & case study modals
 │   ├── data/
 │   │   ├── items.json          # Master database of all 44 vetted skills
-│   │   └── incidents.json      # Master database of all 31 verified legal & regulatory cases
+│   │   └── incidents.json      # Master database of all 32 verified legal & regulatory cases
 │   └── sitemap.xml             # Search engine optimization index
 ├── scripts/                    # Automation & Quality Gate Tooling
 │   ├── verify-data.js          # Skill schema & integrity test gate (npm test)

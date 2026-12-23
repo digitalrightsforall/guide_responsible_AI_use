@@ -1,6 +1,6 @@
-# Awesome Responsible AI Skills (负责任与安全使用 AI 技能精选与实务指南) [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![精选技能数](https://img.shields.io/badge/精选技能-44%20项-8a2be2.svg)](https://rai.putongren.org/library.html) [![真实司法判例](https://img.shields.io/badge/司法与监管案例-31%20起-rose.svg)](https://rai.putongren.org/incidents.html) [![规范标准](https://img.shields.io/badge/规范格式-SKILL.md-success.svg)](https://agentskills.io) [![链接健康度](https://img.shields.io/badge/开源可达性-44%2F44%20全部存活-brightgreen.svg)](#-运行状态与实证指标评定说明) [![社区共建](https://img.shields.io/badge/共建社区-普通人的数字权利-orange.svg)](https://putongren.org)
+# Awesome Responsible AI Skills (负责任与安全使用 AI 技能精选与实务指南) [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![精选技能数](https://img.shields.io/badge/精选技能-44%20项-8a2be2.svg)](https://rai.putongren.org/library.html) [![真实司法判例](https://img.shields.io/badge/司法与监管案例-32%20起-rose.svg)](https://rai.putongren.org/incidents.html) [![规范标准](https://img.shields.io/badge/规范格式-SKILL.md-success.svg)](https://agentskills.io) [![链接健康度](https://img.shields.io/badge/开源可达性-44%2F44%20全部存活-brightgreen.svg)](#-运行状态与实证指标评定说明) [![社区共建](https://img.shields.io/badge/共建社区-普通人的数字权利-orange.svg)](https://putongren.org)
 
-> 一个面向日常知识工作者、高校师生、软件开发者、文案创作者与企业行政人员的实战安全指南与开源工具箱。收录 **44 个成熟开源 `SKILL.md` 规范技能** 与 **31 起中外权威司法与监管实案**。本项目致力于帮助每位普通使用者在日常使用 AI 时做好关键把关：**对内防范敏感数据隐蔽采集、提示词注入与盲信依附，对外构建可溯源核验的合规证据链**。
+> 一个面向日常知识工作者、高校师生、软件开发者、文案创作者与企业行政人员的实战安全指南与开源工具箱。收录 **44 个成熟开源 `SKILL.md` 规范技能** 与 **32 起中外权威司法与监管实案**。本项目致力于帮助每位普通使用者在日常使用 AI 时做好关键把关：**对内防范敏感数据隐蔽采集、提示词注入与盲信依附，对外构建可溯源核验的合规证据链**。
 
 [English Version](README.md) | **中文版** | 📖 [阅读实务长篇指南 (Field Guide)](https://rai.putongren.org/) | 🛡️ [在线实务技能库 (Library)](https://rai.putongren.org/library.html) | ⚖️ [真实判例与案例库 (Incidents)](https://rai.putongren.org/incidents.html)
 
@@ -17,7 +17,7 @@
   开箱即用的交互式技能筛选与搜索平台。收录 **44 项严格审核的成熟开源规范技能**，按 4 大实务追问与 4 大时序分类，去除了未经验证的“通用兼容”宣传，真实标注客户端依赖与原生安装指令，支持一键复制代码。
 
 * ⚖️ **[真实判例与案例库 (Incident Database)](https://rai.putongren.org/incidents.html)**（*案例平台 / `site/incidents.html`*）：
-  收录 **31 起真实发生的中外司法判例、行政监管处罚与官方安全通报**（包含北京互联网法院 AI 声音权侵权案、最高法指导案例、通州法院 AI 捏造假案号当庭训诫、厦门/济南市监局 AI 虚假广告顶格行政处罚、企事业单位涉密文件违规投喂模型处分通报等）。每个案例均严格核对权威案号、当事人抗辩、裁判依据与防御对策，打破“AI 翻车离我很远”的侥幸心态。
+  收录 **32 起真实发生的中外司法判例、行政监管处罚与官方安全通报**（包含北京互联网法院 AI 声音权侵权案、最高法指导案例、通州法院 AI 捏造假案号当庭训诫、厦门/济南市监局 AI 虚假广告顶格行政处罚、企事业单位涉密文件违规投喂模型处分通报等）。每个案例均严格核对权威案号、当事人抗辩、裁判依据与防御对策，打破“AI 翻车离我很远”的侥幸心态。
 
 * 💻 **[GitHub 开源主仓库](https://github.com/digitalrightsforall/guide_responsible_AI_use)**（*本仓库*）：
   严谨的数据中心与工程源泉。托管规范化的技能数据集（`site/data/items.json`）、案例数据集（`site/data/incidents.json`）、严格的自动化测试质检门禁（`scripts/`）以及双语文档生成引擎。
@@ -58,7 +58,7 @@
 > 🌟 **欢迎体验完整的在线三位一体平台**：
 > - 📖 **[阅读《实务指南》 (Field Guide)](https://rai.putongren.org/)**：6 大真实工作流场景深度推演，行文内嵌微卡片原地交互。
 > - 🛡️ **[探索《实务技能库》 (Skill Library)](https://rai.putongren.org/library.html)**：实时搜索、分类过滤、查阅各技能的真实客户端适配标签，一键复制终端安装命令。
-> - ⚖️ **[查阅《真实判例与案例库》 (Incidents)](https://rai.putongren.org/incidents.html)**：31 起权威司法判例与行政监管处罚决定，案卷案号与事实一查便知。
+> - ⚖️ **[查阅《真实判例与案例库》 (Incidents)](https://rai.putongren.org/incidents.html)**：32 起权威司法判例与行政监管处罚决定，案卷案号与事实一查便知。
 
 ---
 
@@ -127,7 +127,7 @@
 │   │   └── incidents.js        # 案例库分类检索与案卷事实弹窗交互
 │   ├── data/
 │   │   ├── items.json          # 全量 44 项技能核心主数据库
-│   │   └── incidents.json      # 全量 31 起中外司法与监管实案数据库
+│   │   └── incidents.json      # 全量 32 起中外司法与监管实案数据库
 │   └── sitemap.xml             # 搜索引擎索引地图
 ├── scripts/                    # 自动化与质检工具
 │   ├── verify-data.js          # 技能 Schema 格式与数据门禁测试 (npm test)

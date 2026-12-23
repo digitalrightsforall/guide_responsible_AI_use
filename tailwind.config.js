@@ -1,6 +1,14 @@
 module.exports = {
   darkMode: 'class',
-  content: ['./site/**/*.{html,js}'],
+  content: [
+    './site/*.html',
+    './site/js/layout-config.js',
+    './site/js/layout.js',
+    './site/js/guide.js',
+    './site/js/library.js',
+    './site/js/incidents.js',
+    './scripts/build-guide.js'
+  ],
   theme: {
     extend: {
       colors: {

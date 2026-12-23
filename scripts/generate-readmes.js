@@ -209,7 +209,7 @@ function generateReadmeCn() {
   md += `> 🌟 **欢迎体验完整的在线三位一体平台**：\n`;
   md += `> - 📖 **[阅读《实务指南》 (Field Guide)](https://rai.putongren.org/)**：6 大真实工作流场景深度推演，行文内嵌微卡片原地交互。\n`;
   md += `> - 🛡️ **[探索《实务技能库》 (Skill Library)](https://rai.putongren.org/library.html)**：实时搜索、分类过滤、查阅各技能的真实客户端适配标签，一键复制终端安装命令。\n`;
-  md += `> - ⚖️ **[查阅《真实判例与案例库》 (Incidents)](https://rai.putongren.org/incidents.html)**：31 起权威司法判例与行政监管处罚决定，案卷案号与事实一查便知。\n\n`;
+  md += `> - ⚖️ **[查阅《真实判例与案例库》 (Incidents)](https://rai.putongren.org/incidents.html)**：${incidents.length} 起权威司法判例与行政监管处罚决定，案卷案号与事实一查便知。\n\n`;
   md += `---\n\n`;
 
   md += `## 📦 客户端技能安装规范（目录指南）\n\n`;

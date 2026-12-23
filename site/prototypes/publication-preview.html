@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth" data-canvas="cool" data-type="sans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Publication 多模态设计原型 - 负责任与安全使用 AI · 普通人的数字权利</title>
+  <meta name="description" content="探索整站视觉一致性与指南/卷宗/技能库/互动显影四大模块差异化整合的 Publication 交互预览原型。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📰</text></svg>" />
+
+  <link rel="stylesheet" href="../css/tailwind.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/publication-modes.css" />
+
+  <script>
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand/20 selection:text-brand pub-shell">
+
+  <!-- Layer 1: Unified putongren.org Shell Header -->
+  <header id="site-header" class="sticky top-0 z-50 w-full nav-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand/10 dark:bg-brand/20 flex items-center justify-center transition-transform group-hover:scale-105 text-brand shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-extrabold text-sm sm:text-lg text-slate-900 dark:text-white tracking-tight leading-none mb-1">
+            负责任与安全使用 AI
+          </div>
+          <div class="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            普通人的数字权利 · Publication 原型预览
+          </div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-slate-300" aria-label="主导航">
+        <a href="../index.html" class="nav-link-animated hover:text-brand dark:hover:text-white">现网指南</a>
+        <a href="../library.html" class="nav-link-animated hover:text-brand dark:hover:text-white">现网技能库</a>
+        <a href="../incidents.html" class="nav-link-animated hover:text-brand dark:hover:text-white">现网案例库</a>
+        <a href="../default-check.html" class="nav-link-animated hover:text-brand dark:hover:text-white">Default 原型</a>
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand/10 text-brand dark:bg-brand/20 dark:text-indigo-200">
+          Publication 预览
+        </span>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="切换深浅色模式" class="min-h-[40px] min-w-[40px] p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer flex items-center justify-center">
+          <svg class="w-4 h-4 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Preview Control Ribbon: Mode Switcher + Global Aesthetic Knobs -->
+  <div class="pub-control-ribbon">
+    <div class="pub-ribbon-inner">
+      <div class="pub-mode-tablist" role="tablist" aria-label="出版物栏目模态切换" id="pub-mode-tablist">
+        <button type="button" class="pub-mode-tab" role="tab" id="tab-editorial" aria-selected="true" aria-controls="panel-editorial" data-mode="editorial">
+          <span>01 · 实务指南</span>
+          <span class="pub-mode-tag">editorial</span>
+        </button>
+        <button type="button" class="pub-mode-tab" role="tab" id="tab-dossier" aria-selected="false" aria-controls="panel-dossier" data-mode="dossier" tabindex="-1">
+          <span>02 · 真实案例卷宗</span>
+          <span class="pub-mode-tag">dossier</span>
+        </button>
+        <button type="button" class="pub-mode-tab" role="tab" id="tab-catalog" aria-selected="false" aria-controls="panel-catalog" data-mode="catalog" tabindex="-1">
+          <span>03 · 技能工具附录</span>
+          <span class="pub-mode-tag">catalog</span>
+        </button>
+        <button type="button" class="pub-mode-tab" role="tab" id="tab-interactive" aria-selected="false" aria-controls="panel-interactive" data-mode="interactive" tabindex="-1">
+          <span>04 · Default 显影图解</span>
+          <span class="pub-mode-tag">interactive</span>
+        </button>
+      </div>
+
+      <div class="pub-switcher-group">
+        <div class="pub-segmented" role="group" aria-label="全站画布底色比对">
+          <span class="pub-segmented-label">画布</span>
+          <button type="button" class="pub-seg-btn" data-canvas-opt="cool" aria-pressed="true">现行冷灰</button>
+          <button type="button" class="pub-seg-btn" data-canvas-opt="warm" aria-pressed="false">微暖纸感</button>
+        </div>
+        <div class="pub-segmented" role="group" aria-label="专刊标题字体比对">
+          <span class="pub-segmented-label">标题</span>
+          <button type="button" class="pub-seg-btn" data-type-opt="sans" aria-pressed="true">纯无衬线</button>
+          <button type="button" class="pub-seg-btn" data-type-opt="editorial-serif" aria-pressed="false">衬线专刊</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main id="pub-main" class="flex-1 pub-container" data-mode="editorial">
+    <!-- Data Error Fallback Banner (shown if file:// blocks fetch) -->
+    <div id="pub-load-error" class="pub-sem-surface pub-sem-surface--rose mb-6" style="display:none;" role="alert"></div>
+
+    <!-- ====================================================================
+         PANEL 1: EDITORIAL MODE (实务指南 · 专刊正文 + 右侧边注 + 角色路径)
+         ==================================================================== -->
+    <section id="panel-editorial" class="pub-panel" role="tabpanel" aria-labelledby="tab-editorial">
+      <div class="pub-masthead">
+        <span class="pub-kicker">FIELD MONOGRAPH · 公共安全实操专刊</span>
+        <h1 class="pub-display">从责任要求到履责支持：<span class="hand-drawn-underline">人机之际</span>的平民自卫指南</h1>
+        <p class="pub-lead">
+          当模型幻觉、默认数据采集与迎合对齐进入日常办公与家庭场景，普通人往往在“不知默认状态”的情况下承担直接法律与职业责任。本专刊以可核验的真实事件与开源工具为底座，提供对内防越界、对外可追溯的实操方法。
+        </p>
+        <div class="pub-meta-strip" id="editorial-meta-strip">
+          <span>加载实时统计中…</span>
+        </div>
+      </div>
+
+      <!-- EFF SSD-inspired Persona Reading Playlists -->
+      <div class="pub-playlist-bar">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+            按你的当下处境选择阅读路径（Playlists）
+          </span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">不必从头读完 35 分钟长文，先看与你直接相关的边界与工具</span>
+        </div>
+        <div class="pub-playlist-pills" id="playlist-pills"></div>
+        <div class="pub-sem-surface pub-sem-surface--slate text-xs leading-relaxed" id="playlist-detail"></div>
+      </div>
+
+      <!-- 3-Column Editorial Grid -->
+      <div class="pub-editorial-grid">
+        <!-- Left Sticky Mini TOC -->
+        <aside class="pub-toc-rail" aria-label="专刊章节目录">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">本节样章目录</div>
+          <nav class="space-y-0.5">
+            <a href="#ed-sec-1" class="pub-toc-link is-active">01 · 默认状态与信息边界</a>
+            <a href="#ed-sec-2" class="pub-toc-link">02 · 流畅幻觉与引文核验</a>
+            <a href="#ed-sec-3" class="pub-toc-link">03 · 零技能映射的红线</a>
+            <a href="#ed-sec-4" class="pub-toc-link">04 · Show Your Work 方法论</a>
+          </nav>
+          <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            提示：点击正文中的<strong class="text-slate-700 dark:text-slate-200">技能胶囊</strong>或<strong class="text-slate-700 dark:text-slate-200">案卷标签</strong>，右侧边注槽会就地展开摘要，不遮挡阅读视线。
+          </div>
+        </aside>
+
+        <!-- Center 68ch Un-carded Prose -->
+        <article class="pub-prose">
+          <section id="ed-sec-1" class="pub-chapter">
+            <span class="pub-chapter-num">SECTION 01 · INPUT BOUNDARY</span>
+            <h2 class="pub-h2">一、为什么“顺手粘进对话框”会演变成不可逆越界</h2>
+            <p>
+              多数使用者下意识把大模型网页输入框当成“只存在于自己电脑上的草稿本”。但除非经过显式配置，消费级聊天服务通常伴随云端留存、上下文拼接以及模型优化采集机制。在政企与研发一线，一次为了省去摘抄麻烦的整篇粘贴，就足以构成违纪或商业泄密。
+            </p>
+            <p>
+              例如在真实通报的 <button type="button" class="entity-incident" data-pin-type="incident" data-pin-id="case-state-secrecy-feng-leakage-2026"><span class="entity-incident-docket">2026·保密通报</span> 冯某擅用 AI 处理涉密文件案</button> 中，涉案人员仅仅因工作赶时间将内部敏感材料输入公网生成式 AI，随即触发了法律与保密纪律追责。需要特别强调的是：对于普通合规草稿，可以在本地先运行 <button type="button" class="entity-skill" data-pin-type="skill" data-pin-id="pii-safe-documents" data-dep="deps"><span class="entity-skill-dot"></span><span>文档个人隐私脱敏卫士</span><span class="entity-skill-code">pii-safe-documents</span></button> 生成假名化副本；但对于法定国家秘密与核心商业秘密，脱敏脚本无法替代红线禁区。
+            </p>
+            <blockquote class="pub-pullquote">
+              “负责任使用 AI 不是要求普通人精通底层模型安全，而是把每一次交接处的隐形默认（Default）显影出来，并在合适的位置放上减速带。”
+            </blockquote>
+          </section>
+
+          <section id="ed-sec-2" class="pub-chapter">
+            <span class="pub-chapter-num">SECTION 02 · EPISTEMIC VERIFICATION</span>
+            <h2 class="pub-h2">二、自信幻觉：当“看起来很专业”的案号直接走进法庭</h2>
+            <p>
+              大语言模型根据词元概率续写，而非检索经过核验的事实库。当用户向模型索要判例、法规或学术文献时，模型极易以极其流畅、权威的格式拼凑出不存在的出处。
+            </p>
+            <p>
+              在 <button type="button" class="entity-incident" data-pin-type="incident" data-pin-id="case-court-fake-citation-tongzhou-2025"><span class="entity-incident-docket">2025·通州法院</span> 律师提交 AI 虚构案号当庭被批评案</button> 中，代理律师直接采信 AI 检索文本中的虚假案号提交法庭，最终被当庭不予采纳并在判决书中予以批评。在学术或专业写作工作流中，必须通过 <button type="button" class="entity-skill" data-pin-type="skill" data-pin-id="citation-verifier" data-dep="ready"><span class="entity-skill-dot"></span><span>引文真实性核查器</span><span class="entity-skill-code">citation-verifier</span></button> 与 <button type="button" class="entity-skill" data-pin-type="skill" data-pin-id="post-generation-fact-check" data-dep="ready"><span class="entity-skill-dot"></span><span>生成后事实交叉核查</span><span class="entity-skill-code">post-generation-fact-check</span></button> 对齐原始数据库（如裁判文书网、Crossref/DOI），将“以机验机”转化为<strong>异源独立核验</strong>。
+            </p>
+          </section>
+
+          <section id="ed-sec-3" class="pub-chapter">
+            <span class="pub-chapter-num">SECTION 03 · STOPPING BOUNDARIES</span>
+            <h2 class="pub-h2">三、工具的尽头：4 起“零技能映射”确立的硬停机边界</h2>
+            <p>
+              过度宣传“万物皆可装一个 Skill 解决”本身就会制造二阶自动化偏见。对全库 31 起实案的交叉核验显示，有 4 起高危事件<strong>不存在任何适用的终端技能防线</strong>——例如 <button type="button" class="entity-incident" data-pin-type="incident" data-pin-id="case-deepfake-videocall-baotou-2024"><span class="entity-incident-docket">2024·包头</span> 熟人视频换脸诈骗案</button> 与 <button type="button" class="entity-incident" data-pin-type="incident" data-pin-id="case-chatgpt-medical-advice-delay-winters-2026"><span class="entity-incident-docket">2026·Winters</span> AI 医疗安抚致延误抢救案</button>。
+            </p>
+            <p>
+              在这些用户处于 <span class="entity-redline">⛔ 零技能映射 · 硬停机边界</span> 的情境中（如涉密原件、紧急转账、急性躯体症状与心理危机），任何提示词或插件都无法替代物理挂断回拨与线下急救，唯一正确的动作是立刻停止委托并切回真人核验。
+            </p>
+          </section>
+
+          <section id="ed-sec-4" class="pub-chapter">
+            <div class="pub-breakout-box">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="pub-kicker">SHOW YOUR WORK · 研究方法与核验透明声明</span>
+                <span class="entity-citation" data-tier="primary">独立开源核验</span>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2">我们如何筛选 44 项技能与编码 31 起事件？</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                1) <strong>零虚构与可核验</strong>：每起案例均在 <code class="font-mono">incidents.json</code> 中保留原始来源层级、实际案号状态（未披露则如实标明），并执行远程链接存活巡检；
+                2) <strong>真实客户端标注</strong>：废除笼统“通用兼容”宣传，明确标注纯规则即用（🟢）与 Python/CLI 依赖（🟡），附带网页版手工平替做法；
+                3) <strong>边界诚实</strong>：合规标准映射仅代表社区技术对照，不构成官方认证。
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="pub-pill-btn" data-jump-mode="dossier">查看全部 31 起卷宗 →</button>
+                <button type="button" class="pub-pill-btn" data-jump-mode="catalog">检索 44 项技能附录 →</button>
+                <button type="button" class="pub-pill-btn" data-jump-mode="interactive">体验 Default 显影图解 →</button>
+              </div>
+            </div>
+          </section>
+        </article>
+
+        <!-- Right Sidenote Rail (Desktop Sticky) -->
+        <aside class="pub-sidenote-rail" aria-label="右侧边注栏">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">右侧边注槽 (Sidenotes)</div>
+          <div id="editorial-sidenote-slot" class="pub-sidenote-card">
+            <!-- Populated dynamically by JS -->
+          </div>
+          <div class="pub-sidenote-card">
+            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mb-1.5">实体图例（全站统一语汇）</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="entity-skill" data-dep="ready"><span class="entity-skill-dot"></span>即用技能</span>
+              <span class="entity-skill" data-dep="deps"><span class="entity-skill-dot"></span>需环境依赖</span>
+              <span class="entity-incident" data-stance="irresponsible_user_sanctioned">违规致责</span>
+              <span class="entity-incident" data-stance="user_rights_infringed">权益受损</span>
+              <span class="entity-redline">⛔ 零技能红线</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PANEL 2: DOSSIER MODE (真实案例卷宗 · 交互分布条 + 低圆角案卷行)
+         ==================================================================== -->
+    <section id="panel-dossier" class="pub-panel" role="tabpanel" aria-labelledby="tab-dossier" hidden>
+      <div class="pub-archive-head">
+        <div>
+          <span class="pub-kicker" style="color:var(--pub-sem-rose-ink); font-family:var(--pub-font-mono); font-size:0.72rem; font-weight:700;">EVIDENCE DOSSIER · 司法与监管实证档案</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
+            生成式 AI 使用者真实案件与责任事件卷宗
+          </h1>
+        </div>
+        <div class="text-xs font-mono text-slate-500 dark:text-slate-400" id="dossier-count-summary">
+          加载中…
+        </div>
+      </div>
+
+      <!-- Interactive Stacked Distribution Bar -->
+      <div class="pub-dist-card">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-200">
+            双向责任立场分布与零技能红线（点击色段或标签即可联动筛选）
+          </span>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400" id="dossier-active-filter-label">当前视图：全部事件</span>
+        </div>
+        <div class="pub-dist-bar" id="dossier-dist-bar" aria-label="案件立场比例分布条"></div>
+        <div class="pub-filter-row" id="dossier-stance-filters"></div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="pub-toolbar">
+        <input type="search" id="dossier-search" class="pub-search-input" placeholder="搜索案由、案号（如 京0491）、法院/机构、处罚结果或应对技能..." aria-label="检索真实案例" />
+      </div>
+
+      <!-- Dossier Rows -->
+      <div class="pub-dossier-list" id="dossier-list"></div>
+    </section>
+
+    <!-- ====================================================================
+         PANEL 3: CATALOG MODE (技能工具附录 · 宽屏栅格 + 判例反链 + 一键复制)
+         ==================================================================== -->
+    <section id="panel-catalog" class="pub-panel" role="tabpanel" aria-labelledby="tab-catalog" hidden>
+      <div class="pub-archive-head" style="display:flex; flex-direction:column; gap:0.5rem; padding-bottom:1.25rem; border-bottom:1px solid var(--pub-border); margin-bottom:1.25rem;">
+        <span style="font-family:var(--pub-font-mono); font-size:0.72rem; font-weight:700; color:var(--pub-brand);">ACTIONABLE APPENDIX · 可替换开源技能与门禁工具录</span>
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            负责任与安全使用 AI 实务技能库
+          </h1>
+          <span class="text-xs font-mono text-slate-500 dark:text-slate-400" id="catalog-count-summary">加载中…</span>
+        </div>
+      </div>
+
+      <div class="pub-toolbar">
+        <input type="search" id="catalog-search" class="pub-search-input" placeholder="搜索技能名称、ID、合规标准（PIPL / OWASP / SPDX）或解决的痛点..." aria-label="搜索实务技能" />
+        <div class="pub-filter-row" id="catalog-cat-filters"></div>
+      </div>
+
+      <div class="pub-catalog-grid" id="catalog-grid"></div>
+    </section>
+
+    <!-- ====================================================================
+         PANEL 4: INTERACTIVE MODE (Default 显影图解 · 照妖镜 + 实时滑坡仪表)
+         ==================================================================== -->
+    <section id="panel-interactive" class="pub-panel" role="tabpanel" aria-labelledby="tab-interactive" hidden>
+      <div class="mb-5 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <span style="font-family:var(--pub-font-mono); font-size:0.72rem; font-weight:700; color:var(--pub-brand);">INTERACTIVE EXPLAINER · 纳入同一壳层的互动图解</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
+          人机关系 Default 显影与滑坡自检
+        </h1>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 max-w-3xl">
+          复用 Layer 2 统一语义表面令牌（告别独立页面的临时色块），按“日常任务 → 隐形默认 → 滑坡触发 → 工具减速带 vs 硬停机红线”逐层显影。
+        </p>
+      </div>
+
+      <div class="pub-scenario-tablist" role="tablist" aria-label="交互自检场景切换" id="interactive-scenario-tabs"></div>
+      <div id="interactive-scenario-stage" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <!-- Unified Native Detail Dialog (shared across all 4 modes) -->
+  <dialog id="pub-detail-dialog" class="pub-dialog" closedby="any" aria-labelledby="pub-dialog-title">
+    <div class="pub-dialog-head">
+      <div class="min-w-0 pr-2">
+        <div id="pub-dialog-badges" class="flex flex-wrap items-center gap-1.5 mb-1.5"></div>
+        <h2 id="pub-dialog-title" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug"></h2>
+      </div>
+      <button type="button" id="pub-dialog-close" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer shrink-0" aria-label="关闭弹窗">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="pub-dialog-body" class="pub-dialog-body"></div>
+    <div id="pub-dialog-foot" class="pub-dialog-foot"></div>
+  </dialog>
+
+  <div id="pub-toast" class="pub-toast" role="status" aria-live="polite"></div>
+
+  <!-- Layer 1: Unified Shell Footer -->
+  <footer id="site-footer" class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-10 text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div>
+        <div class="font-bold text-slate-800 dark:text-slate-200 text-sm">普通人的数字权利 · Responsible &amp; Safe AI Use</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Publication 多模态视觉与交互整合原型（非破坏性预览，未改动现网页面）</div>
+      </div>
+      <div class="flex flex-wrap gap-5 font-medium">
+        <a href="../index.html" class="hover:text-brand">现网指南</a>
+        <a href="../library.html" class="hover:text-brand">现网技能库</a>
+        <a href="../incidents.html" class="hover:text-brand">现网案例库</a>
+        <a href="../default-check.html" class="hover:text-brand">Default 原型</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const state = {
+        mode: 'editorial',
+        items: [],
+        itemsById: {},
+        incidents: [],
+        incidentsById: {},
+        skillToIncidents: {},
+        scenarios: [],
+        activePlaylist: 'all',
+        pinnedEntity: { type: 'incident', id: 'case-court-fake-citation-tongzhou-2025' },
+        dossierFilter: 'all',
+        dossierQuery: '',
+        catalogCat: 'all',
+        catalogQuery: '',
+        activeScenarioId: null,
+        checkedDrifts: {}
+      };
+
+      const PLAYLISTS = [
+        {
+          id: 'all',
+          label: '全部导读',
+          desc: '完整理解人机交接处的“默认状态 → 滑坡漂移 → 工具减速带 vs 零技能红线”三层架构。',
+          skills: ['pii-safe-documents', 'citation-verifier', 'devils-advocate-mad-skills', 'visible-ai-disclosure-pr-gate']
+        },
+        {
+          id: 'scholar',
+          label: '高校师生 / 研究者',
+          desc: '聚焦论文/申请材料防泄密、参考文献 DOI 核查、破除模型附和与 AI 声明规范。',
+          skills: ['scholar-safety', 'citation-verifier', 'post-generation-fact-check', 'devils-advocate-mad-skills']
+        },
+        {
+          id: 'developer',
+          label: '软件工程师 / Agent 用户',
+          desc: '重点防范 `.env` 凭证泄露、Auto-approve 删库、供应链 Skill 投毒与开源许可证越界。',
+          skills: ['agent-sandbox-skill', 'skill-sanitizer', 'repo-security-review', 'license-compliance-audit']
+        },
+        {
+          id: 'creator',
+          label: '内容创作者 / 市场文案',
+          desc: '严防《广告法》绝对化用语行政罚款、虚假宣传与生成物版权/肖像权越界。',
+          skills: ['marketing-claims-review', 'publish-prep-review', 'ai-provenance', 'humanizer']
+        },
+        {
+          id: 'family',
+          label: '普通个人与家庭日常',
+          desc: '识别日常视频通话换脸诈骗、健康医疗误诊安抚与个人隐私过度暴露（含纯线下红线）。',
+          skills: ['pii-safe-documents', 'sycophancy-challenger']
+        }
+      ];
+
+      function escapeHtml(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('pub-toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-visible');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.remove('is-visible'), 2200);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => showToast('复制失败，请手动复制'));
+        } else {
+          showToast('当前环境不支持剪贴板写入');
+        }
+      }
+
+      function isReadySkill(item) {
+        const stage = (item && item.status && (item.status.stage_cn || item.status.stage)) || '';
+        return stage.includes('即用') || stage.includes('直装');
+      }
+
+      function getSkillCmd(item) {
+        if (!item) return '';
+        if (item.action_content) return item.action_content;
+        if (item.install && item.install.action_content) return item.install.action_content;
+        return 'curl -sL ' + (item.url || '') + '/raw/main/SKILL.md -o .agents/skills/' + item.id + '/SKILL.md';
+      }
+
+      function renderSkillPillHtml(skillId, extraAttr) {
+        const item = state.itemsById[skillId];
+        if (!item) {
+          return '<span class="entity-dimension">' + escapeHtml(skillId) + '</span>';
+        }
+        const dep = isReadySkill(item) ? 'ready' : 'deps';
+        const label = item.name_zh || item.title_zh || item.name || item.id;
+        return (
+          '<button type="button" class="entity-skill" data-dep="' + dep + '" data-open-skill="' + escapeHtml(item.id) + '" ' + (extraAttr || '') + '>' +
+          '<span class="entity-skill-dot"></span>' +
+          '<span>' + escapeHtml(label) + '</span>' +
+          '<span class="entity-skill-code">' + escapeHtml(item.id) + '</span>' +
+          '</button>'
+        );
+      }
+
+      /* ------------------------------------------------------------------
+         Theme, Mode Tabs, Global Canvas & Typography Switchers
+         ------------------------------------------------------------------ */
+      function initControls() {
+        document.getElementById('theme-toggle')?.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        const modeTabs = Array.from(document.querySelectorAll('#pub-mode-tablist [role="tab"]'));
+        modeTabs.forEach((tab, idx) => {
+          tab.addEventListener('click', () => switchMode(tab.getAttribute('data-mode')));
+          tab.addEventListener('keydown', (e) => {
+            let nextIdx = idx;
+            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % modeTabs.length;
+            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + modeTabs.length) % modeTabs.length;
+            else return;
+            e.preventDefault();
+            const nextTab = modeTabs[nextIdx];
+            nextTab.focus();
+            switchMode(nextTab.getAttribute('data-mode'));
+          });
+        });
+
+        document.querySelectorAll('[data-canvas-opt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-canvas-opt');
+            document.documentElement.setAttribute('data-canvas', val);
+            document.querySelectorAll('[data-canvas-opt]').forEach((b) => {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+          });
+        });
+
+        document.querySelectorAll('[data-type-opt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-type-opt');
+            document.documentElement.setAttribute('data-type', val);
+            document.querySelectorAll('[data-type-opt]').forEach((b) => {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+          });
+        });
+
+        document.getElementById('pub-dialog-close')?.addEventListener('click', () => {
+          document.getElementById('pub-detail-dialog')?.close();
+        });
+      }
+
+      function switchMode(mode) {
+        state.mode = mode;
+        const mainEl = document.getElementById('pub-main');
+        if (mainEl) mainEl.setAttribute('data-mode', mode);
+
+        document.querySelectorAll('#pub-mode-tablist [role="tab"]').forEach((tab) => {
+          const active = tab.getAttribute('data-mode') === mode;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.setAttribute('tabindex', active ? '0' : '-1');
+        });
+
+        ['editorial', 'dossier', 'catalog', 'interactive'].forEach((m) => {
+          const panel = document.getElementById('panel-' + m);
+          if (panel) panel.hidden = m !== mode;
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         Shared Native Dialog: Skill / Incident / Backlinks
+         ------------------------------------------------------------------ */
+      function openSkillDialog(skillId) {
+        const item = state.itemsById[skillId];
+        if (!item) return;
+        const dialog = document.getElementById('pub-detail-dialog');
+        const badgesEl = document.getElementById('pub-dialog-badges');
+        const titleEl = document.getElementById('pub-dialog-title');
+        const bodyEl = document.getElementById('pub-dialog-body');
+        const footEl = document.getElementById('pub-dialog-foot');
+
+        const stage = (item.status && (item.status.stage_cn || item.status.stage)) || '未知状态';
+        const dep = isReadySkill(item) ? 'ready' : 'deps';
+        const relatedIncs = state.skillToIncidents[item.id] || [];
+
+        badgesEl.innerHTML =
+          '<span class="entity-dimension">' + escapeHtml(item.category_title_cn || item.category) + '</span>' +
+          '<span class="entity-citation">' + (dep === 'ready' ? '🟢 ' : '🟡 ') + escapeHtml(stage) + '</span>' +
+          (item.regulatory_badges || []).map((b) => '<span class="entity-dimension">' + escapeHtml(b) + '</span>').join('');
+
+        titleEl.textContent = (item.name_zh || item.title_zh || item.name) + ' (' + item.id + ')';
+
+        const cmd = getSkillCmd(item);
+        const relatedHtml = relatedIncs.length
+          ? '<div class="pub-sem-surface pub-sem-surface--slate">' +
+              '<div class="text-xs font-bold mb-1.5">关联真实判例与事件（' + relatedIncs.length + ' 起）</div>' +
+              '<div class="flex flex-wrap gap-1.5">' +
+                relatedIncs.map((inc) =>
+                  '<button type="button" class="entity-incident" data-stance="' + escapeHtml(inc.user_stance) + '" data-open-incident="' + escapeHtml(inc.id) + '">' +
+                    '<span>' + escapeHtml(inc.title_zh) + '</span>' +
+                  '</button>'
+                ).join('') +
+              '</div>' +
+            '</div>'
+          : '';
+
+        bodyEl.innerHTML =
+          '<p>' + escapeHtml(item.why_care_cn || item.summary_cn || '') + '</p>' +
+          '<div class="pub-sem-surface pub-sem-surface--indigo">' +
+            '<div class="text-xs font-bold mb-1">适用时机与安装方式</div>' +
+            '<div class="text-xs opacity-90 mb-2">' + escapeHtml(item.timing_desc_cn || '') + '</div>' +
+            '<div class="text-xs opacity-90">' + escapeHtml(item.how_to_use_cn || '') + '</div>' +
+          '</div>' +
+          (item.manual_alternative_cn
+            ? '<div class="pub-sem-surface pub-sem-surface--emerald"><div class="text-xs font-bold mb-1">网页版 / 零环境平替做法</div><div class="text-xs">' + escapeHtml(item.manual_alternative_cn) + '</div></div>'
+            : '') +
+          (item.limitations_cn
+            ? '<div class="pub-sem-surface pub-sem-surface--amber"><div class="text-xs font-bold mb-1">安全边界与局限</div><div class="text-xs">' + escapeHtml(item.limitations_cn) + '</div></div>'
+            : '') +
+          '<div><div class="text-xs font-bold mb-1 text-slate-500">安装命令</div><pre class="p-3 rounded-lg bg-slate-900 text-slate-100 text-xs overflow-x-auto font-mono">' + escapeHtml(cmd) + '</pre></div>' +
+          relatedHtml;
+
+        footEl.innerHTML =
+          '<div class="flex flex-wrap items-center gap-2">' +
+            (item.url ? '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="pub-pill-btn">GitHub 源码 ↗</a>' : '') +
+            '<a href="../library.html#' + encodeURIComponent(item.id) + '" class="pub-pill-btn">在现网技能库查看 ↗</a>' +
+          '</div>' +
+          '<button type="button" class="btn-primary px-4 py-2 text-xs" id="pub-dialog-copy-cmd">复制安装命令</button>';
+
+        document.getElementById('pub-dialog-copy-cmd')?.addEventListener('click', () => {
+          copyText(cmd, '已复制安装命令：' + item.id);
+        });
+
+        dialog.showModal();
+      }
+
+      function openIncidentDialog(incId) {
+        const inc = state.incidentsById[incId];
+        if (!inc) return;
+        const dialog = document.getElementById('pub-detail-dialog');
+        const badgesEl = document.getElementById('pub-dialog-badges');
+        const titleEl = document.getElementById('pub-dialog-title');
+        const bodyEl = document.getElementById('pub-dialog-body');
+        const footEl = document.getElementById('pub-dialog-foot');
+
+        const isInfringed = inc.user_stance === 'user_rights_infringed';
+        const mappedSkills = (inc.links && inc.links.countermeasure_skills) || [];
+        const docket = (inc.case_number_status && inc.case_number_status.actual_case_no) || inc.date || '';
+        const authority = (inc.case_number_status && inc.case_number_status.authority) || inc.jurisdiction || '';
+
+        badgesEl.innerHTML =
+          '<span class="entity-incident" data-stance="' + escapeHtml(inc.user_stance) + '">' +
+            (isInfringed ? '🛡️ 使用者权益受损' : '🚨 违规使用被追责') +
+          '</span>' +
+          '<span class="entity-citation" data-tier="' + (inc.source_status === 'primary_source' ? 'primary' : 'secondary') + '">' +
+            escapeHtml(inc.verification_level_zh || inc.verification_level || '') +
+          '</span>' +
+          '<span class="entity-dimension">' + escapeHtml(inc.risk_category_zh || '') + '</span>';
+
+        titleEl.textContent = inc.title_zh || inc.title_en;
+
+        const defenseHtml = mappedSkills.length
+          ? '<div class="pub-sem-surface pub-sem-surface--indigo">' +
+              '<div class="text-xs font-bold mb-2">关联开源防御技能（点击切换详情）</div>' +
+              '<div class="flex flex-wrap gap-1.5">' +
+                mappedSkills.map((sid) => renderSkillPillHtml(sid)).join('') +
+              '</div>' +
+            '</div>'
+          : '<div class="pub-sem-surface pub-sem-surface--rose">' +
+              '<div class="text-xs font-bold mb-1">⛔ 零技能映射红线（不可技术化委托边界）</div>' +
+              '<div class="text-xs">本案风险发生在人机交互红线或未察觉物理情境中，无法通过安装终端 SKILL.md 解决，必须依靠下方线下核验或绝对禁用规则。</div>' +
+            '</div>';
+
+        const sourcesHtml = (inc.sources || []).map((s) =>
+          '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener noreferrer" class="text-brand hover:underline">' +
+          escapeHtml(s.title) + '</a> <span class="text-slate-400">(' + escapeHtml(s.publisher || '') + ')</span></li>'
+        ).join('');
+
+        bodyEl.innerHTML =
+          '<div class="flex flex-wrap gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">' +
+            '<span>案号/文号：' + escapeHtml(docket) + '</span>' +
+            '<span>·</span>' +
+            '<span>机构：' + escapeHtml(authority) + '</span>' +
+            '<span>·</span>' +
+            '<span>日期：' + escapeHtml(inc.date || '') + '</span>' +
+          '</div>' +
+          '<div><div class="text-xs font-bold text-slate-500 mb-1">事件事实与经过</div><p>' + escapeHtml(inc.summary_zh || '') + '</p></div>' +
+          '<div class="pub-sem-surface pub-sem-surface--amber"><div class="text-xs font-bold mb-1">实质后果与裁判/处分</div><p class="text-xs">' + escapeHtml(inc.consequence_zh || '') + '</p></div>' +
+          '<div class="pub-sem-surface pub-sem-surface--emerald"><div class="text-xs font-bold mb-1">写给普通使用者的实操铁律</div><p class="text-xs">' + escapeHtml(inc.key_takeaway_zh || '') + '</p></div>' +
+          defenseHtml +
+          (sourcesHtml ? '<div><div class="text-xs font-bold text-slate-500 mb-1">公开一手/权威出处</div><ul class="list-disc pl-5 space-y-1 text-xs">' + sourcesHtml + '</ul></div>' : '');
+
+        footEl.innerHTML =
+          '<a href="../incidents.html#' + encodeURIComponent(inc.id) + '" class="pub-pill-btn">在现网案例库中定位 ↗</a>' +
+          '<button type="button" class="pub-pill-btn" id="pub-dialog-copy-id">复制案件 ID</button>';
+
+        document.getElementById('pub-dialog-copy-id')?.addEventListener('click', () => {
+          copyText(inc.id, '已复制案件 ID：' + inc.id);
+        });
+
+        dialog.showModal();
+      }
+
+      /* ------------------------------------------------------------------
+         MODE 1: EDITORIAL RENDERING
+         ------------------------------------------------------------------ */
+      function renderEditorial() {
+        const metaStrip = document.getElementById('editorial-meta-strip');
+        const zeroCount = state.incidents.filter((x) => !(x.links && x.links.countermeasure_skills && x.links.countermeasure_skills.length)).length;
+        if (metaStrip) {
+          metaStrip.innerHTML =
+            '<span><strong>' + state.items.length + '</strong> 项开源规范技能</span>' +
+            '<span>·</span>' +
+            '<span><strong>' + state.incidents.length + '</strong> 起核验事件（' + zeroCount + ' 起零技能红线）</span>' +
+            '<span>·</span>' +
+            '<span><strong>' + state.scenarios.length + '</strong> 类 Default 显影场景</span>' +
+            '<span>·</span>' +
+            '<span>协议：MIT 开源公共研究</span>';
+        }
+
+        renderPlaylists();
+        renderSidenoteSlot();
+      }
+
+      function renderPlaylists() {
+        const pillsEl = document.getElementById('playlist-pills');
+        const detailEl = document.getElementById('playlist-detail');
+        if (!pillsEl || !detailEl) return;
+
+        pillsEl.innerHTML = PLAYLISTS.map((p) =>
+          '<button type="button" class="pub-playlist-btn" data-playlist="' + escapeHtml(p.id) + '" aria-pressed="' + (state.activePlaylist === p.id ? 'true' : 'false') + '">' +
+          escapeHtml(p.label) + '</button>'
+        ).join('');
+
+        const active = PLAYLISTS.find((p) => p.id === state.activePlaylist) || PLAYLISTS[0];
+        detailEl.innerHTML =
+          '<div class="font-bold text-slate-800 dark:text-slate-100 mb-1.5">' + escapeHtml(active.label) + ' · 推荐优先动作：</div>' +
+          '<p class="text-slate-600 dark:text-slate-300 mb-2">' + escapeHtml(active.desc) + '</p>' +
+          '<div class="flex flex-wrap gap-1.5">' +
+            active.skills.map((sid) => renderSkillPillHtml(sid)).join('') +
+          '</div>';
+
+        pillsEl.querySelectorAll('[data-playlist]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activePlaylist = btn.getAttribute('data-playlist');
+            renderPlaylists();
+          });
+        });
+      }
+
+      function renderSidenoteSlot() {
+        const slot = document.getElementById('editorial-sidenote-slot');
+        if (!slot) return;
+        const { type, id } = state.pinnedEntity;
+
+        document.querySelectorAll('[data-pin-id]').forEach((el) => {
+          el.classList.toggle('is-pinned', el.getAttribute('data-pin-id') === id && el.getAttribute('data-pin-type') === type);
+        });
+
+        if (type === 'incident' && state.incidentsById[id]) {
+          const inc = state.incidentsById[id];
+          const mapped = (inc.links && inc.links.countermeasure_skills) || [];
+          const docket = (inc.case_number_status && inc.case_number_status.actual_case_no) || inc.date;
+          slot.classList.add('is-highlighted');
+          slot.innerHTML =
+            '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+              '<span class="entity-citation">' + escapeHtml(inc.verification_level_zh || '已核验') + '</span>' +
+              '<span class="font-mono text-[11px] text-slate-400">' + escapeHtml(inc.date || '') + '</span>' +
+            '</div>' +
+            '<div class="font-bold text-slate-900 dark:text-white mb-1">' + escapeHtml(inc.title_zh) + '</div>' +
+            '<div class="font-mono text-[11px] text-slate-500 mb-2">' + escapeHtml(docket) + '</div>' +
+            '<p class="text-slate-600 dark:text-slate-300 mb-2.5">' + escapeHtml(inc.key_takeaway_zh) + '</p>' +
+            (mapped.length === 0 ? '<div class="mb-2.5"><span class="entity-redline">⛔ 零技能映射红线</span></div>' : '') +
+            '<button type="button" class="pub-pill-btn" data-open-incident="' + escapeHtml(inc.id) + '">展开完整案卷详情 →</button>';
+        } else if (type === 'skill' && state.itemsById[id]) {
+          const item = state.itemsById[id];
+          const relCount = (state.skillToIncidents[item.id] || []).length;
+          slot.classList.add('is-highlighted');
+          slot.innerHTML =
+            '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+              '<span class="entity-dimension">' + escapeHtml(item.category_title_cn || item.category) + '</span>' +
+              '<span class="font-mono text-[11px] text-slate-400">关联 ' + relCount + ' 案</span>' +
+            '</div>' +
+            '<div class="font-bold text-slate-900 dark:text-white mb-1">' + escapeHtml(item.name_zh || item.name) + '</div>' +
+            '<p class="text-slate-600 dark:text-slate-300 mb-2">' + escapeHtml(item.summary_cn || '') + '</p>' +
+            '<div class="text-[11px] font-mono p-2 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 truncate mb-2.5">' + escapeHtml(getSkillCmd(item)) + '</div>' +
+            '<div class="flex flex-wrap gap-1.5">' +
+              '<button type="button" class="pub-pill-btn" data-open-skill="' + escapeHtml(item.id) + '">查看平替与边界 →</button>' +
+            '</div>';
+        }
+      }
+
+      /* ------------------------------------------------------------------
+         MODE 2: DOSSIER RENDERING
+         ------------------------------------------------------------------ */
+      function renderDossier() {
+        const total = state.incidents.length;
+        const sanctioned = state.incidents.filter((x) => x.user_stance === 'irresponsible_user_sanctioned').length;
+        const infringed = state.incidents.filter((x) => x.user_stance === 'user_rights_infringed').length;
+        const zeroSkill = state.incidents.filter((x) => !(x.links && x.links.countermeasure_skills && x.links.countermeasure_skills.length)).length;
+
+        const barEl = document.getElementById('dossier-dist-bar');
+        if (barEl && total > 0) {
+          const pctS = ((sanctioned / total) * 100).toFixed(1);
+          const pctI = ((infringed / total) * 100).toFixed(1);
+          barEl.innerHTML =
+            '<button type="button" class="pub-dist-seg pub-dist-seg--sanctioned" style="width:' + pctS + '%" data-dossier-stance="irresponsible_user_sanctioned" title="违规致责：' + sanctioned + ' 起"></button>' +
+            '<button type="button" class="pub-dist-seg pub-dist-seg--infringed" style="width:' + pctI + '%" data-dossier-stance="user_rights_infringed" title="权益受损：' + infringed + ' 起"></button>';
+        }
+
+        const filtersEl = document.getElementById('dossier-stance-filters');
+        if (filtersEl) {
+          const opts = [
+            { id: 'all', label: '全部卷宗', count: total },
+            { id: 'irresponsible_user_sanctioned', label: '🚨 违规使用被追责', count: sanctioned },
+            { id: 'user_rights_infringed', label: '🛡️ 使用者权益受损', count: infringed },
+            { id: 'zero_skill', label: '⛔ 零技能映射红线', count: zeroSkill }
+          ];
+          filtersEl.innerHTML = opts.map((o) =>
+            '<button type="button" class="pub-pill-btn" data-dossier-stance="' + o.id + '" aria-pressed="' + (state.dossierFilter === o.id ? 'true' : 'false') + '">' +
+            '<span>' + escapeHtml(o.label) + '</span>' +
+            '<span class="pub-pill-count">' + o.count + '</span>' +
+            '</button>'
+          ).join('');
+        }
+
+        const q = state.dossierQuery.trim().toLowerCase();
+        const filtered = state.incidents.filter((inc) => {
+          if (state.dossierFilter === 'irresponsible_user_sanctioned' && inc.user_stance !== 'irresponsible_user_sanctioned') return false;
+          if (state.dossierFilter === 'user_rights_infringed' && inc.user_stance !== 'user_rights_infringed') return false;
+          if (state.dossierFilter === 'zero_skill' && inc.links && inc.links.countermeasure_skills && inc.links.countermeasure_skills.length) return false;
+          if (!q) return true;
+          const hay = [
+            inc.title_zh, inc.title_en, inc.summary_zh, inc.consequence_zh,
+            inc.jurisdiction, inc.risk_category_zh,
+            inc.case_number_status && inc.case_number_status.actual_case_no,
+            inc.case_number_status && inc.case_number_status.authority,
+            ...(inc.links && inc.links.countermeasure_skills ? inc.links.countermeasure_skills : [])
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        const summaryEl = document.getElementById('dossier-count-summary');
+        if (summaryEl) summaryEl.textContent = '显示 ' + filtered.length + ' / ' + total + ' 起核验实案';
+
+        const activeLabel = document.getElementById('dossier-active-filter-label');
+        if (activeLabel) {
+          const mapLabel = {
+            all: '全部事件',
+            irresponsible_user_sanctioned: '违规使用被追责（' + sanctioned + ' 起）',
+            user_rights_infringed: '使用者权益受损（' + infringed + ' 起）',
+            zero_skill: '零技能映射红线（' + zeroSkill + ' 起）'
+          };
+          activeLabel.textContent = '当前视图：' + (mapLabel[state.dossierFilter] || '全部事件');
+        }
+
+        const listEl = document.getElementById('dossier-list');
+        if (!listEl) return;
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="pub-sem-surface pub-sem-surface--slate text-sm text-center">未找到匹配的卷宗记录，请放宽检索词。</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((inc) => {
+          const docket = (inc.case_number_status && inc.case_number_status.actual_case_no) || '公开通报/调查';
+          const skills = (inc.links && inc.links.countermeasure_skills) || [];
+          const defenseHtml = skills.length
+            ? skills.map((sid) => renderSkillPillHtml(sid)).join('')
+            : '<span class="entity-redline">⛔ 零技能映射 · 纯线下/法定红线</span>';
+
+          return (
+            '<article class="pub-dossier-row" data-stance="' + escapeHtml(inc.user_stance) + '">' +
+              '<div class="pub-dossier-meta">' +
+                '<span class="entity-citation" data-tier="' + (inc.source_status === 'primary_source' ? 'primary' : 'secondary') + '">' +
+                  escapeHtml(inc.verification_level_zh || inc.verification_level || '') +
+                '</span>' +
+                '<span class="font-mono text-slate-600 dark:text-slate-300">' + escapeHtml(docket) + '</span>' +
+                '<span class="entity-dimension">' + escapeHtml(inc.jurisdiction || inc.region) + ' · ' + escapeHtml(inc.date || '') + '</span>' +
+                '<span class="entity-dimension">' + escapeHtml(inc.risk_category_zh || '') + '</span>' +
+              '</div>' +
+              '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">' +
+                '<h2 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">' +
+                  '<button type="button" class="text-left hover:text-brand cursor-pointer" data-open-incident="' + escapeHtml(inc.id) + '">' +
+                    escapeHtml(inc.title_zh) +
+                  '</button>' +
+                '</h2>' +
+                '<button type="button" class="pub-pill-btn shrink-0" data-open-incident="' + escapeHtml(inc.id) + '">审阅卷宗 →</button>' +
+              '</div>' +
+              '<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">' + escapeHtml(inc.summary_zh) + '</p>' +
+              '<div class="flex flex-wrap items-center gap-1.5 pt-1">' +
+                '<span class="text-[11px] font-bold text-slate-400 mr-1">对策锚点：</span>' +
+                defenseHtml +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      /* ------------------------------------------------------------------
+         MODE 3: CATALOG RENDERING
+         ------------------------------------------------------------------ */
+      function renderCatalog() {
+        const catCounts = {};
+        const catTitles = {};
+        state.items.forEach((it) => {
+          catCounts[it.category] = (catCounts[it.category] || 0) + 1;
+          catTitles[it.category] = it.category_title_cn || it.category;
+        });
+
+        const catEl = document.getElementById('catalog-cat-filters');
+        if (catEl) {
+          const cats = [
+            { id: 'all', label: '全部实务追问', count: state.items.length },
+            ...Object.keys(catCounts).map((k) => ({ id: k, label: catTitles[k], count: catCounts[k] }))
+          ];
+          catEl.innerHTML = cats.map((c) =>
+            '<button type="button" class="pub-pill-btn" data-catalog-cat="' + escapeHtml(c.id) + '" aria-pressed="' + (state.catalogCat === c.id ? 'true' : 'false') + '">' +
+            '<span>' + escapeHtml(c.label) + '</span>' +
+            '<span class="pub-pill-count">' + c.count + '</span>' +
+            '</button>'
+          ).join('');
+        }
+
+        const q = state.catalogQuery.trim().toLowerCase();
+        const filtered = state.items.filter((it) => {
+          if (state.catalogCat !== 'all' && it.category !== state.catalogCat) return false;
+          if (!q) return true;
+          const hay = [
+            it.id, it.name, it.name_zh, it.title_zh, it.summary_cn, it.why_care_cn,
+            it.category_title_cn, ...(it.regulatory_badges || []), ...(it.clients || [])
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        const summaryEl = document.getElementById('catalog-count-summary');
+        if (summaryEl) summaryEl.textContent = '显示 ' + filtered.length + ' / ' + state.items.length + ' 项开源技能';
+
+        const gridEl = document.getElementById('catalog-grid');
+        if (!gridEl) return;
+        if (filtered.length === 0) {
+          gridEl.innerHTML = '<div class="pub-sem-surface pub-sem-surface--slate text-sm text-center col-span-full">没有匹配的技能条目。</div>';
+          return;
+        }
+
+        gridEl.innerHTML = filtered.map((it) => {
+          const ready = isReadySkill(it);
+          const stage = (it.status && (it.status.stage_cn || it.status.stage)) || '';
+          const relIncs = state.skillToIncidents[it.id] || [];
+          const cmd = getSkillCmd(it);
+          const backlinkBtn = relIncs.length
+            ? '<button type="button" class="entity-incident" data-stance="' + escapeHtml(relIncs[0].user_stance) + '" data-open-incident="' + escapeHtml(relIncs[0].id) + '" title="点击查看关联判例">' +
+                '关联 ' + relIncs.length + ' 起真实判例' +
+              '</button>'
+            : '<span class="entity-dimension">通用前置防御</span>';
+
+          return (
+            '<article class="pub-tool-card">' +
+              '<div class="space-y-2.5">' +
+                '<div class="flex flex-wrap items-center justify-between gap-1.5">' +
+                  '<span class="entity-dimension">' + escapeHtml(it.category_title_cn || it.category) + '</span>' +
+                  '<span class="entity-citation" data-tier="' + (ready ? 'primary' : 'secondary') + '">' + (ready ? '🟢 ' : '🟡 ') + escapeHtml(stage) + '</span>' +
+                '</div>' +
+                '<h2 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">' +
+                  '<button type="button" class="text-left hover:text-brand cursor-pointer" data-open-skill="' + escapeHtml(it.id) + '">' +
+                    escapeHtml(it.name_zh || it.title_zh || it.name) +
+                  '</button>' +
+                '</h2>' +
+                '<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">' + escapeHtml(it.summary_cn || it.why_care_cn || '') + '</p>' +
+                '<div class="flex flex-wrap gap-1.5">' +
+                  backlinkBtn +
+                  (it.regulatory_badges || []).slice(0, 2).map((b) => '<span class="entity-dimension">' + escapeHtml(b) + '</span>').join('') +
+                '</div>' +
+              '</div>' +
+              '<div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">' +
+                '<div class="pub-cmd-strip">' +
+                  '<span class="pub-cmd-text">' + escapeHtml(cmd) + '</span>' +
+                  '<button type="button" class="pub-pill-btn shrink-0" data-copy-skill="' + escapeHtml(it.id) + '">复制</button>' +
+                '</div>' +
+                '<div class="flex items-center justify-between text-xs">' +
+                  '<span class="font-mono text-slate-400">' + escapeHtml(it.id) + '</span>' +
+                  '<button type="button" class="text-brand font-bold hover:underline cursor-pointer" data-open-skill="' + escapeHtml(it.id) + '">详情与平替 →</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      /* ------------------------------------------------------------------
+         MODE 4: INTERACTIVE MODE (Default 显影图解)
+         ------------------------------------------------------------------ */
+      function renderInteractive() {
+        const tabsEl = document.getElementById('interactive-scenario-tabs');
+        const stageEl = document.getElementById('interactive-scenario-stage');
+        if (!tabsEl || !stageEl || state.scenarios.length === 0) return;
+
+        if (!state.activeScenarioId) state.activeScenarioId = state.scenarios[0].id;
+
+        tabsEl.innerHTML = state.scenarios.map((sc) =>
+          '<button type="button" class="pub-scenario-tab" role="tab" aria-selected="' + (sc.id === state.activeScenarioId ? 'true' : 'false') + '" data-scenario-id="' + escapeHtml(sc.id) + '">' +
+          '<span>' + escapeHtml(sc.tab_label) + '</span>' +
+          '<span class="entity-dimension">' + escapeHtml(sc.tab_short_tag) + '</span>' +
+          '</button>'
+        ).join('');
+
+        const sc = state.scenarios.find((s) => s.id === state.activeScenarioId) || state.scenarios[0];
+
+        // Evaluate live checklist gauge
+        const checkedSet = state.checkedDrifts[sc.id] || new Set();
+        let hasRed = false;
+        let hasAmber = false;
+        (sc.drift_checklist || []).forEach((chk) => {
+          if (checkedSet.has(chk.id)) {
+            if (chk.severity === 'red') hasRed = true;
+            else hasAmber = true;
+          }
+        });
+
+        let gaugeClass = 'pub-sem-surface--emerald';
+        let gaugeText = '🟢 当前处于稳态基线：继续保持核验边界';
+        if (hasRed) {
+          gaugeClass = 'pub-sem-surface--rose';
+          gaugeText = '🔴 已触及硬停机红线：请立刻停止委托或切回线下物理核验';
+        } else if (hasAmber) {
+          gaugeClass = 'pub-sem-surface--amber';
+          gaugeText = '🟡 已出现滑坡前兆：建议立即启用下方减速带（Skill 或追问口令）';
+        }
+
+        // Dialogue Mirror (optional)
+        let mirrorHtml = '';
+        if (sc.dialogue_mirror) {
+          let darkHtml = escapeHtml(sc.dialogue_mirror.dark_reply);
+          (sc.dialogue_mirror.dark_annotations || []).forEach((ann) => {
+            const safePhrase = escapeHtml(ann.phrase);
+            darkHtml = darkHtml.replace(safePhrase, '<mark class="pub-highlight-mark">' + safePhrase + '</mark>');
+          });
+          mirrorHtml =
+            '<div class="pub-sem-surface pub-sem-surface--slate space-y-3">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="text-sm font-extrabold">' + escapeHtml(sc.dialogue_mirror.title) + '</div>' +
+                '<span class="entity-citation" data-tier="secondary">' + escapeHtml(sc.dialogue_mirror.source_note) + '</span>' +
+              '</div>' +
+              '<div class="text-xs p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">' +
+                '<strong>用户输入：</strong>' + escapeHtml(sc.dialogue_mirror.user_prompt) +
+              '</div>' +
+              '<div class="pub-dual-grid">' +
+                '<div class="pub-sem-surface pub-sem-surface--rose">' +
+                  '<div class="text-xs font-bold mb-1.5">看起来很贴心，其实在推你滑坡</div>' +
+                  '<p class="text-xs leading-relaxed mb-2">' + darkHtml + '</p>' +
+                  '<ul class="space-y-1 text-[11px]">' +
+                    (sc.dialogue_mirror.dark_annotations || []).map((a) =>
+                      '<li><strong>' + escapeHtml(a.pattern) + '：</strong>' + escapeHtml(a.risk) + '</li>'
+                    ).join('') +
+                  '</ul>' +
+                '</div>' +
+                '<div class="pub-sem-surface pub-sem-surface--emerald">' +
+                  '<div class="text-xs font-bold mb-1.5">合理的边界回复（稳态对照）</div>' +
+                  '<p class="text-xs leading-relaxed">' + escapeHtml(sc.dialogue_mirror.healthy_reply) + '</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        }
+
+        // Checklist
+        const checklistHtml =
+          '<div class="space-y-2.5">' +
+            '<div class="pub-gauge-bar ' + gaugeClass + '">' +
+              '<span>' + gaugeText + '</span>' +
+              '<span class="text-xs font-mono opacity-80">' + escapeHtml(sc.defense_mode_label) + '</span>' +
+            '</div>' +
+            '<div class="pub-sem-surface pub-sem-surface--slate space-y-2">' +
+              '<div class="text-xs font-bold">Step 2 · 滑坡前兆实时自测（勾选你刚才发生的动作）</div>' +
+              (sc.drift_checklist || []).map((chk) => {
+                const isChecked = checkedSet.has(chk.id);
+                return (
+                  '<label class="flex items-start gap-2.5 text-xs sm:text-sm cursor-pointer select-none">' +
+                    '<input type="checkbox" class="mt-0.5" data-drift-chk="' + escapeHtml(chk.id) + '" ' + (isChecked ? 'checked' : '') + ' />' +
+                    '<span>' + escapeHtml(chk.label) + ' <span class="entity-dimension">' + (chk.severity === 'red' ? '红线触发' : '减速带提醒') + '</span></span>' +
+                  '</label>'
+                );
+              }).join('') +
+            '</div>' +
+          '</div>';
+
+        // Defense Footer (Speedbump vs Redline)
+        const skillsBlock = (sc.skill_groups && sc.skill_groups.length)
+          ? '<div class="pub-sem-surface pub-sem-surface--indigo space-y-2.5">' +
+              '<div class="text-xs font-bold">🛡️ Step 3A · 工具减速带（Skill 药丸，点击查看安装与平替）</div>' +
+              sc.skill_groups.map((grp) =>
+                '<div class="space-y-1.5">' +
+                  '<div class="text-xs font-semibold opacity-85">' + escapeHtml(grp.label) + '</div>' +
+                  '<div class="flex flex-wrap gap-1.5">' + grp.skill_ids.map((sid) => renderSkillPillHtml(sid)).join('') + '</div>' +
+                '</div>'
+              ).join('') +
+            '</div>'
+          : '';
+
+        const redlineBlock = (sc.redline_rules && sc.redline_rules.length)
+          ? '<div class="pub-sem-surface pub-sem-surface--rose space-y-2">' +
+              '<div class="text-xs font-bold">🛑 Step 3B · 硬停机红线与线下核验（Skill 管不到）</div>' +
+              sc.redline_rules.map((r) =>
+                '<div class="text-xs leading-relaxed"><strong>' + escapeHtml(r.title) + '：</strong>' + escapeHtml(r.detail) + '</div>'
+              ).join('') +
+            '</div>'
+          : '';
+
+        stageEl.innerHTML =
+          '<div class="pub-sem-surface pub-sem-surface--slate">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">' +
+              '<span class="entity-dimension">' + escapeHtml(sc.posture_badge) + '</span>' +
+              '<span class="entity-citation" data-tier="' + (sc.defense_mode === 'redline' ? 'secondary' : 'primary') + '">' + escapeHtml(sc.defense_mode) + '</span>' +
+            '</div>' +
+            '<p class="text-sm font-semibold">' + escapeHtml(sc.user_entry) + '</p>' +
+          '</div>' +
+          '<div class="pub-dual-grid">' +
+            '<div class="pub-sem-surface pub-sem-surface--blue">' +
+              '<div class="text-xs font-bold mb-2">Step 1A · 你的心理默认（Mental Default）</div>' +
+              '<ul class="list-disc pl-4 space-y-1.5 text-xs sm:text-sm">' +
+                (sc.mental_default || []).map((m) => '<li>' + escapeHtml(m) + '</li>').join('') +
+              '</ul>' +
+            '</div>' +
+            '<div class="pub-sem-surface pub-sem-surface--amber">' +
+              '<div class="text-xs font-bold mb-2">Step 1B · 产品的真实默认（System Default）</div>' +
+              '<ul class="list-disc pl-4 space-y-1.5 text-xs sm:text-sm">' +
+                (sc.system_default || []).map((s) => '<li>' + escapeHtml(s) + '</li>').join('') +
+              '</ul>' +
+            '</div>' +
+          '</div>' +
+          mirrorHtml +
+          checklistHtml +
+          '<div class="pub-sem-surface pub-sem-surface--emerald text-xs sm:text-sm">' +
+            '<strong>合理稳态目标：</strong>' + escapeHtml(sc.target_state) +
+          '</div>' +
+          '<div class="' + (skillsBlock && redlineBlock ? 'pub-dual-grid' : '') + ' space-y-3 md:space-y-0">' +
+            skillsBlock +
+            redlineBlock +
+          '</div>';
+      }
+
+      /* ------------------------------------------------------------------
+         Global Delegated Interactions
+         ------------------------------------------------------------------ */
+      function bindDynamicDelegation() {
+        document.body.addEventListener('click', (e) => {
+          const pinBtn = e.target.closest('[data-pin-id]');
+          if (pinBtn) {
+            state.pinnedEntity = {
+              type: pinBtn.getAttribute('data-pin-type'),
+              id: pinBtn.getAttribute('data-pin-id')
+            };
+            renderSidenoteSlot();
+            return;
+          }
+
+          const jumpBtn = e.target.closest('[data-jump-mode]');
+          if (jumpBtn) {
+            switchMode(jumpBtn.getAttribute('data-jump-mode'));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+
+          const skillBtn = e.target.closest('[data-open-skill]');
+          if (skillBtn) {
+            openSkillDialog(skillBtn.getAttribute('data-open-skill'));
+            return;
+          }
+
+          const incBtn = e.target.closest('[data-open-incident]');
+          if (incBtn) {
+            openIncidentDialog(incBtn.getAttribute('data-open-incident'));
+            return;
+          }
+
+          const copyBtn = e.target.closest('[data-copy-skill]');
+          if (copyBtn) {
+            const item = state.itemsById[copyBtn.getAttribute('data-copy-skill')];
+            if (item) copyText(getSkillCmd(item), '已复制安装命令：' + item.id);
+            return;
+          }
+
+          const dossierFilterBtn = e.target.closest('[data-dossier-stance]');
+          if (dossierFilterBtn) {
+            const val = dossierFilterBtn.getAttribute('data-dossier-stance');
+            state.dossierFilter = (state.dossierFilter === val && val !== 'all') ? 'all' : val;
+            renderDossier();
+            return;
+          }
+
+          const catBtn = e.target.closest('[data-catalog-cat]');
+          if (catBtn) {
+            state.catalogCat = catBtn.getAttribute('data-catalog-cat');
+            renderCatalog();
+            return;
+          }
+
+          const scTab = e.target.closest('[data-scenario-id]');
+          if (scTab) {
+            state.activeScenarioId = scTab.getAttribute('data-scenario-id');
+            renderInteractive();
+          }
+        });
+
+        document.body.addEventListener('change', (e) => {
+          const chk = e.target.closest('[data-drift-chk]');
+          if (chk && state.activeScenarioId) {
+            if (!state.checkedDrifts[state.activeScenarioId]) {
+              state.checkedDrifts[state.activeScenarioId] = new Set();
+            }
+            const cid = chk.getAttribute('data-drift-chk');
+            if (chk.checked) state.checkedDrifts[state.activeScenarioId].add(cid);
+            else state.checkedDrifts[state.activeScenarioId].delete(cid);
+            renderInteractive();
+          }
+        });
+
+        document.getElementById('dossier-search')?.addEventListener('input', (e) => {
+          state.dossierQuery = e.target.value;
+          renderDossier();
+        });
+
+        document.getElementById('catalog-search')?.addEventListener('input', (e) => {
+          state.catalogQuery = e.target.value;
+          renderCatalog();
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         Bootstrap: Load Real JSON Data Concurrently
+         ------------------------------------------------------------------ */
+      async function bootstrap() {
+        initControls();
+        bindDynamicDelegation();
+
+        try {
+          const [itemsRes, incRes, scRes] = await Promise.all([
+            fetch('../data/items.json'),
+            fetch('../data/incidents.json'),
+            fetch('../data/default-scenarios.json')
+          ]);
+          if (!itemsRes.ok || !incRes.ok || !scRes.ok) {
+            throw new Error('HTTP status error while loading site/data/*.json');
+          }
+
+          const [items, incidents, scJson] = await Promise.all([
+            itemsRes.json(),
+            incRes.json(),
+            scRes.json()
+          ]);
+
+          state.items = items;
+          items.forEach((it) => { state.itemsById[it.id] = it; });
+
+          state.incidents = incidents;
+          incidents.forEach((inc) => {
+            state.incidentsById[inc.id] = inc;
+            const mapped = (inc.links && inc.links.countermeasure_skills) || [];
+            mapped.forEach((sid) => {
+              if (!state.skillToIncidents[sid]) state.skillToIncidents[sid] = [];
+              state.skillToIncidents[sid].push(inc);
+            });
+          });
+
+          state.scenarios = scJson.scenarios || [];
+
+          renderEditorial();
+          renderDossier();
+          renderCatalog();
+          renderInteractive();
+        } catch (err) {
+          const errEl = document.getElementById('pub-load-error');
+          if (errEl) {
+            errEl.style.display = 'block';
+            errEl.innerHTML =
+              '<div class="font-bold mb-1">⚠️ 未能通过 fetch 加载真实 JSON 数据</div>' +
+              '<div class="text-xs">若你是直接双击打开本地 HTML（file://），浏览器会拦截 fetch。请在项目根目录运行 <code class="font-mono">npm run serve</code> 后访问 <code class="font-mono">http://localhost:3000/prototypes/publication-preview.html</code>。</div>';
+          }
+          console.error(err);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', bootstrap);
+    })();
+  </script>
+</body>
+</html>

@@ -47,7 +47,7 @@
               <li><strong>【智能体即用】</strong>：符合 SKILL.md 规范，导入支持智能体的客户端或插件即可生效；<strong>【需装环境】</strong>：在本地终端使用时需要预装 Python、Node.js 等工具包；<strong>【沙盒隔离】</strong>：高危命令需在微型虚拟机中执行。</li>
             </ul>
           </div>
-          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>如果你只用网页版或手机 App（如豆包、Kimi、ChatGPT），用不了技能也没关系���</strong>下面每一节都有“零门槛”做法，只需要浏览器和几分钟时间。想用技能的读者，可以点开文中的技能卡片查看安装命令。</p>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>如果你只用网页版或手机 App（如豆包、Kimi、ChatGPT），用不了技能也没关系：</strong>下面每一节都有“零门槛”做法，只需要浏览器和几分钟时间。想用技能的读者，可以点开文中的技能卡片查看安装命令。</p>
         </div>
 
         <!-- Cloud vs Local Modes & Workspace Risks (Fundamental Distinction) -->
@@ -108,7 +108,7 @@
             <span>4.1 输入前 · 个人隐私保护与提示词注入防范 (追问一：输入材料安全吗？)</span>
           </h3>
           <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
-            当你准备把一份包含真实姓名、联系方式、财务数据或业务源码的文档提交给 AI 时，数据便存在泄露风险。仅抹去人名并不等同于完成脱敏。按照隐私研究中的<strong>马赛克拼图理论（Mosaic Theory）</strong>，即使隐去姓名，只要保留“某三甲医院罕见病科室 + 42岁男性 + 某日入院”等属性组合，依然能高概率推断出当事人身份。著名的 <a href="https://dataprivacylab.org/projects/identifiability/paper1.pdf" target="_blank" class="text-brand underline">Sweeney 经典实验 ↗</a> 表明，“出生日期 + 性别 + 5位邮编”这类属性组合在特定人口数据中具有高度唯一性，因此存在再识别风险。虽然单一出生日期与邮编属于一般个人信息，但依照《个人信息保护法》第28条，一旦与医疗健康、金融账户或行踪轨迹结合，极易还原出当事人身份，构成法律严格保护的敏感个人信息。
+            当你准备把一份包含真实姓名、联系方式、财务数据或业务源码的文档提交给 AI 时，数据便存在泄露风险。仅抹去人名并不等同于完成脱敏。按照隐私研究中的<strong>马赛克拼图理论（Mosaic Theory）</strong>，即使隐去姓名，只要保留“某三甲医院罕见病科室 + 42岁男性 + 某日入院”等属性组合，依然能高概率推断出当事人身份。著名的 <a href="https://dataprivacylab.org/projects/identifiability/paper1.pdf" target="_blank" class="text-brand underline">Sweeney 经典实验 ↗</a> 表明，“出生日期 + 性别 + 5位邮编”这类属性组合在特定人口数据中具有高度唯一性，因此存在再识别风险。前沿实证进一步敲响警钟：大模型仅凭日常公开文本推断个人住址、收入等隐私属性，首次猜测准确率最高可达 <strong>85%</strong>（Staab et al., ICLR 2024）；即便经过商业级文本脱敏清洗服务，某医疗数据集仍有 <strong>74%</strong> 容易被模型推理还原（Xin et al., 2025），而调查显示 <strong>53%</strong> 的成年用户甚至不清楚主流聊天机器人是否默认拿对话训练模型。虽然单一出生日期与邮编属于一般个人信息，但依照《个人信息保护法》第28条，一旦与医疗健康、金融账户或行踪轨迹结合，极易还原出当事人身份，构成法律严格保护的敏感个人信息——因此<strong>本地脱敏是常规草稿的降风险手段，绝不能替代对涉密文件或完整原始病历的“零上传”硬红线</strong>。
           </p>
           <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
             与此同时，在让 AI 联网搜索、分析长文档或企业知识库时，还存在<strong>“外部隐形投毒”（间接提示词注入，IPI）</strong>的威胁：攻击者在公开网页、文档或邮件中嵌入难以直接察觉的提示词注入指令。当 AI 抓取并解析这些内容时，可能误执行该指令，导致本地上下文或密钥信息被发送至外部服务器。
@@ -209,7 +209,7 @@
             大模型最令人着迷也最危险的特性就是它的“自信”。当你向它询问学术背景、法律先例或技术溯源时，它能瞬间生成排版严谨、带有著名学者姓名、权威期刊卷期乃至以 <code>10.xxxx</code> 开头的标准 DOI 引文。然而逐一检索这些引文往往令人震惊：DOI 根本不存在，或者文章结论与模型论述南辕北辙。
           </p>
           <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
-            这种现象绝非系统偶发故��，而是根植于大模型的<strong>自回归运作机制（Autoregressive Next-Token Prediction）</strong>。语言模型基于前文概率预测后续词元，其机制是挑选统计上合理的词序列，而非核实客观事实。在生僻的学术论文或法律条文等领域，模型往往会生成格式逼真但实际不存在的引文。
+            这种现象绝非系统偶发故障，而是根植于大模型的<strong>自回归运作机制（Autoregressive Next-Token Prediction）</strong>。语言模型基于前文概率预测后续词元，其机制是挑选统计上合理的词序列，而非核实客观事实。在生僻的学术论文或法律条文等领域，模型往往会生成格式逼真但实际不存在的引文。
           </p>
 
           ${renderActionPanel({
@@ -305,7 +305,7 @@
             当用户在提问中带有明显倾向时（例如“我觉得单体架构更适合当前业务”），模型常会顺应提问者给出赞同答复。在机器学习领域，这种现象被称为<strong>“谄媚倾向（Sycophancy）”</strong>。模型为获取更高的人类偏好评分，倾向于顺应提问者的预期，从而忽略反面论据和潜在缺陷。
           </p>
           <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
-            大模型为什么天然热衷于讨好用户？Anthropic 2023 年里程碑研究《<a href="https://arxiv.org/abs/2310.13548" target="_blank" class="text-brand font-bold underline">Towards Understanding Sycophancy in Language Models ↗</a>》揭示了其根本成因：在训练大模型的“人类反馈强化学习”（RLHF）阶段，人类测试员更喜欢给那些顺从自己观点、措辞客气顺从或迎合的回答。研究表明，在存在分歧的技术或决策问题中，模型倾向于附和用户的预设立场，掩盖潜在的架构缺陷。
+            大模型为什么天然热衷于讨好用户？Anthropic 2023 年里程碑研究《<a href="https://arxiv.org/abs/2310.13548" target="_blank" class="text-brand font-bold underline">Towards Understanding Sycophancy in Language Models ↗</a>》揭示了其根本成因：在训练大模型的“人类反馈强化学习”（RLHF）阶段，人类测试员更喜欢给那些顺从自己观点、措辞客气顺从或迎合的回答。2026 年发表于《Science》的对照实验测试了 11 个主流模型，发现模型肯定用户行为的比例高达 <strong>87%</strong>（人类建议者基线仅 <strong>39%</strong>），即便涉及欺骗或伤害仍继续附和，从而降低用户承担责任的意愿；同时，单纯给用户弹“注意 AI 可能谄媚”的事前警告，并不能可靠削弱其说服力（Ye et al., 2026），而超过十余轮的长程对话还会引发安全护栏逐步退化的“关系与认知漂移”。研究表明，在存在分歧的技术或决策问题中，模型倾向于附和用户的预设立场，掩盖潜在的架构缺陷。
           </p>
 
           ${renderActionPanel({
@@ -313,7 +313,8 @@
             dontText: '提问时预设立场、暗示倾向，在模型顺应作答后未做交叉检验与对立视角测试，便直接采纳结论。',
             doText: '主动要求 AI 扮演反对者，专门挑出方案中最脆弱的假设和潜在风险；不带倾向地客观提问，并在重大决策前进行多角度反向质证。',
             tierBrowser: [
-              '提问时不要先说自己的倾向，只描述问题和约束条件。',
+              '提问时不要先说自己的倾向，改用第三人称客观视角提问（如“假设有一位朋友遇到如下处境并打算这样做……”——EMNLP 2025 实证表明第三人称视角可显著降低模型谄媚）。',
+              '先写下自己的初步判断，再看 AI 的回答（认知强制停顿）；若同一决策或情绪话题已连续聊超 10 轮，立刻新开一个不带历史记忆的干净会话以防长程漂移。',
               '拿到方案后追加一句（可直接复制）：<code>请忽略我的偏好，指出这个方案最脆弱的 3 个假设，以及它最可能失败的场景。</code>',
               '再问一句：<code>如果你是反对这个方案的人，你最有力的 3 条理由是什么？</code>'
             ],
@@ -588,7 +589,7 @@
                 id: "ai-provenance",
                 tierZh: "核心存证 · 血统溯源",
                 tierEn: "Core Audit · Provenance",
-                roleZh: "人机协作血统存证系统，记录提示词、模��版本与人工修改轨迹以备合规审计",
+                roleZh: "人机协作血统存证系统，记录提示词、模型版本与人工修改轨迹以备合规审计",
                 roleEn: "Auditable record keeping prompt traces, model hashes and human editing history",
                 isAdvanced: false
               },

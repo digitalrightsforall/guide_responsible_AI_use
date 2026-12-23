@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+STAGED_ACMR="$(git diff --cached --name-only --diff-filter=ACMR)"
+STAGED_ALL="$(git diff --cached --name-only)"
+
+if [ -z "$STAGED_ALL" ]; then
+  exit 0
+fi
+
+# 1. Block forbidden paths & local artifacts
+RE_FORBIDDEN='^(site|research)/|\.zip$|\.tar\.gz$|(^|/)\.DS_Store$|(^|/)Thumbs\.db$'
+RE_PDF='^reference/files/.*\.pdf$'
+
+has_content=0
+has_infra=0
+needs_verify=0
+
+RE_CONTENT='^(guide|reference)/'
+RE_INFRA='^(\.github|\.githooks)/|^vercel\.json$'
+RE_VERIFY='^(guide|reference|scripts)/'
+
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+
+  if [[ "$f" =~ $RE_FORBIDDEN ]]; then
+    echo "pre-commit blocked: forbidden staged path '$f' (generated/local-only/archive artifact)." >&2
+    exit 1
+  fi
+
+  if [ "${ALLOW_LARGE:-0}" != "1" ] && [ -f "$f" ]; then
+    size_bytes="$(wc -c < "$f" | tr -d '[:space:]')"
+    if [[ "$f" =~ $RE_PDF ]]; then
+      if [ "$size_bytes" -gt 20971520 ]; then
+        echo "pre-commit blocked: PDF '$f' is ${size_bytes} bytes (> 20 MB limit). Set ALLOW_LARGE=1 to override." >&2
+        exit 1
+      fi
+    else
+      if [ "$size_bytes" -gt 5242880 ]; then
+        echo "pre-commit blocked: file '$f' is ${size_bytes} bytes (> 5 MB limit). Set ALLOW_LARGE=1 to override." >&2
+        exit 1
+      fi
+    fi
+  fi
+done <<< "$STAGED_ACMR"
+
+# 2. Check scope mixing & whether build/test verification is required
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  if [[ "$f" =~ $RE_CONTENT ]]; then
+    has_content=1
+  fi
+  if [[ "$f" =~ $RE_INFRA ]]; then
+    has_infra=1
+  fi
+  if [[ "$f" =~ $RE_VERIFY ]]; then
+    needs_verify=1
+  fi
+done <<< "$STAGED_ALL"
+
+if [ "$has_content" -eq 1 ] && [ "$has_infra" -eq 1 ]; then
+  echo "pre-commit warning: staging mixes content (guide/ or reference/) with CI/Git infra (.github/, .githooks/, vercel.json)." >&2
+  echo "  Consider splitting into separate atomic commits when practical." >&2
+fi
+
+# 3. Run build & integrity verification when guide/, reference/, or scripts/ changed
+if [ "$needs_verify" -eq 1 ]; then
+  echo "pre-commit: verifying guide & reference changes (npm run build && npm test)..."
+  npm run build && npm test
+fi

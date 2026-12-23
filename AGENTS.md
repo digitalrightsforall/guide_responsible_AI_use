@@ -35,6 +35,17 @@ This repository develops **《人机分寸指北》 (A Field Guide to Safe and R
   npm run serve
   ```
 
+## Git & Atomic Commit Protocol
+
+- **One logical unit per commit**: Keep each commit scoped to a single cohesive task and use Conventional Commits (`feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert(scope): summary`), enforced locally by `.githooks/commit-msg`. Literature integration commits may bundle `reference/` + `guide/` + `scripts/` when required for bidirectional consistency.
+- **Three-state commit pacing**:
+  - *Discussion / exploration / awaiting review* (iterative layout/copy tweaks or pre-approval literature screening): leave edits in the working tree with tests passing; do **not** commit yet.
+  - *Self-contained verified unit completed*: automatically create a local `git commit`, staging only files belonging to that unit.
+  - *Follow-up polish on the same topic while `HEAD` is unpushed* (`HEAD` ahead of `origin/main`): use `git commit --amend` to keep one clean commit per logical unit; start a new commit only when switching topics. **Never** amend commits already pushed to `origin`.
+- **Never auto-push**: Only run `git push` when explicitly requested by the user.
+- **Branches & worktrees**: Stay on `main` for routine single-session tasks; use a short-lived branch (`exp/...` or `feat/...`) for uncertain experiments; only create a `git worktree` when running concurrent parallel agent sessions or holding a multi-day refactor open alongside urgent `main` hotfixes.
+- **Local Git hooks**: `.githooks/` (`pre-commit`, `commit-msg`, `pre-push`) is activated via `git config core.hooksPath .githooks` (auto-configured on `npm install` / `npm run prepare`).
+
 ## Project-Local Skills (`.agents/skills/`)
 
 - **`field-guide-literature-intake`** (`.agents/skills/field-guide-literature-intake/SKILL.md`): Evaluate, archive, and integrate newly discovered papers, preprints, reports, or official standards into `reference/` and `guide/src/` with a mandatory human-approval gate.

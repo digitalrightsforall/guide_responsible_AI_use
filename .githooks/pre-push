@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! git diff --quiet || ! git diff --cached --quiet; then
+  echo "pre-push warning: you have uncommitted or staged changes in the working tree." >&2
+fi
+
+echo "pre-push: verifying build and references (npm run build && npm test)..."
+npm run build && npm test

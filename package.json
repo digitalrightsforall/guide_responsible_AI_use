@@ -8,7 +8,8 @@
     "verify": "python3 -B guide/src/verify.py",
     "test:refs": "node scripts/validate-references.js",
     "test": "python3 -B guide/src/verify.py && node scripts/validate-references.js",
-    "serve": "node scripts/serve.js"
+    "serve": "node scripts/serve.js",
+    "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true"
   },
   "keywords": [
     "responsible-ai",

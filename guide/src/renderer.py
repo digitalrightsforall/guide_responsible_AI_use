@@ -177,10 +177,15 @@ def build_chrome(k: str, page_title: str, nav_idx: int) -> dict:
             ],
         }
 
+    extra_about_pages = [
+        (pid, pmeta["title"])
+        for pid, pmeta in _store.pages.items()
+        if pid not in {"about", "scope", "appendix", "workshops", "recovery", "finish"} and pmeta["status"] == "public"
+    ]
     footer_groups = [
         footgroup("阅读与探索", [("contents", _NAV_LABELS["contents"]), ("scenarios", _NAV_LABELS["scenarios"]), ("explore", "按风险排查")]),
         footgroup("工具与资料", [(nk, _NAV_LABELS[nk]) for nk in nav_cfg["resources"]]),
-        footgroup("关于与参与", [("about", "关于指南"), ("scope", "评定方法"), ("workshops", "参与共创"), ("appendix", "专业附录")]),
+        footgroup("关于与参与", [("about", "关于指南"), ("scope", "评定方法"), ("workshops", "参与共创"), ("appendix", "专业附录")] + extra_about_pages),
     ]
 
     full_title = f"{NAME}｜{SUBTITLE}" if home else f"{page_title}｜{NAME}"

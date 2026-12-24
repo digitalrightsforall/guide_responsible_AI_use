@@ -98,7 +98,7 @@ shapes:
 
 本项目采用**温暖纸感出版物 × 实用现场手册（Print Editorial Manual）**视觉语言：以米白纸面为底，深林绿作结构与主要行动色，暖橙作路线与边界提示。读者从不同入口进入同一套页面，色彩、字体、导航、状态提示与翻页机制保持统一，插画随阅读任务变化。
 
-- **品牌与识别**：中文品牌名「人机分寸指北」，英文全称 `A Field Guide to Safe and Responsible AI Use`，主标语「安全、负责任地使用 AI。」与页脚副标「善用 AI，知止有度。」。标志为橙针深绿字标的指北针（`#E96730` / `#C54B22`），与社区外链「普通人的数字权利 (`putongren.org`)」由 [`guide/src/brand.py`](guide/src/brand.py) 与 [`guide/assets/brand.css`](guide/assets/brand.css) 维护。
+- **品牌与识别**：中文品牌名「人机分寸指北」，英文全称 `A Field Guide to Safe and Responsible AI Use`，主标语「安全、负责任地使用 AI。」与页脚副标「善用 AI，知止有度。」。标志为橙针深绿字标的指北针（`#E96730` / `#C54B22`），与社区外链「普通人的数字权利 (`putongren.org`)」及品牌文案由 [`guide/content/book.yaml`](guide/content/book.yaml)（经 [`guide/src/brand.py`](guide/src/brand.py) 读取）和 [`guide/content/tokens.json`](guide/content/tokens.json) 统一维护。
 - **三条阅读路径**：
   1. **按章节顺序读**：[第一章 · 信息的分寸（数据与隐私）](https://rai.putongren.org/chapters/privacy/) → 风险小节 → 章末练习 → [第二章 · 信任的分寸（互动与影响）](https://rai.putongren.org/chapters/judgment/) → [第三章 · 授权的分寸（委托与控制）](https://rai.putongren.org/chapters/control/)。顶部菜单另设「全书目录」直达全书结构。
   2. **手上有件事（按场景探索）**：[生活场景入口](https://rai.putongren.org/scenarios/) → 选择日常活动 → 回答一个具体问题 → 查看「继续 / 核验 / 限制 / 停止」行动页（两次选择直达结果，无需上传文件或填写隐私）。
@@ -132,21 +132,21 @@ shapes:
 | **继续 (`.go`)** | `#E4F1E5` | `#216343` | 可逆的小步骤，正文明确写出允许继续的条件 |
 | **核验 / 限制 (`.check` / `.limit`)** | `#FCF0D5` | `#80500A` | 需要核对原文或收窄授权范围的步骤 |
 | **停止 (`.stop`)** | `#FFE8DD` | `#A53820` | 不可逆风险与紧急红线，配 `⊘` 前缀与现实求助动作 |
-| **极高风险行动带 (`.summary[data-level="极高"] .do`)** | `#8D331E` | `#FFFFFF` | 风险摘要卡片底部全宽行动条（常态行动条为 `#1E5548`） |
+| **极高风险行动带 (`.summary[data-severity="critical"] .do`)** | `#8D331E` | `#FFFFFF` | 风险摘要卡片底部全宽行动条（常态行动条为 `#1E5548`） |
 | **平台责任 (`.platform`)** | `#E6EDF0` | `#355565` | 独立说明平台义务与法律边界，避免将结构性成本推给个人 |
 | **机制示意图 (`.mechanism`)** | `#F4F6EF` | `#23485C` / `#8B411C` | 细格线图解背景配深蓝灰连线与暖棕人工确认标签 |
-| **严重度文字 (`.sev极高` / `.sev高` / `.sev中`)** | — | `#AC421B` / `#896012` | 风险摘要卡片内文字等级标记（不合并为单一数值分） |
+| **严重度文字 (`.facts [data-severity="critical"\|"high"\|"medium"]`)** | — | `#AC421B` / `#896012` | 风险摘要卡片内语义等级标记（不合并为单一数值分） |
 
 ### 列表条目徽章与首页卡片色调
 
-- **条目类型徽章（`guide.css`）**：
-  - `风险`：浅杏 `#F7E5D5` / 深棕 `#8C401C`（极高风险 `#F3DCD3` / `#852E1B`；中风险 `#E1EBE5` / `#285448`）
-  - `证据`：浅蓝灰 `#EDF3F5` / 深青灰 `#214B5B`（徽章 `#275667` 白字）
-  - `练习 / 解析 / 行动`：浅麦黄 `#FFFBEF` / 边框 `#DFC9A2`（徽章 `#F6DFAC` / `#6E4017`）
-  - `导读`：浅青绿 `#EAF1E3`（徽章 `#184F43` 白字）
-  - `测评`：浅蓝灰徽章 `#E4EBF0` / `#285365`
-  - `反馈`：透明底虚线框（不抢正文阅读层级）
-- **首页入口卡片底色（`home.css` + `field.css`）**：按场景探索 `#FBF2DE`、按风险探索 `#EAF2E9`；三章卡片依次为 `#F9EBCC`、`#F8E6C7`、`#E5EEE3`。
+- **条目语义徽章（`components.css` 驱动 `data-kind` 与 `data-severity`）**：
+  - `risk`（风险）：浅杏 `#F7E5D5` / 深棕 `#8C401C`（`critical` 极高 `#F3DCD3` / `#852E1B`；`medium` 中 `#E1EBE5` / `#285448`）
+  - `evidence`（证据）：浅蓝灰 `#EDF3F5` / 深青灰 `#214B5B`（徽章 `#275667` 白字）
+  - `practice` / `analysis` / `action`（练习 / 解析 / 行动）：浅麦黄 `#FFFBEF` / 边框 `#DFC9A2`（徽章 `#F6DFAC` / `#6E4017`）
+  - `chapter`（导读）：浅青绿 `#EAF1E3`（徽章 `#184F43` 白字）
+  - `benchmark`（测评）：浅蓝灰徽章 `#E4EBF0` / `#285365`
+  - `feedback`（反馈）：透明底虚线框（不抢正文阅读层级）
+- **首页入口卡片底色（`pages.css` 驱动 `data-accent`）**：按场景探索 `#FBF2DE`、按风险探索 `#EAF2E9`；三章卡片由 `data-accent="privacy|judgment|control"` 对应 `#F9EBCC`、`#F8E6C7`、`#E5EEE3`（扩展章节默认回退为 `#EDF2E5`）。
 
 ---
 
@@ -167,24 +167,23 @@ shapes:
 
 ## Layout
 
-### 样式表层叠顺序（由 [`guide/src/layout.py`](guide/src/layout.py) 控制）
+### 五层样式表层叠顺序（由 [`guide/templates/base.html`](guide/templates/base.html) 统一加载）
 
-全站 HTML 按固定顺序加载样式文件，后加载层只做版式覆盖与增强，不重复定义底层基础元素：
+全站 HTML 按固定五层顺序加载样式文件，严格通过单一变量源与语义 `data-*` 属性控制外观，不绑定中文文案或具体页面 ID：
 
-1. `style.css`（全局基线、版心、卡片、语义框、表单）
-2. `home.css`（仅首页 `index.html` 加载：Hero 背景渐变与首屏双入口）
-3. `field.css`（跨页手册 Cover、对话气泡、情景卡片、机制网格与响应式收拢）
-4. `guide.css`（章节时间轴 `.beat`、导读路线图、清单与 `/benchmarks/` 矩阵交互）
-5. `edition.css`（证据库双栏检索、`recovery` 应急编号卡、测评比例条与打印样式）
-6. `brand.css`（品牌字标尺寸、主标语、社区页脚与箴言引用块）
+1. `/css/tokens.css`（构建期由 [`guide/src/theme.py`](guide/src/theme.py) 从 [`guide/content/tokens.json`](guide/content/tokens.json) 生成，同步导出至 `/bench-config.js`）
+2. `/css/base.css`（全局重置、排版基线、链接、表单、表格、减弱动画规则）
+3. `/css/layout.css`（页眉、导航、资源抽屉、容器宽度 `data-layout`、面包屑、页脚与 `data-printable="pocket"` 打印样式）
+4. `/css/components.css`（语义行动框、风险摘要卡、引文、机制图、导读 `.beat`、清单、翻页导航、`.row[data-kind]` / `[data-severity]` / `[data-tier]` 组件）
+5. `/css/pages.css`（首页 Hero 与 `data-accent` 卡片、场景网格、证据库双栏检索、`/benchmarks/` 矩阵工作台与响应式断点）
 
 ### 容器宽度与响应式断点
 
-- **四级内容容器**：
-  - 全站页眉、页脚、首页与场景网格：`.wrap` / `.inner:has(.scenarios)` 宽 `min(85%, 1220px)`
-  - 证据库（`/evidence/`）：`.inner` 宽 `min(90%, 1120px)`（`215px` 吸顶左栏 + `44px` 间距 + 主内容区）
-  - 测评对照工作台（`/benchmarks/`）：`.inner` 宽 `min(91%, 1080px)`
-  - 长篇导读、风险正文与说明页：`.inner` 宽 `min(90%, 810px)`（保证每行中文阅读字符数克制，不铺满超宽屏）
+- **四级内容容器（由 `<body data-layout="...">` 驱动）**：
+  - 全站页眉、页脚、首页与场景/工具网格（`data-layout="wide"`）：`--container-wide`（`min(85%, 1220px)`）
+  - 证据库（`data-layout="evidence"`）：`--container-evidence`（`min(90%, 1120px)`，含 `215px` 吸顶左栏 + `44px` 间距 + 主内容区）
+  - 测评对照工作台（`data-layout="benchmarks"`）：`--container-benchmarks`（`min(91%, 1080px)`）
+  - 长篇导读、风险正文与说明页（`data-layout="prose"`）：`--container-prose`（`min(90%, 810px)`，保证每行中文阅读字符数克制，不铺满超宽屏）
 - **关键断点行为**：
   - `<= 1200px` / `<= 1040px`：导航间距压缩，桌面容器放宽至 `90%–94%`。
   - `<= 850px`：页眉资源链接收拢进 `<details class="mobile-links">` 下拉菜单；`/evidence/` 侧栏改为上方横排换行按钮；页脚由 4 列转为 3 列网格。
@@ -237,7 +236,7 @@ shapes:
 ### 4. 风险摘要卡（`.summary`）与独立证据页
 风险页标题下直接呈现 `.summary` 卡片（摘要前不放大幅插图）。以[邮箱与网盘授权范围](https://rai.putongren.org/risks/control/permissions/)为例，下列文字演示各字段的职责：
 
-| 字段位置 | 示例内容（来自 `guide/src/knowledge.py` `permissions`） |
+| 字段位置 | 示例内容（来自 `guide/content/risks/permissions.yaml`） |
 | :--- | :--- |
 | 卡片头部 `.sum-head` | `适用情境` 标签 + 防御类型胶囊 `.def-badge`（如「操作与边界控制」） |
 | 风险是什么 | `只想整理一张表格，授权窗口却可能要求读取整个网盘。超出任务范围的共享文件也可能被助手访问。` |
@@ -251,7 +250,7 @@ shapes:
 - **阅读节奏**：每章顶部放置 `.overview` 路线卡片（含小人插画 `step-1..3.svg` 与快速锚点 `.jump`）；正文由左侧垂直时间轴与橙点标识的 `.beat` 节组成，每节内嵌绿色左边框 `.beat-move` 操作建议及对应风险深链；章末提供 `.takeaway` 小结、`.read-progress` 原生进度条与带目标标题的 `.flip` 翻页导航。
 
 ### 6. 机制示意图（`.mechanism`）
-由 [`guide/src/plates.py`](guide/src/plates.py) 与 CSS 网格实现的可换行文本结构图（不把大量汉字烘焙进位图）。实线连线表示直接路径，虚线连线表示条件路径（`.conditional`），暖棕文本标注人工介入或确认点，图例与同义文字紧随其后。
+由 [`guide/content/mechanisms.yaml`](guide/content/mechanisms.yaml) 与 [`guide/templates/components/macros.html`](guide/templates/components/macros.html)（`mechanism_figure` 宏）配合 CSS 网格实现的可换行文本结构图（不把大量汉字烘焙进位图）。实线连线表示直接路径，虚线连线表示条件路径（`.conditional`），暖棕文本标注人工介入或确认点，图例与同义文字紧随其后。
 
 ### 7. 测评对照视图与交互矩阵（`/benchmarks/`）
 - **结构**：顶部工具架 `.toolshelf` 支持选择研究主题、添加对比模型、应用预设组合与展开指标勾选项；下方 `#matrix` 表格支持吸顶首列、比例型数值条（`td.ratio` 渐变进度条）、无结果占位于灰色显示（`.no-result` 展示 `—`）与浏览器本地 Canvas PNG 导出（无数据上传）。
@@ -280,17 +279,18 @@ shapes:
 
 ## Implementation & Source Map
 
-当前指南源码位于 [`guide/`](guide/)，编译产物输出至根目录 `site/`（已纳入 `.gitignore`，由 Vercel 与 GitHub Pages 在部署时自动执行 `npm run build` 生成，线上站点：[rai.putongren.org](https://rai.putongren.org/)）。
+当前指南源码位于 [`guide/`](guide/)，编译产物输出至根目录 `site/`（已纳入 `.gitignore`，由 Vercel 在部署时自动执行 `npm run build` 生成，线上站点：[rai.putongren.org](https://rai.putongren.org/)）。
 
 | 维护工作 | 对应源文件 |
 | :--- | :--- |
-| 品牌识别、站名、指北针 SVG | [`guide/src/brand.py`](guide/src/brand.py) · [`guide/assets/brand.css`](guide/assets/brand.css) |
-| 首页与章节结构、面包屑与页脚 | [`guide/src/reading.py`](guide/src/reading.py) · [`guide/src/layout.py`](guide/src/layout.py) · [`guide/src/stream_guides.py`](guide/src/stream_guides.py) |
-| 场景、练习、应急卡与工具清单 | [`guide/src/content.py`](guide/src/content.py) · [`guide/src/practice.py`](guide/src/practice.py) · [`guide/src/build.py`](guide/src/build.py) · [`guide/data/default-watch.json`](guide/data/default-watch.json) |
-| 风险正文、出处元数据与证据库 | [`guide/src/knowledge.py`](guide/src/knowledge.py) · [`guide/src/evidence_meta.py`](guide/src/evidence_meta.py) · [`guide/src/evidence_lib.py`](guide/src/evidence_lib.py) |
-| 测评矩阵卡片与前端导出交互 | [`guide/src/benchmarks.py`](guide/src/benchmarks.py) · [`guide/src/routes.py`](guide/src/routes.py) · [`guide/assets/bench.js`](guide/assets/bench.js) |
-| 样式层与插画静态资源 | [`guide/assets/`](guide/assets/)（`style.css` / `home.css` / `field.css` / `guide.css` / `edition.css` / `brand.css` / `art/*.svg`） |
-| 机制图结构渲染 | [`guide/src/plates.py`](guide/src/plates.py) |
+| 单一设计变量与前端主题同步 | [`guide/content/tokens.json`](guide/content/tokens.json) · [`guide/src/theme.py`](guide/src/theme.py)（构建产出 `site/css/tokens.css` 与 `site/bench-config.js`） |
+| 五层 CSS 与语义属性契约 | [`guide/assets/css/`](guide/assets/css/)（`base.css` / `layout.css` / `components.css` / `pages.css`，驱动 `data-kind`、`data-severity`、`data-layout`、`data-accent`、`data-tier`、`data-printable`） |
+| Jinja2 页面模板与通用组件 | [`guide/templates/`](guide/templates/) · [`guide/src/renderer.py`](guide/src/renderer.py) |
+| 品牌配置、全书编排与章节 | [`guide/content/book.yaml`](guide/content/book.yaml) · [`guide/content/chapters/`](guide/content/chapters/) · [`guide/src/reading.py`](guide/src/reading.py) |
+| 场景、练习、应急卡与工具清单 | [`guide/content/scenarios/`](guide/content/scenarios/) · [`guide/content/tools/`](guide/content/tools/) · [`guide/content/pages/`](guide/content/pages/) · [`guide/data/default-watch.json`](guide/data/default-watch.json) |
+| 风险正文、出处元数据与证据库 | [`guide/content/risks/`](guide/content/risks/) · [`guide/content/sources.yaml`](guide/content/sources.yaml) · [`guide/content/evidence_meta.yaml`](guide/content/evidence_meta.yaml) · [`guide/src/evidence_lib.py`](guide/src/evidence_lib.py) |
+| 测评矩阵卡片与前端导出交互 | [`guide/content/benchmarks/`](guide/content/benchmarks/) · [`guide/src/benchmarks.py`](guide/src/benchmarks.py) · [`guide/assets/bench.js`](guide/assets/bench.js) |
+| 机制图结构定义与插画资源 | [`guide/content/mechanisms.yaml`](guide/content/mechanisms.yaml) · [`guide/assets/art/`](guide/assets/art/)（`manual.svg`、`chapter-1..3.svg`、`step-1..3.svg` 与场景 SVG） |
 
 ### 插画资产清单
 
@@ -299,7 +299,7 @@ shapes:
 | 首页主视觉 | [`guide/assets/art/manual.svg`](guide/assets/art/manual.svg) | 静态跨页手册插画 |
 | 章节与路线图 | `guide/assets/art/chapter-1..3.svg`、`step-1..3.svg` | 营地、岔路、掌舵连续人物插画及阅读路线图 |
 | 生活场景与小屏缩略图 | `guide/assets/art/{upload,verify,support,publish,connect,shop}[-small].svg` | 六幅决定前人物插画及小屏物件缩略图 |
-| 机制示意图 | [`guide/src/plates.py`](guide/src/plates.py) | 记忆与删除、外部内容与授权两张可重排结构图（内容变动时复核路径和图例） |
+| 机制示意图 | [`guide/content/mechanisms.yaml`](guide/content/mechanisms.yaml) | 记忆与删除、外部内容与授权等可重排结构图（内容变动时复核路径和图例） |
 
 ### 构建验证与回归检查项
 

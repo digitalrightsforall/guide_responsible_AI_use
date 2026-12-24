@@ -1,10 +1,10 @@
 # 人机分寸指北 · 页面与链接维护
 
-2026-12-22。本版文档维护仓库主站源码 `guide/`（编译输出到根目录 `site/`）。
+2026-12-24。本版文档维护仓库主站源码 `guide/`（`content/`、`templates/`、`assets/`、`src/`、`data/`，编译输出到根目录 `site/`）。
 
 ## 阅读方式
 
-全站可浏览 150 个独立页面（含 17 个回答专属反馈页），另保留 1 个隐藏页（`/recovery/`）。顺序阅读含 3 篇导读、18 个专题，末尾进入回顾。只想读导读的人可以在每章末尾直接进入下一章。场景选项通往行动页，按风险排查则通往相关专题。首页与导航中原先重复的两套场景入口现在共用同一套页面。
+全站可浏览 150 个公开页面（含 41 个专属反馈页），另保留 1 个隐藏页（`/recovery/`），合计 151 个规范路径（`152` 路由键）。顺序阅读单主线由 `guide/content/book.yaml` 编排，当前含 3 篇导读、18 个专题（共 21 次阅读跳转），末尾进入回顾。只想读导读的人可以在每章末尾直接进入下一章。场景选项通往行动页，按风险排查则通往相关专题。首页与导航中原先重复的两套场景入口现在共用同一套页面。
 
 ## 地址及职责
 
@@ -21,7 +21,7 @@
 | 检索 | /search/?q=记忆 | 优先返回主题和标题匹配结果 |
 | 说明与参与 | /about/evidence/ · /about/contribute/ | 理解风险等级、证据边界和修订流程 |
 
-三条主线共用 privacy、judgment、control。由 routes.py 维护路径，旧 .html 地址在 HTTP(S) 下借助脚本转向对应页面并保留查询和锚点。未开启脚本时旧页仍有完整正文。部署需支持目录默认文档 index.html。站点可置于子目录。正式域名确定后再配置服务器端永久重定向。直接打开本地文件时启用 JavaScript，分享前使用实际部署地址。
+三条主线当前为 `privacy`、`judgment`、`control`。由 `guide/content/book.yaml` 与 `guide/src/routes.py` 维护规范根路径（`/` 起始、`trailingSlash: true`），全部 190 条历史 `.html`、退役路径与 v2.5 遗留地址通过 `guide/migrations/legacy-routes.json` 统一编译为 Vercel `vercel.json` 服务器端 301 永久重定向（含 `bench-fida.html`）。站点统一由 Vercel 托管，不在本地 `file://` 下离线浏览。
 
 ## 链接规则
 
@@ -37,32 +37,30 @@
 
 ## 后续编辑
 
-1. 在 `guide/src/stream_guides.py` 编辑三章连续故事。beat 的 slug 必须对应 `knowledge.py` 中的同一专题。章节路线短标题在 `reading.py`。
-2. 在 `guide/src/knowledge.py` 维护摘要、控制边界、证据和出处。实验轮数只解释研究设置。案例不能单独证明发生概率，模型差异需同时列明版本、任务和限制。
-3. `guide/src/content.py` 管理场景选项与工具，`guide/src/build.py` 管理行动分支和检查清单（`default-watch.json` 位于 `guide/data/default-watch.json`）。新增选项时同步检查 `routes.py` 中的答案标识、`build.py` 中的风险对应关系和 `guide/assets/app.js` 的搜索别名。
-4. 在 `guide/src/layout.py`、`guide/src/reading.py` 和 `guide/assets/guide.css`（及 `style.css` / `field.css` 等手写资源）维护页面结构和视觉规则。正式插画位于 `guide/assets/art/manual.svg` 和 `step-1.svg` 至 `step-3.svg`；编译产物统一输出至根目录 `site/`，不要手动修改 `site/` 下的生成文件。
-5. 在仓库根目录执行 `npm run build && npm test`（等价于 `python3 -B guide/src/build.py && python3 -B guide/src/verify.py && node scripts/validate-references.js`）。`site/` 目录已加入 `.gitignore`，部署时由 Vercel（`vercel.json`）与 GitHub Pages 在云端自动构建并发布整个 `site/`；旧路径与新路径对照见 `guide/URL对照表.csv`。
+1. **指南编排与章节**：在 `guide/content/book.yaml` 维护阅读主线 `reading_order`、场景顺序与可按需启用的自定义栏目 `collections`；在 `guide/content/chapters/*.yaml` 编辑章节导读、导读段落 `beats` 与章末练习（全部使用稳定 `slug` 引用风险，与数组顺序无关）。
+2. **风险正文与机制图**：在 `guide/content/risks/*.yaml` 维护风险摘要、等级、机制、实证、民间智慧与引用键；结构化机制示意图由 `guide/content/mechanisms.yaml` 定义并在 `guide/templates/components/macros.html` 渲染。实验轮数只解释研究设置，案例不能单独证明发生概率，模型差异需同时列明版本、任务和限制。
+3. **场景、工具、独立单页与证据**：在 `guide/content/scenarios/*.yaml`、`guide/content/tools/*.yaml`、`guide/content/explore.yaml`、`guide/data/default-watch.json` 维护场景、工具核查与排查选项；独立单页位于 `guide/content/pages/*.md`；112 条一手出处与机器摘要集中维护于 `guide/content/sources.yaml` 与 `guide/content/evidence_meta.yaml`（`guide/src/knowledge.py` / `evidence_meta.py` 仅作只读兼容加载层）。
+4. **模板、视觉变量与静态资产**：HTML 结构统一由 `guide/templates/`（Jinja2 模板与宏）负责；单一设计变量源为 `guide/content/tokens.json`，构建时由 `guide/src/theme.py` 同步生成 `site/css/tokens.css` 与 `site/bench-config.js`；手写 4 层样式位于 `guide/assets/css/{base,layout,components,pages}.css`，全部采用语义属性（`data-kind`、`data-severity`、`data-layout`、`data-accent`、`data-tier`、`data-printable`）驱动。正式插画位于 `guide/assets/art/manual.svg`、`chapter-1..3.svg`、`step-1..3.svg` 与各场景 SVG；编译产物统一输出至根目录 `site/`（清单在 `.build/site-manifest.json`），不要手动修改 `site/` 下的生成文件。
+5. **构建与验证**：首次初始化隔离 Python 环境运行 `npm run setup:py`（基于 `requirements.txt` 安装 `PyYAML`、`Jinja2`、`Markdown` 到 `.venv/`）。日常修改后在仓库根目录执行 `npm run build && npm test`（覆盖站点可达性与引用交叉校验、文献目录校验、重排不变性、扩展性与注册表测试、视觉解耦与 6 场景扩展验收），必要时执行 `npm run baseline:check -- --approved guide/migrations/p6-approved-diffs.json`。`site/` 已加入 `.gitignore`，线上仅由 Vercel（`vercel.json`）构建并部署，GitHub Actions（`.github/workflows/deploy-pages.yml`）仅保留为 CI 校验；旧路径明细见 `guide/migrations/legacy-routes.json` 与 `guide/URL对照表.csv`。
 
 ## 验证边界
 
-自动核对 150 个独立页面的可达性、内部链接、页内目标、插图、旧地址映射（含 v2.5 遗留路由跳转）、21 次阅读跳转、风险摘要与基准表分布，以及 84 个外部 URL 与资料清单是否一致。浏览器抽查包含旧地址带查询和锚点、引用展开、章节回跳、检索、工具勾选和离线首页进入第一章。没有逐篇复核外部文献全文、判例状态、产品最新设置或所有统计结论。对外发布前仍需要资料审校。
+自动核对 151 个规范路径的可达性、内部链接、页内目标、插图、190 条 Vercel 301 重定向、`direct / transcluded / companion` 三来源引文全量交叉校验、21 次顺序阅读跳转、风险摘要与测评矩阵，以及 112 条读者端外部出处与上游 119 项资料清单（`reference/catalog.json`）是否一致。没有逐篇复核外部文献全文、判例状态、产品最新设置或所有统计结论。对外发布前仍需要人工资料审校。
 
 ## 测评对照更新
 
-现有 13 个独立测评页，组合界面覆盖 63 个版本和 30 个指标。入口为 /benchmarks/。复制单项链接打开固定资料页，复制组合链接使用 models 和 metrics 记录选项，common=1 表示只展示共同指标。公开分享需要将 site 发布到可访问的地址。PNG 在浏览器本地绘制，不上传数据。
-
-原始表为 `guide/src/knowledge.py` 的 benchmarks，路径和名称由 `guide/src/routes.py` 的 specs 定义。`guide/src/benchmarks.py` 从表格提取同一研究、同一条件下的指标，生成站内卡片、独立页和 `bench-data.js`。`guide/assets/bench.js` 处理筛选与导出。当前用研究键和指标序号标识指标，维护时新指标须追加，已有序号不得重排或复用。
+现有 13 个独立测评页，覆盖 63 个模型/智能体版本和 30 个指标，数据源位于 `guide/content/benchmarks/*.yaml`。入口为 `/benchmarks/`。复制单项链接打开固定资料页，复制组合链接使用 `models` 和 `metrics` 记录选项，`common=1` 表示只展示共同指标。PNG 导出在浏览器本地 Canvas 绘制，`guide/assets/bench.js` 读取构建期导出的 `site/bench-config.js`，兼容旧版序号参数的同时支持稳定语义指标 ID（见 `guide/migrations/benchmark-metric-ids.json`）。
 
 保留不同模型版本，Claude 3.7 Sonnet 的两种大小写和分隔符写法已统一。相同显示名不保证后端快照相同。相同结果合写的版本拆开列出，均值和未区分模型的研究不进矩阵。没有录入的值显示横线。用户行为与 TrickyArena 整体结果保留独立卡片。筛选跨研究原值不构成统一安全评分。原表和研究版本仍需按原始出处审校。
 
 
 ## 新增页面与组件
 
-- `/evidence/` 提供 84 条出处。按 type 和 q 筛选，#src- 加文献键可直接定位并展开对应摘要。完整引文与机器摘要由 `guide/src/evidence_meta.py` 维护，引用回链由 `guide/src/evidence_lib.py` 生成。
-- `/recovery/` 暂时隐藏，保留原地址及范围内的补救内容，标注 noindex，不进入站点搜索和站内导航。
+- `/evidence/` 提供 112 条出处。按 `type` 和 `q` 筛选，`#src-` 加文献键可直接定位并展开对应摘要。完整引文与机器摘要由 `guide/content/sources.yaml`、`guide/content/evidence_meta.yaml` 维护，反链由 `guide/src/citations.py` 与 `guide/src/evidence_lib.py` 按 `direct / transcluded / companion` 三来源建图并在证据页仅展示一手直接引用页面。
+- `/recovery/` 暂时隐藏（`status: unlisted`），保留原地址及范围内的补救内容，标注 `noindex`，不进入站点搜索和站内导航。
 - `/about/developers/#watch` 展示待核查项目，数据源固定为 `guide/data/default-watch.json`。
-- `/chapters/review/` 提供可打印的五条提醒。打印样式仅作用于该页。
-- `guide/assets/edition.css` 集中管理本轮样式。单项图按表格列数选择宽度，测评组合图仅输出当前显示行。百分比横条只编码数值大小，不指示优劣。
+- `/chapters/review/` 通过 `data-printable="pocket"` 提供可打印的五条提醒。打印样式仅作用于该页。
+- 五层样式系统（`guide/content/tokens.json` -> `css/tokens.css` 与 `guide/assets/css/{base,layout,components,pages}.css`）基于 `data-kind`、`data-severity`、`data-layout`、`data-accent`、`data-tier` 与 `.choice-row` 等语义标识解耦中文文案与 DOM 顺序；百分比横条只编码数值大小，不指示优劣。
 
 
 ## 导航与阅读顺序
@@ -71,7 +69,7 @@
 
 ## 品牌与社区
 
-名称、指北针和三个章节主题由 `guide/src/brand.py` 维护，样式见 `guide/assets/brand.css`。页脚社区链接在新标签页打开 https://putongren.org/ ，独立于文献来源统计。测评图片在浏览器中生成，沿用站点署名。
+名称、指北针与主题配置由 `guide/content/book.yaml`（`brand`）及章节 YAML 维护（`guide/src/brand.py` 读取暴露），设计令牌见 `guide/content/tokens.json`。页脚社区链接在新标签页打开 https://putongren.org/ ，独立于文献来源统计。测评图片在浏览器中生成，沿用 `bench-config.js` 同步的站点署名。
 
 ## 选题边界与旧链接（2026-12-22）
 

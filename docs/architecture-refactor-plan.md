@@ -1,6 +1,6 @@
 # 《人机分寸指北》工程架构重构设计方案
 
-- **文档版本**：`v1.1`（`Ready for Implementation` · 待拍板启动 P0）
+- **文档版本**：`v1.1`（`已完成实施 P0–P7` · `2026-12-24`）
 - **编制日期**：`2026-12-24`
 - **关联规范**：[`docs/risk-meta-framework.md`](./risk-meta-framework.md) · [`docs/guide-maintenance.md`](./guide-maintenance.md) · [`DESIGN.md`](../DESIGN.md) · [`reference/SCOPE_AND_SCHEMA.md`](../reference/SCOPE_AND_SCHEMA.md)
 - **版本修订记录（`v1.0-draft` → `v1.1`）**：修正 41 个反馈页、225 条未独立登记引文及 `guide/URL对照表.csv` 遗漏 `bench-fida.html` 的统计口径；补齐独立阅读编排与静态站单主线约束、正交状态模型、3 类引文来源、`canonical_path` 与 `Entity/Page` 分离、双格式边界及 `catalog.json` 非风险实体兼容规则；将 Vercel 路由/托管切换拆分为可独立回退的 P4 阶段；移除对话临时编号，改写为自包含决策说明。
@@ -469,3 +469,14 @@ flowchart LR
 | 新增“案例库”等独立且关联风险的栏目 | 注册表加 1 条配置 + 1 个 Jinja2 模板 + 新增 Markdown/YAML 文件 |
 | 新增普通说明或研究解读单页 | 1 个 Markdown 文件（含 Frontmatter） |
 | 调整全站配色、字体或版心布局 | 单一设计变量源或对应组件模板 |
+
+---
+
+## 六、实施完成记录（2026-12-24）
+
+P0–P7 全部阶段已按本方案分阶段完成并通过自动化验收：
+
+- **P0–P1**：冻结 190 条历史重定向与 30 项稳定测评指标 ID；全站改用稳定 `slug` 外键、清理冗余旧字段，建立 `direct / transcluded / companion` 三来源引文图并产出 `.build/site-manifest.json`。
+- **P2–P3**：完成 YAML + Markdown 单一内容源拆分、指南 `book.yaml` 单主线与风险知识解耦、通用实体注册表与正反向关系索引；`test-reorder.py`、`test-p2-extensibility.py`、`test-p3-registry.py` 全部纳入 `npm test`。
+- **P4–P5**：切换为 Vercel 单平台 clean root-relative URL 与 190 条服务器端 301 重定向（`.github/workflows/deploy-pages.yml` 改为纯 CI 校验）；完成 `guide/templates/`（Jinja2）模板分离并移除 Python 内联 HTML 拼接。
+- **P6–P7**：建立 `guide/content/tokens.json` -> `css/tokens.css` + `bench-config.js` 单一设计变量源与五层 CSS（基于语义 `data-*` 属性）、清理确认失效资产；落地 6 大场景零代码扩展验收（`scripts/test-p7-acceptance.py`）并同步维护文档，全量验证 `npm run build && npm test` 与 P0/P6 差分基线均通过（0 未批准差异）。

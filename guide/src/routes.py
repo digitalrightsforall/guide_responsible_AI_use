@@ -6,8 +6,11 @@ from pathlib import Path
 
 from content import cases, products, units
 from loader import load_content
+from registry import ContentRegistry
+from search import emit_search_bundle
 
 _store = load_content(Path(__file__).resolve().parent.parent)
+_registry = ContentRegistry(_store)
 
 themes = [ch["id"] for ch in _store.chapters]
 answers = {
@@ -81,6 +84,10 @@ paths["benchmarks"] = "benchmarks"
 for key, (path_seg, _, _) in specs.items():
     paths["bench-" + key] = "benchmarks/" + path_seg
 
+for ent in _registry.custom_entities():
+    if ent.status in ("public", "unlisted"):
+        paths[f"{ent.type}-{ent.id}"] = ent.canonical_path.strip("/")
+
 
 def url(key):
     return paths[key] + "/" if paths[key] else "./"
@@ -141,15 +148,16 @@ def publish(root, entries):
             jump = f'<link rel="canonical" href="{url(key)}"><script>if(/^https?:$/.test(location.protocol))location.replace("{url(key)}"+location.search+location.hash)</script>'
             orig.write_text(html.replace("<title>", jump + "<title>"))
 
-    data = [[key, title, extra, url(key), kind(key)] for key, title, extra in entries if key != "guide"]
-    (root / "data.js").write_text("window.items=" + json.dumps(data, ensure_ascii=False))
+    emit_search_bundle(root, entries, url, kind, _store, _registry)
     base_url = "https://rai.putongren.org/"
     (root / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nDisallow: /recovery/\nSitemap: {base_url}sitemap.xml\n",
         encoding="utf-8",
     )
     sitemap_urls = []
-    unlisted_keys = {pid for pid, pmeta in _store.pages.items() if pmeta["status"] == "unlisted"} | {"recovery", "guide"}
+    unlisted_keys = {pid for pid, pmeta in _store.pages.items() if pmeta["status"] == "unlisted"} | {
+        f"{ent.type}-{ent.id}" for ent in _registry.custom_entities() if ent.status == "unlisted"
+    } | {"recovery", "guide"}
     for k in paths:
         if k in unlisted_keys or k.startswith("feedback-"):
             continue
@@ -189,4 +197,7 @@ def kind(key):
         return "风险"
     if key in (p[0] for p in products):
         return "工具"
+    for ent in _registry.custom_entities():
+        if key == f"{ent.type}-{ent.id}":
+            return ent.payload.get("kind_label", _registry.types[ent.type].kind_label)
     return "指南"

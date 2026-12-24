@@ -21,7 +21,7 @@ from routes import answer_key
 from layout import *
 from brand import QUESTIONS, THEMES
 from loader import load_content
-from reading import book, risk, scope, format_inline_refs
+from reading import book, risk, scope, format_inline_refs, render_custom_entities
 
 _store = load_content(GUIDE_DIR)
 
@@ -106,6 +106,8 @@ for f in range(-1, num_chapters):
 
 for slug, *_ in units:
     risk(slug)
+
+render_custom_entities()
 
 watch_dims = (
     '<div class="watch-grid">'

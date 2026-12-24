@@ -97,8 +97,11 @@ class ContentStore:
     benchmarks_by_id: dict[str, dict]
     benchmark_groups: list[dict]
     evidence_categories: list[dict]
+    evidence_search_aliases: list[str]
     sources: dict[str, dict]
     pages: dict[str, dict]
+    collections: list[dict]
+    custom_entities: list[dict]
     spine_order: list[str]
     spine_risks: set[str]
     chapter_groups: list[list[str]]
@@ -122,7 +125,7 @@ def load_content(guide_dir: Path, use_cache: bool = True) -> ContentStore:
     _assert_keys(
         book,
         {"brand", "site_notice", "navigation", "chapters"},
-        {"brand", "site_notice", "navigation", "scenario_order", "tool_order", "chapters"},
+        {"brand", "site_notice", "navigation", "scenario_order", "tool_order", "collections", "chapters"},
         "book.yaml",
     )
     _assert_keys(book["brand"], {"name", "subtitle", "english", "motto", "community"}, {"name", "subtitle", "english", "motto", "community"}, "book.brand")
@@ -131,7 +134,7 @@ def load_content(guide_dir: Path, use_cache: bool = True) -> ContentStore:
 
     # 2. evidence/sources.yaml
     ev_data = _load_yaml(content_dir / "evidence" / "sources.yaml")
-    _assert_keys(ev_data, {"categories", "sources"}, {"categories", "sources"}, "evidence/sources.yaml")
+    _assert_keys(ev_data, {"categories", "sources"}, {"categories", "sources", "search_aliases"}, "evidence/sources.yaml")
     valid_cats = {c["id"] for c in ev_data["categories"]}
     for cat in ev_data["categories"]:
         _assert_keys(cat, {"id", "name", "filter_label"}, {"id", "name", "filter_label", "heading_override"}, f"evidence.category:{cat.get('id')}")
@@ -424,6 +427,32 @@ def load_content(guide_dir: Path, use_cache: bool = True) -> ContentStore:
         meta["body_md"] = body
         pages[pid] = meta
 
+    # 11. Optional on-demand Markdown collections declared in book.yaml (e.g. articles, cases, methods)
+    collections: list[dict] = []
+    custom_entities: list[dict] = []
+    ce_req = {"id", "type", "status", "canonical_path", "title"}
+    ce_opt = {"summary", "chapter", "related_risks", "references", "search_aliases", "nav_group", "kind_label"}
+    for col in book.get("collections", []):
+        _assert_keys(col, {"type", "dir", "section_title"}, {"type", "dir", "section_title", "kind_label", "nav_group"}, "book.collections[]")
+        collections.append(col)
+        col_dir = content_dir / col["dir"]
+        if not col_dir.is_dir():
+            continue
+        for cp in sorted(col_dir.glob("*.md")):
+            meta, body = _parse_markdown_doc(cp)
+            _assert_keys(meta, ce_req, ce_req | ce_opt, str(cp.relative_to(content_dir)))
+            if meta["type"] != col["type"] or meta["status"] not in VALID_STATUSES:
+                raise ValueError(f"Invalid collection entity metadata in {cp}")
+            for rr in meta.get("related_risks", []):
+                if rr not in risks_by_id:
+                    raise ValueError(f"Collection entity {meta['id']}: unknown risk {rr!r}")
+            for rk in meta.get("references", []):
+                if rk not in sources:
+                    raise ValueError(f"Collection entity {meta['id']}: unknown ref {rk!r}")
+            meta["body_md"] = body
+            meta["collection"] = col
+            custom_entities.append(meta)
+
     # Collect relative paths of all content files for manifest fingerprinting
     content_files = sorted(
         str(p.relative_to(repo_root).as_posix())
@@ -448,8 +477,11 @@ def load_content(guide_dir: Path, use_cache: bool = True) -> ContentStore:
         benchmarks_by_id=benchmarks_by_id,
         benchmark_groups=groups_data["groups"],
         evidence_categories=ev_data["categories"],
+        evidence_search_aliases=list(ev_data.get("search_aliases", [])),
         sources=sources,
         pages=pages,
+        collections=collections,
+        custom_entities=custom_entities,
         spine_order=spine_order,
         spine_risks=spine_risks,
         chapter_groups=chapter_groups,

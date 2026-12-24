@@ -6,8 +6,20 @@ from routes import kind
 from plates import scene_image
 from knowledge import unit_docs
 from content import *
+from loader import load_content
 from pathlib import Path
 import json
+
+_store = load_content(Path(__file__).resolve().parent.parent)
+_nav_labels = {
+    'contents': '全书目录',
+    'scenarios': '生活场景',
+    'atlas': '风险图谱',
+    'products': '产品检查',
+    'benchmarks': '测评对照',
+    'evidence': '证据库',
+    'about': '关于指南',
+}
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 GUIDE_DIR = Path(__file__).resolve().parent.parent
@@ -99,8 +111,9 @@ def page(k, t, body, n=1, extra='', index=True):
         state = 'page' if k == key else 'location'
         return link(key, text, 'on').replace('class="on"', f'class="on" aria-current="{state}"')
 
-    primary = ''.join(item(*nav[i]) for i in [5, 1, 2])
-    resources = [nav[3], nav[6], ('evidence', '证据库')]
+    nav_cfg = _store.book['navigation']
+    primary = ''.join(item(nk, _nav_labels[nk]) for nk in nav_cfg['primary'])
+    resources = [(nk, _nav_labels[nk]) for nk in nav_cfg['resources']]
     tools = ''.join(item(*pair) for pair in resources)
     group = '工具与资料'
     menu = primary + '<div class="nav-resources">' + tools + '</div>' + f'<details class="mobile-links"><summary>{group}</summary><div>{tools}</div></details>'
@@ -134,7 +147,7 @@ def page(k, t, body, n=1, extra='', index=True):
 
     footer = (
         '<div class="foot-brand">' + brand + f'<span class="motto">{MOTTO}</span></div>'
-        + footgroup('阅读与探索', [nav[5], nav[1], ('explore', '按风险排查')])
+        + footgroup('阅读与探索', [('contents', _nav_labels['contents']), ('scenarios', _nav_labels['scenarios']), ('explore', '按风险排查')])
         + footgroup('工具与资料', resources)
         + footgroup('关于与参与', [('about', '关于指南'), ('scope', '评定方法'), ('workshops', '参与共创'), ('appendix', '专业附录')])
     )

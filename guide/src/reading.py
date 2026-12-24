@@ -9,9 +9,14 @@ from layout import cases, feed, head, link, page, related, row, section, streams
 from loader import load_content, zh_num
 from plates import mechanism
 from practice import exercise, practice
+from registry import ContentRegistry
+from relations import RelationGraph
 from stream_guides import stream_guides
+import markdown as md_lib
 
 _store = load_content(Path(__file__).resolve().parent.parent)
+_registry = ContentRegistry(_store)
+_graph = RelationGraph(_store, _registry)
 
 chapters = [
     (
@@ -209,7 +214,35 @@ def format_inline_refs(text, ref_keys, slug):
             return f'<sup><a href="evidence.html#src-{k}" title="在证据库查看引文与摘要：{label}">[{n}]</a></sup>'
         return m.group(0)
 
-    return re.sub(r"\[([a-z0-9_]+)\]", repl, text)
+    # Protect <code>...</code> and <pre>...</pre> spans from inline citation expansion (ADR-10)
+    parts = re.split(r"(<pre\b[^>]*>.*?</pre>|<code>.*?</code>)", text, flags=re.S)
+    for idx in range(0, len(parts), 2):
+        parts[idx] = re.sub(r"\[([a-z0-9_]+)\]", repl, parts[idx])
+    return "".join(parts)
+
+
+def render_custom_entities():
+    for ent in _registry.custom_entities():
+        if ent.status in ("draft", "retired"):
+            continue
+        meta = ent.payload
+        col = meta["collection"]
+        rkey = f"{ent.type}-{ent.id}"
+        ref_keys = meta.get("references", [])
+        rel_risks = meta.get("related_risks", [])
+        html_body = md_lib.markdown(meta["body_md"], extensions=["fenced_code", "tables"])
+        html_body = format_inline_refs(html_body, ref_keys, rkey)
+        ref_items = "".join(f'<div id="ref-{rkey}-{rk}"><small>[{idx + 1}] <strong>{refs[rk][0]}</strong></small>{cite(rk)}</div>' for idx, rk in enumerate(ref_keys))
+        refs_block = f'<details class="fold" id="refs"><summary>全部参考出处与核验链接（{len(ref_keys)} 条）</summary><div class="fold-body">{ref_items}</div></details>' if ref_keys else ""
+        rel_block = f'<h2>相关风险</h2>{related(rel_risks)}' if rel_risks else ""
+        body = (
+            head(col["section_title"], ent.title, ent.summary)
+            + html_body
+            + rel_block
+            + refs_block
+        )
+        nav_group = meta.get("nav_group", col.get("nav_group", 5))
+        page(rkey, ent.title, body, nav_group, ent.summary + " " + " ".join(ent.search_aliases))
 
 
 def risk(slug):
@@ -313,6 +346,18 @@ def risk(slug):
         and ((not in_spine) or (rel_slug not in order) or abs(order.index(rel_slug) - order.index(slug)) > 1)
     )
 
+    inbound_custom = []
+    custom_edges = _graph.inbound(f"risk:{slug}", {"related_risk"})
+    by_col = {}
+    for edge in custom_edges:
+        src_ent = _registry.entities.get(edge.source)
+        if src_ent and src_ent.type in _registry.custom_types() and src_ent.status == "public":
+            by_col.setdefault(src_ent.type, []).append(src_ent)
+    for ctype, ents in by_col.items():
+        sec_title = _registry.types[ctype].section_title or "延伸阅读"
+        inbound_custom.append(f"<h2>{sec_title}</h2>" + "".join(row(f"{e.type}-{e.id}", e.title, e.summary) for e in ents))
+    inbound_custom_html = "".join(inbound_custom)
+
     body = (
         top
         + summary
@@ -324,6 +369,7 @@ def risk(slug):
         + '<a class="up" href="#main">回到结论 ↑</a>'
         + "<h2>把方法用到生活中</h2>"
         + "".join(row(c[0], c[1]) for c in cases if slug in c[6])
+        + inbound_custom_html
         + (row(rel_slug, "关联问题 · " + unit_by_slug[rel_slug][2]) if show_related_row else "")
         + back_to_guide
         + (exercise(f) if (groups[f] and slug == groups[f][-1]) else "")

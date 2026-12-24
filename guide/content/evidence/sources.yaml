@@ -1,3 +1,10 @@
+search_aliases:
+- 证据
+- 库
+- 文献
+- 引文
+- 原始链接
+- 摘要
 categories:
 - id: peer
   name: 同行评审研究与实验

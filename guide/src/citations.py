@@ -14,10 +14,14 @@ from content import units
 from evidence_meta import ref_details
 from knowledge import refs, unit_docs
 from loader import load_content
+from registry import ContentRegistry
 
 _GUIDE_DIR = Path(__file__).resolve().parent.parent
 _CORE_SRC_FILES = [
     "guide/src/loader.py",
+    "guide/src/registry.py",
+    "guide/src/relations.py",
+    "guide/src/search.py",
     "guide/src/brand.py",
     "guide/src/content.py",
     "guide/src/knowledge.py",
@@ -83,6 +87,15 @@ def collect_citations(guide_dir: Path | None = None) -> list[dict]:
         for rkey in pmeta.get("references", []):
             add(pid, f"page:{pid}", rkey, "direct")
 
+    # 3b. Custom collection entities (direct)
+    for ce in store.custom_entities:
+        if ce["status"] == "draft":
+            continue
+        sp = f"{ce['type']}-{ce['id']}"
+        owner = f"{ce['type']}:{ce['id']}"
+        for rkey in ce.get("references", []):
+            add(sp, owner, rkey, "direct")
+
     # 4. Scenario action pages reusing risk platform prose (transcluded)
     for sc in store.scenarios:
         for ch in sc["choices"]:
@@ -119,6 +132,9 @@ def direct_backlinks(edges: list[dict] | None = None, guide_dir: Path | None = N
         bkey = b["id"]
         append_unique(bkey, f"bench-{bkey}", b["backlink_label"])
 
+    registry = ContentRegistry(store)
+    custom_map = {f"{e.type}-{e.id}": e.title for e in registry.custom_entities()}
+
     for edge in edges:
         if edge["origin"] != "direct":
             continue
@@ -128,6 +144,8 @@ def direct_backlinks(edges: list[dict] | None = None, guide_dir: Path | None = N
             append_unique(rkey, "about", "关于本项目 · 风险范围说明")
         elif sp == "finish":
             append_unique(rkey, "finish", "阅读小结 · 下一次打开 AI 之前")
+        elif sp in custom_map:
+            append_unique(rkey, sp, custom_map[sp])
         elif sp not in u_titles and not sp.startswith("bench-"):
             label = store.pages[sp]["title"] if sp in store.pages else sp
             append_unique(rkey, sp, label)
@@ -153,14 +171,8 @@ def write_manifest(repo_root: Path) -> Path:
     edges = collect_citations(guide_dir)
     back = direct_backlinks(edges, guide_dir)
     files = _fingerprint_files(guide_dir)
-    entities = sorted(
-        [f"risk:{r['id']}" for r in store.risks]
-        + [f"chapter:{c['id']}" for c in store.chapters]
-        + [f"scenario:{s['id']}" for s in store.scenarios]
-        + [f"tool:{t['id']}" for t in store.tools]
-        + [f"benchmark:{b['id']}" for b in store.benchmarks]
-        + [f"page:{pid}" for pid in store.pages]
-    )
+    registry = ContentRegistry(store)
+    entities = sorted(registry.entities.keys())
     manifest = {
         "schema_version": "1.0",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

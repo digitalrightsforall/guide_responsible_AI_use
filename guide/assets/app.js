@@ -17,7 +17,7 @@ if(el('results')){
  const s=document.createElement('script');s.src=(root||'')+'data.js';
  s.onload=()=>{
  const term=q.toLowerCase();
- const topics={identity:'匿名 脱敏 截图 情境完整性 简历 发简历 文件上传 上传文件',secrets:'涉密 商密',retention:'留存 删除 分享链接 默认 撤回 删聊天 聊天记录 误传 发错了 隐私泄露',memory:'记忆 个性化', 'local-cloud':'本地 云端 手机 识屏',sources:'引用 引文 幻觉 AI幻觉 胡说八道 瞎编 LLM DOI 以机验机',influence:'迎合 顺从 权威 PARROT SwayBench', 'dark-patterns':'暗黑模式 DarkBench Sneaking 隐蔽改写 品牌偏见 留存',wellbeing:'健康 物理 蘑菇 急救 危机 Nature Medicine',dependence:'依赖 学习 思考 伴学 PNAS Bastani',fairness:'偏见 公平 简历 AI检测 歧视 检测器 生成评语 员工评价 误判 筛简历','long-context':'长文 长文摘要 摘要 总结 遗漏 漏读 长上下文 上下文 截止日期 例外条款 长文档',rights:'版权 肖像 标识 学术诚信',permissions:'授权 权限 RAG 知识库 会议助手',workflow:'智能体 智能体系统 多步任务 接力 交接 agentic 自动代办',execution:'执行 沙盒 删库 代码 安全',checkout:'付款 订单 订阅 被扣费 自动续费',oversight:'确认 监督 道德缓冲区 可恢复 持续任务',evidence:'证据 库 文献 引文 原始链接 摘要'};
+ const topics=window.topicAliases||{};
  const score=([key,title,body,path,kind])=>{
    const heading=title.toLowerCase();
    const words=term.split(/\s+/);

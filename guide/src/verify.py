@@ -15,6 +15,8 @@ from citations import compute_source_fingerprint
 from evidence_meta import ref_details
 from loader import load_content
 from reading import groups, order, refs, units
+from registry import ContentRegistry
+from relations import RelationGraph
 from routes import paths, url
 
 GUIDE_DIR = SRC_DIR.parent
@@ -43,7 +45,8 @@ def visit(path):
     assert NAME in s.split("<title>")[1].split("</title>")[0] and f'property="og:site_name" content="{NAME}"' in s, path
     assert s.count("<strong>" + NAME + "</strong>") == 2, path
     main_html = s.split("<main", 1)[1].split("</main>", 1)[0]
-    assert not re.search(r"\[[a-z][a-z0-9_]{1,}\]", main_html), (path, "unrendered citation token")
+    prose_only = re.sub(r"<pre\b[^>]*>.*?</pre>|<code>.*?</code>", "", main_html, flags=re.S)
+    assert not re.search(r"\[[a-z][a-z0-9_]{1,}\]", prose_only), (path, "unrendered citation token")
     assert len(re.findall(r' id="([^"]+)"', s)) == len(set(re.findall(r' id="([^"]+)"', s))), path
     for link in re.findall(r'(?:srcset|src|action|href)="([^"]+)"', s):
         if link.startswith("/_vercel/"):
@@ -206,3 +209,57 @@ for ref_key, expected_targets in manifest["evidence_backlinks"].items():
     expected_urls = {"/" if not paths[k] else f"/{paths[k]}/" for k in expected_targets}
     assert rendered_urls == expected_urls, ("evidence backlink mismatch", ref_key, rendered_urls ^ expected_urls)
 assert "chapters/review/" in ev_html.split('id="src-baumer"', 1)[1].split("</article>", 1)[0], "missing finish->baumer backlink"
+
+# Verify RelationGraph cross-checks (expected content relations vs rendered HTML links in <main>).
+_registry = ContentRegistry(store)
+_graph = RelationGraph(store, _registry)
+
+
+def _main_internal_paths(page_key: str) -> set[str]:
+    rel_path = paths[page_key]
+    page_url = "/" if not rel_path else f"/{rel_path}/"
+    html = read(page_key)
+    main_html = html.split("<main", 1)[1].split("</main>", 1)[0]
+    found = set()
+    for href in re.findall(r'href="([^"]+)"', main_html):
+        if href.startswith(("#", "https://", "http://", "/_vercel/")):
+            continue
+        u = urlsplit(urljoin(page_url, href))
+        found.add(u.path)
+    return found
+
+
+for r in store.risks:
+    rid = r["id"]
+    rendered = _main_internal_paths(rid)
+    for edge in _graph.outbound(f"risk:{rid}", {"has_benchmark"}):
+        bk_id = edge.target.split(":", 1)[1]
+        assert "/" + url(f"bench-{bk_id}") in rendered, (rid, "missing benchmark link", bk_id)
+    for edge in _graph.inbound(f"risk:{rid}", {"related_risk"}):
+        src_ent = _registry.entities.get(edge.source)
+        if not src_ent or src_ent.status != "public":
+            continue
+        if src_ent.type == "scenario":
+            assert "/" + url(src_ent.id) in rendered, (rid, "missing scenario backlink", src_ent.id)
+        elif src_ent.type in _registry.custom_types():
+            assert "/" + url(f"{src_ent.type}-{src_ent.id}") in rendered, (rid, "missing custom entity backlink", src_ent.key)
+
+for sc in store.scenarios:
+    sid = sc["id"]
+    rendered = _main_internal_paths(sid)
+    for rs in sc["related_risks"]:
+        assert "/" + url(rs) in rendered, (sid, "missing related risk", rs)
+    for ch in sc["choices"]:
+        act_rendered = _main_internal_paths(ch["key"])
+        assert "/" + url(ch["focus_risk"]) in act_rendered, (ch["key"], "missing focus_risk", ch["focus_risk"])
+        if "emergency" not in ch:
+            assert "/" + url(sc["product"]) in act_rendered, (ch["key"], "missing tool link", sc["product"])
+
+for ent in _registry.custom_entities():
+    if ent.status in ("draft", "retired"):
+        continue
+    rkey = f"{ent.type}-{ent.id}"
+    rendered = _main_internal_paths(rkey)
+    for edge in _graph.outbound(ent.key, {"related_risk"}):
+        rs = edge.target.split(":", 1)[1]
+        assert "/" + url(rs) in rendered, (rkey, "missing related risk", rs)

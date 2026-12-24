@@ -8,7 +8,7 @@
     "build": "node scripts/run-py.js guide/src/build.py",
     "verify": "node scripts/run-py.js guide/src/verify.py",
     "test:refs": "node scripts/validate-references.js",
-    "test": "node scripts/run-py.js guide/src/verify.py && node scripts/validate-references.js && node scripts/run-py.js scripts/test-reorder.py && node scripts/run-py.js scripts/test-p2-extensibility.py",
+    "test": "node scripts/run-py.js guide/src/verify.py && node scripts/validate-references.js && node scripts/run-py.js scripts/test-reorder.py && node scripts/run-py.js scripts/test-p2-extensibility.py && node scripts/run-py.js scripts/test-p3-registry.py",
     "baseline:check": "node scripts/run-py.js scripts/baseline.py --check",
     "serve": "node scripts/serve.js",
     "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true"

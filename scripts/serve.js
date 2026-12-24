@@ -4,6 +4,15 @@ const path = require('path');
 
 const port = process.env.PORT || 3000;
 const siteDir = path.join(__dirname, '../site');
+const legacyRoutesPath = path.join(__dirname, '../guide/migrations/legacy-routes.json');
+
+const redirectMap = new Map();
+if (fs.existsSync(legacyRoutesPath)) {
+  const legacyData = JSON.parse(fs.readFileSync(legacyRoutesPath, 'utf8'));
+  for (const item of legacyData.redirects || []) {
+    redirectMap.set(item.source, item);
+  }
+}
 
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
@@ -20,12 +29,25 @@ const mimeTypes = {
 };
 
 function handleRequest(req, res) {
+  const [rawUrlPath, rawQuery = ''] = (req.url || '/').split('?');
   let reqPath = '/';
   try {
-    reqPath = decodeURIComponent(req.url.split('?')[0]);
+    reqPath = decodeURIComponent(rawUrlPath);
   } catch (e) {
-    reqPath = req.url.split('?')[0];
+    reqPath = rawUrlPath;
   }
+
+  const redir = redirectMap.get(reqPath);
+  if (redir) {
+    const location = redir.destination + (rawQuery ? '?' + rawQuery : '');
+    res.writeHead(redir.status || 301, {
+      Location: location,
+      'Cache-Control': 'no-store'
+    });
+    res.end(`Redirecting to ${location}`);
+    return;
+  }
+
   if (reqPath === '/') reqPath = '/index.html';
 
   const safePath = path.normalize(reqPath).replace(/^(\.\.[\/\\])+/, '');

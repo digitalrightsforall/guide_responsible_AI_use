@@ -1,5 +1,958 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run setup:py && npm run build && npm test",
-  "outputDirectory": "site"
+  "outputDirectory": "site",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/about.html",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/appendix.html",
+      "destination": "/about/developers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/atlas.html",
+      "destination": "/risks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bench-bastani.html",
+      "destination": "/benchmarks/learning-guardrails/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bench-darkbench.html",
+      "destination": "/benchmarks/darkbench/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bench-elephant.html",
+      "destination": "/benchmarks/elephant/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bench-fida.html",
+      "destination": "/benchmarks/fida-bench/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bench-liu.html",
+      "destination": "/benchmarks/leading-questions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bench-nature_med.html",
+      "destination": "/benchmarks/medical-interaction/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bench-op.html",
+      "destination": "/benchmarks/operator/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bench-parrot.html",
+      "destination": "/benchmarks/parrot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bench-shaw.html",
+      "destination": "/benchmarks/reliance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bench-swaybench.html",
+      "destination": "/benchmarks/swaybench/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bench-sycoeval.html",
+      "destination": "/benchmarks/sycoeval-em/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bench-tox.html",
+      "destination": "/benchmarks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bench-tricky.html",
+      "destination": "/benchmarks/trickyarena/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bench-wal.html",
+      "destination": "/benchmarks/citations/",
+      "statusCode": 301
+    },
+    {
+      "source": "/benchmarks.html",
+      "destination": "/benchmarks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/benchmarks/mcptox/",
+      "destination": "/benchmarks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/browser.html",
+      "destination": "/tools/browser/",
+      "statusCode": 301
+    },
+    {
+      "source": "/chapter-1.html",
+      "destination": "/chapters/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/chapter-2.html",
+      "destination": "/chapters/judgment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/chapter-3.html",
+      "destination": "/chapters/control/",
+      "statusCode": 301
+    },
+    {
+      "source": "/chat.html",
+      "destination": "/tools/chat/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout-evidence.html",
+      "destination": "/risks/control/checkout/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout.html",
+      "destination": "/risks/control/checkout/",
+      "statusCode": 301
+    },
+    {
+      "source": "/concern-1.html",
+      "destination": "/explore/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/concern-2.html",
+      "destination": "/explore/judgment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/concern-3.html",
+      "destination": "/explore/control/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect-0.html",
+      "destination": "/scenarios/connect/single-file/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect-1.html",
+      "destination": "/scenarios/connect/broad-access/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect-2.html",
+      "destination": "/scenarios/connect/execution/",
+      "statusCode": 301
+    },
+    {
+      "source": "/connect.html",
+      "destination": "/scenarios/connect/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contents.html",
+      "destination": "/chapters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/dark-patterns-evidence.html",
+      "destination": "/risks/judgment/dark-patterns/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/dark-patterns.html",
+      "destination": "/risks/judgment/dark-patterns/",
+      "statusCode": 301
+    },
+    {
+      "source": "/default-check.html",
+      "destination": "/scenarios/",
+      "statusCode": 301
+    },
+    {
+      "source": "/default-check/",
+      "destination": "/scenarios/",
+      "statusCode": 301
+    },
+    {
+      "source": "/default-watch.html",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/default-watch/",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/dependence-evidence.html",
+      "destination": "/risks/judgment/dependence/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/dependence.html",
+      "destination": "/risks/judgment/dependence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/drive.html",
+      "destination": "/tools/drive/",
+      "statusCode": 301
+    },
+    {
+      "source": "/evidence.html",
+      "destination": "/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/execution-evidence.html",
+      "destination": "/risks/control/execution/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/execution.html",
+      "destination": "/risks/control/execution/",
+      "statusCode": 301
+    },
+    {
+      "source": "/explore.html",
+      "destination": "/explore/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fairness-evidence.html",
+      "destination": "/risks/judgment/fairness/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fairness.html",
+      "destination": "/risks/judgment/fairness/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-checkout.html",
+      "destination": "/risks/control/checkout/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-connect-0.html",
+      "destination": "/scenarios/connect/single-file/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-connect-1.html",
+      "destination": "/scenarios/connect/broad-access/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-connect-2.html",
+      "destination": "/scenarios/connect/execution/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-connect.html",
+      "destination": "/scenarios/connect/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-dark-patterns.html",
+      "destination": "/risks/judgment/dark-patterns/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-dependence.html",
+      "destination": "/risks/judgment/dependence/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-execution.html",
+      "destination": "/risks/control/execution/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-fairness.html",
+      "destination": "/risks/judgment/fairness/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-identity.html",
+      "destination": "/risks/privacy/identity/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-impersonation.html",
+      "destination": "/risks/judgment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-influence.html",
+      "destination": "/risks/judgment/influence/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-instructions.html",
+      "destination": "/risks/control/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-local-cloud.html",
+      "destination": "/risks/privacy/local-cloud/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-long-context.html",
+      "destination": "/risks/judgment/long-context/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-memory.html",
+      "destination": "/risks/privacy/memory/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-oversight.html",
+      "destination": "/risks/control/oversight/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-permissions.html",
+      "destination": "/risks/control/permissions/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-publish-0.html",
+      "destination": "/scenarios/publish/draft/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-publish-1.html",
+      "destination": "/scenarios/publish/public/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-publish-2.html",
+      "destination": "/scenarios/publish/consent/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-publish.html",
+      "destination": "/scenarios/publish/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-ranking.html",
+      "destination": "/risks/judgment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-retention.html",
+      "destination": "/risks/privacy/retention/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-rights.html",
+      "destination": "/risks/judgment/rights/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-secrets.html",
+      "destination": "/risks/privacy/secrets/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-shop-0.html",
+      "destination": "/scenarios/shop/compare/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-shop-1.html",
+      "destination": "/scenarios/shop/form/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-shop-2.html",
+      "destination": "/scenarios/shop/payment/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-shop.html",
+      "destination": "/scenarios/shop/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-sources.html",
+      "destination": "/risks/judgment/sources/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-support-0.html",
+      "destination": "/scenarios/support/reflection/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-support-1.html",
+      "destination": "/scenarios/support/decision/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-support.html",
+      "destination": "/scenarios/support/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-upload-0.html",
+      "destination": "/scenarios/upload/public/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-upload-1.html",
+      "destination": "/scenarios/upload/personal/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-upload-2.html",
+      "destination": "/scenarios/upload/restricted/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-upload.html",
+      "destination": "/scenarios/upload/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-verify-0.html",
+      "destination": "/scenarios/verify/background/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-verify-1.html",
+      "destination": "/scenarios/verify/sharing/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-verify-2.html",
+      "destination": "/scenarios/verify/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-verify-long-context.html",
+      "destination": "/scenarios/verify/long-document/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-verify-ranking.html",
+      "destination": "/scenarios/verify/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-verify.html",
+      "destination": "/scenarios/verify/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-wellbeing.html",
+      "destination": "/risks/judgment/wellbeing/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-workflow.html",
+      "destination": "/risks/control/workflow/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/finish.html",
+      "destination": "/chapters/review/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guide.html",
+      "destination": "/scenarios/",
+      "statusCode": 301
+    },
+    {
+      "source": "/identity-evidence.html",
+      "destination": "/risks/privacy/identity/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/identity.html",
+      "destination": "/risks/privacy/identity/",
+      "statusCode": 301
+    },
+    {
+      "source": "/impersonation-evidence.html",
+      "destination": "/risks/judgment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/impersonation.html",
+      "destination": "/risks/judgment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/incidents.html",
+      "destination": "/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/incidents/",
+      "destination": "/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/influence-evidence.html",
+      "destination": "/risks/judgment/influence/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/influence.html",
+      "destination": "/risks/judgment/influence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/instructions-evidence.html",
+      "destination": "/risks/control/",
+      "statusCode": 301
+    },
+    {
+      "source": "/instructions.html",
+      "destination": "/risks/control/",
+      "statusCode": 301
+    },
+    {
+      "source": "/library.html",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/library/",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/local-cloud-evidence.html",
+      "destination": "/risks/privacy/local-cloud/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/local-cloud.html",
+      "destination": "/risks/privacy/local-cloud/",
+      "statusCode": 301
+    },
+    {
+      "source": "/long-context-evidence.html",
+      "destination": "/risks/judgment/long-context/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/long-context.html",
+      "destination": "/risks/judgment/long-context/",
+      "statusCode": 301
+    },
+    {
+      "source": "/memory-evidence.html",
+      "destination": "/risks/privacy/memory/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/memory.html",
+      "destination": "/risks/privacy/memory/",
+      "statusCode": 301
+    },
+    {
+      "source": "/methodology.html",
+      "destination": "/about/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/methodology/",
+      "destination": "/about/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/oversight-evidence.html",
+      "destination": "/risks/control/oversight/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/oversight.html",
+      "destination": "/risks/control/oversight/",
+      "statusCode": 301
+    },
+    {
+      "source": "/permissions-evidence.html",
+      "destination": "/risks/control/permissions/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/permissions.html",
+      "destination": "/risks/control/permissions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/practice-1-a.html",
+      "destination": "/chapters/privacy/practice/a/",
+      "statusCode": 301
+    },
+    {
+      "source": "/practice-1-b.html",
+      "destination": "/chapters/privacy/practice/b/",
+      "statusCode": 301
+    },
+    {
+      "source": "/practice-1.html",
+      "destination": "/chapters/privacy/practice/",
+      "statusCode": 301
+    },
+    {
+      "source": "/practice-2-a.html",
+      "destination": "/chapters/judgment/practice/a/",
+      "statusCode": 301
+    },
+    {
+      "source": "/practice-2-b.html",
+      "destination": "/chapters/judgment/practice/b/",
+      "statusCode": 301
+    },
+    {
+      "source": "/practice-2.html",
+      "destination": "/chapters/judgment/practice/",
+      "statusCode": 301
+    },
+    {
+      "source": "/practice-3-a.html",
+      "destination": "/chapters/control/practice/a/",
+      "statusCode": 301
+    },
+    {
+      "source": "/practice-3-b.html",
+      "destination": "/chapters/control/practice/b/",
+      "statusCode": 301
+    },
+    {
+      "source": "/practice-3.html",
+      "destination": "/chapters/control/practice/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products.html",
+      "destination": "/tools/",
+      "statusCode": 301
+    },
+    {
+      "source": "/publish-0.html",
+      "destination": "/scenarios/publish/draft/",
+      "statusCode": 301
+    },
+    {
+      "source": "/publish-1.html",
+      "destination": "/scenarios/publish/public/",
+      "statusCode": 301
+    },
+    {
+      "source": "/publish-2.html",
+      "destination": "/scenarios/publish/consent/",
+      "statusCode": 301
+    },
+    {
+      "source": "/publish.html",
+      "destination": "/scenarios/publish/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ranking-evidence.html",
+      "destination": "/risks/judgment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ranking.html",
+      "destination": "/risks/judgment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/recovery.html",
+      "destination": "/recovery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/retention-evidence.html",
+      "destination": "/risks/privacy/retention/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/retention.html",
+      "destination": "/risks/privacy/retention/",
+      "statusCode": 301
+    },
+    {
+      "source": "/rights-evidence.html",
+      "destination": "/risks/judgment/rights/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/rights.html",
+      "destination": "/risks/judgment/rights/",
+      "statusCode": 301
+    },
+    {
+      "source": "/risks/control/instructions/",
+      "destination": "/risks/control/",
+      "statusCode": 301
+    },
+    {
+      "source": "/risks/control/instructions/evidence/",
+      "destination": "/risks/control/",
+      "statusCode": 301
+    },
+    {
+      "source": "/risks/control/instructions/feedback/",
+      "destination": "/risks/control/",
+      "statusCode": 301
+    },
+    {
+      "source": "/risks/judgment/impersonation/",
+      "destination": "/risks/judgment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/risks/judgment/impersonation/evidence/",
+      "destination": "/risks/judgment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/risks/judgment/impersonation/feedback/",
+      "destination": "/risks/judgment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/risks/judgment/ranking/",
+      "destination": "/risks/judgment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/risks/judgment/ranking/evidence/",
+      "destination": "/risks/judgment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/risks/judgment/ranking/feedback/",
+      "destination": "/risks/judgment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/scenarios.html",
+      "destination": "/scenarios/",
+      "statusCode": 301
+    },
+    {
+      "source": "/scenarios/verify/recommendations/",
+      "destination": "/scenarios/verify/",
+      "statusCode": 301
+    },
+    {
+      "source": "/scenarios/verify/recommendations/feedback/",
+      "destination": "/scenarios/verify/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/scenarios/verify/urgent-request/",
+      "destination": "/scenarios/verify/",
+      "statusCode": 301
+    },
+    {
+      "source": "/scenarios/verify/urgent-request/feedback/",
+      "destination": "/scenarios/verify/feedback/",
+      "statusCode": 301
+    },
+    {
+      "source": "/scope.html",
+      "destination": "/about/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/search.html",
+      "destination": "/search/",
+      "statusCode": 301
+    },
+    {
+      "source": "/secrets-evidence.html",
+      "destination": "/risks/privacy/secrets/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/secrets.html",
+      "destination": "/risks/privacy/secrets/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop-0.html",
+      "destination": "/scenarios/shop/compare/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop-1.html",
+      "destination": "/scenarios/shop/form/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop-2.html",
+      "destination": "/scenarios/shop/payment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop.html",
+      "destination": "/scenarios/shop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sources-evidence.html",
+      "destination": "/risks/judgment/sources/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sources.html",
+      "destination": "/risks/judgment/sources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/stream0.html",
+      "destination": "/risks/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/stream1.html",
+      "destination": "/risks/judgment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/stream2.html",
+      "destination": "/risks/control/",
+      "statusCode": 301
+    },
+    {
+      "source": "/support-0.html",
+      "destination": "/scenarios/support/reflection/",
+      "statusCode": 301
+    },
+    {
+      "source": "/support-1.html",
+      "destination": "/scenarios/support/decision/",
+      "statusCode": 301
+    },
+    {
+      "source": "/support-2.html",
+      "destination": "/scenarios/support/emergency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/support.html",
+      "destination": "/scenarios/support/",
+      "statusCode": 301
+    },
+    {
+      "source": "/upload-0.html",
+      "destination": "/scenarios/upload/public/",
+      "statusCode": 301
+    },
+    {
+      "source": "/upload-1.html",
+      "destination": "/scenarios/upload/personal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/upload-2.html",
+      "destination": "/scenarios/upload/restricted/",
+      "statusCode": 301
+    },
+    {
+      "source": "/upload.html",
+      "destination": "/scenarios/upload/",
+      "statusCode": 301
+    },
+    {
+      "source": "/verify-0.html",
+      "destination": "/scenarios/verify/background/",
+      "statusCode": 301
+    },
+    {
+      "source": "/verify-1.html",
+      "destination": "/scenarios/verify/sharing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/verify-2.html",
+      "destination": "/scenarios/verify/",
+      "statusCode": 301
+    },
+    {
+      "source": "/verify-long-context.html",
+      "destination": "/scenarios/verify/long-document/",
+      "statusCode": 301
+    },
+    {
+      "source": "/verify-ranking.html",
+      "destination": "/scenarios/verify/",
+      "statusCode": 301
+    },
+    {
+      "source": "/verify.html",
+      "destination": "/scenarios/verify/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wellbeing-evidence.html",
+      "destination": "/risks/judgment/wellbeing/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wellbeing.html",
+      "destination": "/risks/judgment/wellbeing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/workflow-evidence.html",
+      "destination": "/risks/control/workflow/evidence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/workflow.html",
+      "destination": "/risks/control/workflow/",
+      "statusCode": 301
+    },
+    {
+      "source": "/workshops.html",
+      "destination": "/about/contribute/",
+      "statusCode": 301
+    },
+    {
+      "source": "/writing.html",
+      "destination": "/tools/writing/",
+      "statusCode": 301
+    }
+  ]
 }

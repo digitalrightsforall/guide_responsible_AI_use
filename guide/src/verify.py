@@ -55,9 +55,10 @@ def visit(path):
             if link != COMMUNITY:
                 external.add(link)
             continue
-        u = urlsplit(urljoin("/guide/" + path, link))
-        assert u.path.startswith("/guide/"), (path, link)
-        target = u.path[7:]
+        if not link.startswith("#"):
+            assert link.startswith("/"), ("expected root-relative URL", path, link)
+        u = urlsplit(urljoin("/" + path, link))
+        target = u.path.lstrip("/")
         if target.endswith("/") or not target:
             assert target in expected, (target, path)
             if u.fragment:
@@ -77,9 +78,8 @@ assert all('class="flip"' not in read(k) for k, v in paths.items() if v.startswi
 
 assert set(refs) == set(ref_details), set(refs) ^ set(ref_details)
 assert external == {v[1] for v in refs.values()}, external ^ {v[1] for v in refs.values()}
-for key in paths:
-    if key != "index":
-        assert 'location.replace("' + url(key) + '"+location.search+location.hash)' in (root / (key + ".html")).read_text(encoding="utf-8"), key
+flat_htmls = [p.relative_to(root) for p in root.rglob("*.html") if p.name != "index.html"]
+assert not flat_htmls, ("unexpected non-index flat HTML files", flat_htmls)
 
 # Dynamic sequential reading order & chapter beat verification (no hardcoded chapter/unit count)
 assert len(order) == sum(len(c["reading_order"]) for c in store.book["chapters"])
@@ -166,8 +166,17 @@ for key, path in paths.items():
 
 assert (root / "robots.txt").is_file(), "missing robots.txt"
 assert (root / "sitemap.xml").is_file(), "missing sitemap.xml"
-for legacy_name in ("library", "incidents", "default-check", "default-watch", "methodology"):
-    assert (root / f"{legacy_name}.html").is_file(), ("missing legacy redirect", legacy_name)
+
+vercel_cfg = REPO_ROOT / "vercel.json"
+legacy_cfg = GUIDE_DIR / "migrations" / "legacy-routes.json"
+if vercel_cfg.is_file() and legacy_cfg.is_file():
+    vdata = json.loads(vercel_cfg.read_text(encoding="utf-8"))
+    ldata = json.loads(legacy_cfg.read_text(encoding="utf-8"))
+    expected_redirects = [
+        {"source": r["source"], "destination": r["destination"], "statusCode": r["status"]}
+        for r in ldata["redirects"]
+    ]
+    assert vdata.get("redirects") == expected_redirects, "vercel.json redirects out of sync with legacy-routes.json"
 
 # Verify build manifest freshness and rendered-vs-declared citation cross-checks.
 assert manifest_path.is_file(), f"missing manifest: {manifest_path}"

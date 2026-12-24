@@ -1,12 +1,3 @@
-const root=document.body.dataset.root;
-if(location.protocol==='file:'&&root!==undefined){
- for(const a of document.querySelectorAll('a[href],form[action]')){
-  const attr=a.tagName==='FORM'?'action':'href';
-  const current=a.getAttribute(attr);
-  if(!current.startsWith('#')&&!current.startsWith('http')&&current.split('#')[0].endsWith('/'))
-    a.setAttribute(attr,current.replace(/\/(?=#|$)/,'/index.html'));
- }
-}
 const el=id=>document.getElementById(id);
 if(el('copy'))el('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(location.href);el('copy').textContent='已复制 ✓'}catch{prompt('复制本页链接',location.href)}
@@ -14,7 +5,7 @@ if(el('copy'))el('copy').onclick=async()=>{
 if(el('results')){
  const q=new URLSearchParams(location.search).get('q')?.trim()||'';
  document.querySelector('input').value=q;
- const s=document.createElement('script');s.src=(root||'')+'data.js';
+ const s=document.createElement('script');s.src='/data.js';
  s.onload=()=>{
  const term=q.toLowerCase();
  const topics=window.topicAliases||{};
@@ -47,7 +38,7 @@ if(el('results')){
      span.append(snippet);
    }
  }a.append(em,span,arrow);
- a.href=root===undefined?k+'.html':root+path+(location.protocol==='file:'?'index.html':'');if(k==='evidence'&&q&&extra.slice(extra.indexOf('机器摘要')+4).toLowerCase().includes(term))a.search='?q='+encodeURIComponent(q);el('results').append(a)}
+ a.href=path==='./'?'/':'/'+path;if(k==='evidence'&&q&&extra.slice(extra.indexOf('机器摘要')+4).toLowerCase().includes(term))a.search='?q='+encodeURIComponent(q);el('results').append(a)}
  };document.head.append(s)
 }
 if(el('draft'))el('draft').onsubmit=e=>{
@@ -99,7 +90,7 @@ if(el('find-source')){
   for(const f of filters)f.setAttribute('aria-pressed',String(f.dataset.filter===category));
   el('lib-count').textContent=count?'显示 '+count+' / '+records.length+' 条':'没有匹配的文献，请调整关键词或重置分类。';
   el('lib-open').hidden=!count;
-  if(persist&&location.protocol!=='file:'){
+  if(persist){
    const u=new URL(location.href);u.hash='';
    if(category==='all')u.searchParams.delete('type');else u.searchParams.set('type',category);
    if(search.value)u.searchParams.set('q',search.value);else u.searchParams.delete('q');

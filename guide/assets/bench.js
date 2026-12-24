@@ -1,7 +1,7 @@
 (()=>{
 const cards=window.guideStudies, $=id=>document.getElementById(id);
-const items=Object.values(cards),root=document.body.dataset.root||'';
-const url=c=>new URL(root+'benchmarks/'+c.path+'/'+(location.protocol==='file:'?'index.html':''),location.href).href;
+const items=Object.values(cards);
+const url=c=>new URL('/benchmarks/'+c.path+'/',location.href).href;
 const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
 const button=(text,click)=>{const b=node('button',text);b.onclick=click;return b};
 const data=items.flatMap(c=>Object.entries(c.metrics).map(([label,values],i)=>({id:c.key+'-'+i,c,label,values})));
@@ -66,7 +66,7 @@ function results(){
  $('measure').querySelector('summary').textContent='选择测量指标　'+active.length+' / '+data.length;
  const updated=new URL(location.href);updated.searchParams.set('models',picked.join(','));updated.searchParams.set('metrics',active.map(d=>d.id).join(','));
  if(shared)updated.searchParams.set('common','1');else updated.searchParams.delete('common');
- if(location.protocol!=='file:')history.replaceState(null,'',updated);
+ history.replaceState(null,'',updated);
  const region=node('div','');region.className='matrix-scroll';region.tabIndex=0;region.setAttribute('role','region');region.setAttribute('aria-label','测评对照，可横向滚动');
  const table=document.createElement('table'),thead=table.createTHead().insertRow();
  thead.append(node('th','测量指标'));
@@ -164,7 +164,6 @@ document.querySelectorAll('.bench-actions').forEach(group=>{
  const c=cards[group.dataset.key],status=group.querySelector('[role=status]');
  group.querySelector('[data-copy]').onclick=async()=>{
   const dest=c?url(c):location.href;
-  if(location.protocol==='file:'){status.textContent='本地文件没有公开网址，请保存图片。';return}
   try{await navigator.clipboard.writeText(dest);status.textContent='已复制链接'}catch{prompt('复制此链接',dest)}
  };
  group.querySelector('[data-png]').onclick=()=>exportPNG(c)

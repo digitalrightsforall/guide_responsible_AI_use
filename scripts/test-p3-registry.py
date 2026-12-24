@@ -71,7 +71,7 @@ search_aliases:
         assert "如何使用 AI 阅读一篇学术论文" in art_html
         assert "/risks/judgment/sources/" in art_html
         assert "/risks/judgment/long-context/" in art_html
-        assert 'evidence.html#src-wal' not in art_html  # relative paths rewritten to ../../evidence/#src-wal
+        assert 'href="/evidence/#src-wal"' in art_html
         assert "# 代码块里的 [wal] 不得被展开为引文链接" in art_html
 
         # Bidirectional backlinks appear on linked risks automatically

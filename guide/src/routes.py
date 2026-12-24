@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Public paths are stable even when chapters or answer options move."""
+"""Public canonical routes, search bundle, sitemap, and Vercel redirect sync."""
 import json
 import re
 from pathlib import Path
@@ -93,60 +93,43 @@ def url(key):
     return paths[key] + "/" if paths[key] else "./"
 
 
+def canonical_url(key):
+    return "/" + paths[key] + "/" if paths[key] else "/"
+
+
 def publish(root, entries):
     assert len(set(paths.values())) == len(paths) - 1
-    # Retired bookmarks lead to the relevant index, never to an unrelated article.
-    retired = {
-        "feedback-verify-2": ("scenarios/verify/urgent-request/feedback", "feedback-verify"),
-        "verify-2": ("scenarios/verify/urgent-request", "verify"),
-        "bench-tox": ("benchmarks/mcptox", "benchmarks"),
-    }
-    retired["verify-ranking"] = ("scenarios/verify/recommendations", "verify")
-    retired["feedback-verify-ranking"] = ("scenarios/verify/recommendations/feedback", "feedback-verify")
-    for old, theme in [("ranking", "judgment"), ("impersonation", "judgment"), ("instructions", "control")]:
-        for suffix, sub in [("", ""), ("-evidence", "/evidence"), ("-feedback", "/feedback")]:
-            key = "feedback-" + old if sub == "/feedback" else old + suffix
-            retired[key] = (f"risks/{theme}/{old}" + sub, "stream" + str(themes.index(theme)))
-    retired["library"] = ("library", "products")
-    retired["incidents"] = ("incidents", "evidence")
-    retired["default-check"] = ("default-check", "scenarios")
-    retired["default-watch"] = ("default-watch", "products")
-    retired["methodology"] = ("methodology", "scope")
-    assert set(paths) == {p.stem for p in root.glob("*.html")} - (set(retired) - set(paths))
-    for key, (path, target) in retired.items():
-        files = [(root / path / "index.html", "../" * len(path.split("/")) + url(target))]
-        if key not in paths:
-            files.append((root / (key + ".html"), url(target)))
-        for file, href in files:
-            file.parent.mkdir(parents=True, exist_ok=True)
-            file.write_text(
-                f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>此页已归档</title><a href="{href}">此页已归档，查看当前目录</a><script>location.replace("{href}"+(location.protocol==="file:"?"index.html":""))</script>'
-            )
-    # Keep the original self-contained flat pages for file:// and old bookmarks.
+    assert set(paths) == {p.stem for p in root.glob("*.html")}
+
     for key, path in paths.items():
         orig = root / (key + ".html")
-        html = re.sub(r"`([^`<>\n]+)`", r"<code>\1</code>", orig.read_text())
-        prefix = "../" * len(path.split("/")) if path else ""
+        raw_html = orig.read_text(encoding="utf-8")
+        orig.unlink()
+        if key == "guide":
+            continue
+
+        html = re.sub(r"`([^`<>\n]+)`", r"<code>\1</code>", raw_html)
 
         def fix(m):
             attr, value = m.groups()
             if value.startswith(("#", "https://", "http://", "/_vercel/")):
                 return m[0]
+            if value.startswith("/"):
+                return m[0]
             target, sep, anchor = value.partition("#")
             if target.endswith(".html"):
-                target = url(target[:-5])
-                if target == "./" and prefix:
-                    target = ""
-            return attr + '="' + prefix + target + sep + anchor + '"'
+                canon = canonical_url(target[:-5])
+                return f'{attr}="{canon}{sep}{anchor}"'
+            return f'{attr}="/{target}{sep}{anchor}"'
 
         clean = re.sub(r'(href|src|srcset|action)="([^"]+)"', fix, html)
-        if key != "guide":
-            dest = root / path
-            dest.mkdir(parents=True, exist_ok=True)
-            (dest / "index.html").write_text(clean.replace("<body ", f'<link rel="canonical" href="./"><body data-root="{prefix}" '))
-        if path:
-            jump = f'<link rel="canonical" href="{url(key)}"><script>if(/^https?:$/.test(location.protocol))location.replace("{url(key)}"+location.search+location.hash)</script>'
-            orig.write_text(html.replace("<title>", jump + "<title>"))
+        canon_self = canonical_url(key)
+        dest = root / path if path else root
+        dest.mkdir(parents=True, exist_ok=True)
+        (dest / "index.html").write_text(
+            clean.replace("<body ", f'<link rel="canonical" href="{canon_self}"><body '),
+            encoding="utf-8",
+        )
 
     emit_search_bundle(root, entries, url, kind, _store, _registry)
     base_url = "https://rai.putongren.org/"

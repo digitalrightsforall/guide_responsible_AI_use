@@ -10,6 +10,7 @@
 | :--- | :--- | :--- |
 | **[`docs/risk-meta-framework.md`](./risk-meta-framework.md)** | **《人机分寸指北》风险元框架与架构规范（`v1.0` Active）** | 风险范围坐标、三层多对多图谱、五轴元模型、稀疏触发因子边界与四方责任推导规则 |
 | **[`docs/guide-maintenance.md`](./guide-maintenance.md)** | **《人机分寸指北》站点导航、路由与维护指南（Active）** | 正文编写、选题边界（2026-12-22）、页面路由、测评矩阵与构建校验 |
+| **[`docs/architecture-refactor-plan.md`](./architecture-refactor-plan.md)** | **《人机分寸指北》工程架构重构设计方案（`v1.1` · Ready for Implementation）** | 现状技术债基线、架构决策记录（ADR-1~11）、目标内容模型与 P0–P7 分阶段演进方案 |
 | **[`DESIGN.md`](../DESIGN.md)** | **视觉与交互设计规范** | 设计参数、版式、插画、组件与交互状态 |
 | **[`reference/SCOPE_AND_SCHEMA.md`](../reference/SCOPE_AND_SCHEMA.md)** | **上游研究文献档案规范（`v2.0` Active）** | 文献入库范围、中外双轴适用性标尺与上下游双层双向门禁契约 |
 | **[`docs/archive/README.md`](./archive/README.md)** | **历史规范与原型文档归档（Read-Only）** | 追溯 v1、v2、v2.5 草案、v3 原型说明及 v3.1 早期系统规格；禁止直接用于新开发 |

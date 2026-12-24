@@ -3,7 +3,7 @@
 {% block content %}
 {{ head('人机分寸指北　/　全书回顾', '下一次打开 AI 之前', '先判断这件事适不适合交给 AI，再在操作前回答三个问题。') }}
 <h2>打开 AI 之前，先决定“要不要用”（四格判断）</h2>
-<div class="watch-grid">{% for c in decision_grid %}<div class="watch-card"><strong>{{ c.title }}</strong><small>{{ c.desc|inline_refs(references) }}</small></div>{% endfor %}</div>
+<div class="watch-grid">{% for c in decision_grid %}<div class="watch-card" data-tier="{{ loop.index }}"><strong>{{ c.title }}</strong><small>{{ c.desc|inline_refs(references) }}</small></div>{% endfor %}</div>
 <div class="takeaway pocket"><div class="label">人机分寸指北　/　随身卡</div><h3>用 AI 前，记住这五件事</h3><button id="print-card">打印或存为 PDF</button><ul>{% for p in pocket_card %}<li><strong>{{ p.title }}</strong>{{ p.body }}</li>{% endfor %}</ul></div>
 {% for sp in scenario_prompts %}{{ row(sp.scenario, sp.prompt, '用一个场景练习') }}{% endfor %}
 <a class="back" href="{{ route_href('contents') }}">← 返回全书目录</a>

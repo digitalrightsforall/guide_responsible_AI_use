@@ -6,12 +6,12 @@
 <section class="{{ cls }}"><h3>{{ title }}</h3><p>{{ body|safe }}</p></section>
 {% endmacro %}
 
-{% macro render_row(r) %}
-<a class="row type-{{ r.tag }}" href="{{ r.href }}">{% if r.badge %}<em{% if r.severity %} data-severity="{{ r.severity }}"{% endif %}>{{ r.badge }}</em>{% endif %}<span>{{ r.title }}<small>{{ r.sub }}</small></span><b aria-hidden="true">→</b></a>
+{% macro render_row(r, extra_cls='') %}
+<a class="row{{ ' ' ~ extra_cls if extra_cls else '' }}" href="{{ r.href }}" data-kind="{{ r.kind_code }}">{% if r.badge %}<em{% if r.severity %} data-severity="{{ r.severity }}"{% endif %}>{{ r.badge }}</em>{% endif %}<span>{{ r.title }}<small>{{ r.sub }}</small></span><b aria-hidden="true">→</b></a>
 {% endmacro %}
 
-{% macro row(k, title, sub='') %}
-{{ render_row(row_data(k, title, sub)) }}
+{% macro row(k, title, sub='', extra_cls='') %}
+{{ render_row(row_data(k, title, sub), extra_cls) }}
 {% endmacro %}
 
 {% macro related(slugs) %}

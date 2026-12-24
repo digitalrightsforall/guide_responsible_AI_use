@@ -10,7 +10,7 @@ from loader import load_content, zh_num
 from practice import practice
 from registry import ContentRegistry
 from relations import RelationGraph
-from renderer import cite_data, format_inline_refs, route_href, row_data
+from renderer import LEVEL_TO_EN, cite_data, format_inline_refs, route_href, row_data
 from stream_guides import stream_guides
 
 _store = load_content(Path(__file__).resolve().parent.parent)
@@ -65,6 +65,7 @@ def book():
             "href": route_href(f"chapter-{i + 1}"),
             "num_label": f"{i + 1:02d}",
             "stream_name": s,
+            "accent": _store.chapters[i]["accent"],
             "risk_count": len(groups[i]),
             "title": THEMES[i],
             "question": QUESTIONS[i],
@@ -309,6 +310,7 @@ def risk(slug):
         title=t,
         top_label=crumb_prefix + "　 /　 " + pos_label,
         doc=doc,
+        severity_code=LEVEL_TO_EN.get(doc["level"], doc["level"]),
         badge_cls=badge_cls,
         shortcuts=jumps + [("actions", "解决方法"), ("refs", "参考出处")],
         ref_keys=ref_keys,

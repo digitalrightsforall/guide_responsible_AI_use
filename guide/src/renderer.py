@@ -15,7 +15,9 @@ from brand import COMMUNITY, COMPASS, ENGLISH, MOTTO, NAME, SITE_NOTICE_TAG, SIT
 from content import cases, products, streams, units
 from knowledge import refs, unit_docs
 from loader import load_content
-from routes import canonical_url, kind, url
+from routes import canonical_url, kind, kind_code, url
+
+LEVEL_TO_EN = {"中": "medium", "高": "high", "极高": "critical"}
 
 GUIDE_DIR = Path(__file__).resolve().parent.parent
 _store = load_content(GUIDE_DIR)
@@ -67,15 +69,18 @@ def route_href(k: str) -> str:
 def row_data(k: str, title: str, sub: str = "") -> dict:
     base_key = k.split("#")[0]
     tag = kind(base_key)
+    kcode = kind_code(base_key)
     badge = tag if tag != "指南" else ""
     severity = ""
-    if tag == "风险" and base_key in unit_docs and sub:
-        severity = unit_docs[base_key]["level"]
-        badge = f"{severity}风险"
-        sub = sub.replace(" · " + severity + "风险", "")
+    if kcode == "risk" and base_key in unit_docs and sub:
+        level_zh = unit_docs[base_key]["level"]
+        severity = LEVEL_TO_EN.get(level_zh, level_zh)
+        badge = f"{level_zh}风险"
+        sub = sub.replace(" · " + level_zh + "风险", "")
     return {
         "href": route_href(k),
         "tag": tag,
+        "kind_code": kcode,
         "badge": badge,
         "severity": severity,
         "title": title,
@@ -179,10 +184,23 @@ def build_chrome(k: str, page_title: str, nav_idx: int) -> dict:
     ]
 
     full_title = f"{NAME}｜{SUBTITLE}" if home else f"{page_title}｜{NAME}"
+    layout_mode = (
+        "home"
+        if home
+        else "wide"
+        if k in ("scenarios", "guide", "products")
+        else "evidence"
+        if k == "evidence"
+        else "benchmarks"
+        if k == "benchmarks"
+        else "prose"
+    )
     return {
         "home": home,
         "page_key": k,
-        "page_kind": kind(k),
+        "page_kind": kind_code(k),
+        "layout_mode": layout_mode,
+        "printable": "pocket" if k == "finish" else "",
         "canonical": canonical_url(k),
         "full_title": full_title,
         "brand_name": NAME,

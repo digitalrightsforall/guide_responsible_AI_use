@@ -32,6 +32,8 @@ _CORE_SRC_FILES = [
     "guide/src/benchmarks.py",
     "guide/src/routes.py",
     "guide/src/citations.py",
+    "guide/src/theme.py",
+    "guide/content/tokens.json",
 ]
 
 

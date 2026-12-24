@@ -2,7 +2,7 @@
 {% from "components/macros.html" import head, section, row, related, cite_group, mechanism_figure, benchmark_card, pager_block, feedback_link %}
 {% block content %}
 {{ head(top_label, title) }}
-<div class="summary" data-level="{{ doc.level }}"><div class="sum-head"><div class="label">先看结论　 /　{{ doc.context }}</div><span class="{{ badge_cls }}">{{ doc.defense_mode[1] }}</span></div><p>{{ doc.summary }}</p><div class="facts"><div><small>风险等级</small><strong class="sev{{ doc.level }}">{{ doc.level }}</strong></div><div><small>能否彻底解决？</small><strong>{{ doc.control }}</strong></div></div><div class="do">核心解决方法　{{ doc.first }}</div></div>
+<div class="summary" data-severity="{{ severity_code }}"><div class="sum-head"><div class="label">先看结论　 /　{{ doc.context }}</div><span class="{{ badge_cls }}">{{ doc.defense_mode[1] }}</span></div><p>{{ doc.summary }}</p><div class="facts"><div><small>风险等级</small><strong data-severity="{{ severity_code }}">{{ doc.level }}</strong></div><div><small>能否彻底解决？</small><strong>{{ doc.control }}</strong></div></div><div class="do">核心解决方法　{{ doc.first }}</div></div>
 <small>资料核对于 2026-12-20 · 等级对应本情境判断，不代表发生概率。<a class="under" href="{{ route_href('scope') }}">查看评定方法 →</a></small>
 <div class="jump local">{% for target, jlabel in shortcuts %}<a href="#{{ target }}">{{ jlabel }} ↓</a>{% endfor %}</div>
 {{ row(slug ~ '-evidence', '查看独立证据页', ref_keys|length ~ ' 条出处，可单独分享') }}

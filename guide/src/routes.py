@@ -131,7 +131,7 @@ def publish(root, entries):
             encoding="utf-8",
         )
 
-    emit_search_bundle(root, entries, url, kind, _store, _registry)
+    emit_search_bundle(root, entries, url, kind, kind_code, _store, _registry)
     base_url = "https://rai.putongren.org/"
     (root / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nDisallow: /recovery/\nSitemap: {base_url}sitemap.xml\n",
@@ -184,3 +184,34 @@ def kind(key):
         if key == f"{ent.type}-{ent.id}":
             return ent.payload.get("kind_label", _registry.types[ent.type].kind_label)
     return "指南"
+
+
+def kind_code(key):
+    if key == "evidence" or key.endswith("-evidence"):
+        return "evidence"
+    if key == "recovery":
+        return "recovery"
+    if key.startswith("bench"):
+        return "benchmark"
+    if key.startswith("feedback-"):
+        return "feedback"
+    if key.startswith("chapter-"):
+        return "chapter"
+    if key.startswith("practice-"):
+        return "practice" if key[-1].isdigit() else "analysis"
+    if key in ("guide", "scenarios") or key in answers:
+        return "scenario"
+    if key.split("-")[0] in answers:
+        return "action"
+    if key in ("explore",) or key.startswith("concern-"):
+        return "explore"
+    if key.startswith("stream") or key == "atlas":
+        return "atlas"
+    if key in (u[0] for u in units):
+        return "risk"
+    if key in (p[0] for p in products):
+        return "tool"
+    for ent in _registry.custom_entities():
+        if key == f"{ent.type}-{ent.id}":
+            return ent.type
+    return "guide"

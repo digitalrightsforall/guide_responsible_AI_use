@@ -50,7 +50,7 @@ def test_model_level() -> None:
 
 def _extract_explore_links(html: str) -> dict[str, str]:
     links = {}
-    for href, label in re.findall(r'<a class="row[^"]*" href="([^"]+)">.*?<span>(.*?)<small>', html, re.S):
+    for href, label in re.findall(r'<a\b[^>]*class="row[^"]*"[^>]*href="([^"]+)"[^>]*>.*?<span>(.*?)<small>', html, re.S):
         clean_label = re.sub(r"<[^>]+>", "", label).strip()
         links[clean_label] = href
     return links

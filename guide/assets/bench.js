@@ -1,10 +1,11 @@
 (()=>{
-const cards=window.guideStudies, $=id=>document.getElementById(id);
+const cards=window.guideStudies, cfg=window.guideBenchConfig||{}, theme=cfg.theme||{}, $=id=>document.getElementById(id);
+const aliases=cfg.metricAliases||{}, stableIds=cfg.stableMetricIds||{};
 const items=Object.values(cards);
 const url=c=>new URL('/benchmarks/'+c.path+'/',location.href).href;
 const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
 const button=(text,click)=>{const b=node('button',text);b.onclick=click;return b};
-const data=items.flatMap(c=>Object.entries(c.metrics).map(([label,values],i)=>({id:c.key+'-'+i,c,label,values})));
+const data=items.flatMap(c=>Object.entries(c.metrics).map(([label,values],i)=>({id:stableIds[c.key]?.[label]||(c.key+'-'+i),c,label,values})));
 const models=[...new Set(data.flatMap(d=>Object.keys(d.values)))].sort((a,b)=>a.localeCompare(b,'en'));
 const defaults=['GPT-5','Claude 3.7 Sonnet','DeepSeek-V3'];
 let picked=[],active=[],visible=[],custom=false,shared=false;
@@ -14,7 +15,8 @@ function init(){
  const params=new URLSearchParams(location.search);shared=params.get('common')==='1';
  picked=[...new Set((params.get('models')||'').split(',').filter(m=>models.includes(m)))].slice(0,4);
  if(!picked.length)picked=defaults.slice();
- active=data.filter(d=>(params.get('metrics')||'').split(',').includes(d.id));
+ const metricParams=(params.get('metrics')||'').split(',').filter(Boolean).map(m=>aliases[m]||m);
+ active=data.filter(d=>metricParams.includes(d.id));
  if(!active.length)active=available();
  custom=available().map(d=>d.id).join(',')!==active.map(d=>d.id).join(',');
  render();
@@ -98,17 +100,17 @@ if($('workbench')){
  $('oneModel').onchange=e=>{if(e.target.value)setModels([e.target.value])};
  $('addModel').onchange=e=>{if(e.target.value)setModels([...picked,e.target.value],true)};
  $('resetBench').onclick=()=>setModels(defaults.slice());
- const presets={gpt:['GPT-5'],cn:['Qwen-Plus','DeepSeek-V3.2','Doubao-Seed-2.0-Lite'],agent:['OpenAI Operator']};
- document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>setModels(presets[b.dataset.example]));
+ const presets=cfg.presets||{};
+ document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>setModels(presets[b.dataset.example]||[]));
  init();
 }
 function exportPNG(c){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
- const w=c?.cols.length>=7?1920:1440,pad=66,width=w-2*pad,ink='#123f36',paper='#faf7ec',muted='#405e55';
+ const w=c?.cols.length>=7?1920:1440,pad=66,width=w-2*pad,ink=theme.ink,paper=theme.paper,muted=theme.muted;
  const ops=[];let y=0;
  const rect=(x,y,w,h,col)=>ops.push(()=>{ctx.fillStyle=col;ctx.fillRect(x,y,w,h)});
  function block(str,x,top,max,size=31,weight=450,color=ink,draw=true){
-  const font=weight+' '+size+'px "PingFang SC","Microsoft YaHei",sans-serif';
+  const font=weight+' '+size+'px '+(theme.sans||'sans-serif');
   ctx.font=font;let lines=[],line='';
   for(const token of String(str).match(/[a-zA-Z0-9.%_+\-]+|./gu)||[]){
    if(ctx.measureText(line+token).width>max&&line){
@@ -130,25 +132,27 @@ function exportPNG(c){
  function row(cells,weights,header=false,alternate=false){
   const size=cells.length>4?26:29,weight=header?650:500;
   const h=Math.max(...cells.map((t,i)=>block(t,0,0,width*weights[i]-38,size,weight,ink,false)))+38;
-  rect(pad,y,width,h,header?ink:alternate?'#e5eee6':'#fffefa');
+  rect(pad,y,width,h,header?ink:alternate?theme.rowAlt:theme.rowBg);
   let x=pad;
   cells.forEach((t,i)=>{block(t,x+18,y+19,width*weights[i]-38,size,weight,header?'white':ink);x+=width*weights[i]});y+=h
  }
- rect(0,0,w,14,'#d56332');y=65;
- para(document.querySelector('header .brand').textContent+'     /     安全、负责任地使用 AI                       '+(c?c.task:'测评对照'),27,700,'#a4441d',30);
+ rect(0,0,w,14,theme.accent);y=65;
+ const brandText=cfg.brandName||document.querySelector('header .brand')?.textContent||'';
+ para(brandText+'     /     '+(cfg.subtitle||'')+'                       '+(c?c.task:'测评对照'),27,700,theme.accentInk,30);
  para(c?c.title:'模型与智能体测评对照',c?.title.length>26?43:49,750,ink,30);
  if(c){
   para(c.desc,30,450,muted,38);
-  const widths=c.key==='liu'?[.32,.19,.24,.25]:c.cols.length===3?[.31,.25,.44]:c.cols.length===4?[.27,.22,.22,.29]:[.22,...Array(c.cols.length-1).fill(.78/(c.cols.length-1))];
+  const customW=cfg.colWidths?.[c.key];
+  const widths=customW||(c.cols.length===3?[.31,.25,.44]:c.cols.length===4?[.27,.22,.22,.29]:[.22,...Array(c.cols.length-1).fill(.78/(c.cols.length-1))]);
   row(c.cols,widths,true);c.rows.forEach((r,i)=>row(r,widths,false,i%2));
-  y+=38;para('口径与限制',29,700,'#a4441d',12);para(c.limit,28,450,muted,28);
+  y+=38;para('口径与限制',29,700,theme.accentInk,12);para(c.limit,28,450,muted,28);
   para(c.source[0]+'　 /　'+c.source[2],25,600,ink,9);para(c.source[1],24,450,muted);
  }else{
   const weights=[.32,...picked.map(()=>.68/picked.length)];
   row(['测量指标',...picked],weights,true);
   for(const study of items){
    const group=visible.filter(d=>d.c===study);if(!group.length)continue;
-   y+=20;para(study.label+'　/　'+study.task+'　·　'+study.source[2],26,650,'#9b431d',12);
+   y+=20;para(study.label+'　/　'+study.task+'　·　'+study.source[2],26,650,theme.accentSub,12);
    group.forEach((d,i)=>row([d.label,...picked.map(m=>d.values[m]??'—')],weights,false,i%2));
   }
   y+=34;para('— 表示未收录，不等于零。只在同一行比较；不同实验的版本、环境、指标和单位各异。',28,500,muted);

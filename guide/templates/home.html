@@ -7,6 +7,6 @@
 </div>
 <div class="line shelf"><h2>全书{{ total_chapters_zh }}章</h2></div>
 <div class="grid">
-{% for ch in chapter_cards %}<a class="card" href="{{ ch.href }}"><div><div class="label">{{ ch.num_label }}　/　{{ ch.stream_name }} · {{ ch.risk_count }} 节</div><h3>{{ ch.title }}</h3><small>{{ ch.question }}</small></div><b>→</b></a>{% endfor %}
+{% for ch in chapter_cards %}<a class="card" data-accent="{{ ch.accent }}" href="{{ ch.href }}"><div><div class="label">{{ ch.num_label }}　/　{{ ch.stream_name }} · {{ ch.risk_count }} 节</div><h3>{{ ch.title }}</h3><small>{{ ch.question }}</small></div><b>→</b></a>{% endfor %}
 </div></div>
 {% endblock %}

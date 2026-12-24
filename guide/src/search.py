@@ -24,8 +24,12 @@ def build_topic_aliases(store: ContentStore, registry: ContentRegistry) -> dict[
     return aliases
 
 
-def emit_search_bundle(out_dir, entries, url_fn, kind_fn, store: ContentStore, registry: ContentRegistry) -> None:
-    data = [[key, title, extra, url_fn(key), kind_fn(key)] for key, title, extra in entries if key != "guide"]
+def emit_search_bundle(out_dir, entries, url_fn, kind_fn, kind_code_fn, store: ContentStore, registry: ContentRegistry) -> None:
+    data = [
+        [key, title, extra, url_fn(key), kind_fn(key), kind_code_fn(key)]
+        for key, title, extra in entries
+        if key != "guide"
+    ]
     aliases = build_topic_aliases(store, registry)
     (out_dir / "data.js").write_text(
         "window.items="

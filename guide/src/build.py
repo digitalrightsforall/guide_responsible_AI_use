@@ -24,6 +24,7 @@ from loader import load_content
 from reading import book, render_custom_entities, risk, scope
 from renderer import cite_data, format_inline_refs, route_href
 from routes import canonical_url, paths, publish
+from theme import emit_theme_assets
 
 _store = load_content(GUIDE_DIR)
 
@@ -203,5 +204,6 @@ import benchmarks, evidence_lib
 
 evidence_lib.build()
 benchmarks.build()
+emit_theme_assets(GUIDE_DIR, OUT_DIR, _store)
 publish(out, entries)
 write_manifest(REPO_ROOT)

@@ -25,8 +25,8 @@ if(el('results')){
  };
  const rows=window.items.filter(x=>score(x)>0).sort((a,b)=>score(b)-score(a));
  el('results').textContent=q?'找到 '+rows.length+' 个页面'+(rows.length?'':'，换个词试试，或从生活场景开始。'):'常用入口';
- for(const [k,t,extra,path,kind] of (q&&rows.length?rows:window.items.filter(x=>['contents','scenarios','atlas','products'].includes(x[0])))){
- const a=document.createElement('a');a.className='row type-'+kind;
+ for(const [k,t,extra,path,kind,kindCode] of (q&&rows.length?rows:window.items.filter(x=>['contents','scenarios','atlas','products'].includes(x[0])))){
+ const a=document.createElement('a');a.className='row';a.dataset.kind=kindCode||kind;
  const em=document.createElement('em'),span=document.createElement('span'),arrow=document.createElement('b');
  em.textContent=kind;span.textContent=t;arrow.textContent='→';
  if(q&&extra){

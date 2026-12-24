@@ -11,16 +11,15 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/compass.svg">
-<link rel="stylesheet" href="/style.css">
-{% if chrome.home %}<link rel="stylesheet" href="/home.css">{% endif %}
-<link rel="stylesheet" href="/field.css">
-<link rel="stylesheet" href="/guide.css">
-<link rel="stylesheet" href="/edition.css">
-<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/pages.css">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="canonical" href="{{ chrome.canonical }}">
-<body data-kind="{{ chrome.page_kind }}" data-page="{{ chrome.page_key }}">
+<body data-kind="{{ chrome.page_kind }}" data-layout="{{ chrome.layout_mode }}"{% if chrome.printable %} data-printable="{{ chrome.printable }}"{% endif %} data-page="{{ chrome.page_key }}">
 <a class="skip" href="#main">跳至正文</a>
 <div class="site-notice" role="note" aria-label="站点状态提示"><div class="wrap site-notice-inner"><span class="site-notice-tag">{{ chrome.site_notice.tag }}</span><span>{{ chrome.site_notice.text }}</span></div></div>
 <header id="top"><div class="wrap bar">
@@ -46,6 +45,6 @@
 <div class="community-line"><a class="community" href="{{ chrome.community_url }}" target="_blank" rel="noopener noreferrer"><span>社区</span>普通人的数字权利 <b aria-hidden="true">↗</b><small>putongren.org</small></a><a class="to-top" href="#top">回到顶部 ↑</a></div>
 </footer>
 <script src="/app.js"></script>
-{% if has_benchmarks %}<script src="/bench-data.js"></script><script src="/bench.js"></script>{% endif %}
+{% if has_benchmarks %}<script src="/bench-config.js"></script><script src="/bench-data.js"></script><script src="/bench.js"></script>{% endif %}
 </body>
 </html>

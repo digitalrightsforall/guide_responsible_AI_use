@@ -289,7 +289,7 @@ def _extract_site_snapshot() -> dict:
 
         if canon.startswith("/explore/") and canon != "/explore/":
             items = []
-            for href, label in re.findall(r'<a class="row[^"]*" href="([^"]+)">.*?<span>(.*?)<small>', main_html, re.S):
+            for href, label in re.findall(r'<a\b[^>]*class="row[^"]*"[^>]*href="([^"]+)"[^>]*>.*?<span>(.*?)<small>', main_html, re.S):
                 items.append(
                     {
                         "question": _strip_tags(label),

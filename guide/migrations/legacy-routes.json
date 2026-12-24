@@ -1,0 +1,1342 @@
+{
+  "schema_version": "1.0",
+  "frozen_at": "2026-12-24",
+  "summary": {
+    "active_route_keys": 152,
+    "unique_canonical_paths": 151,
+    "retired_keys": 19,
+    "redirects_total": 190
+  },
+  "redirects": [
+    {
+      "source": "/about.html",
+      "destination": "/about/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "about"
+    },
+    {
+      "source": "/appendix.html",
+      "destination": "/about/developers/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "appendix"
+    },
+    {
+      "source": "/atlas.html",
+      "destination": "/risks/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "atlas"
+    },
+    {
+      "source": "/bench-bastani.html",
+      "destination": "/benchmarks/learning-guardrails/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "bench-bastani"
+    },
+    {
+      "source": "/bench-darkbench.html",
+      "destination": "/benchmarks/darkbench/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "bench-darkbench"
+    },
+    {
+      "source": "/bench-elephant.html",
+      "destination": "/benchmarks/elephant/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "bench-elephant"
+    },
+    {
+      "source": "/bench-fida.html",
+      "destination": "/benchmarks/fida-bench/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "bench-fida"
+    },
+    {
+      "source": "/bench-liu.html",
+      "destination": "/benchmarks/leading-questions/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "bench-liu"
+    },
+    {
+      "source": "/bench-nature_med.html",
+      "destination": "/benchmarks/medical-interaction/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "bench-nature_med"
+    },
+    {
+      "source": "/bench-op.html",
+      "destination": "/benchmarks/operator/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "bench-op"
+    },
+    {
+      "source": "/bench-parrot.html",
+      "destination": "/benchmarks/parrot/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "bench-parrot"
+    },
+    {
+      "source": "/bench-shaw.html",
+      "destination": "/benchmarks/reliance/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "bench-shaw"
+    },
+    {
+      "source": "/bench-swaybench.html",
+      "destination": "/benchmarks/swaybench/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "bench-swaybench"
+    },
+    {
+      "source": "/bench-sycoeval.html",
+      "destination": "/benchmarks/sycoeval-em/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "bench-sycoeval"
+    },
+    {
+      "source": "/bench-tox.html",
+      "destination": "/benchmarks/",
+      "status": 301,
+      "origin": "retired_flat_html",
+      "route_key": "bench-tox"
+    },
+    {
+      "source": "/bench-tricky.html",
+      "destination": "/benchmarks/trickyarena/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "bench-tricky"
+    },
+    {
+      "source": "/bench-wal.html",
+      "destination": "/benchmarks/citations/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "bench-wal"
+    },
+    {
+      "source": "/benchmarks.html",
+      "destination": "/benchmarks/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "benchmarks"
+    },
+    {
+      "source": "/benchmarks/mcptox/",
+      "destination": "/benchmarks/",
+      "status": 301,
+      "origin": "retired_path",
+      "route_key": "bench-tox"
+    },
+    {
+      "source": "/browser.html",
+      "destination": "/tools/browser/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "browser"
+    },
+    {
+      "source": "/chapter-1.html",
+      "destination": "/chapters/privacy/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "chapter-1"
+    },
+    {
+      "source": "/chapter-2.html",
+      "destination": "/chapters/judgment/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "chapter-2"
+    },
+    {
+      "source": "/chapter-3.html",
+      "destination": "/chapters/control/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "chapter-3"
+    },
+    {
+      "source": "/chat.html",
+      "destination": "/tools/chat/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "chat"
+    },
+    {
+      "source": "/checkout-evidence.html",
+      "destination": "/risks/control/checkout/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "checkout-evidence"
+    },
+    {
+      "source": "/checkout.html",
+      "destination": "/risks/control/checkout/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "checkout"
+    },
+    {
+      "source": "/concern-1.html",
+      "destination": "/explore/privacy/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "concern-1"
+    },
+    {
+      "source": "/concern-2.html",
+      "destination": "/explore/judgment/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "concern-2"
+    },
+    {
+      "source": "/concern-3.html",
+      "destination": "/explore/control/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "concern-3"
+    },
+    {
+      "source": "/connect-0.html",
+      "destination": "/scenarios/connect/single-file/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "connect-0"
+    },
+    {
+      "source": "/connect-1.html",
+      "destination": "/scenarios/connect/broad-access/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "connect-1"
+    },
+    {
+      "source": "/connect-2.html",
+      "destination": "/scenarios/connect/execution/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "connect-2"
+    },
+    {
+      "source": "/connect.html",
+      "destination": "/scenarios/connect/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "connect"
+    },
+    {
+      "source": "/contents.html",
+      "destination": "/chapters/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "contents"
+    },
+    {
+      "source": "/dark-patterns-evidence.html",
+      "destination": "/risks/judgment/dark-patterns/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "dark-patterns-evidence"
+    },
+    {
+      "source": "/dark-patterns.html",
+      "destination": "/risks/judgment/dark-patterns/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "dark-patterns"
+    },
+    {
+      "source": "/default-check.html",
+      "destination": "/scenarios/",
+      "status": 301,
+      "origin": "v2.5_legacy_html",
+      "route_key": "default-check"
+    },
+    {
+      "source": "/default-check/",
+      "destination": "/scenarios/",
+      "status": 301,
+      "origin": "v2.5_legacy_path",
+      "route_key": "default-check"
+    },
+    {
+      "source": "/default-watch.html",
+      "destination": "/tools/",
+      "status": 301,
+      "origin": "v2.5_legacy_html",
+      "route_key": "default-watch"
+    },
+    {
+      "source": "/default-watch/",
+      "destination": "/tools/",
+      "status": 301,
+      "origin": "v2.5_legacy_path",
+      "route_key": "default-watch"
+    },
+    {
+      "source": "/dependence-evidence.html",
+      "destination": "/risks/judgment/dependence/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "dependence-evidence"
+    },
+    {
+      "source": "/dependence.html",
+      "destination": "/risks/judgment/dependence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "dependence"
+    },
+    {
+      "source": "/drive.html",
+      "destination": "/tools/drive/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "drive"
+    },
+    {
+      "source": "/evidence.html",
+      "destination": "/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "evidence"
+    },
+    {
+      "source": "/execution-evidence.html",
+      "destination": "/risks/control/execution/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "execution-evidence"
+    },
+    {
+      "source": "/execution.html",
+      "destination": "/risks/control/execution/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "execution"
+    },
+    {
+      "source": "/explore.html",
+      "destination": "/explore/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "explore"
+    },
+    {
+      "source": "/fairness-evidence.html",
+      "destination": "/risks/judgment/fairness/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "fairness-evidence"
+    },
+    {
+      "source": "/fairness.html",
+      "destination": "/risks/judgment/fairness/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "fairness"
+    },
+    {
+      "source": "/feedback-checkout.html",
+      "destination": "/risks/control/checkout/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-checkout"
+    },
+    {
+      "source": "/feedback-connect-0.html",
+      "destination": "/scenarios/connect/single-file/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-connect-0"
+    },
+    {
+      "source": "/feedback-connect-1.html",
+      "destination": "/scenarios/connect/broad-access/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-connect-1"
+    },
+    {
+      "source": "/feedback-connect-2.html",
+      "destination": "/scenarios/connect/execution/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-connect-2"
+    },
+    {
+      "source": "/feedback-connect.html",
+      "destination": "/scenarios/connect/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-connect"
+    },
+    {
+      "source": "/feedback-dark-patterns.html",
+      "destination": "/risks/judgment/dark-patterns/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-dark-patterns"
+    },
+    {
+      "source": "/feedback-dependence.html",
+      "destination": "/risks/judgment/dependence/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-dependence"
+    },
+    {
+      "source": "/feedback-execution.html",
+      "destination": "/risks/control/execution/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-execution"
+    },
+    {
+      "source": "/feedback-fairness.html",
+      "destination": "/risks/judgment/fairness/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-fairness"
+    },
+    {
+      "source": "/feedback-identity.html",
+      "destination": "/risks/privacy/identity/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-identity"
+    },
+    {
+      "source": "/feedback-impersonation.html",
+      "destination": "/risks/judgment/",
+      "status": 301,
+      "origin": "retired_flat_html",
+      "route_key": "feedback-impersonation"
+    },
+    {
+      "source": "/feedback-influence.html",
+      "destination": "/risks/judgment/influence/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-influence"
+    },
+    {
+      "source": "/feedback-instructions.html",
+      "destination": "/risks/control/",
+      "status": 301,
+      "origin": "retired_flat_html",
+      "route_key": "feedback-instructions"
+    },
+    {
+      "source": "/feedback-local-cloud.html",
+      "destination": "/risks/privacy/local-cloud/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-local-cloud"
+    },
+    {
+      "source": "/feedback-long-context.html",
+      "destination": "/risks/judgment/long-context/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-long-context"
+    },
+    {
+      "source": "/feedback-memory.html",
+      "destination": "/risks/privacy/memory/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-memory"
+    },
+    {
+      "source": "/feedback-oversight.html",
+      "destination": "/risks/control/oversight/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-oversight"
+    },
+    {
+      "source": "/feedback-permissions.html",
+      "destination": "/risks/control/permissions/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-permissions"
+    },
+    {
+      "source": "/feedback-publish-0.html",
+      "destination": "/scenarios/publish/draft/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-publish-0"
+    },
+    {
+      "source": "/feedback-publish-1.html",
+      "destination": "/scenarios/publish/public/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-publish-1"
+    },
+    {
+      "source": "/feedback-publish-2.html",
+      "destination": "/scenarios/publish/consent/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-publish-2"
+    },
+    {
+      "source": "/feedback-publish.html",
+      "destination": "/scenarios/publish/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-publish"
+    },
+    {
+      "source": "/feedback-ranking.html",
+      "destination": "/risks/judgment/",
+      "status": 301,
+      "origin": "retired_flat_html",
+      "route_key": "feedback-ranking"
+    },
+    {
+      "source": "/feedback-retention.html",
+      "destination": "/risks/privacy/retention/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-retention"
+    },
+    {
+      "source": "/feedback-rights.html",
+      "destination": "/risks/judgment/rights/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-rights"
+    },
+    {
+      "source": "/feedback-secrets.html",
+      "destination": "/risks/privacy/secrets/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-secrets"
+    },
+    {
+      "source": "/feedback-shop-0.html",
+      "destination": "/scenarios/shop/compare/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-shop-0"
+    },
+    {
+      "source": "/feedback-shop-1.html",
+      "destination": "/scenarios/shop/form/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-shop-1"
+    },
+    {
+      "source": "/feedback-shop-2.html",
+      "destination": "/scenarios/shop/payment/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-shop-2"
+    },
+    {
+      "source": "/feedback-shop.html",
+      "destination": "/scenarios/shop/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-shop"
+    },
+    {
+      "source": "/feedback-sources.html",
+      "destination": "/risks/judgment/sources/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-sources"
+    },
+    {
+      "source": "/feedback-support-0.html",
+      "destination": "/scenarios/support/reflection/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-support-0"
+    },
+    {
+      "source": "/feedback-support-1.html",
+      "destination": "/scenarios/support/decision/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-support-1"
+    },
+    {
+      "source": "/feedback-support.html",
+      "destination": "/scenarios/support/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-support"
+    },
+    {
+      "source": "/feedback-upload-0.html",
+      "destination": "/scenarios/upload/public/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-upload-0"
+    },
+    {
+      "source": "/feedback-upload-1.html",
+      "destination": "/scenarios/upload/personal/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-upload-1"
+    },
+    {
+      "source": "/feedback-upload-2.html",
+      "destination": "/scenarios/upload/restricted/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-upload-2"
+    },
+    {
+      "source": "/feedback-upload.html",
+      "destination": "/scenarios/upload/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-upload"
+    },
+    {
+      "source": "/feedback-verify-0.html",
+      "destination": "/scenarios/verify/background/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-verify-0"
+    },
+    {
+      "source": "/feedback-verify-1.html",
+      "destination": "/scenarios/verify/sharing/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-verify-1"
+    },
+    {
+      "source": "/feedback-verify-2.html",
+      "destination": "/scenarios/verify/feedback/",
+      "status": 301,
+      "origin": "retired_flat_html",
+      "route_key": "feedback-verify-2"
+    },
+    {
+      "source": "/feedback-verify-long-context.html",
+      "destination": "/scenarios/verify/long-document/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-verify-long-context"
+    },
+    {
+      "source": "/feedback-verify-ranking.html",
+      "destination": "/scenarios/verify/feedback/",
+      "status": 301,
+      "origin": "retired_flat_html",
+      "route_key": "feedback-verify-ranking"
+    },
+    {
+      "source": "/feedback-verify.html",
+      "destination": "/scenarios/verify/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-verify"
+    },
+    {
+      "source": "/feedback-wellbeing.html",
+      "destination": "/risks/judgment/wellbeing/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-wellbeing"
+    },
+    {
+      "source": "/feedback-workflow.html",
+      "destination": "/risks/control/workflow/feedback/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "feedback-workflow"
+    },
+    {
+      "source": "/finish.html",
+      "destination": "/chapters/review/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "finish"
+    },
+    {
+      "source": "/guide.html",
+      "destination": "/scenarios/",
+      "status": 301,
+      "origin": "alias_html_compat",
+      "route_key": "guide"
+    },
+    {
+      "source": "/identity-evidence.html",
+      "destination": "/risks/privacy/identity/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "identity-evidence"
+    },
+    {
+      "source": "/identity.html",
+      "destination": "/risks/privacy/identity/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "identity"
+    },
+    {
+      "source": "/impersonation-evidence.html",
+      "destination": "/risks/judgment/",
+      "status": 301,
+      "origin": "retired_flat_html",
+      "route_key": "impersonation-evidence"
+    },
+    {
+      "source": "/impersonation.html",
+      "destination": "/risks/judgment/",
+      "status": 301,
+      "origin": "retired_flat_html",
+      "route_key": "impersonation"
+    },
+    {
+      "source": "/incidents.html",
+      "destination": "/evidence/",
+      "status": 301,
+      "origin": "v2.5_legacy_html",
+      "route_key": "incidents"
+    },
+    {
+      "source": "/incidents/",
+      "destination": "/evidence/",
+      "status": 301,
+      "origin": "v2.5_legacy_path",
+      "route_key": "incidents"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "status": 301,
+      "origin": "index_html_compat",
+      "route_key": "index"
+    },
+    {
+      "source": "/influence-evidence.html",
+      "destination": "/risks/judgment/influence/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "influence-evidence"
+    },
+    {
+      "source": "/influence.html",
+      "destination": "/risks/judgment/influence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "influence"
+    },
+    {
+      "source": "/instructions-evidence.html",
+      "destination": "/risks/control/",
+      "status": 301,
+      "origin": "retired_flat_html",
+      "route_key": "instructions-evidence"
+    },
+    {
+      "source": "/instructions.html",
+      "destination": "/risks/control/",
+      "status": 301,
+      "origin": "retired_flat_html",
+      "route_key": "instructions"
+    },
+    {
+      "source": "/library.html",
+      "destination": "/tools/",
+      "status": 301,
+      "origin": "v2.5_legacy_html",
+      "route_key": "library"
+    },
+    {
+      "source": "/library/",
+      "destination": "/tools/",
+      "status": 301,
+      "origin": "v2.5_legacy_path",
+      "route_key": "library"
+    },
+    {
+      "source": "/local-cloud-evidence.html",
+      "destination": "/risks/privacy/local-cloud/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "local-cloud-evidence"
+    },
+    {
+      "source": "/local-cloud.html",
+      "destination": "/risks/privacy/local-cloud/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "local-cloud"
+    },
+    {
+      "source": "/long-context-evidence.html",
+      "destination": "/risks/judgment/long-context/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "long-context-evidence"
+    },
+    {
+      "source": "/long-context.html",
+      "destination": "/risks/judgment/long-context/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "long-context"
+    },
+    {
+      "source": "/memory-evidence.html",
+      "destination": "/risks/privacy/memory/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "memory-evidence"
+    },
+    {
+      "source": "/memory.html",
+      "destination": "/risks/privacy/memory/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "memory"
+    },
+    {
+      "source": "/methodology.html",
+      "destination": "/about/evidence/",
+      "status": 301,
+      "origin": "v2.5_legacy_html",
+      "route_key": "methodology"
+    },
+    {
+      "source": "/methodology/",
+      "destination": "/about/evidence/",
+      "status": 301,
+      "origin": "v2.5_legacy_path",
+      "route_key": "methodology"
+    },
+    {
+      "source": "/oversight-evidence.html",
+      "destination": "/risks/control/oversight/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "oversight-evidence"
+    },
+    {
+      "source": "/oversight.html",
+      "destination": "/risks/control/oversight/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "oversight"
+    },
+    {
+      "source": "/permissions-evidence.html",
+      "destination": "/risks/control/permissions/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "permissions-evidence"
+    },
+    {
+      "source": "/permissions.html",
+      "destination": "/risks/control/permissions/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "permissions"
+    },
+    {
+      "source": "/practice-1-a.html",
+      "destination": "/chapters/privacy/practice/a/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "practice-1-a"
+    },
+    {
+      "source": "/practice-1-b.html",
+      "destination": "/chapters/privacy/practice/b/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "practice-1-b"
+    },
+    {
+      "source": "/practice-1.html",
+      "destination": "/chapters/privacy/practice/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "practice-1"
+    },
+    {
+      "source": "/practice-2-a.html",
+      "destination": "/chapters/judgment/practice/a/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "practice-2-a"
+    },
+    {
+      "source": "/practice-2-b.html",
+      "destination": "/chapters/judgment/practice/b/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "practice-2-b"
+    },
+    {
+      "source": "/practice-2.html",
+      "destination": "/chapters/judgment/practice/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "practice-2"
+    },
+    {
+      "source": "/practice-3-a.html",
+      "destination": "/chapters/control/practice/a/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "practice-3-a"
+    },
+    {
+      "source": "/practice-3-b.html",
+      "destination": "/chapters/control/practice/b/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "practice-3-b"
+    },
+    {
+      "source": "/practice-3.html",
+      "destination": "/chapters/control/practice/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "practice-3"
+    },
+    {
+      "source": "/products.html",
+      "destination": "/tools/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "products"
+    },
+    {
+      "source": "/publish-0.html",
+      "destination": "/scenarios/publish/draft/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "publish-0"
+    },
+    {
+      "source": "/publish-1.html",
+      "destination": "/scenarios/publish/public/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "publish-1"
+    },
+    {
+      "source": "/publish-2.html",
+      "destination": "/scenarios/publish/consent/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "publish-2"
+    },
+    {
+      "source": "/publish.html",
+      "destination": "/scenarios/publish/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "publish"
+    },
+    {
+      "source": "/ranking-evidence.html",
+      "destination": "/risks/judgment/",
+      "status": 301,
+      "origin": "retired_flat_html",
+      "route_key": "ranking-evidence"
+    },
+    {
+      "source": "/ranking.html",
+      "destination": "/risks/judgment/",
+      "status": 301,
+      "origin": "retired_flat_html",
+      "route_key": "ranking"
+    },
+    {
+      "source": "/recovery.html",
+      "destination": "/recovery/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "recovery"
+    },
+    {
+      "source": "/retention-evidence.html",
+      "destination": "/risks/privacy/retention/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "retention-evidence"
+    },
+    {
+      "source": "/retention.html",
+      "destination": "/risks/privacy/retention/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "retention"
+    },
+    {
+      "source": "/rights-evidence.html",
+      "destination": "/risks/judgment/rights/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "rights-evidence"
+    },
+    {
+      "source": "/rights.html",
+      "destination": "/risks/judgment/rights/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "rights"
+    },
+    {
+      "source": "/risks/control/instructions/",
+      "destination": "/risks/control/",
+      "status": 301,
+      "origin": "retired_path",
+      "route_key": "instructions"
+    },
+    {
+      "source": "/risks/control/instructions/evidence/",
+      "destination": "/risks/control/",
+      "status": 301,
+      "origin": "retired_path",
+      "route_key": "instructions-evidence"
+    },
+    {
+      "source": "/risks/control/instructions/feedback/",
+      "destination": "/risks/control/",
+      "status": 301,
+      "origin": "retired_path",
+      "route_key": "feedback-instructions"
+    },
+    {
+      "source": "/risks/judgment/impersonation/",
+      "destination": "/risks/judgment/",
+      "status": 301,
+      "origin": "retired_path",
+      "route_key": "impersonation"
+    },
+    {
+      "source": "/risks/judgment/impersonation/evidence/",
+      "destination": "/risks/judgment/",
+      "status": 301,
+      "origin": "retired_path",
+      "route_key": "impersonation-evidence"
+    },
+    {
+      "source": "/risks/judgment/impersonation/feedback/",
+      "destination": "/risks/judgment/",
+      "status": 301,
+      "origin": "retired_path",
+      "route_key": "feedback-impersonation"
+    },
+    {
+      "source": "/risks/judgment/ranking/",
+      "destination": "/risks/judgment/",
+      "status": 301,
+      "origin": "retired_path",
+      "route_key": "ranking"
+    },
+    {
+      "source": "/risks/judgment/ranking/evidence/",
+      "destination": "/risks/judgment/",
+      "status": 301,
+      "origin": "retired_path",
+      "route_key": "ranking-evidence"
+    },
+    {
+      "source": "/risks/judgment/ranking/feedback/",
+      "destination": "/risks/judgment/",
+      "status": 301,
+      "origin": "retired_path",
+      "route_key": "feedback-ranking"
+    },
+    {
+      "source": "/scenarios.html",
+      "destination": "/scenarios/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "scenarios"
+    },
+    {
+      "source": "/scenarios/verify/recommendations/",
+      "destination": "/scenarios/verify/",
+      "status": 301,
+      "origin": "retired_path",
+      "route_key": "verify-ranking"
+    },
+    {
+      "source": "/scenarios/verify/recommendations/feedback/",
+      "destination": "/scenarios/verify/feedback/",
+      "status": 301,
+      "origin": "retired_path",
+      "route_key": "feedback-verify-ranking"
+    },
+    {
+      "source": "/scenarios/verify/urgent-request/",
+      "destination": "/scenarios/verify/",
+      "status": 301,
+      "origin": "retired_path",
+      "route_key": "verify-2"
+    },
+    {
+      "source": "/scenarios/verify/urgent-request/feedback/",
+      "destination": "/scenarios/verify/feedback/",
+      "status": 301,
+      "origin": "retired_path",
+      "route_key": "feedback-verify-2"
+    },
+    {
+      "source": "/scope.html",
+      "destination": "/about/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "scope"
+    },
+    {
+      "source": "/search.html",
+      "destination": "/search/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "search"
+    },
+    {
+      "source": "/secrets-evidence.html",
+      "destination": "/risks/privacy/secrets/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "secrets-evidence"
+    },
+    {
+      "source": "/secrets.html",
+      "destination": "/risks/privacy/secrets/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "secrets"
+    },
+    {
+      "source": "/shop-0.html",
+      "destination": "/scenarios/shop/compare/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "shop-0"
+    },
+    {
+      "source": "/shop-1.html",
+      "destination": "/scenarios/shop/form/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "shop-1"
+    },
+    {
+      "source": "/shop-2.html",
+      "destination": "/scenarios/shop/payment/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "shop-2"
+    },
+    {
+      "source": "/shop.html",
+      "destination": "/scenarios/shop/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "shop"
+    },
+    {
+      "source": "/sources-evidence.html",
+      "destination": "/risks/judgment/sources/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "sources-evidence"
+    },
+    {
+      "source": "/sources.html",
+      "destination": "/risks/judgment/sources/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "sources"
+    },
+    {
+      "source": "/stream0.html",
+      "destination": "/risks/privacy/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "stream0"
+    },
+    {
+      "source": "/stream1.html",
+      "destination": "/risks/judgment/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "stream1"
+    },
+    {
+      "source": "/stream2.html",
+      "destination": "/risks/control/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "stream2"
+    },
+    {
+      "source": "/support-0.html",
+      "destination": "/scenarios/support/reflection/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "support-0"
+    },
+    {
+      "source": "/support-1.html",
+      "destination": "/scenarios/support/decision/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "support-1"
+    },
+    {
+      "source": "/support-2.html",
+      "destination": "/scenarios/support/emergency/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "support-2"
+    },
+    {
+      "source": "/support.html",
+      "destination": "/scenarios/support/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "support"
+    },
+    {
+      "source": "/upload-0.html",
+      "destination": "/scenarios/upload/public/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "upload-0"
+    },
+    {
+      "source": "/upload-1.html",
+      "destination": "/scenarios/upload/personal/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "upload-1"
+    },
+    {
+      "source": "/upload-2.html",
+      "destination": "/scenarios/upload/restricted/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "upload-2"
+    },
+    {
+      "source": "/upload.html",
+      "destination": "/scenarios/upload/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "upload"
+    },
+    {
+      "source": "/verify-0.html",
+      "destination": "/scenarios/verify/background/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "verify-0"
+    },
+    {
+      "source": "/verify-1.html",
+      "destination": "/scenarios/verify/sharing/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "verify-1"
+    },
+    {
+      "source": "/verify-2.html",
+      "destination": "/scenarios/verify/",
+      "status": 301,
+      "origin": "retired_flat_html",
+      "route_key": "verify-2"
+    },
+    {
+      "source": "/verify-long-context.html",
+      "destination": "/scenarios/verify/long-document/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "verify-long-context"
+    },
+    {
+      "source": "/verify-ranking.html",
+      "destination": "/scenarios/verify/",
+      "status": 301,
+      "origin": "retired_flat_html",
+      "route_key": "verify-ranking"
+    },
+    {
+      "source": "/verify.html",
+      "destination": "/scenarios/verify/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "verify"
+    },
+    {
+      "source": "/wellbeing-evidence.html",
+      "destination": "/risks/judgment/wellbeing/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "wellbeing-evidence"
+    },
+    {
+      "source": "/wellbeing.html",
+      "destination": "/risks/judgment/wellbeing/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "wellbeing"
+    },
+    {
+      "source": "/workflow-evidence.html",
+      "destination": "/risks/control/workflow/evidence/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "workflow-evidence"
+    },
+    {
+      "source": "/workflow.html",
+      "destination": "/risks/control/workflow/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "workflow"
+    },
+    {
+      "source": "/workshops.html",
+      "destination": "/about/contribute/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "workshops"
+    },
+    {
+      "source": "/writing.html",
+      "destination": "/tools/writing/",
+      "status": 301,
+      "origin": "flat_html_compat",
+      "route_key": "writing"
+    }
+  ]
+}

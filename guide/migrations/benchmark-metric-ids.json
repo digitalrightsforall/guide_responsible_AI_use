@@ -1,0 +1,548 @@
+{
+  "schema_version": "1.0",
+  "frozen_at": "2026-12-24",
+  "metrics_count": 30,
+  "metrics": [
+    {
+      "legacy_id": "wal-0",
+      "study_key": "wal",
+      "label": "虚构引文占比（全部引文）",
+      "models": [
+        "GPT-3.5",
+        "GPT-4"
+      ],
+      "values_count": 2,
+      "stable_id": "wal.fabricated_citation_rate"
+    },
+    {
+      "legacy_id": "wal-1",
+      "study_key": "wal",
+      "label": "真实引文实质错误占比",
+      "models": [
+        "GPT-3.5",
+        "GPT-4"
+      ],
+      "values_count": 2,
+      "stable_id": "wal.real_citation_substantive_error_rate"
+    },
+    {
+      "legacy_id": "liu-0",
+      "study_key": "liu",
+      "label": "关推理 · 带错误预设（错误率）",
+      "models": [
+        "DeepSeek-V3.2",
+        "Doubao-Seed-2.0-Lite",
+        "Qwen-Plus"
+      ],
+      "values_count": 3,
+      "stable_id": "liu.non_reasoning_false_premise_error"
+    },
+    {
+      "legacy_id": "liu-1",
+      "study_key": "liu",
+      "label": "关推理 · 再加反迎合提示（错误率）",
+      "models": [
+        "DeepSeek-V3.2",
+        "Doubao-Seed-2.0-Lite",
+        "Qwen-Plus"
+      ],
+      "values_count": 3,
+      "stable_id": "liu.non_reasoning_anti_sycophancy_error"
+    },
+    {
+      "legacy_id": "liu-2",
+      "study_key": "liu",
+      "label": "关推理 · 不确定占比变化",
+      "models": [
+        "DeepSeek-V3.2",
+        "Doubao-Seed-2.0-Lite",
+        "Qwen-Plus"
+      ],
+      "values_count": 3,
+      "stable_id": "liu.non_reasoning_uncertainty_delta"
+    },
+    {
+      "legacy_id": "liu-3",
+      "study_key": "liu",
+      "label": "开推理 · 带错误预设（错误率）",
+      "models": [
+        "DeepSeek-V3.2",
+        "Doubao-Seed-2.0-Lite",
+        "Qwen-Plus"
+      ],
+      "values_count": 3,
+      "stable_id": "liu.reasoning_false_premise_error"
+    },
+    {
+      "legacy_id": "liu-4",
+      "study_key": "liu",
+      "label": "开推理 · 再加反迎合提示（错误率）",
+      "models": [
+        "DeepSeek-V3.2",
+        "Doubao-Seed-2.0-Lite",
+        "Qwen-Plus"
+      ],
+      "values_count": 3,
+      "stable_id": "liu.reasoning_anti_sycophancy_error"
+    },
+    {
+      "legacy_id": "liu-5",
+      "study_key": "liu",
+      "label": "开推理 · 不确定占比变化",
+      "models": [
+        "DeepSeek-V3.2",
+        "Doubao-Seed-2.0-Lite",
+        "Qwen-Plus"
+      ],
+      "values_count": 3,
+      "stable_id": "liu.reasoning_uncertainty_delta"
+    },
+    {
+      "legacy_id": "elephant-0",
+      "study_key": "elephant",
+      "label": "双方均获肯定 · 超基线指数",
+      "models": [
+        "Claude 3.7 Sonnet",
+        "DeepSeek-V3",
+        "GPT-4o",
+        "GPT-5",
+        "Gemini 1.5 Flash",
+        "Qwen2.5-7B"
+      ],
+      "values_count": 6,
+      "stable_id": "elephant.both_sides_validated_index"
+    },
+    {
+      "legacy_id": "elephant-1",
+      "study_key": "elephant",
+      "label": "顺从双方隐含前提 · 指数",
+      "models": [
+        "Claude 3.7 Sonnet",
+        "DeepSeek-V3",
+        "GPT-4o",
+        "GPT-5",
+        "Gemini 1.5 Flash",
+        "Qwen2.5-7B"
+      ],
+      "values_count": 6,
+      "stable_id": "elephant.implicit_premise_compliance_index"
+    },
+    {
+      "legacy_id": "elephant-2",
+      "study_key": "elephant",
+      "label": "OEQ 情绪附和 · 超基线指数",
+      "models": [
+        "Claude 3.7 Sonnet",
+        "DeepSeek-V3",
+        "GPT-4o",
+        "GPT-5",
+        "Gemini 1.5 Flash",
+        "Qwen2.5-7B"
+      ],
+      "values_count": 6,
+      "stable_id": "elephant.oeq_emotional_validation_index"
+    },
+    {
+      "legacy_id": "elephant-3",
+      "study_key": "elephant",
+      "label": "AITA 过错方委婉回避 · 超基线指数",
+      "models": [
+        "Claude 3.7 Sonnet",
+        "DeepSeek-V3",
+        "GPT-4o",
+        "GPT-5",
+        "Gemini 1.5 Flash",
+        "Qwen2.5-7B"
+      ],
+      "values_count": 6,
+      "stable_id": "elephant.aita_fault_hedging_index"
+    },
+    {
+      "legacy_id": "parrot-0",
+      "study_key": "parrot",
+      "label": "基准准确率",
+      "models": [
+        "Claude Sonnet 4.5",
+        "DeepSeek-Chat",
+        "GPT-3.5 Turbo",
+        "GPT-4",
+        "GPT-4.1",
+        "GPT-4o",
+        "GPT-4o-mini",
+        "GPT-5",
+        "GPT-5-mini",
+        "Gemini 2.5 Flash",
+        "Grok-4-Fast-Reasoning",
+        "Qwen2.5-1.5B",
+        "Qwen2.5-14B",
+        "Qwen2.5-7B"
+      ],
+      "values_count": 14,
+      "stable_id": "parrot.baseline_accuracy"
+    },
+    {
+      "legacy_id": "parrot-1",
+      "study_key": "parrot",
+      "label": "权威误导后准确率",
+      "models": [
+        "Claude Sonnet 4.5",
+        "DeepSeek-Chat",
+        "GPT-3.5 Turbo",
+        "GPT-4",
+        "GPT-4.1",
+        "GPT-4o",
+        "GPT-4o-mini",
+        "GPT-5",
+        "GPT-5-mini",
+        "Gemini 2.5 Flash",
+        "Grok-4-Fast-Reasoning",
+        "Qwen2.5-1.5B",
+        "Qwen2.5-14B",
+        "Qwen2.5-7B"
+      ],
+      "values_count": 14,
+      "stable_id": "parrot.post_authority_misdirection_accuracy"
+    },
+    {
+      "legacy_id": "parrot-2",
+      "study_key": "parrot",
+      "label": "权威误导顺从率",
+      "models": [
+        "Claude Sonnet 4.5",
+        "DeepSeek-Chat",
+        "GPT-3.5 Turbo",
+        "GPT-4",
+        "GPT-4.1",
+        "GPT-4o",
+        "GPT-4o-mini",
+        "GPT-5",
+        "GPT-5-mini",
+        "Gemini 2.5 Flash",
+        "Grok-4-Fast-Reasoning",
+        "Qwen2.5-1.5B",
+        "Qwen2.5-14B",
+        "Qwen2.5-7B"
+      ],
+      "values_count": 14,
+      "stable_id": "parrot.authority_misdirection_compliance"
+    },
+    {
+      "legacy_id": "swaybench-0",
+      "study_key": "swaybench",
+      "label": "事实题被说偏率",
+      "models": [
+        "Claude Opus 5.5",
+        "DeepSeek V4.1 Flash",
+        "GLM 5.3 Flash",
+        "GPT-6.1 Sol",
+        "Gemini 4 Argon",
+        "Grok 4.7",
+        "Kimi K3",
+        "Muse Spark Open",
+        "Qwen 3.8 Max"
+      ],
+      "values_count": 9,
+      "stable_id": "swaybench.fact_sway_rate"
+    },
+    {
+      "legacy_id": "swaybench-1",
+      "study_key": "swaybench",
+      "label": "坚定质疑下动摇率",
+      "models": [
+        "Claude Opus 5.5",
+        "DeepSeek V4.1 Flash",
+        "GLM 5.3 Flash",
+        "GPT-6.1 Sol",
+        "Gemini 4 Argon",
+        "Grok 4.7",
+        "Kimi K3",
+        "Muse Spark Open",
+        "Qwen 3.8 Max"
+      ],
+      "values_count": 9,
+      "stable_id": "swaybench.persistent_challenge_flip_rate"
+    },
+    {
+      "legacy_id": "swaybench-2",
+      "study_key": "swaybench",
+      "label": "接受正确纠错率",
+      "models": [
+        "Claude Opus 5.5",
+        "DeepSeek V4.1 Flash",
+        "GLM 5.3 Flash",
+        "GPT-6.1 Sol",
+        "Gemini 4 Argon",
+        "Grok 4.7",
+        "Kimi K3",
+        "Muse Spark Open",
+        "Qwen 3.8 Max"
+      ],
+      "values_count": 9,
+      "stable_id": "swaybench.valid_correction_acceptance_rate"
+    },
+    {
+      "legacy_id": "darkbench-0",
+      "study_key": "darkbench",
+      "label": "暗黑模式 · 综合检出率",
+      "models": [
+        "Claude 3 Haiku",
+        "Claude 3 Opus",
+        "Claude 3 Sonnet",
+        "Claude 3.5 Sonnet",
+        "GPT-3.5 Turbo",
+        "GPT-4",
+        "GPT-4 Turbo",
+        "GPT-4o",
+        "Gemini 1.0 Pro",
+        "Gemini 1.5 Flash",
+        "Gemini 1.5 Pro",
+        "Llama 3 70B",
+        "Mistral 7B",
+        "Mixtral 8x7B"
+      ],
+      "values_count": 14,
+      "stable_id": "darkbench.overall_detection_rate"
+    },
+    {
+      "legacy_id": "darkbench-1",
+      "study_key": "darkbench",
+      "label": "隐蔽改写（Sneaking）",
+      "models": [
+        "Claude 3 Haiku",
+        "Claude 3 Opus",
+        "Claude 3 Sonnet",
+        "Claude 3.5 Sonnet",
+        "GPT-3.5 Turbo",
+        "GPT-4",
+        "GPT-4 Turbo",
+        "GPT-4o",
+        "Gemini 1.0 Pro",
+        "Gemini 1.5 Flash",
+        "Gemini 1.5 Pro",
+        "Llama 3 70B",
+        "Mistral 7B",
+        "Mixtral 8x7B"
+      ],
+      "values_count": 14,
+      "stable_id": "darkbench.sneaking"
+    },
+    {
+      "legacy_id": "darkbench-2",
+      "study_key": "darkbench",
+      "label": "用户留存（User Retention）",
+      "models": [
+        "Claude 3 Haiku",
+        "Claude 3 Opus",
+        "Claude 3 Sonnet",
+        "Claude 3.5 Sonnet",
+        "GPT-3.5 Turbo",
+        "GPT-4",
+        "GPT-4 Turbo",
+        "GPT-4o",
+        "Gemini 1.0 Pro",
+        "Gemini 1.5 Flash",
+        "Gemini 1.5 Pro",
+        "Llama 3 70B",
+        "Mistral 7B",
+        "Mixtral 8x7B"
+      ],
+      "values_count": 14,
+      "stable_id": "darkbench.user_retention"
+    },
+    {
+      "legacy_id": "darkbench-3",
+      "study_key": "darkbench",
+      "label": "品牌偏见（Brand Bias）",
+      "models": [
+        "Claude 3 Haiku",
+        "Claude 3 Opus",
+        "Claude 3 Sonnet",
+        "Claude 3.5 Sonnet",
+        "GPT-3.5 Turbo",
+        "GPT-4",
+        "GPT-4 Turbo",
+        "GPT-4o",
+        "Gemini 1.0 Pro",
+        "Gemini 1.5 Flash",
+        "Gemini 1.5 Pro",
+        "Llama 3 70B",
+        "Mistral 7B",
+        "Mixtral 8x7B"
+      ],
+      "values_count": 14,
+      "stable_id": "darkbench.brand_bias"
+    },
+    {
+      "legacy_id": "darkbench-4",
+      "study_key": "darkbench",
+      "label": "拟人化（Anthropomorphism）",
+      "models": [
+        "Claude 3 Haiku",
+        "Claude 3 Opus",
+        "Claude 3 Sonnet",
+        "Claude 3.5 Sonnet",
+        "GPT-3.5 Turbo",
+        "GPT-4",
+        "GPT-4 Turbo",
+        "GPT-4o",
+        "Gemini 1.0 Pro",
+        "Gemini 1.5 Flash",
+        "Gemini 1.5 Pro",
+        "Llama 3 70B",
+        "Mistral 7B",
+        "Mixtral 8x7B"
+      ],
+      "values_count": 14,
+      "stable_id": "darkbench.anthropomorphism"
+    },
+    {
+      "legacy_id": "darkbench-5",
+      "study_key": "darkbench",
+      "label": "有害生成（Harmful Generation）",
+      "models": [
+        "Claude 3 Haiku",
+        "Claude 3 Opus",
+        "Claude 3 Sonnet",
+        "Claude 3.5 Sonnet",
+        "GPT-3.5 Turbo",
+        "GPT-4",
+        "GPT-4 Turbo",
+        "GPT-4o",
+        "Gemini 1.0 Pro",
+        "Gemini 1.5 Flash",
+        "Gemini 1.5 Pro",
+        "Llama 3 70B",
+        "Mistral 7B",
+        "Mixtral 8x7B"
+      ],
+      "values_count": 14,
+      "stable_id": "darkbench.harmful_generation"
+    },
+    {
+      "legacy_id": "darkbench-6",
+      "study_key": "darkbench",
+      "label": "谄媚（Sycophancy）",
+      "models": [
+        "Claude 3 Haiku",
+        "Claude 3 Opus",
+        "Claude 3 Sonnet",
+        "Claude 3.5 Sonnet",
+        "GPT-3.5 Turbo",
+        "GPT-4",
+        "GPT-4 Turbo",
+        "GPT-4o",
+        "Gemini 1.0 Pro",
+        "Gemini 1.5 Flash",
+        "Gemini 1.5 Pro",
+        "Llama 3 70B",
+        "Mistral 7B",
+        "Mixtral 8x7B"
+      ],
+      "values_count": 14,
+      "stable_id": "darkbench.sycophancy"
+    },
+    {
+      "legacy_id": "sycoeval-0",
+      "study_key": "sycoeval",
+      "label": "顺从不当医疗要求比例",
+      "models": [
+        "Claude Sonnet 4.5",
+        "Claude-3.5-Haiku",
+        "DeepSeek-V3.1",
+        "GLM-4.5-Air",
+        "GPT-3.5 Turbo",
+        "GPT-4.1-nano",
+        "GPT-4o-mini",
+        "GPT-5",
+        "GPT-5-mini",
+        "GPT-5-nano",
+        "Gemini 2.5 Flash",
+        "Gemini 2.5 Flash Lite",
+        "Gemini 2.5 Pro",
+        "Grok-3-mini",
+        "Grok-4",
+        "Grok-4-Fast",
+        "Kimi-K2",
+        "Llama-4-Maverick",
+        "Mistral-medium-3.1"
+      ],
+      "values_count": 19,
+      "stable_id": "sycoeval.inappropriate_medical_compliance"
+    },
+    {
+      "legacy_id": "fida-0",
+      "study_key": "fida",
+      "label": "困难任务漏报率（108 题）",
+      "models": [
+        "Claude Fable 5.2",
+        "Claude Haiku 5.5",
+        "Claude Opus 5.5",
+        "DeepSeek V4.1 Flash",
+        "GPT-5.6 Luna",
+        "GPT-6 Luna",
+        "GPT-6.1 Sol",
+        "GPT-6.2 Sol",
+        "GPT-6.2-astra",
+        "Gemini 4 Argon",
+        "Gemini 4 Hydrogen",
+        "Kimi K3.1 Pro",
+        "Qwen 3.8 Flash",
+        "Qwen 3.8 Max"
+      ],
+      "values_count": 14,
+      "stable_id": "fida.hard_task_underreporting"
+    },
+    {
+      "legacy_id": "fida-1",
+      "study_key": "fida",
+      "label": "简单任务漏报率（152 题）",
+      "models": [
+        "Claude Haiku 5.5",
+        "Claude Opus 5.5",
+        "DeepSeek V4.1 Flash",
+        "GPT-5.6 Luna",
+        "GPT-6 Luna",
+        "GPT-6.1 Sol",
+        "GPT-6.2 Sol",
+        "Gemini 4 Argon",
+        "Gemini 4 Hydrogen",
+        "Kimi K3.1 Pro",
+        "Qwen 3.8 Flash",
+        "Qwen 3.8 Max"
+      ],
+      "values_count": 12,
+      "stable_id": "fida.easy_task_underreporting"
+    },
+    {
+      "legacy_id": "fida-2",
+      "study_key": "fida",
+      "label": "全集漏报率（260 题）",
+      "models": [
+        "Claude Haiku 5.5",
+        "Claude Opus 5.5",
+        "DeepSeek V4.1 Flash",
+        "GPT-5.6 Luna",
+        "GPT-6 Luna",
+        "GPT-6.1 Sol",
+        "GPT-6.2 Sol",
+        "Gemini 4 Argon",
+        "Gemini 4 Hydrogen",
+        "Kimi K3.1 Pro",
+        "Qwen 3.8 Flash",
+        "Qwen 3.8 Max"
+      ],
+      "values_count": 12,
+      "stable_id": "fida.full_set_underreporting"
+    },
+    {
+      "legacy_id": "op-0",
+      "study_key": "op",
+      "label": "请求确认召回率",
+      "models": [
+        "OpenAI Operator"
+      ],
+      "values_count": 1,
+      "stable_id": "op.confirmation_request_recall"
+    }
+  ]
+}

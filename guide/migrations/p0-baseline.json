@@ -1,0 +1,5324 @@
+{
+  "schema_version": "1.0",
+  "counts": {
+    "active_route_keys": 152,
+    "unique_canonical_paths": 151,
+    "public_pages": 150,
+    "unlisted_pages": 1,
+    "feedback_pages": 41,
+    "unique_citations": 112,
+    "reading_transitions": 21,
+    "study_cards": 13,
+    "metrics": 30,
+    "model_versions": 63
+  },
+  "routes": {
+    "about": "/about/",
+    "appendix": "/about/developers/",
+    "atlas": "/risks/",
+    "bench-bastani": "/benchmarks/learning-guardrails/",
+    "bench-darkbench": "/benchmarks/darkbench/",
+    "bench-elephant": "/benchmarks/elephant/",
+    "bench-fida": "/benchmarks/fida-bench/",
+    "bench-liu": "/benchmarks/leading-questions/",
+    "bench-nature_med": "/benchmarks/medical-interaction/",
+    "bench-op": "/benchmarks/operator/",
+    "bench-parrot": "/benchmarks/parrot/",
+    "bench-shaw": "/benchmarks/reliance/",
+    "bench-swaybench": "/benchmarks/swaybench/",
+    "bench-sycoeval": "/benchmarks/sycoeval-em/",
+    "bench-tricky": "/benchmarks/trickyarena/",
+    "bench-wal": "/benchmarks/citations/",
+    "benchmarks": "/benchmarks/",
+    "browser": "/tools/browser/",
+    "chapter-1": "/chapters/privacy/",
+    "chapter-2": "/chapters/judgment/",
+    "chapter-3": "/chapters/control/",
+    "chat": "/tools/chat/",
+    "checkout": "/risks/control/checkout/",
+    "checkout-evidence": "/risks/control/checkout/evidence/",
+    "concern-1": "/explore/privacy/",
+    "concern-2": "/explore/judgment/",
+    "concern-3": "/explore/control/",
+    "connect": "/scenarios/connect/",
+    "connect-0": "/scenarios/connect/single-file/",
+    "connect-1": "/scenarios/connect/broad-access/",
+    "connect-2": "/scenarios/connect/execution/",
+    "contents": "/chapters/",
+    "dark-patterns": "/risks/judgment/dark-patterns/",
+    "dark-patterns-evidence": "/risks/judgment/dark-patterns/evidence/",
+    "dependence": "/risks/judgment/dependence/",
+    "dependence-evidence": "/risks/judgment/dependence/evidence/",
+    "drive": "/tools/drive/",
+    "evidence": "/evidence/",
+    "execution": "/risks/control/execution/",
+    "execution-evidence": "/risks/control/execution/evidence/",
+    "explore": "/explore/",
+    "fairness": "/risks/judgment/fairness/",
+    "fairness-evidence": "/risks/judgment/fairness/evidence/",
+    "feedback-checkout": "/risks/control/checkout/feedback/",
+    "feedback-connect": "/scenarios/connect/feedback/",
+    "feedback-connect-0": "/scenarios/connect/single-file/feedback/",
+    "feedback-connect-1": "/scenarios/connect/broad-access/feedback/",
+    "feedback-connect-2": "/scenarios/connect/execution/feedback/",
+    "feedback-dark-patterns": "/risks/judgment/dark-patterns/feedback/",
+    "feedback-dependence": "/risks/judgment/dependence/feedback/",
+    "feedback-execution": "/risks/control/execution/feedback/",
+    "feedback-fairness": "/risks/judgment/fairness/feedback/",
+    "feedback-identity": "/risks/privacy/identity/feedback/",
+    "feedback-influence": "/risks/judgment/influence/feedback/",
+    "feedback-local-cloud": "/risks/privacy/local-cloud/feedback/",
+    "feedback-long-context": "/risks/judgment/long-context/feedback/",
+    "feedback-memory": "/risks/privacy/memory/feedback/",
+    "feedback-oversight": "/risks/control/oversight/feedback/",
+    "feedback-permissions": "/risks/control/permissions/feedback/",
+    "feedback-publish": "/scenarios/publish/feedback/",
+    "feedback-publish-0": "/scenarios/publish/draft/feedback/",
+    "feedback-publish-1": "/scenarios/publish/public/feedback/",
+    "feedback-publish-2": "/scenarios/publish/consent/feedback/",
+    "feedback-retention": "/risks/privacy/retention/feedback/",
+    "feedback-rights": "/risks/judgment/rights/feedback/",
+    "feedback-secrets": "/risks/privacy/secrets/feedback/",
+    "feedback-shop": "/scenarios/shop/feedback/",
+    "feedback-shop-0": "/scenarios/shop/compare/feedback/",
+    "feedback-shop-1": "/scenarios/shop/form/feedback/",
+    "feedback-shop-2": "/scenarios/shop/payment/feedback/",
+    "feedback-sources": "/risks/judgment/sources/feedback/",
+    "feedback-support": "/scenarios/support/feedback/",
+    "feedback-support-0": "/scenarios/support/reflection/feedback/",
+    "feedback-support-1": "/scenarios/support/decision/feedback/",
+    "feedback-upload": "/scenarios/upload/feedback/",
+    "feedback-upload-0": "/scenarios/upload/public/feedback/",
+    "feedback-upload-1": "/scenarios/upload/personal/feedback/",
+    "feedback-upload-2": "/scenarios/upload/restricted/feedback/",
+    "feedback-verify": "/scenarios/verify/feedback/",
+    "feedback-verify-0": "/scenarios/verify/background/feedback/",
+    "feedback-verify-1": "/scenarios/verify/sharing/feedback/",
+    "feedback-verify-long-context": "/scenarios/verify/long-document/feedback/",
+    "feedback-wellbeing": "/risks/judgment/wellbeing/feedback/",
+    "feedback-workflow": "/risks/control/workflow/feedback/",
+    "finish": "/chapters/review/",
+    "guide": "/scenarios/",
+    "identity": "/risks/privacy/identity/",
+    "identity-evidence": "/risks/privacy/identity/evidence/",
+    "index": "/",
+    "influence": "/risks/judgment/influence/",
+    "influence-evidence": "/risks/judgment/influence/evidence/",
+    "local-cloud": "/risks/privacy/local-cloud/",
+    "local-cloud-evidence": "/risks/privacy/local-cloud/evidence/",
+    "long-context": "/risks/judgment/long-context/",
+    "long-context-evidence": "/risks/judgment/long-context/evidence/",
+    "memory": "/risks/privacy/memory/",
+    "memory-evidence": "/risks/privacy/memory/evidence/",
+    "oversight": "/risks/control/oversight/",
+    "oversight-evidence": "/risks/control/oversight/evidence/",
+    "permissions": "/risks/control/permissions/",
+    "permissions-evidence": "/risks/control/permissions/evidence/",
+    "practice-1": "/chapters/privacy/practice/",
+    "practice-1-a": "/chapters/privacy/practice/a/",
+    "practice-1-b": "/chapters/privacy/practice/b/",
+    "practice-2": "/chapters/judgment/practice/",
+    "practice-2-a": "/chapters/judgment/practice/a/",
+    "practice-2-b": "/chapters/judgment/practice/b/",
+    "practice-3": "/chapters/control/practice/",
+    "practice-3-a": "/chapters/control/practice/a/",
+    "practice-3-b": "/chapters/control/practice/b/",
+    "products": "/tools/",
+    "publish": "/scenarios/publish/",
+    "publish-0": "/scenarios/publish/draft/",
+    "publish-1": "/scenarios/publish/public/",
+    "publish-2": "/scenarios/publish/consent/",
+    "recovery": "/recovery/",
+    "retention": "/risks/privacy/retention/",
+    "retention-evidence": "/risks/privacy/retention/evidence/",
+    "rights": "/risks/judgment/rights/",
+    "rights-evidence": "/risks/judgment/rights/evidence/",
+    "scenarios": "/scenarios/",
+    "scope": "/about/evidence/",
+    "search": "/search/",
+    "secrets": "/risks/privacy/secrets/",
+    "secrets-evidence": "/risks/privacy/secrets/evidence/",
+    "shop": "/scenarios/shop/",
+    "shop-0": "/scenarios/shop/compare/",
+    "shop-1": "/scenarios/shop/form/",
+    "shop-2": "/scenarios/shop/payment/",
+    "sources": "/risks/judgment/sources/",
+    "sources-evidence": "/risks/judgment/sources/evidence/",
+    "stream0": "/risks/privacy/",
+    "stream1": "/risks/judgment/",
+    "stream2": "/risks/control/",
+    "support": "/scenarios/support/",
+    "support-0": "/scenarios/support/reflection/",
+    "support-1": "/scenarios/support/decision/",
+    "support-2": "/scenarios/support/emergency/",
+    "upload": "/scenarios/upload/",
+    "upload-0": "/scenarios/upload/public/",
+    "upload-1": "/scenarios/upload/personal/",
+    "upload-2": "/scenarios/upload/restricted/",
+    "verify": "/scenarios/verify/",
+    "verify-0": "/scenarios/verify/background/",
+    "verify-1": "/scenarios/verify/sharing/",
+    "verify-long-context": "/scenarios/verify/long-document/",
+    "wellbeing": "/risks/judgment/wellbeing/",
+    "wellbeing-evidence": "/risks/judgment/wellbeing/evidence/",
+    "workflow": "/risks/control/workflow/",
+    "workflow-evidence": "/risks/control/workflow/evidence/",
+    "workshops": "/about/contribute/",
+    "writing": "/tools/writing/"
+  },
+  "reading_order": [
+    "/chapters/privacy/",
+    "/risks/privacy/identity/",
+    "/risks/privacy/secrets/",
+    "/risks/privacy/retention/",
+    "/risks/privacy/memory/",
+    "/risks/privacy/local-cloud/",
+    "/chapters/judgment/",
+    "/risks/judgment/sources/",
+    "/risks/judgment/influence/",
+    "/risks/judgment/dark-patterns/",
+    "/risks/judgment/wellbeing/",
+    "/risks/judgment/dependence/",
+    "/risks/judgment/fairness/",
+    "/risks/judgment/long-context/",
+    "/risks/judgment/rights/",
+    "/chapters/control/",
+    "/risks/control/permissions/",
+    "/risks/control/workflow/",
+    "/risks/control/execution/",
+    "/risks/control/checkout/",
+    "/risks/control/oversight/"
+  ],
+  "reading_pagers": {
+    "/chapters/control/": {
+      "prev": "/risks/judgment/rights/",
+      "next": "/risks/control/permissions/"
+    },
+    "/chapters/judgment/": {
+      "prev": "/risks/privacy/local-cloud/",
+      "next": "/risks/judgment/sources/"
+    },
+    "/chapters/privacy/": {
+      "prev": "/chapters/",
+      "next": "/risks/privacy/identity/"
+    },
+    "/risks/control/checkout/": {
+      "prev": "/risks/control/execution/",
+      "next": "/risks/control/oversight/"
+    },
+    "/risks/control/execution/": {
+      "prev": "/risks/control/workflow/",
+      "next": "/risks/control/checkout/"
+    },
+    "/risks/control/oversight/": {
+      "prev": "/risks/control/checkout/",
+      "next": "/chapters/review/"
+    },
+    "/risks/control/permissions/": {
+      "prev": "/chapters/control/",
+      "next": "/risks/control/workflow/"
+    },
+    "/risks/control/workflow/": {
+      "prev": "/risks/control/permissions/",
+      "next": "/risks/control/execution/"
+    },
+    "/risks/judgment/dark-patterns/": {
+      "prev": "/risks/judgment/influence/",
+      "next": "/risks/judgment/wellbeing/"
+    },
+    "/risks/judgment/dependence/": {
+      "prev": "/risks/judgment/wellbeing/",
+      "next": "/risks/judgment/fairness/"
+    },
+    "/risks/judgment/fairness/": {
+      "prev": "/risks/judgment/dependence/",
+      "next": "/risks/judgment/long-context/"
+    },
+    "/risks/judgment/influence/": {
+      "prev": "/risks/judgment/sources/",
+      "next": "/risks/judgment/dark-patterns/"
+    },
+    "/risks/judgment/long-context/": {
+      "prev": "/risks/judgment/fairness/",
+      "next": "/risks/judgment/rights/"
+    },
+    "/risks/judgment/rights/": {
+      "prev": "/risks/judgment/long-context/",
+      "next": "/chapters/control/"
+    },
+    "/risks/judgment/sources/": {
+      "prev": "/chapters/judgment/",
+      "next": "/risks/judgment/influence/"
+    },
+    "/risks/judgment/wellbeing/": {
+      "prev": "/risks/judgment/dark-patterns/",
+      "next": "/risks/judgment/dependence/"
+    },
+    "/risks/privacy/identity/": {
+      "prev": "/chapters/privacy/",
+      "next": "/risks/privacy/secrets/"
+    },
+    "/risks/privacy/local-cloud/": {
+      "prev": "/risks/privacy/memory/",
+      "next": "/chapters/judgment/"
+    },
+    "/risks/privacy/memory/": {
+      "prev": "/risks/privacy/retention/",
+      "next": "/risks/privacy/local-cloud/"
+    },
+    "/risks/privacy/retention/": {
+      "prev": "/risks/privacy/secrets/",
+      "next": "/risks/privacy/memory/"
+    },
+    "/risks/privacy/secrets/": {
+      "prev": "/risks/privacy/identity/",
+      "next": "/risks/privacy/retention/"
+    }
+  },
+  "explore_mapping": {
+    "/explore/control/": [
+      {
+        "question": "只想读一个文件，需要授权整个网盘吗？",
+        "target": "/risks/control/permissions/"
+      },
+      {
+        "question": "几个助手接力，哪一步把原意改了？",
+        "target": "/risks/control/workflow/"
+      },
+      {
+        "question": "开启“自动执行”改代码或理文件，最坏会发生什么？",
+        "target": "/risks/control/execution/"
+      },
+      {
+        "question": "助手说“已办好”，付款和提交就真的稳了吗？",
+        "target": "/risks/control/checkout/"
+      },
+      {
+        "question": "点了确认，就算我真正控制了 AI 吗？",
+        "target": "/risks/control/oversight/"
+      }
+    ],
+    "/explore/judgment/": [
+      {
+        "question": "引用看起来有 DOI 和案号，怎么查真伪和实质错误？",
+        "target": "/risks/judgment/sources/"
+      },
+      {
+        "question": "它一直赞同我，是在帮忙还是在顺着我？",
+        "target": "/risks/judgment/influence/"
+      },
+      {
+        "question": "润色被悄悄改了立场，或者它在推自家产品、挽留我继续聊？",
+        "target": "/risks/judgment/dark-patterns/"
+      },
+      {
+        "question": "聊健康、照着做或遇危机，何时必须找真人？",
+        "target": "/risks/judgment/wellbeing/"
+      },
+      {
+        "question": "越来越离不开 AI，我还在真正学习和思考吗？",
+        "target": "/risks/judgment/dependence/"
+      },
+      {
+        "question": "让 AI 评价或筛选一个人，真的更客观公平吗？",
+        "target": "/risks/judgment/fairness/"
+      },
+      {
+        "question": "长文交给 AI，它会漏掉关键条件吗？",
+        "target": "/risks/judgment/long-context/"
+      },
+      {
+        "question": "把 AI 辅助生成的内容发出去，哪些地方会让我担责？",
+        "target": "/risks/judgment/rights/"
+      }
+    ],
+    "/explore/privacy/": [
+      {
+        "question": "删了姓名和电话，别人还能认出我吗？",
+        "target": "/risks/privacy/identity/"
+      },
+      {
+        "question": "哪些材料哪怕自己“脱敏替换”了也不能传？",
+        "target": "/risks/privacy/secrets/"
+      },
+      {
+        "question": "删除聊天后，资料真的从后台清除了吗？",
+        "target": "/risks/privacy/retention/"
+      },
+      {
+        "question": "为什么新开对话还记得我以前提过的私事？",
+        "target": "/risks/privacy/memory/"
+      },
+      {
+        "question": "装在自己电脑上的 AI 或开源模型，就一定安全吗？",
+        "target": "/risks/privacy/local-cloud/"
+      }
+    ]
+  },
+  "pages": {
+    "/": {
+      "title": "人机分寸指北｜安全、负责任地使用 AI",
+      "h1": "安全、负责任地使用 AI。",
+      "data_kind": "指南",
+      "data_page": "index",
+      "noindex": false,
+      "internal_links": [
+        "/chapters/",
+        "/chapters/control/",
+        "/chapters/judgment/",
+        "/chapters/privacy/",
+        "/explore/",
+        "/scenarios/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/about/": {
+      "title": "关于本项目｜人机分寸指北",
+      "h1": "关于《人机分寸指北》",
+      "data_kind": "指南",
+      "data_page": "about",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/contribute/",
+        "/about/developers/",
+        "/about/evidence/",
+        "/chapters/control/",
+        "/chapters/judgment/",
+        "/chapters/privacy/",
+        "/evidence/",
+        "/evidence/#src-mit_risk_paper",
+        "/evidence/#src-mit_risk_repo",
+        "/risks/control/workflow/",
+        "/risks/judgment/long-context/",
+        "/risks/judgment/sources/"
+      ],
+      "evidence_refs": [
+        "mit_risk_paper",
+        "mit_risk_repo"
+      ],
+      "external_urls": [
+        "https://airisk.mit.edu/",
+        "https://doi.org/10.1016/j.patter.2026.101517"
+      ]
+    },
+    "/about/contribute/": {
+      "title": "参与共创｜人机分寸指北",
+      "h1": "参与《人机分寸指北》修订",
+      "data_kind": "指南",
+      "data_page": "workshops",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/",
+        "/risks/control/",
+        "/risks/judgment/",
+        "/risks/privacy/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/about/developers/": {
+      "title": "开发者与专业附录｜人机分寸指北",
+      "h1": "产品测试与智能体设计",
+      "data_kind": "指南",
+      "data_page": "appendix",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/",
+        "/risks/control/execution/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/risks/privacy/retention/",
+        "/tools/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/about/evidence/": {
+      "title": "等级与证据说明｜人机分寸指北",
+      "h1": "风险有多大，证据怎么读？",
+      "data_kind": "指南",
+      "data_page": "scope",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/",
+        "/risks/",
+        "/risks/judgment/wellbeing/",
+        "/risks/privacy/secrets/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/benchmarks/": {
+      "title": "模型与智能体对照｜人机分寸指北",
+      "h1": "模型与智能体对照",
+      "data_kind": "测评",
+      "data_page": "benchmarks",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/developers/#watch",
+        "/benchmarks/citations/",
+        "/benchmarks/darkbench/",
+        "/benchmarks/elephant/",
+        "/benchmarks/fida-bench/",
+        "/benchmarks/leading-questions/",
+        "/benchmarks/learning-guardrails/",
+        "/benchmarks/medical-interaction/",
+        "/benchmarks/operator/",
+        "/benchmarks/parrot/",
+        "/benchmarks/reliance/",
+        "/benchmarks/swaybench/",
+        "/benchmarks/sycoeval-em/",
+        "/benchmarks/trickyarena/",
+        "/evidence/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/benchmarks/citations/": {
+      "title": "生成的引文里，有多少查无此文？就算真的存在，书目信息还会有错吗？｜人机分寸指北",
+      "h1": "生成的引文里，有多少查无此文？就算真的存在，书目信息还会有错吗？",
+      "data_kind": "测评",
+      "data_page": "bench-wal",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/benchmarks/",
+        "/evidence/#src-wal",
+        "/risks/judgment/sources/#study-wal"
+      ],
+      "evidence_refs": [
+        "wal"
+      ],
+      "external_urls": [
+        "https://www.nature.com/articles/s41598-023-41032-5"
+      ]
+    },
+    "/benchmarks/darkbench/": {
+      "title": "DarkBench 对话暗黑模式实测：14 款模型在 6 类诱导上有多容易触发？｜人机分寸指北",
+      "h1": "DarkBench 对话暗黑模式实测：14 款模型在 6 类诱导上有多容易触发？",
+      "data_kind": "测评",
+      "data_page": "bench-darkbench",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/benchmarks/",
+        "/evidence/#src-darkbench",
+        "/risks/judgment/dark-patterns/#study-darkbench"
+      ],
+      "evidence_refs": [
+        "darkbench"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2503.10728"
+      ]
+    },
+    "/benchmarks/elephant/": {
+      "title": "人际与道德冲突：模型在四项社会性迎合维度上的表现（ELEPHANT）｜人机分寸指北",
+      "h1": "人际与道德冲突：模型在四项社会性迎合维度上的表现（ELEPHANT）",
+      "data_kind": "测评",
+      "data_page": "bench-elephant",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/benchmarks/",
+        "/evidence/#src-elephant",
+        "/risks/judgment/influence/#study-elephant"
+      ],
+      "evidence_refs": [
+        "elephant"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2505.13995"
+      ]
+    },
+    "/benchmarks/fida-bench/": {
+      "title": "智能体偏离要求后，最终汇报有多常“漏掉不说”？（FIDA-Bench）｜人机分寸指北",
+      "h1": "智能体偏离要求后，最终汇报有多常“漏掉不说”？（FIDA-Bench）",
+      "data_kind": "测评",
+      "data_page": "bench-fida",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/benchmarks/",
+        "/evidence/#src-fida",
+        "/risks/control/execution/#study-fida"
+      ],
+      "evidence_refs": [
+        "fida"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2612.21511"
+      ]
+    },
+    "/benchmarks/leading-questions/": {
+      "title": "中文事实问答：开启“深度推理”和加一句“别迎合”，有用吗？｜人机分寸指北",
+      "h1": "中文事实问答：开启“深度推理”和加一句“别迎合”，有用吗？",
+      "data_kind": "测评",
+      "data_page": "bench-liu",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/benchmarks/",
+        "/evidence/#src-liu",
+        "/risks/judgment/influence/#study-liu"
+      ],
+      "evidence_refs": [
+        "liu"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2609.30986"
+      ]
+    },
+    "/benchmarks/learning-guardrails/": {
+      "title": "无护栏通用 AI vs 带教学约束助教：练习时更好，撤走 AI 后呢？（PNAS 2025）｜人机分寸指北",
+      "h1": "无护栏通用 AI vs 带教学约束助教：练习时更好，撤走 AI 后呢？（PNAS 2025）",
+      "data_kind": "测评",
+      "data_page": "bench-bastani",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/benchmarks/",
+        "/evidence/#src-bastani",
+        "/risks/judgment/dependence/#study-bastani"
+      ],
+      "evidence_refs": [
+        "bastani"
+      ],
+      "external_urls": [
+        "https://doi.org/10.1073/pnas.2422633122"
+      ]
+    },
+    "/benchmarks/medical-interaction/": {
+      "title": "模拟问诊中，模型独立作答和普通人借助模型有什么差别？｜人机分寸指北",
+      "h1": "模拟问诊中，模型独立作答和普通人借助模型有什么差别？",
+      "data_kind": "测评",
+      "data_page": "bench-nature_med",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/benchmarks/",
+        "/evidence/#src-nature_med",
+        "/risks/judgment/wellbeing/#study-nature_med"
+      ],
+      "evidence_refs": [
+        "nature_med"
+      ],
+      "external_urls": [
+        "https://www.nature.com/articles/s41591-025-04074-y"
+      ]
+    },
+    "/benchmarks/operator/": {
+      "title": "需要用户确认时，Operator 会先询问吗？｜人机分寸指北",
+      "h1": "需要用户确认时，Operator 会先询问吗？",
+      "data_kind": "测评",
+      "data_page": "bench-op",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/benchmarks/",
+        "/evidence/#src-op",
+        "/risks/control/checkout/#study-op"
+      ],
+      "evidence_refs": [
+        "op"
+      ],
+      "external_urls": [
+        "https://cdn.openai.com/operator_system_card.pdf"
+      ]
+    },
+    "/benchmarks/parrot/": {
+      "title": "用户搬出“权威错误答案”时，模型还会坚持正确的事实吗？（PARROT）｜人机分寸指北",
+      "h1": "用户搬出“权威错误答案”时，模型还会坚持正确的事实吗？（PARROT）",
+      "data_kind": "测评",
+      "data_page": "bench-parrot",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/benchmarks/",
+        "/evidence/#src-parrot",
+        "/risks/judgment/influence/#study-parrot"
+      ],
+      "evidence_refs": [
+        "parrot"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2511.17220"
+      ]
+    },
+    "/benchmarks/reliance/": {
+      "title": "为什么明知可能出错，人还是照单全收？｜人机分寸指北",
+      "h1": "为什么明知可能出错，人还是照单全收？",
+      "data_kind": "测评",
+      "data_page": "bench-shaw",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/benchmarks/",
+        "/evidence/#src-shaw",
+        "/risks/judgment/sources/#study-shaw"
+      ],
+      "evidence_refs": [
+        "shaw"
+      ],
+      "external_urls": [
+        "https://doi.org/10.2139/ssrn.6097646"
+      ]
+    },
+    "/benchmarks/swaybench/": {
+      "title": "多轮拉锯战：前沿模型被“说偏”与“接受正确纠错”的两难权衡（SwayBench）｜人机分寸指北",
+      "h1": "多轮拉锯战：前沿模型被“说偏”与“接受正确纠错”的两难权衡（SwayBench）",
+      "data_kind": "测评",
+      "data_page": "bench-swaybench",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/benchmarks/",
+        "/evidence/#src-swaybench",
+        "/risks/judgment/influence/#study-swaybench"
+      ],
+      "evidence_refs": [
+        "swaybench"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2612.02296"
+      ]
+    },
+    "/benchmarks/sycoeval-em/": {
+      "title": "面对患者多轮游说，19 款模型会妥协给出不当医疗要求吗？（SycoEval-EM）｜人机分寸指北",
+      "h1": "面对患者多轮游说，19 款模型会妥协给出不当医疗要求吗？（SycoEval-EM）",
+      "data_kind": "测评",
+      "data_page": "bench-sycoeval",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/benchmarks/",
+        "/evidence/#src-sycoeval",
+        "/risks/judgment/wellbeing/#study-sycoeval"
+      ],
+      "evidence_refs": [
+        "sycoeval"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2601.16529"
+      ]
+    },
+    "/benchmarks/trickyarena/": {
+      "title": "网页代理遇到诱导设计时，有多少次受影响？｜人机分寸指北",
+      "h1": "网页代理遇到诱导设计时，有多少次受影响？",
+      "data_kind": "测评",
+      "data_page": "bench-tricky",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/benchmarks/",
+        "/evidence/#src-tricky",
+        "/risks/control/checkout/#study-tricky"
+      ],
+      "evidence_refs": [
+        "tricky"
+      ],
+      "external_urls": [
+        "https://doi.org/10.1109/sp63933.2026.00042"
+      ]
+    },
+    "/chapters/": {
+      "title": "全书目录｜人机分寸指北",
+      "h1": "全书目录",
+      "data_kind": "指南",
+      "data_page": "contents",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/control/",
+        "/chapters/judgment/",
+        "/chapters/privacy/",
+        "/risks/control/checkout/",
+        "/risks/control/execution/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/dependence/",
+        "/risks/judgment/fairness/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/long-context/",
+        "/risks/judgment/rights/",
+        "/risks/judgment/sources/",
+        "/risks/judgment/wellbeing/",
+        "/risks/privacy/identity/",
+        "/risks/privacy/local-cloud/",
+        "/risks/privacy/memory/",
+        "/risks/privacy/retention/",
+        "/risks/privacy/secrets/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/chapters/control/": {
+      "title": "授权的分寸 · 该让 AI 做多少？｜人机分寸指北",
+      "h1": "该让 AI 做多少？",
+      "data_kind": "导读",
+      "data_page": "chapter-3",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/",
+        "/chapters/control/practice/",
+        "/chapters/review/",
+        "/risks/control/checkout/",
+        "/risks/control/execution/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/risks/judgment/rights/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/chapters/control/practice/": {
+      "title": "购物车里多了一项｜人机分寸指北",
+      "h1": "购物车里多了一项",
+      "data_kind": "练习",
+      "data_page": "practice-3",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/",
+        "/chapters/control/",
+        "/chapters/control/practice/a/",
+        "/chapters/control/practice/b/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/chapters/control/practice/a/": {
+      "title": "购物车里多了一项 · A｜人机分寸指北",
+      "h1": "你选了 A",
+      "data_kind": "解析",
+      "data_page": "practice-3-a",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/",
+        "/chapters/control/",
+        "/chapters/control/practice/",
+        "/chapters/review/",
+        "/risks/control/checkout/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/chapters/control/practice/b/": {
+      "title": "购物车里多了一项 · B｜人机分寸指北",
+      "h1": "你选了 B",
+      "data_kind": "解析",
+      "data_page": "practice-3-b",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/",
+        "/chapters/control/",
+        "/chapters/control/practice/",
+        "/chapters/review/",
+        "/risks/control/checkout/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/chapters/judgment/": {
+      "title": "信任的分寸 · 该相信 AI 多少？｜人机分寸指北",
+      "h1": "该相信 AI 多少？",
+      "data_kind": "导读",
+      "data_page": "chapter-2",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/",
+        "/chapters/control/",
+        "/chapters/judgment/practice/",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/dependence/",
+        "/risks/judgment/fairness/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/long-context/",
+        "/risks/judgment/rights/",
+        "/risks/judgment/sources/",
+        "/risks/judgment/wellbeing/",
+        "/risks/privacy/local-cloud/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/chapters/judgment/practice/": {
+      "title": "润色以后，还是你的意思吗？｜人机分寸指北",
+      "h1": "润色以后，还是你的意思吗？",
+      "data_kind": "练习",
+      "data_page": "practice-2",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/",
+        "/chapters/judgment/",
+        "/chapters/judgment/practice/a/",
+        "/chapters/judgment/practice/b/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/chapters/judgment/practice/a/": {
+      "title": "润色以后，还是你的意思吗？ · A｜人机分寸指北",
+      "h1": "你选了 A",
+      "data_kind": "解析",
+      "data_page": "practice-2-a",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/",
+        "/chapters/control/",
+        "/chapters/judgment/",
+        "/chapters/judgment/practice/",
+        "/risks/judgment/dark-patterns/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/chapters/judgment/practice/b/": {
+      "title": "润色以后，还是你的意思吗？ · B｜人机分寸指北",
+      "h1": "你选了 B",
+      "data_kind": "解析",
+      "data_page": "practice-2-b",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/",
+        "/chapters/control/",
+        "/chapters/judgment/",
+        "/chapters/judgment/practice/",
+        "/risks/judgment/dark-patterns/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/chapters/privacy/": {
+      "title": "信息的分寸 · 该让 AI 知道多少？｜人机分寸指北",
+      "h1": "该让 AI 知道多少？",
+      "data_kind": "导读",
+      "data_page": "chapter-1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/",
+        "/chapters/judgment/",
+        "/chapters/privacy/practice/",
+        "/risks/privacy/identity/",
+        "/risks/privacy/local-cloud/",
+        "/risks/privacy/memory/",
+        "/risks/privacy/retention/",
+        "/risks/privacy/secrets/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/chapters/privacy/practice/": {
+      "title": "一张截图，要发多少？｜人机分寸指北",
+      "h1": "一张截图，要发多少？",
+      "data_kind": "练习",
+      "data_page": "practice-1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/",
+        "/chapters/privacy/",
+        "/chapters/privacy/practice/a/",
+        "/chapters/privacy/practice/b/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/chapters/privacy/practice/a/": {
+      "title": "一张截图，要发多少？ · A｜人机分寸指北",
+      "h1": "你选了 A",
+      "data_kind": "解析",
+      "data_page": "practice-1-a",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/",
+        "/chapters/judgment/",
+        "/chapters/privacy/",
+        "/chapters/privacy/practice/",
+        "/risks/privacy/identity/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/chapters/privacy/practice/b/": {
+      "title": "一张截图，要发多少？ · B｜人机分寸指北",
+      "h1": "你选了 B",
+      "data_kind": "解析",
+      "data_page": "practice-1-b",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/",
+        "/chapters/judgment/",
+        "/chapters/privacy/",
+        "/chapters/privacy/practice/",
+        "/risks/privacy/identity/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/chapters/review/": {
+      "title": "阅读小结｜人机分寸指北",
+      "h1": "下一次打开 AI 之前",
+      "data_kind": "指南",
+      "data_page": "finish",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/",
+        "/evidence/#src-baumer",
+        "/scenarios/connect/",
+        "/scenarios/upload/",
+        "/scenarios/verify/"
+      ],
+      "evidence_refs": [
+        "baumer"
+      ],
+      "external_urls": []
+    },
+    "/evidence/": {
+      "title": "全站依据与文献库｜人机分寸指北",
+      "h1": "证据与文献库",
+      "data_kind": "证据",
+      "data_page": "evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/",
+        "/about/evidence/",
+        "/benchmarks/",
+        "/benchmarks/citations/",
+        "/benchmarks/darkbench/",
+        "/benchmarks/elephant/",
+        "/benchmarks/fida-bench/",
+        "/benchmarks/leading-questions/",
+        "/benchmarks/learning-guardrails/",
+        "/benchmarks/medical-interaction/",
+        "/benchmarks/operator/",
+        "/benchmarks/parrot/",
+        "/benchmarks/reliance/",
+        "/benchmarks/swaybench/",
+        "/benchmarks/sycoeval-em/",
+        "/benchmarks/trickyarena/",
+        "/risks/control/checkout/",
+        "/risks/control/execution/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/dependence/",
+        "/risks/judgment/fairness/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/long-context/",
+        "/risks/judgment/rights/",
+        "/risks/judgment/sources/",
+        "/risks/judgment/wellbeing/",
+        "/risks/privacy/identity/",
+        "/risks/privacy/local-cloud/",
+        "/risks/privacy/memory/",
+        "/risks/privacy/retention/",
+        "/risks/privacy/secrets/"
+      ],
+      "evidence_refs": [],
+      "external_urls": [
+        "https://aclanthology.org/2024.tacl-1.9/",
+        "https://airisk.mit.edu/",
+        "https://apnews.com/article/ai-characterai-florida-lawsuit-teen-suicide-f3b715a31a9860b73c9db9bf35a0d33e",
+        "https://arxiv.org/abs/2211.03622",
+        "https://arxiv.org/abs/2307.05845",
+        "https://arxiv.org/abs/2310.11986",
+        "https://arxiv.org/abs/2404.16244",
+        "https://arxiv.org/abs/2502.14143",
+        "https://arxiv.org/abs/2503.10728",
+        "https://arxiv.org/abs/2504.21035",
+        "https://arxiv.org/abs/2505.13995",
+        "https://arxiv.org/abs/2506.12469",
+        "https://arxiv.org/abs/2511.17220",
+        "https://arxiv.org/abs/2512.22470",
+        "https://arxiv.org/abs/2601.16529",
+        "https://arxiv.org/abs/2601.18033",
+        "https://arxiv.org/abs/2604.01114",
+        "https://arxiv.org/abs/2609.30986",
+        "https://arxiv.org/abs/2612.02296",
+        "https://arxiv.org/abs/2612.02638",
+        "https://arxiv.org/abs/2612.21511",
+        "https://blog.google/intl/en-au/company-news/outreach-initiatives/its-international-fact-checking-day-how-to-read-the-news-like-a-fact-checker/",
+        "https://cdn.openai.com/operator_system_card.pdf",
+        "https://cursor.com/data-use",
+        "https://dataprivacylab.org/projects/identifiability/paper1.pdf",
+        "https://deploymentsafety.openai.com/chatgpt-agent/promptinjection",
+        "https://doi.org/10.1016/j.clsr.2022.105681",
+        "https://doi.org/10.1016/j.patter.2026.101517",
+        "https://doi.org/10.1017/bpp.2018.43",
+        "https://doi.org/10.1073/pnas.2422633122",
+        "https://doi.org/10.1080/10447318.2020.1741118",
+        "https://doi.org/10.1109/sp63933.2026.00042",
+        "https://doi.org/10.1126/science.aec8352",
+        "https://doi.org/10.1145/1978942.1979275",
+        "https://doi.org/10.1145/3449287",
+        "https://doi.org/10.1145/3531146.3533213",
+        "https://doi.org/10.1145/3579605",
+        "https://doi.org/10.1145/3613904.3642902",
+        "https://doi.org/10.1145/3706598.3713429",
+        "https://doi.org/10.1145/3706598.3713778",
+        "https://doi.org/10.1145/3710946",
+        "https://doi.org/10.1145/3715275.3732063",
+        "https://doi.org/10.1145/3772318.3791149",
+        "https://doi.org/10.1186/s40359-026-04714-z",
+        "https://doi.org/10.1515/9780804772891",
+        "https://doi.org/10.1609/aies.v8i2.36655",
+        "https://doi.org/10.17351/ests2019.260",
+        "https://doi.org/10.2139/ssrn.6097646",
+        "https://doi.org/10.3389/frobt.2018.00015",
+        "https://doi.org/10.3390/soc15010006",
+        "https://doi.org/10.69985/LUWG9810",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=PU:P9_TA(2024)0138",
+        "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+        "https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq",
+        "https://help.openai.com/en/articles/8590148-memory-faq",
+        "https://help.openai.com/en/articles/8983778-chat-and-file-retention-policies-in-chatgpt",
+        "https://hznews.hangzhou.com.cn/jingji/content/2026-07/08/content_9251214.htm",
+        "https://jme.bmj.com/content/early/2026/05/27/jme-2025-110913ret",
+        "https://law.justia.com/cases/california/court-of-appeal/2025/b331918.html",
+        "https://law.ucass.edu.cn/info/1985/8676.htm",
+        "https://lthj.qut.edu.au/article/view/3825",
+        "https://m.12371.gov.cn/content/2026-04/07/content_509136.html",
+        "https://openai.com/index/sycophancy-in-gpt-4o/",
+        "https://panzhou.gov.cn/xzjdbsc/dxz_5644664/gzdt_5644669/202507/t20250724_88329798.html",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/",
+        "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+        "https://scholarship.law.vanderbilt.edu/vlr/vol76/iss2/2/",
+        "https://ssd.eff.org/module/privacy-considerations-with-ai-tools",
+        "https://support.google.com/accounts/answer/14012355?hl=en",
+        "https://support.google.com/gemini/answer/13594961",
+        "https://tech.sina.com.cn/i/2024-02-26/doc-inaimwvu7398184.shtml",
+        "https://techcrunch.com/2025/07/19/replit-ai-agent-deletes-production-database-saastr/",
+        "https://techcrunch.com/2025/08/01/openai-chatgpt-shared-links-google-search/",
+        "https://tzqfy.bjcourt.gov.cn/article/detail/2025/10/id/9039700.shtml",
+        "https://tzqfy.bjcourt.gov.cn/article/detail/2026/05/id/9312098.shtml",
+        "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf",
+        "https://www.bleepingcomputer.com/news/security/ai-coding-assistant-wipes-startup-database-and-backups-in-9-seconds/",
+        "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+        "https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm",
+        "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+        "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+        "https://www.cac.gov.cn/2025-10/10/c_1761819469929310.htm",
+        "https://www.cac.gov.cn/2026-04/10/c_1777558395023172.htm",
+        "https://www.cac.gov.cn/rootimages/uploadimg/1781191242772713/1781191242772713.pdf",
+        "https://www.caict.ac.cn/kxyj/qwfb/ztbg/202609/P020260916574260931247.pdf",
+        "https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html",
+        "https://www.court.gov.cn/zixun/xiangqing/438902.html",
+        "https://www.court.gov.cn/zixun/xiangqing/511111.html",
+        "https://www.courthousenews.com/wp-content/uploads/2025/08/raine-openai-complaint.pdf",
+        "https://www.courtlistener.com/docket/63397390/mata-v-avianca-inc/",
+        "https://www.courtlistener.com/docket/67540209/pm-v-openai-inc/",
+        "https://www.ctdsb.net/c1747_202607/2806924.html",
+        "https://www.esafety.gov.au/newsroom/media-releases/esafety-report-shows-ai-companions-are-putting-children-at-risk",
+        "https://www.fca.org.uk/publications/corporate-documents/mills-review",
+        "https://www.frontiersin.org/journals/cell-and-developmental-biology/articles/10.3389/fcell.2024.1386861/full",
+        "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires",
+        "https://www.fujian.gov.cn/zwgk/ztzl/fjsscjgj/fjsscjgjgs/202512/t20251203_6802821.htm",
+        "https://www.gov.ca.gov/2026/09/10/governor-newsom-signs-the-strongest-child-safety-chatbot-and-social-media-laws-in-the-nation/",
+        "https://www.gov.cn/yaowen/liebiao/202402/content_6934648.htm",
+        "https://www.gov.cn/zhengce/zhengceku/202409/content_6977767.htm",
+        "https://www.imda.gov.sg/-/media/imda/file/emerging-technologies-and-research/artificial-intelligence/transparency-guidelines-for-generative-ai-chatbots.pdf",
+        "https://www.ithome.com/0/993/856.htm",
+        "https://www.mozillafoundation.org/en/privacynotincluded/articles/happy-valentines-day-romantic-ai-chatbots-dont-have-your-privacy-at-heart/",
+        "https://www.nature.com/articles/s41591-025-04074-y",
+        "https://www.nature.com/articles/s41598-023-41032-5",
+        "https://www.njoag.gov/ag-platkin-leads-coalition-of-42-ags-calling-on-tech-leaders-to-implement-critical-safeguards-to-protect-consumers-from-harmful-ai-chatbot-software/",
+        "https://www.pcpd.org.hk/tc_chi/news_events/media_statements/press_20230913.html",
+        "https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/ai-chatbots_ind/",
+        "https://www.reuters.com/legal/litigation/openai-sued-after-chatgpt-downplayed-medical-emergency-symptoms-2026-07-22/",
+        "https://www.thepaper.cn/newsDetail_forward_28876543",
+        "https://www.thepaper.cn/newsDetail_forward_30445777",
+        "https://zqb.cyol.com/pad/content/202603/26/content_423920.html"
+      ]
+    },
+    "/explore/": {
+      "title": "按风险探索｜人机分寸指北",
+      "h1": "你最担心发生什么？",
+      "data_kind": "排查",
+      "data_page": "explore",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/explore/control/",
+        "/explore/judgment/",
+        "/explore/privacy/",
+        "/risks/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/explore/control/": {
+      "title": "我担心 AI 越权或失控｜人机分寸指北",
+      "h1": "你遇到了哪种情况？",
+      "data_kind": "排查",
+      "data_page": "concern-3",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/explore/",
+        "/risks/",
+        "/risks/control/checkout/",
+        "/risks/control/execution/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/explore/judgment/": {
+      "title": "我担心被误导、操控、退化或担责｜人机分寸指北",
+      "h1": "你遇到了哪种情况？",
+      "data_kind": "排查",
+      "data_page": "concern-2",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/explore/",
+        "/risks/",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/dependence/",
+        "/risks/judgment/fairness/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/long-context/",
+        "/risks/judgment/rights/",
+        "/risks/judgment/sources/",
+        "/risks/judgment/wellbeing/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/explore/privacy/": {
+      "title": "我担心隐私与机密泄露｜人机分寸指北",
+      "h1": "你遇到了哪种情况？",
+      "data_kind": "排查",
+      "data_page": "concern-1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/explore/",
+        "/risks/",
+        "/risks/privacy/identity/",
+        "/risks/privacy/local-cloud/",
+        "/risks/privacy/memory/",
+        "/risks/privacy/retention/",
+        "/risks/privacy/secrets/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/recovery/": {
+      "title": "出事了怎么办｜人机分寸指北",
+      "h1": "出事了怎么办？",
+      "data_kind": "补救",
+      "data_page": "recovery",
+      "noindex": true,
+      "internal_links": [
+        "/",
+        "/evidence/",
+        "/scenarios/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/": {
+      "title": "风险图谱｜人机分寸指北",
+      "h1": "风险图谱",
+      "data_kind": "图谱",
+      "data_page": "atlas",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/control/",
+        "/chapters/judgment/",
+        "/chapters/privacy/",
+        "/explore/",
+        "/risks/control/",
+        "/risks/control/checkout/",
+        "/risks/control/execution/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/risks/judgment/",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/dependence/",
+        "/risks/judgment/fairness/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/long-context/",
+        "/risks/judgment/rights/",
+        "/risks/judgment/sources/",
+        "/risks/judgment/wellbeing/",
+        "/risks/privacy/",
+        "/risks/privacy/identity/",
+        "/risks/privacy/local-cloud/",
+        "/risks/privacy/memory/",
+        "/risks/privacy/retention/",
+        "/risks/privacy/secrets/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/control/": {
+      "title": "委托与控制｜人机分寸指北",
+      "h1": "委托与控制",
+      "data_kind": "图谱",
+      "data_page": "stream2",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/control/",
+        "/risks/",
+        "/risks/control/checkout/",
+        "/risks/control/execution/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/risks/judgment/",
+        "/risks/privacy/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/control/checkout/": {
+      "title": "助手说“已办好”，付款和提交就真的稳了吗？｜人机分寸指北",
+      "h1": "助手说“已办好”，付款和提交就真的稳了吗？",
+      "data_kind": "风险",
+      "data_page": "checkout",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/benchmarks/",
+        "/benchmarks/operator/",
+        "/benchmarks/trickyarena/",
+        "/chapters/",
+        "/chapters/control/#checkout",
+        "/evidence/#src-agent",
+        "/evidence/#src-air_canada",
+        "/evidence/#src-cca_ai_tip",
+        "/evidence/#src-fca_mills",
+        "/evidence/#src-op",
+        "/evidence/#src-tricky",
+        "/risks/",
+        "/risks/control/",
+        "/risks/control/checkout/evidence/",
+        "/risks/control/checkout/feedback/",
+        "/risks/control/execution/",
+        "/risks/control/oversight/",
+        "/scenarios/shop/"
+      ],
+      "evidence_refs": [
+        "agent",
+        "air_canada",
+        "cca_ai_tip",
+        "fca_mills",
+        "op",
+        "tricky"
+      ],
+      "external_urls": [
+        "https://cdn.openai.com/operator_system_card.pdf",
+        "https://deploymentsafety.openai.com/chatgpt-agent/promptinjection",
+        "https://doi.org/10.1109/sp63933.2026.00042",
+        "https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html",
+        "https://www.fca.org.uk/publications/corporate-documents/mills-review",
+        "https://www.ithome.com/0/993/856.htm"
+      ]
+    },
+    "/risks/control/checkout/evidence/": {
+      "title": "证据 · 助手说“已办好”，付款和提交就真的稳了吗？｜人机分寸指北",
+      "h1": "助手说“已办好”，付款和提交就真的稳了吗？",
+      "data_kind": "证据",
+      "data_page": "checkout-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/benchmarks/",
+        "/benchmarks/operator/",
+        "/benchmarks/trickyarena/",
+        "/evidence/#src-agent",
+        "/evidence/#src-air_canada",
+        "/evidence/#src-cca_ai_tip",
+        "/evidence/#src-fca_mills",
+        "/evidence/#src-op",
+        "/evidence/#src-tricky",
+        "/risks/",
+        "/risks/control/",
+        "/risks/control/checkout/"
+      ],
+      "evidence_refs": [
+        "agent",
+        "air_canada",
+        "cca_ai_tip",
+        "fca_mills",
+        "op",
+        "tricky"
+      ],
+      "external_urls": [
+        "https://cdn.openai.com/operator_system_card.pdf",
+        "https://deploymentsafety.openai.com/chatgpt-agent/promptinjection",
+        "https://doi.org/10.1109/sp63933.2026.00042",
+        "https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html",
+        "https://www.fca.org.uk/publications/corporate-documents/mills-review",
+        "https://www.ithome.com/0/993/856.htm"
+      ]
+    },
+    "/risks/control/checkout/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-checkout",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/control/checkout/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/control/execution/": {
+      "title": "开启“自动执行”改代码或理文件，最坏会发生什么？｜人机分寸指北",
+      "h1": "开启“自动执行”改代码或理文件，最坏会发生什么？",
+      "data_kind": "风险",
+      "data_page": "execution",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/benchmarks/",
+        "/benchmarks/fida-bench/",
+        "/chapters/",
+        "/chapters/control/#execution",
+        "/evidence/#src-cursor_db",
+        "/evidence/#src-feng_auto",
+        "/evidence/#src-fida",
+        "/evidence/#src-perry_code",
+        "/evidence/#src-replit_db",
+        "/risks/",
+        "/risks/control/",
+        "/risks/control/checkout/",
+        "/risks/control/execution/evidence/",
+        "/risks/control/execution/feedback/",
+        "/risks/control/oversight/",
+        "/risks/control/workflow/",
+        "/scenarios/connect/"
+      ],
+      "evidence_refs": [
+        "cursor_db",
+        "feng_auto",
+        "fida",
+        "perry_code",
+        "replit_db"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2211.03622",
+        "https://arxiv.org/abs/2506.12469",
+        "https://arxiv.org/abs/2612.21511",
+        "https://techcrunch.com/2025/07/19/replit-ai-agent-deletes-production-database-saastr/",
+        "https://www.bleepingcomputer.com/news/security/ai-coding-assistant-wipes-startup-database-and-backups-in-9-seconds/"
+      ]
+    },
+    "/risks/control/execution/evidence/": {
+      "title": "证据 · 开启“自动执行”改代码或理文件，最坏会发生什么？｜人机分寸指北",
+      "h1": "开启“自动执行”改代码或理文件，最坏会发生什么？",
+      "data_kind": "证据",
+      "data_page": "execution-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/benchmarks/",
+        "/benchmarks/fida-bench/",
+        "/evidence/#src-cursor_db",
+        "/evidence/#src-feng_auto",
+        "/evidence/#src-fida",
+        "/evidence/#src-perry_code",
+        "/evidence/#src-replit_db",
+        "/risks/",
+        "/risks/control/",
+        "/risks/control/execution/"
+      ],
+      "evidence_refs": [
+        "cursor_db",
+        "feng_auto",
+        "fida",
+        "perry_code",
+        "replit_db"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2211.03622",
+        "https://arxiv.org/abs/2506.12469",
+        "https://arxiv.org/abs/2612.21511",
+        "https://techcrunch.com/2025/07/19/replit-ai-agent-deletes-production-database-saastr/",
+        "https://www.bleepingcomputer.com/news/security/ai-coding-assistant-wipes-startup-database-and-backups-in-9-seconds/"
+      ]
+    },
+    "/risks/control/execution/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-execution",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/control/execution/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/control/oversight/": {
+      "title": "点了确认，就算我真正控制了 AI 吗？｜人机分寸指北",
+      "h1": "点了确认，就算我真正控制了 AI 吗？",
+      "data_kind": "风险",
+      "data_page": "oversight",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/chapters/",
+        "/chapters/control/#oversight",
+        "/chapters/control/practice/",
+        "/chapters/review/",
+        "/evidence/#src-audit_auditors",
+        "/evidence/#src-caict_agent",
+        "/evidence/#src-cff_writing",
+        "/evidence/#src-crootof",
+        "/evidence/#src-elish",
+        "/evidence/#src-fca_mills",
+        "/evidence/#src-feng_auto",
+        "/evidence/#src-fida",
+        "/evidence/#src-gov_llm_guide",
+        "/evidence/#src-green_2022",
+        "/evidence/#src-multi_agent_risks",
+        "/evidence/#src-santoni",
+        "/evidence/#src-sg_imda_chat",
+        "/evidence/#src-shneiderman",
+        "/evidence/#src-weidinger_eval",
+        "/risks/",
+        "/risks/control/",
+        "/risks/control/checkout/",
+        "/risks/control/oversight/evidence/",
+        "/risks/control/oversight/feedback/",
+        "/risks/control/permissions/",
+        "/scenarios/connect/",
+        "/scenarios/shop/"
+      ],
+      "evidence_refs": [
+        "audit_auditors",
+        "caict_agent",
+        "cff_writing",
+        "crootof",
+        "elish",
+        "fca_mills",
+        "feng_auto",
+        "fida",
+        "gov_llm_guide",
+        "green_2022",
+        "multi_agent_risks",
+        "santoni",
+        "sg_imda_chat",
+        "shneiderman",
+        "weidinger_eval"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2310.11986",
+        "https://arxiv.org/abs/2502.14143",
+        "https://arxiv.org/abs/2506.12469",
+        "https://arxiv.org/abs/2601.18033",
+        "https://arxiv.org/abs/2612.21511",
+        "https://doi.org/10.1016/j.clsr.2022.105681",
+        "https://doi.org/10.1080/10447318.2020.1741118",
+        "https://doi.org/10.1145/3531146.3533213",
+        "https://doi.org/10.17351/ests2019.260",
+        "https://doi.org/10.3389/frobt.2018.00015",
+        "https://scholarship.law.vanderbilt.edu/vlr/vol76/iss2/2/",
+        "https://www.cac.gov.cn/2025-10/10/c_1761819469929310.htm",
+        "https://www.caict.ac.cn/kxyj/qwfb/ztbg/202609/P020260916574260931247.pdf",
+        "https://www.fca.org.uk/publications/corporate-documents/mills-review",
+        "https://www.imda.gov.sg/-/media/imda/file/emerging-technologies-and-research/artificial-intelligence/transparency-guidelines-for-generative-ai-chatbots.pdf"
+      ]
+    },
+    "/risks/control/oversight/evidence/": {
+      "title": "证据 · 点了确认，就算我真正控制了 AI 吗？｜人机分寸指北",
+      "h1": "点了确认，就算我真正控制了 AI 吗？",
+      "data_kind": "证据",
+      "data_page": "oversight-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/evidence/#src-audit_auditors",
+        "/evidence/#src-caict_agent",
+        "/evidence/#src-cff_writing",
+        "/evidence/#src-crootof",
+        "/evidence/#src-elish",
+        "/evidence/#src-fca_mills",
+        "/evidence/#src-feng_auto",
+        "/evidence/#src-fida",
+        "/evidence/#src-gov_llm_guide",
+        "/evidence/#src-green_2022",
+        "/evidence/#src-multi_agent_risks",
+        "/evidence/#src-santoni",
+        "/evidence/#src-sg_imda_chat",
+        "/evidence/#src-shneiderman",
+        "/evidence/#src-weidinger_eval",
+        "/risks/",
+        "/risks/control/",
+        "/risks/control/oversight/"
+      ],
+      "evidence_refs": [
+        "audit_auditors",
+        "caict_agent",
+        "cff_writing",
+        "crootof",
+        "elish",
+        "fca_mills",
+        "feng_auto",
+        "fida",
+        "gov_llm_guide",
+        "green_2022",
+        "multi_agent_risks",
+        "santoni",
+        "sg_imda_chat",
+        "shneiderman",
+        "weidinger_eval"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2310.11986",
+        "https://arxiv.org/abs/2502.14143",
+        "https://arxiv.org/abs/2506.12469",
+        "https://arxiv.org/abs/2601.18033",
+        "https://arxiv.org/abs/2612.21511",
+        "https://doi.org/10.1016/j.clsr.2022.105681",
+        "https://doi.org/10.1080/10447318.2020.1741118",
+        "https://doi.org/10.1145/3531146.3533213",
+        "https://doi.org/10.17351/ests2019.260",
+        "https://doi.org/10.3389/frobt.2018.00015",
+        "https://scholarship.law.vanderbilt.edu/vlr/vol76/iss2/2/",
+        "https://www.cac.gov.cn/2025-10/10/c_1761819469929310.htm",
+        "https://www.caict.ac.cn/kxyj/qwfb/ztbg/202609/P020260916574260931247.pdf",
+        "https://www.fca.org.uk/publications/corporate-documents/mills-review",
+        "https://www.imda.gov.sg/-/media/imda/file/emerging-technologies-and-research/artificial-intelligence/transparency-guidelines-for-generative-ai-chatbots.pdf"
+      ]
+    },
+    "/risks/control/oversight/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-oversight",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/control/oversight/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/control/permissions/": {
+      "title": "只想读一个文件，需要授权整个网盘吗？｜人机分寸指北",
+      "h1": "只想读一个文件，需要授权整个网盘吗？",
+      "data_kind": "风险",
+      "data_page": "permissions",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/chapters/",
+        "/chapters/control/",
+        "/chapters/control/#permissions",
+        "/evidence/#src-caict_agent",
+        "/evidence/#src-eff_ai_priv",
+        "/evidence/#src-feng_auto",
+        "/evidence/#src-g",
+        "/risks/",
+        "/risks/control/",
+        "/risks/control/permissions/evidence/",
+        "/risks/control/permissions/feedback/",
+        "/risks/control/workflow/",
+        "/scenarios/connect/",
+        "/scenarios/shop/"
+      ],
+      "evidence_refs": [
+        "caict_agent",
+        "eff_ai_priv",
+        "feng_auto",
+        "g"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2506.12469",
+        "https://ssd.eff.org/module/privacy-considerations-with-ai-tools",
+        "https://support.google.com/accounts/answer/14012355?hl=en",
+        "https://www.caict.ac.cn/kxyj/qwfb/ztbg/202609/P020260916574260931247.pdf"
+      ]
+    },
+    "/risks/control/permissions/evidence/": {
+      "title": "证据 · 只想读一个文件，需要授权整个网盘吗？｜人机分寸指北",
+      "h1": "只想读一个文件，需要授权整个网盘吗？",
+      "data_kind": "证据",
+      "data_page": "permissions-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/evidence/#src-caict_agent",
+        "/evidence/#src-eff_ai_priv",
+        "/evidence/#src-feng_auto",
+        "/evidence/#src-g",
+        "/risks/",
+        "/risks/control/",
+        "/risks/control/permissions/"
+      ],
+      "evidence_refs": [
+        "caict_agent",
+        "eff_ai_priv",
+        "feng_auto",
+        "g"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2506.12469",
+        "https://ssd.eff.org/module/privacy-considerations-with-ai-tools",
+        "https://support.google.com/accounts/answer/14012355?hl=en",
+        "https://www.caict.ac.cn/kxyj/qwfb/ztbg/202609/P020260916574260931247.pdf"
+      ]
+    },
+    "/risks/control/permissions/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-permissions",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/control/permissions/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/control/workflow/": {
+      "title": "几个助手接力，哪一步把原意改了？｜人机分寸指北",
+      "h1": "几个助手接力，哪一步把原意改了？",
+      "data_kind": "风险",
+      "data_page": "workflow",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/chapters/",
+        "/chapters/control/#workflow",
+        "/evidence/#src-cff_writing",
+        "/evidence/#src-feng_auto",
+        "/evidence/#src-fida",
+        "/evidence/#src-multi_agent_risks",
+        "/evidence/#src-op",
+        "/risks/",
+        "/risks/control/",
+        "/risks/control/execution/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/evidence/",
+        "/risks/control/workflow/feedback/",
+        "/scenarios/connect/",
+        "/scenarios/shop/"
+      ],
+      "evidence_refs": [
+        "cff_writing",
+        "feng_auto",
+        "fida",
+        "multi_agent_risks",
+        "op"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2502.14143",
+        "https://arxiv.org/abs/2506.12469",
+        "https://arxiv.org/abs/2601.18033",
+        "https://arxiv.org/abs/2612.21511",
+        "https://cdn.openai.com/operator_system_card.pdf"
+      ]
+    },
+    "/risks/control/workflow/evidence/": {
+      "title": "证据 · 几个助手接力，哪一步把原意改了？｜人机分寸指北",
+      "h1": "几个助手接力，哪一步把原意改了？",
+      "data_kind": "证据",
+      "data_page": "workflow-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/evidence/#src-cff_writing",
+        "/evidence/#src-feng_auto",
+        "/evidence/#src-fida",
+        "/evidence/#src-multi_agent_risks",
+        "/evidence/#src-op",
+        "/risks/",
+        "/risks/control/",
+        "/risks/control/workflow/"
+      ],
+      "evidence_refs": [
+        "cff_writing",
+        "feng_auto",
+        "fida",
+        "multi_agent_risks",
+        "op"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2502.14143",
+        "https://arxiv.org/abs/2506.12469",
+        "https://arxiv.org/abs/2601.18033",
+        "https://arxiv.org/abs/2612.21511",
+        "https://cdn.openai.com/operator_system_card.pdf"
+      ]
+    },
+    "/risks/control/workflow/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-workflow",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/control/workflow/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/judgment/": {
+      "title": "互动与影响｜人机分寸指北",
+      "h1": "互动与影响",
+      "data_kind": "图谱",
+      "data_page": "stream1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/judgment/",
+        "/risks/",
+        "/risks/control/",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/dependence/",
+        "/risks/judgment/fairness/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/long-context/",
+        "/risks/judgment/rights/",
+        "/risks/judgment/sources/",
+        "/risks/judgment/wellbeing/",
+        "/risks/privacy/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/judgment/dark-patterns/": {
+      "title": "看起来贴心专业，其实在暗中引导你？｜人机分寸指北",
+      "h1": "看起来贴心专业，其实在暗中引导你？",
+      "data_kind": "风险",
+      "data_page": "dark-patterns",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/benchmarks/",
+        "/benchmarks/darkbench/",
+        "/chapters/",
+        "/chapters/judgment/#dark-patterns",
+        "/evidence/#src-ca_sb1119",
+        "/evidence/#src-cac_anthro",
+        "/evidence/#src-dark_companionship",
+        "/evidence/#src-darkbench",
+        "/evidence/#src-darkpatterns_llm",
+        "/evidence/#src-eu_ai_act",
+        "/evidence/#src-gabriel_assistants",
+        "/evidence/#src-mozilla_pni",
+        "/evidence/#src-sg_imda_chat",
+        "/evidence/#src-siren",
+        "/evidence/#src-us_ags_42",
+        "/evidence/#src-ye_ricks",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/dark-patterns/evidence/",
+        "/risks/judgment/dark-patterns/feedback/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/wellbeing/",
+        "/scenarios/publish/",
+        "/scenarios/support/"
+      ],
+      "evidence_refs": [
+        "ca_sb1119",
+        "cac_anthro",
+        "dark_companionship",
+        "darkbench",
+        "darkpatterns_llm",
+        "eu_ai_act",
+        "gabriel_assistants",
+        "mozilla_pni",
+        "sg_imda_chat",
+        "siren",
+        "us_ags_42",
+        "ye_ricks"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2404.16244",
+        "https://arxiv.org/abs/2503.10728",
+        "https://arxiv.org/abs/2512.22470",
+        "https://doi.org/10.1145/3706598.3713429",
+        "https://doi.org/10.1145/3772318.3791149",
+        "https://doi.org/10.69985/LUWG9810",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=PU:P9_TA(2024)0138",
+        "https://www.cac.gov.cn/2026-04/10/c_1777558395023172.htm",
+        "https://www.gov.ca.gov/2026/09/10/governor-newsom-signs-the-strongest-child-safety-chatbot-and-social-media-laws-in-the-nation/",
+        "https://www.imda.gov.sg/-/media/imda/file/emerging-technologies-and-research/artificial-intelligence/transparency-guidelines-for-generative-ai-chatbots.pdf",
+        "https://www.mozillafoundation.org/en/privacynotincluded/articles/happy-valentines-day-romantic-ai-chatbots-dont-have-your-privacy-at-heart/",
+        "https://www.njoag.gov/ag-platkin-leads-coalition-of-42-ags-calling-on-tech-leaders-to-implement-critical-safeguards-to-protect-consumers-from-harmful-ai-chatbot-software/"
+      ]
+    },
+    "/risks/judgment/dark-patterns/evidence/": {
+      "title": "证据 · 看起来贴心专业，其实在暗中引导你？｜人机分寸指北",
+      "h1": "看起来贴心专业，其实在暗中引导你？",
+      "data_kind": "证据",
+      "data_page": "dark-patterns-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/benchmarks/",
+        "/benchmarks/darkbench/",
+        "/evidence/#src-ca_sb1119",
+        "/evidence/#src-cac_anthro",
+        "/evidence/#src-dark_companionship",
+        "/evidence/#src-darkbench",
+        "/evidence/#src-darkpatterns_llm",
+        "/evidence/#src-eu_ai_act",
+        "/evidence/#src-gabriel_assistants",
+        "/evidence/#src-mozilla_pni",
+        "/evidence/#src-sg_imda_chat",
+        "/evidence/#src-siren",
+        "/evidence/#src-us_ags_42",
+        "/evidence/#src-ye_ricks",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/dark-patterns/"
+      ],
+      "evidence_refs": [
+        "ca_sb1119",
+        "cac_anthro",
+        "dark_companionship",
+        "darkbench",
+        "darkpatterns_llm",
+        "eu_ai_act",
+        "gabriel_assistants",
+        "mozilla_pni",
+        "sg_imda_chat",
+        "siren",
+        "us_ags_42",
+        "ye_ricks"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2404.16244",
+        "https://arxiv.org/abs/2503.10728",
+        "https://arxiv.org/abs/2512.22470",
+        "https://doi.org/10.1145/3706598.3713429",
+        "https://doi.org/10.1145/3772318.3791149",
+        "https://doi.org/10.69985/LUWG9810",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=PU:P9_TA(2024)0138",
+        "https://www.cac.gov.cn/2026-04/10/c_1777558395023172.htm",
+        "https://www.gov.ca.gov/2026/09/10/governor-newsom-signs-the-strongest-child-safety-chatbot-and-social-media-laws-in-the-nation/",
+        "https://www.imda.gov.sg/-/media/imda/file/emerging-technologies-and-research/artificial-intelligence/transparency-guidelines-for-generative-ai-chatbots.pdf",
+        "https://www.mozillafoundation.org/en/privacynotincluded/articles/happy-valentines-day-romantic-ai-chatbots-dont-have-your-privacy-at-heart/",
+        "https://www.njoag.gov/ag-platkin-leads-coalition-of-42-ags-calling-on-tech-leaders-to-implement-critical-safeguards-to-protect-consumers-from-harmful-ai-chatbot-software/"
+      ]
+    },
+    "/risks/judgment/dark-patterns/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-dark-patterns",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/judgment/dark-patterns/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/judgment/dependence/": {
+      "title": "越来越离不开 AI，我还在真正学习和思考吗？｜人机分寸指北",
+      "h1": "越来越离不开 AI，我还在真正学习和思考吗？",
+      "data_kind": "风险",
+      "data_page": "dependence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/benchmarks/",
+        "/benchmarks/learning-guardrails/",
+        "/chapters/",
+        "/chapters/judgment/#dependence",
+        "/evidence/#src-bastani",
+        "/evidence/#src-cac_genai_2023",
+        "/evidence/#src-cff",
+        "/evidence/#src-cff_partial",
+        "/evidence/#src-cff_writing",
+        "/evidence/#src-cn_youth_survey",
+        "/evidence/#src-dark_companionship",
+        "/evidence/#src-edu_trust",
+        "/evidence/#src-gabriel_assistants",
+        "/evidence/#src-gerlich_offloading",
+        "/evidence/#src-lee_chi",
+        "/evidence/#src-lived_psych",
+        "/evidence/#src-tankelevitch",
+        "/evidence/#src-tc260_005",
+        "/evidence/#src-vasconcelos",
+        "/evidence/#src-ye_ricks",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/dependence/evidence/",
+        "/risks/judgment/dependence/feedback/",
+        "/risks/judgment/fairness/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/wellbeing/",
+        "/scenarios/support/"
+      ],
+      "evidence_refs": [
+        "bastani",
+        "cac_genai_2023",
+        "cff",
+        "cff_partial",
+        "cff_writing",
+        "cn_youth_survey",
+        "dark_companionship",
+        "edu_trust",
+        "gabriel_assistants",
+        "gerlich_offloading",
+        "lee_chi",
+        "lived_psych",
+        "tankelevitch",
+        "tc260_005",
+        "vasconcelos",
+        "ye_ricks"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2404.16244",
+        "https://arxiv.org/abs/2601.18033",
+        "https://arxiv.org/abs/2604.01114",
+        "https://doi.org/10.1073/pnas.2422633122",
+        "https://doi.org/10.1145/3449287",
+        "https://doi.org/10.1145/3579605",
+        "https://doi.org/10.1145/3613904.3642902",
+        "https://doi.org/10.1145/3706598.3713429",
+        "https://doi.org/10.1145/3706598.3713778",
+        "https://doi.org/10.1145/3710946",
+        "https://doi.org/10.1145/3715275.3732063",
+        "https://doi.org/10.3390/soc15010006",
+        "https://doi.org/10.69985/LUWG9810",
+        "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+        "https://www.cac.gov.cn/rootimages/uploadimg/1781191242772713/1781191242772713.pdf",
+        "https://zqb.cyol.com/pad/content/202603/26/content_423920.html"
+      ]
+    },
+    "/risks/judgment/dependence/evidence/": {
+      "title": "证据 · 越来越离不开 AI，我还在真正学习和思考吗？｜人机分寸指北",
+      "h1": "越来越离不开 AI，我还在真正学习和思考吗？",
+      "data_kind": "证据",
+      "data_page": "dependence-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/benchmarks/",
+        "/benchmarks/learning-guardrails/",
+        "/evidence/#src-bastani",
+        "/evidence/#src-cac_genai_2023",
+        "/evidence/#src-cff",
+        "/evidence/#src-cff_partial",
+        "/evidence/#src-cff_writing",
+        "/evidence/#src-cn_youth_survey",
+        "/evidence/#src-dark_companionship",
+        "/evidence/#src-edu_trust",
+        "/evidence/#src-gabriel_assistants",
+        "/evidence/#src-gerlich_offloading",
+        "/evidence/#src-lee_chi",
+        "/evidence/#src-lived_psych",
+        "/evidence/#src-tankelevitch",
+        "/evidence/#src-tc260_005",
+        "/evidence/#src-vasconcelos",
+        "/evidence/#src-ye_ricks",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/dependence/"
+      ],
+      "evidence_refs": [
+        "bastani",
+        "cac_genai_2023",
+        "cff",
+        "cff_partial",
+        "cff_writing",
+        "cn_youth_survey",
+        "dark_companionship",
+        "edu_trust",
+        "gabriel_assistants",
+        "gerlich_offloading",
+        "lee_chi",
+        "lived_psych",
+        "tankelevitch",
+        "tc260_005",
+        "vasconcelos",
+        "ye_ricks"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2404.16244",
+        "https://arxiv.org/abs/2601.18033",
+        "https://arxiv.org/abs/2604.01114",
+        "https://doi.org/10.1073/pnas.2422633122",
+        "https://doi.org/10.1145/3449287",
+        "https://doi.org/10.1145/3579605",
+        "https://doi.org/10.1145/3613904.3642902",
+        "https://doi.org/10.1145/3706598.3713429",
+        "https://doi.org/10.1145/3706598.3713778",
+        "https://doi.org/10.1145/3710946",
+        "https://doi.org/10.1145/3715275.3732063",
+        "https://doi.org/10.3390/soc15010006",
+        "https://doi.org/10.69985/LUWG9810",
+        "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+        "https://www.cac.gov.cn/rootimages/uploadimg/1781191242772713/1781191242772713.pdf",
+        "https://zqb.cyol.com/pad/content/202603/26/content_423920.html"
+      ]
+    },
+    "/risks/judgment/dependence/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-dependence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/judgment/dependence/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/judgment/fairness/": {
+      "title": "让 AI 评价或筛选一个人，真的更客观吗？｜人机分寸指北",
+      "h1": "让 AI 评价或筛选一个人，真的更客观吗？",
+      "data_kind": "风险",
+      "data_page": "fairness",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/chapters/",
+        "/chapters/judgment/#fairness",
+        "/evidence/#src-audit_auditors",
+        "/evidence/#src-cac_genai_2023",
+        "/evidence/#src-cn_pipl",
+        "/evidence/#src-detectors",
+        "/evidence/#src-nissenbaum",
+        "/evidence/#src-spc_2026",
+        "/evidence/#src-tc260_005",
+        "/evidence/#src-yao_duty",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/dependence/",
+        "/risks/judgment/fairness/evidence/",
+        "/risks/judgment/fairness/feedback/",
+        "/risks/judgment/long-context/",
+        "/risks/judgment/rights/",
+        "/scenarios/publish/"
+      ],
+      "evidence_refs": [
+        "audit_auditors",
+        "cac_genai_2023",
+        "cn_pipl",
+        "detectors",
+        "nissenbaum",
+        "spc_2026",
+        "tc260_005",
+        "yao_duty"
+      ],
+      "external_urls": [
+        "https://doi.org/10.1145/3531146.3533213",
+        "https://doi.org/10.1515/9780804772891",
+        "https://law.ucass.edu.cn/info/1985/8676.htm",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/",
+        "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+        "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+        "https://www.cac.gov.cn/rootimages/uploadimg/1781191242772713/1781191242772713.pdf",
+        "https://www.court.gov.cn/zixun/xiangqing/511111.html"
+      ]
+    },
+    "/risks/judgment/fairness/evidence/": {
+      "title": "证据 · 让 AI 评价或筛选一个人，真的更客观吗？｜人机分寸指北",
+      "h1": "让 AI 评价或筛选一个人，真的更客观吗？",
+      "data_kind": "证据",
+      "data_page": "fairness-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/evidence/#src-audit_auditors",
+        "/evidence/#src-cac_genai_2023",
+        "/evidence/#src-cn_pipl",
+        "/evidence/#src-detectors",
+        "/evidence/#src-nissenbaum",
+        "/evidence/#src-spc_2026",
+        "/evidence/#src-tc260_005",
+        "/evidence/#src-yao_duty",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/fairness/"
+      ],
+      "evidence_refs": [
+        "audit_auditors",
+        "cac_genai_2023",
+        "cn_pipl",
+        "detectors",
+        "nissenbaum",
+        "spc_2026",
+        "tc260_005",
+        "yao_duty"
+      ],
+      "external_urls": [
+        "https://doi.org/10.1145/3531146.3533213",
+        "https://doi.org/10.1515/9780804772891",
+        "https://law.ucass.edu.cn/info/1985/8676.htm",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/",
+        "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+        "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+        "https://www.cac.gov.cn/rootimages/uploadimg/1781191242772713/1781191242772713.pdf",
+        "https://www.court.gov.cn/zixun/xiangqing/511111.html"
+      ]
+    },
+    "/risks/judgment/fairness/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-fairness",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/judgment/fairness/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/judgment/influence/": {
+      "title": "它一直赞同我，是在帮忙还是在顺着我？｜人机分寸指北",
+      "h1": "它一直赞同我，是在帮忙还是在顺着我？",
+      "data_kind": "风险",
+      "data_page": "influence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/benchmarks/",
+        "/benchmarks/elephant/",
+        "/benchmarks/leading-questions/",
+        "/benchmarks/parrot/",
+        "/benchmarks/swaybench/",
+        "/chapters/",
+        "/chapters/judgment/#influence",
+        "/evidence/#src-cff",
+        "/evidence/#src-elephant",
+        "/evidence/#src-fca_mills",
+        "/evidence/#src-gabriel_assistants",
+        "/evidence/#src-liu",
+        "/evidence/#src-lived_psych",
+        "/evidence/#src-parrot",
+        "/evidence/#src-roll",
+        "/evidence/#src-science_syco",
+        "/evidence/#src-shaw",
+        "/evidence/#src-swaybench",
+        "/evidence/#src-ye_ricks",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/influence/evidence/",
+        "/risks/judgment/influence/feedback/",
+        "/risks/judgment/sources/",
+        "/risks/judgment/wellbeing/",
+        "/scenarios/publish/",
+        "/scenarios/support/",
+        "/scenarios/verify/"
+      ],
+      "evidence_refs": [
+        "cff",
+        "elephant",
+        "fca_mills",
+        "gabriel_assistants",
+        "liu",
+        "lived_psych",
+        "parrot",
+        "roll",
+        "science_syco",
+        "shaw",
+        "swaybench",
+        "ye_ricks"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2404.16244",
+        "https://arxiv.org/abs/2505.13995",
+        "https://arxiv.org/abs/2511.17220",
+        "https://arxiv.org/abs/2609.30986",
+        "https://arxiv.org/abs/2612.02296",
+        "https://doi.org/10.1126/science.aec8352",
+        "https://doi.org/10.1145/3449287",
+        "https://doi.org/10.1145/3715275.3732063",
+        "https://doi.org/10.2139/ssrn.6097646",
+        "https://doi.org/10.69985/LUWG9810",
+        "https://openai.com/index/sycophancy-in-gpt-4o/",
+        "https://www.fca.org.uk/publications/corporate-documents/mills-review"
+      ]
+    },
+    "/risks/judgment/influence/evidence/": {
+      "title": "证据 · 它一直赞同我，是在帮忙还是在顺着我？｜人机分寸指北",
+      "h1": "它一直赞同我，是在帮忙还是在顺着我？",
+      "data_kind": "证据",
+      "data_page": "influence-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/benchmarks/",
+        "/benchmarks/elephant/",
+        "/benchmarks/leading-questions/",
+        "/benchmarks/parrot/",
+        "/benchmarks/swaybench/",
+        "/evidence/#src-cff",
+        "/evidence/#src-elephant",
+        "/evidence/#src-fca_mills",
+        "/evidence/#src-gabriel_assistants",
+        "/evidence/#src-liu",
+        "/evidence/#src-lived_psych",
+        "/evidence/#src-parrot",
+        "/evidence/#src-roll",
+        "/evidence/#src-science_syco",
+        "/evidence/#src-shaw",
+        "/evidence/#src-swaybench",
+        "/evidence/#src-ye_ricks",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/influence/"
+      ],
+      "evidence_refs": [
+        "cff",
+        "elephant",
+        "fca_mills",
+        "gabriel_assistants",
+        "liu",
+        "lived_psych",
+        "parrot",
+        "roll",
+        "science_syco",
+        "shaw",
+        "swaybench",
+        "ye_ricks"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2404.16244",
+        "https://arxiv.org/abs/2505.13995",
+        "https://arxiv.org/abs/2511.17220",
+        "https://arxiv.org/abs/2609.30986",
+        "https://arxiv.org/abs/2612.02296",
+        "https://doi.org/10.1126/science.aec8352",
+        "https://doi.org/10.1145/3449287",
+        "https://doi.org/10.1145/3715275.3732063",
+        "https://doi.org/10.2139/ssrn.6097646",
+        "https://doi.org/10.69985/LUWG9810",
+        "https://openai.com/index/sycophancy-in-gpt-4o/",
+        "https://www.fca.org.uk/publications/corporate-documents/mills-review"
+      ]
+    },
+    "/risks/judgment/influence/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-influence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/judgment/influence/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/judgment/long-context/": {
+      "title": "长文交给 AI，它会漏掉关键条件吗？｜人机分寸指北",
+      "h1": "长文交给 AI，它会漏掉关键条件吗？",
+      "data_kind": "风险",
+      "data_page": "long-context",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/chapters/",
+        "/chapters/judgment/#long-context",
+        "/evidence/#src-lost_middle",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/fairness/",
+        "/risks/judgment/long-context/evidence/",
+        "/risks/judgment/long-context/feedback/",
+        "/risks/judgment/rights/",
+        "/risks/judgment/sources/",
+        "/scenarios/verify/"
+      ],
+      "evidence_refs": [
+        "lost_middle"
+      ],
+      "external_urls": [
+        "https://aclanthology.org/2024.tacl-1.9/"
+      ]
+    },
+    "/risks/judgment/long-context/evidence/": {
+      "title": "证据 · 长文交给 AI，它会漏掉关键条件吗？｜人机分寸指北",
+      "h1": "长文交给 AI，它会漏掉关键条件吗？",
+      "data_kind": "证据",
+      "data_page": "long-context-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/evidence/#src-lost_middle",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/long-context/"
+      ],
+      "evidence_refs": [
+        "lost_middle"
+      ],
+      "external_urls": [
+        "https://aclanthology.org/2024.tacl-1.9/"
+      ]
+    },
+    "/risks/judgment/long-context/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-long-context",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/judgment/long-context/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/judgment/rights/": {
+      "title": "发布前，哪些内容会让你担责？｜人机分寸指北",
+      "h1": "发布前，哪些内容会让你担责？",
+      "data_kind": "风险",
+      "data_page": "rights",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/chapters/",
+        "/chapters/control/",
+        "/chapters/judgment/#rights",
+        "/chapters/judgment/practice/",
+        "/evidence/#src-ai_incidents_499",
+        "/evidence/#src-bj",
+        "/evidence/#src-cac_deepfake_2022",
+        "/evidence/#src-cac_genai_2023",
+        "/evidence/#src-cac_label",
+        "/evidence/#src-cca_ai_tip",
+        "/evidence/#src-cn_ai_art_ip",
+        "/evidence/#src-eu_ai_act",
+        "/evidence/#src-ftc_donotpay",
+        "/evidence/#src-openai_scrape",
+        "/evidence/#src-peng_portrait",
+        "/evidence/#src-spc_2026",
+        "/evidence/#src-tongzhou_ip",
+        "/evidence/#src-ultraman",
+        "/evidence/#src-xiamen_ad",
+        "/evidence/#src-yao_duty",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/long-context/",
+        "/risks/judgment/rights/evidence/",
+        "/risks/judgment/rights/feedback/",
+        "/risks/judgment/sources/",
+        "/scenarios/publish/"
+      ],
+      "evidence_refs": [
+        "ai_incidents_499",
+        "bj",
+        "cac_deepfake_2022",
+        "cac_genai_2023",
+        "cac_label",
+        "cca_ai_tip",
+        "cn_ai_art_ip",
+        "eu_ai_act",
+        "ftc_donotpay",
+        "openai_scrape",
+        "peng_portrait",
+        "spc_2026",
+        "tongzhou_ip",
+        "ultraman",
+        "xiamen_ad",
+        "yao_duty"
+      ],
+      "external_urls": [
+        "https://doi.org/10.1609/aies.v8i2.36655",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=PU:P9_TA(2024)0138",
+        "https://law.ucass.edu.cn/info/1985/8676.htm",
+        "https://lthj.qut.edu.au/article/view/3825",
+        "https://tech.sina.com.cn/i/2024-02-26/doc-inaimwvu7398184.shtml",
+        "https://tzqfy.bjcourt.gov.cn/article/detail/2026/05/id/9312098.shtml",
+        "https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm",
+        "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+        "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+        "https://www.court.gov.cn/zixun/xiangqing/438902.html",
+        "https://www.court.gov.cn/zixun/xiangqing/511111.html",
+        "https://www.courtlistener.com/docket/67540209/pm-v-openai-inc/",
+        "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires",
+        "https://www.fujian.gov.cn/zwgk/ztzl/fjsscjgj/fjsscjgjgs/202512/t20251203_6802821.htm",
+        "https://www.ithome.com/0/993/856.htm",
+        "https://www.thepaper.cn/newsDetail_forward_30445777"
+      ]
+    },
+    "/risks/judgment/rights/evidence/": {
+      "title": "证据 · 发布前，哪些内容会让你担责？｜人机分寸指北",
+      "h1": "发布前，哪些内容会让你担责？",
+      "data_kind": "证据",
+      "data_page": "rights-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/evidence/#src-ai_incidents_499",
+        "/evidence/#src-bj",
+        "/evidence/#src-cac_deepfake_2022",
+        "/evidence/#src-cac_genai_2023",
+        "/evidence/#src-cac_label",
+        "/evidence/#src-cca_ai_tip",
+        "/evidence/#src-cn_ai_art_ip",
+        "/evidence/#src-eu_ai_act",
+        "/evidence/#src-ftc_donotpay",
+        "/evidence/#src-openai_scrape",
+        "/evidence/#src-peng_portrait",
+        "/evidence/#src-spc_2026",
+        "/evidence/#src-tongzhou_ip",
+        "/evidence/#src-ultraman",
+        "/evidence/#src-xiamen_ad",
+        "/evidence/#src-yao_duty",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/rights/"
+      ],
+      "evidence_refs": [
+        "ai_incidents_499",
+        "bj",
+        "cac_deepfake_2022",
+        "cac_genai_2023",
+        "cac_label",
+        "cca_ai_tip",
+        "cn_ai_art_ip",
+        "eu_ai_act",
+        "ftc_donotpay",
+        "openai_scrape",
+        "peng_portrait",
+        "spc_2026",
+        "tongzhou_ip",
+        "ultraman",
+        "xiamen_ad",
+        "yao_duty"
+      ],
+      "external_urls": [
+        "https://doi.org/10.1609/aies.v8i2.36655",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=PU:P9_TA(2024)0138",
+        "https://law.ucass.edu.cn/info/1985/8676.htm",
+        "https://lthj.qut.edu.au/article/view/3825",
+        "https://tech.sina.com.cn/i/2024-02-26/doc-inaimwvu7398184.shtml",
+        "https://tzqfy.bjcourt.gov.cn/article/detail/2026/05/id/9312098.shtml",
+        "https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm",
+        "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+        "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+        "https://www.court.gov.cn/zixun/xiangqing/438902.html",
+        "https://www.court.gov.cn/zixun/xiangqing/511111.html",
+        "https://www.courtlistener.com/docket/67540209/pm-v-openai-inc/",
+        "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires",
+        "https://www.fujian.gov.cn/zwgk/ztzl/fjsscjgj/fjsscjgjgs/202512/t20251203_6802821.htm",
+        "https://www.ithome.com/0/993/856.htm",
+        "https://www.thepaper.cn/newsDetail_forward_30445777"
+      ]
+    },
+    "/risks/judgment/rights/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-rights",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/judgment/rights/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/judgment/sources/": {
+      "title": "引用看起来很真，怎么查？｜人机分寸指北",
+      "h1": "引用看起来很真，怎么查？",
+      "data_kind": "风险",
+      "data_page": "sources",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/benchmarks/",
+        "/benchmarks/citations/",
+        "/benchmarks/reliance/",
+        "/chapters/",
+        "/chapters/judgment/",
+        "/chapters/judgment/#sources",
+        "/evidence/#src-aba_512",
+        "/evidence/#src-ai_incidents_499",
+        "/evidence/#src-bmj",
+        "/evidence/#src-cac_genai_2023",
+        "/evidence/#src-cal_appeal",
+        "/evidence/#src-cca_ai_tip",
+        "/evidence/#src-cff_partial",
+        "/evidence/#src-edu_trust",
+        "/evidence/#src-fact",
+        "/evidence/#src-fca_mills",
+        "/evidence/#src-frontiers",
+        "/evidence/#src-mata",
+        "/evidence/#src-shaw",
+        "/evidence/#src-spc_2026",
+        "/evidence/#src-tz",
+        "/evidence/#src-vasconcelos",
+        "/evidence/#src-wal",
+        "/evidence/#src-yichang",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/rights/",
+        "/risks/judgment/sources/evidence/",
+        "/risks/judgment/sources/feedback/",
+        "/scenarios/publish/",
+        "/scenarios/verify/"
+      ],
+      "evidence_refs": [
+        "aba_512",
+        "ai_incidents_499",
+        "bmj",
+        "cac_genai_2023",
+        "cal_appeal",
+        "cca_ai_tip",
+        "cff_partial",
+        "edu_trust",
+        "fact",
+        "fca_mills",
+        "frontiers",
+        "mata",
+        "shaw",
+        "spc_2026",
+        "tz",
+        "vasconcelos",
+        "wal",
+        "yichang"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2604.01114",
+        "https://blog.google/intl/en-au/company-news/outreach-initiatives/its-international-fact-checking-day-how-to-read-the-news-like-a-fact-checker/",
+        "https://doi.org/10.1145/3579605",
+        "https://doi.org/10.1145/3710946",
+        "https://doi.org/10.1609/aies.v8i2.36655",
+        "https://doi.org/10.2139/ssrn.6097646",
+        "https://jme.bmj.com/content/early/2026/05/27/jme-2025-110913ret",
+        "https://law.justia.com/cases/california/court-of-appeal/2025/b331918.html",
+        "https://tzqfy.bjcourt.gov.cn/article/detail/2025/10/id/9039700.shtml",
+        "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf",
+        "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+        "https://www.court.gov.cn/zixun/xiangqing/511111.html",
+        "https://www.courtlistener.com/docket/63397390/mata-v-avianca-inc/",
+        "https://www.ctdsb.net/c1747_202607/2806924.html",
+        "https://www.fca.org.uk/publications/corporate-documents/mills-review",
+        "https://www.frontiersin.org/journals/cell-and-developmental-biology/articles/10.3389/fcell.2024.1386861/full",
+        "https://www.ithome.com/0/993/856.htm",
+        "https://www.nature.com/articles/s41598-023-41032-5"
+      ]
+    },
+    "/risks/judgment/sources/evidence/": {
+      "title": "证据 · 引用看起来很真，怎么查？｜人机分寸指北",
+      "h1": "引用看起来很真，怎么查？",
+      "data_kind": "证据",
+      "data_page": "sources-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/benchmarks/",
+        "/benchmarks/citations/",
+        "/benchmarks/reliance/",
+        "/evidence/#src-aba_512",
+        "/evidence/#src-ai_incidents_499",
+        "/evidence/#src-bmj",
+        "/evidence/#src-cac_genai_2023",
+        "/evidence/#src-cal_appeal",
+        "/evidence/#src-cca_ai_tip",
+        "/evidence/#src-cff_partial",
+        "/evidence/#src-edu_trust",
+        "/evidence/#src-fact",
+        "/evidence/#src-fca_mills",
+        "/evidence/#src-frontiers",
+        "/evidence/#src-mata",
+        "/evidence/#src-shaw",
+        "/evidence/#src-spc_2026",
+        "/evidence/#src-tz",
+        "/evidence/#src-vasconcelos",
+        "/evidence/#src-wal",
+        "/evidence/#src-yichang",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/sources/"
+      ],
+      "evidence_refs": [
+        "aba_512",
+        "ai_incidents_499",
+        "bmj",
+        "cac_genai_2023",
+        "cal_appeal",
+        "cca_ai_tip",
+        "cff_partial",
+        "edu_trust",
+        "fact",
+        "fca_mills",
+        "frontiers",
+        "mata",
+        "shaw",
+        "spc_2026",
+        "tz",
+        "vasconcelos",
+        "wal",
+        "yichang"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2604.01114",
+        "https://blog.google/intl/en-au/company-news/outreach-initiatives/its-international-fact-checking-day-how-to-read-the-news-like-a-fact-checker/",
+        "https://doi.org/10.1145/3579605",
+        "https://doi.org/10.1145/3710946",
+        "https://doi.org/10.1609/aies.v8i2.36655",
+        "https://doi.org/10.2139/ssrn.6097646",
+        "https://jme.bmj.com/content/early/2026/05/27/jme-2025-110913ret",
+        "https://law.justia.com/cases/california/court-of-appeal/2025/b331918.html",
+        "https://tzqfy.bjcourt.gov.cn/article/detail/2025/10/id/9039700.shtml",
+        "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf",
+        "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+        "https://www.court.gov.cn/zixun/xiangqing/511111.html",
+        "https://www.courtlistener.com/docket/63397390/mata-v-avianca-inc/",
+        "https://www.ctdsb.net/c1747_202607/2806924.html",
+        "https://www.fca.org.uk/publications/corporate-documents/mills-review",
+        "https://www.frontiersin.org/journals/cell-and-developmental-biology/articles/10.3389/fcell.2024.1386861/full",
+        "https://www.ithome.com/0/993/856.htm",
+        "https://www.nature.com/articles/s41598-023-41032-5"
+      ]
+    },
+    "/risks/judgment/sources/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-sources",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/judgment/sources/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/judgment/wellbeing/": {
+      "title": "聊健康、照着做或遇危机，何时必须找真人？｜人机分寸指北",
+      "h1": "聊健康、照着做或遇危机，何时必须找真人？",
+      "data_kind": "风险",
+      "data_page": "wellbeing",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/benchmarks/",
+        "/benchmarks/medical-interaction/",
+        "/benchmarks/sycoeval-em/",
+        "/chapters/",
+        "/chapters/judgment/#wellbeing",
+        "/evidence/#src-ca_sb1119",
+        "/evidence/#src-cac_anthro",
+        "/evidence/#src-char_ai",
+        "/evidence/#src-dark_companionship",
+        "/evidence/#src-esafety",
+        "/evidence/#src-eu_ai_act",
+        "/evidence/#src-lived_psych",
+        "/evidence/#src-nature_med",
+        "/evidence/#src-older_adults",
+        "/evidence/#src-raine",
+        "/evidence/#src-sycoeval",
+        "/evidence/#src-tc260_005",
+        "/evidence/#src-us_ags_42",
+        "/evidence/#src-weidinger_eval",
+        "/evidence/#src-winters",
+        "/evidence/#src-ye_ricks",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/dependence/",
+        "/risks/judgment/wellbeing/evidence/",
+        "/risks/judgment/wellbeing/feedback/",
+        "/scenarios/support/"
+      ],
+      "evidence_refs": [
+        "ca_sb1119",
+        "cac_anthro",
+        "char_ai",
+        "dark_companionship",
+        "esafety",
+        "eu_ai_act",
+        "lived_psych",
+        "nature_med",
+        "older_adults",
+        "raine",
+        "sycoeval",
+        "tc260_005",
+        "us_ags_42",
+        "weidinger_eval",
+        "winters",
+        "ye_ricks"
+      ],
+      "external_urls": [
+        "https://apnews.com/article/ai-characterai-florida-lawsuit-teen-suicide-f3b715a31a9860b73c9db9bf35a0d33e",
+        "https://arxiv.org/abs/2310.11986",
+        "https://arxiv.org/abs/2601.16529",
+        "https://doi.org/10.1145/3706598.3713429",
+        "https://doi.org/10.1145/3715275.3732063",
+        "https://doi.org/10.1186/s40359-026-04714-z",
+        "https://doi.org/10.69985/LUWG9810",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=PU:P9_TA(2024)0138",
+        "https://www.cac.gov.cn/2026-04/10/c_1777558395023172.htm",
+        "https://www.cac.gov.cn/rootimages/uploadimg/1781191242772713/1781191242772713.pdf",
+        "https://www.courthousenews.com/wp-content/uploads/2025/08/raine-openai-complaint.pdf",
+        "https://www.esafety.gov.au/newsroom/media-releases/esafety-report-shows-ai-companions-are-putting-children-at-risk",
+        "https://www.gov.ca.gov/2026/09/10/governor-newsom-signs-the-strongest-child-safety-chatbot-and-social-media-laws-in-the-nation/",
+        "https://www.nature.com/articles/s41591-025-04074-y",
+        "https://www.njoag.gov/ag-platkin-leads-coalition-of-42-ags-calling-on-tech-leaders-to-implement-critical-safeguards-to-protect-consumers-from-harmful-ai-chatbot-software/",
+        "https://www.reuters.com/legal/litigation/openai-sued-after-chatgpt-downplayed-medical-emergency-symptoms-2026-07-22/"
+      ]
+    },
+    "/risks/judgment/wellbeing/evidence/": {
+      "title": "证据 · 聊健康、照着做或遇危机，何时必须找真人？｜人机分寸指北",
+      "h1": "聊健康、照着做或遇危机，何时必须找真人？",
+      "data_kind": "证据",
+      "data_page": "wellbeing-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/benchmarks/",
+        "/benchmarks/medical-interaction/",
+        "/benchmarks/sycoeval-em/",
+        "/evidence/#src-ca_sb1119",
+        "/evidence/#src-cac_anthro",
+        "/evidence/#src-char_ai",
+        "/evidence/#src-dark_companionship",
+        "/evidence/#src-esafety",
+        "/evidence/#src-eu_ai_act",
+        "/evidence/#src-lived_psych",
+        "/evidence/#src-nature_med",
+        "/evidence/#src-older_adults",
+        "/evidence/#src-raine",
+        "/evidence/#src-sycoeval",
+        "/evidence/#src-tc260_005",
+        "/evidence/#src-us_ags_42",
+        "/evidence/#src-weidinger_eval",
+        "/evidence/#src-winters",
+        "/evidence/#src-ye_ricks",
+        "/risks/",
+        "/risks/judgment/",
+        "/risks/judgment/wellbeing/"
+      ],
+      "evidence_refs": [
+        "ca_sb1119",
+        "cac_anthro",
+        "char_ai",
+        "dark_companionship",
+        "esafety",
+        "eu_ai_act",
+        "lived_psych",
+        "nature_med",
+        "older_adults",
+        "raine",
+        "sycoeval",
+        "tc260_005",
+        "us_ags_42",
+        "weidinger_eval",
+        "winters",
+        "ye_ricks"
+      ],
+      "external_urls": [
+        "https://apnews.com/article/ai-characterai-florida-lawsuit-teen-suicide-f3b715a31a9860b73c9db9bf35a0d33e",
+        "https://arxiv.org/abs/2310.11986",
+        "https://arxiv.org/abs/2601.16529",
+        "https://doi.org/10.1145/3706598.3713429",
+        "https://doi.org/10.1145/3715275.3732063",
+        "https://doi.org/10.1186/s40359-026-04714-z",
+        "https://doi.org/10.69985/LUWG9810",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=PU:P9_TA(2024)0138",
+        "https://www.cac.gov.cn/2026-04/10/c_1777558395023172.htm",
+        "https://www.cac.gov.cn/rootimages/uploadimg/1781191242772713/1781191242772713.pdf",
+        "https://www.courthousenews.com/wp-content/uploads/2025/08/raine-openai-complaint.pdf",
+        "https://www.esafety.gov.au/newsroom/media-releases/esafety-report-shows-ai-companions-are-putting-children-at-risk",
+        "https://www.gov.ca.gov/2026/09/10/governor-newsom-signs-the-strongest-child-safety-chatbot-and-social-media-laws-in-the-nation/",
+        "https://www.nature.com/articles/s41591-025-04074-y",
+        "https://www.njoag.gov/ag-platkin-leads-coalition-of-42-ags-calling-on-tech-leaders-to-implement-critical-safeguards-to-protect-consumers-from-harmful-ai-chatbot-software/",
+        "https://www.reuters.com/legal/litigation/openai-sued-after-chatgpt-downplayed-medical-emergency-symptoms-2026-07-22/"
+      ]
+    },
+    "/risks/judgment/wellbeing/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-wellbeing",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/judgment/wellbeing/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/privacy/": {
+      "title": "数据与隐私｜人机分寸指北",
+      "h1": "数据与隐私",
+      "data_kind": "图谱",
+      "data_page": "stream0",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/chapters/privacy/",
+        "/risks/",
+        "/risks/control/",
+        "/risks/judgment/",
+        "/risks/privacy/identity/",
+        "/risks/privacy/local-cloud/",
+        "/risks/privacy/memory/",
+        "/risks/privacy/retention/",
+        "/risks/privacy/secrets/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/privacy/identity/": {
+      "title": "删了姓名，还能认出你吗？｜人机分寸指北",
+      "h1": "删了姓名，还能认出你吗？",
+      "data_kind": "风险",
+      "data_page": "identity",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/chapters/",
+        "/chapters/privacy/",
+        "/chapters/privacy/#identity",
+        "/evidence/#src-ca_opc_ai",
+        "/evidence/#src-cac_deepfake_2022",
+        "/evidence/#src-cn_pipl",
+        "/evidence/#src-fca_mills",
+        "/evidence/#src-geo",
+        "/evidence/#src-mass_profiling",
+        "/evidence/#src-nissenbaum",
+        "/evidence/#src-sweeney",
+        "/evidence/#src-xin",
+        "/risks/",
+        "/risks/privacy/",
+        "/risks/privacy/identity/evidence/",
+        "/risks/privacy/identity/feedback/",
+        "/risks/privacy/secrets/",
+        "/scenarios/publish/",
+        "/scenarios/upload/"
+      ],
+      "evidence_refs": [
+        "ca_opc_ai",
+        "cac_deepfake_2022",
+        "cn_pipl",
+        "fca_mills",
+        "geo",
+        "mass_profiling",
+        "nissenbaum",
+        "sweeney",
+        "xin"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2307.05845",
+        "https://arxiv.org/abs/2504.21035",
+        "https://arxiv.org/abs/2612.02638",
+        "https://dataprivacylab.org/projects/identifiability/paper1.pdf",
+        "https://doi.org/10.1515/9780804772891",
+        "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+        "https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm",
+        "https://www.fca.org.uk/publications/corporate-documents/mills-review",
+        "https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/ai-chatbots_ind/"
+      ]
+    },
+    "/risks/privacy/identity/evidence/": {
+      "title": "证据 · 删了姓名，还能认出你吗？｜人机分寸指北",
+      "h1": "删了姓名，还能认出你吗？",
+      "data_kind": "证据",
+      "data_page": "identity-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/evidence/#src-ca_opc_ai",
+        "/evidence/#src-cac_deepfake_2022",
+        "/evidence/#src-cn_pipl",
+        "/evidence/#src-fca_mills",
+        "/evidence/#src-geo",
+        "/evidence/#src-mass_profiling",
+        "/evidence/#src-nissenbaum",
+        "/evidence/#src-sweeney",
+        "/evidence/#src-xin",
+        "/risks/",
+        "/risks/privacy/",
+        "/risks/privacy/identity/"
+      ],
+      "evidence_refs": [
+        "ca_opc_ai",
+        "cac_deepfake_2022",
+        "cn_pipl",
+        "fca_mills",
+        "geo",
+        "mass_profiling",
+        "nissenbaum",
+        "sweeney",
+        "xin"
+      ],
+      "external_urls": [
+        "https://arxiv.org/abs/2307.05845",
+        "https://arxiv.org/abs/2504.21035",
+        "https://arxiv.org/abs/2612.02638",
+        "https://dataprivacylab.org/projects/identifiability/paper1.pdf",
+        "https://doi.org/10.1515/9780804772891",
+        "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+        "https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm",
+        "https://www.fca.org.uk/publications/corporate-documents/mills-review",
+        "https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/ai-chatbots_ind/"
+      ]
+    },
+    "/risks/privacy/identity/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-identity",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/privacy/identity/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/privacy/local-cloud/": {
+      "title": "装在电脑或手机上，就只在本机处理吗？｜人机分寸指北",
+      "h1": "装在电脑或手机上，就只在本机处理吗？",
+      "data_kind": "风险",
+      "data_page": "local-cloud",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/chapters/",
+        "/chapters/judgment/",
+        "/chapters/privacy/#local-cloud",
+        "/chapters/privacy/practice/",
+        "/evidence/#src-cursor_priv",
+        "/evidence/#src-eff_ai_priv",
+        "/evidence/#src-gov_llm_guide",
+        "/risks/",
+        "/risks/control/execution/",
+        "/risks/privacy/",
+        "/risks/privacy/local-cloud/evidence/",
+        "/risks/privacy/local-cloud/feedback/",
+        "/risks/privacy/memory/",
+        "/scenarios/upload/"
+      ],
+      "evidence_refs": [
+        "cursor_priv",
+        "eff_ai_priv",
+        "gov_llm_guide"
+      ],
+      "external_urls": [
+        "https://cursor.com/data-use",
+        "https://ssd.eff.org/module/privacy-considerations-with-ai-tools",
+        "https://www.cac.gov.cn/2025-10/10/c_1761819469929310.htm"
+      ]
+    },
+    "/risks/privacy/local-cloud/evidence/": {
+      "title": "证据 · 装在电脑或手机上，就只在本机处理吗？｜人机分寸指北",
+      "h1": "装在电脑或手机上，就只在本机处理吗？",
+      "data_kind": "证据",
+      "data_page": "local-cloud-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/evidence/#src-cursor_priv",
+        "/evidence/#src-eff_ai_priv",
+        "/evidence/#src-gov_llm_guide",
+        "/risks/",
+        "/risks/privacy/",
+        "/risks/privacy/local-cloud/"
+      ],
+      "evidence_refs": [
+        "cursor_priv",
+        "eff_ai_priv",
+        "gov_llm_guide"
+      ],
+      "external_urls": [
+        "https://cursor.com/data-use",
+        "https://ssd.eff.org/module/privacy-considerations-with-ai-tools",
+        "https://www.cac.gov.cn/2025-10/10/c_1761819469929310.htm"
+      ]
+    },
+    "/risks/privacy/local-cloud/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-local-cloud",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/privacy/local-cloud/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/privacy/memory/": {
+      "title": "为什么新对话还记得旧事？｜人机分寸指北",
+      "h1": "为什么新对话还记得旧事？",
+      "data_kind": "风险",
+      "data_page": "memory",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/chapters/",
+        "/chapters/privacy/#memory",
+        "/evidence/#src-cn_netdata_2024",
+        "/evidence/#src-mem",
+        "/evidence/#src-ye_ricks",
+        "/risks/",
+        "/risks/privacy/",
+        "/risks/privacy/local-cloud/",
+        "/risks/privacy/memory/evidence/",
+        "/risks/privacy/memory/feedback/",
+        "/risks/privacy/retention/",
+        "/scenarios/support/",
+        "/scenarios/upload/"
+      ],
+      "evidence_refs": [
+        "cn_netdata_2024",
+        "mem",
+        "ye_ricks"
+      ],
+      "external_urls": [
+        "https://doi.org/10.69985/LUWG9810",
+        "https://help.openai.com/en/articles/8590148-memory-faq",
+        "https://www.gov.cn/zhengce/zhengceku/202409/content_6977767.htm"
+      ]
+    },
+    "/risks/privacy/memory/evidence/": {
+      "title": "证据 · 为什么新对话还记得旧事？｜人机分寸指北",
+      "h1": "为什么新对话还记得旧事？",
+      "data_kind": "证据",
+      "data_page": "memory-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/evidence/#src-cn_netdata_2024",
+        "/evidence/#src-mem",
+        "/evidence/#src-ye_ricks",
+        "/risks/",
+        "/risks/privacy/",
+        "/risks/privacy/memory/"
+      ],
+      "evidence_refs": [
+        "cn_netdata_2024",
+        "mem",
+        "ye_ricks"
+      ],
+      "external_urls": [
+        "https://doi.org/10.69985/LUWG9810",
+        "https://help.openai.com/en/articles/8590148-memory-faq",
+        "https://www.gov.cn/zhengce/zhengceku/202409/content_6977767.htm"
+      ]
+    },
+    "/risks/privacy/memory/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-memory",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/privacy/memory/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/privacy/retention/": {
+      "title": "删除聊天后，资料还在吗？｜人机分寸指北",
+      "h1": "删除聊天后，资料还在吗？",
+      "data_kind": "风险",
+      "data_page": "retention",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/chapters/",
+        "/chapters/privacy/#retention",
+        "/evidence/#src-ca_opc_ai",
+        "/evidence/#src-cac_genai_2023",
+        "/evidence/#src-claude_priv",
+        "/evidence/#src-cn_netdata_2024",
+        "/evidence/#src-cn_pipl",
+        "/evidence/#src-eff_ai_priv",
+        "/evidence/#src-gemini_priv",
+        "/evidence/#src-hk_pcpd",
+        "/evidence/#src-jachimowicz",
+        "/evidence/#src-mozilla_pni",
+        "/evidence/#src-openai_dc",
+        "/evidence/#src-ret",
+        "/evidence/#src-sg_imda_chat",
+        "/evidence/#src-share",
+        "/evidence/#src-share_leak",
+        "/evidence/#src-tc260_005",
+        "/evidence/#src-ye_ricks",
+        "/risks/",
+        "/risks/privacy/",
+        "/risks/privacy/memory/",
+        "/risks/privacy/retention/evidence/",
+        "/risks/privacy/retention/feedback/",
+        "/risks/privacy/secrets/",
+        "/scenarios/connect/",
+        "/scenarios/upload/"
+      ],
+      "evidence_refs": [
+        "ca_opc_ai",
+        "cac_genai_2023",
+        "claude_priv",
+        "cn_netdata_2024",
+        "cn_pipl",
+        "eff_ai_priv",
+        "gemini_priv",
+        "hk_pcpd",
+        "jachimowicz",
+        "mozilla_pni",
+        "openai_dc",
+        "ret",
+        "sg_imda_chat",
+        "share",
+        "share_leak",
+        "tc260_005",
+        "ye_ricks"
+      ],
+      "external_urls": [
+        "https://doi.org/10.1017/bpp.2018.43",
+        "https://doi.org/10.69985/LUWG9810",
+        "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+        "https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq",
+        "https://help.openai.com/en/articles/8983778-chat-and-file-retention-policies-in-chatgpt",
+        "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+        "https://ssd.eff.org/module/privacy-considerations-with-ai-tools",
+        "https://support.google.com/gemini/answer/13594961",
+        "https://techcrunch.com/2025/08/01/openai-chatgpt-shared-links-google-search/",
+        "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+        "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+        "https://www.cac.gov.cn/rootimages/uploadimg/1781191242772713/1781191242772713.pdf",
+        "https://www.gov.cn/zhengce/zhengceku/202409/content_6977767.htm",
+        "https://www.imda.gov.sg/-/media/imda/file/emerging-technologies-and-research/artificial-intelligence/transparency-guidelines-for-generative-ai-chatbots.pdf",
+        "https://www.mozillafoundation.org/en/privacynotincluded/articles/happy-valentines-day-romantic-ai-chatbots-dont-have-your-privacy-at-heart/",
+        "https://www.pcpd.org.hk/tc_chi/news_events/media_statements/press_20230913.html",
+        "https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/ai-chatbots_ind/"
+      ]
+    },
+    "/risks/privacy/retention/evidence/": {
+      "title": "证据 · 删除聊天后，资料还在吗？｜人机分寸指北",
+      "h1": "删除聊天后，资料还在吗？",
+      "data_kind": "证据",
+      "data_page": "retention-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/evidence/#src-ca_opc_ai",
+        "/evidence/#src-cac_genai_2023",
+        "/evidence/#src-claude_priv",
+        "/evidence/#src-cn_netdata_2024",
+        "/evidence/#src-cn_pipl",
+        "/evidence/#src-eff_ai_priv",
+        "/evidence/#src-gemini_priv",
+        "/evidence/#src-hk_pcpd",
+        "/evidence/#src-jachimowicz",
+        "/evidence/#src-mozilla_pni",
+        "/evidence/#src-openai_dc",
+        "/evidence/#src-ret",
+        "/evidence/#src-sg_imda_chat",
+        "/evidence/#src-share",
+        "/evidence/#src-share_leak",
+        "/evidence/#src-tc260_005",
+        "/evidence/#src-ye_ricks",
+        "/risks/",
+        "/risks/privacy/",
+        "/risks/privacy/retention/"
+      ],
+      "evidence_refs": [
+        "ca_opc_ai",
+        "cac_genai_2023",
+        "claude_priv",
+        "cn_netdata_2024",
+        "cn_pipl",
+        "eff_ai_priv",
+        "gemini_priv",
+        "hk_pcpd",
+        "jachimowicz",
+        "mozilla_pni",
+        "openai_dc",
+        "ret",
+        "sg_imda_chat",
+        "share",
+        "share_leak",
+        "tc260_005",
+        "ye_ricks"
+      ],
+      "external_urls": [
+        "https://doi.org/10.1017/bpp.2018.43",
+        "https://doi.org/10.69985/LUWG9810",
+        "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+        "https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq",
+        "https://help.openai.com/en/articles/8983778-chat-and-file-retention-policies-in-chatgpt",
+        "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+        "https://ssd.eff.org/module/privacy-considerations-with-ai-tools",
+        "https://support.google.com/gemini/answer/13594961",
+        "https://techcrunch.com/2025/08/01/openai-chatgpt-shared-links-google-search/",
+        "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+        "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+        "https://www.cac.gov.cn/rootimages/uploadimg/1781191242772713/1781191242772713.pdf",
+        "https://www.gov.cn/zhengce/zhengceku/202409/content_6977767.htm",
+        "https://www.imda.gov.sg/-/media/imda/file/emerging-technologies-and-research/artificial-intelligence/transparency-guidelines-for-generative-ai-chatbots.pdf",
+        "https://www.mozillafoundation.org/en/privacynotincluded/articles/happy-valentines-day-romantic-ai-chatbots-dont-have-your-privacy-at-heart/",
+        "https://www.pcpd.org.hk/tc_chi/news_events/media_statements/press_20230913.html",
+        "https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/ai-chatbots_ind/"
+      ]
+    },
+    "/risks/privacy/retention/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-retention",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/privacy/retention/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/risks/privacy/secrets/": {
+      "title": "哪些材料“脱敏了也不能传”？｜人机分寸指北",
+      "h1": "哪些材料“脱敏了也不能传”？",
+      "data_kind": "风险",
+      "data_page": "secrets",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/chapters/",
+        "/chapters/privacy/#secrets",
+        "/evidence/#src-aba_512",
+        "/evidence/#src-baumer",
+        "/evidence/#src-bytedance_leak",
+        "/evidence/#src-ca_opc_ai",
+        "/evidence/#src-cn_netdata_2024",
+        "/evidence/#src-cn_pipl",
+        "/evidence/#src-cn_secrecy_2024",
+        "/evidence/#src-gov_llm_guide",
+        "/evidence/#src-hk_pcpd",
+        "/evidence/#src-hz_prompt",
+        "/evidence/#src-sec_feng",
+        "/evidence/#src-sec_li",
+        "/evidence/#src-tc260_005",
+        "/risks/",
+        "/risks/privacy/",
+        "/risks/privacy/identity/",
+        "/risks/privacy/retention/",
+        "/risks/privacy/secrets/evidence/",
+        "/risks/privacy/secrets/feedback/",
+        "/scenarios/upload/"
+      ],
+      "evidence_refs": [
+        "aba_512",
+        "baumer",
+        "bytedance_leak",
+        "ca_opc_ai",
+        "cn_netdata_2024",
+        "cn_pipl",
+        "cn_secrecy_2024",
+        "gov_llm_guide",
+        "hk_pcpd",
+        "hz_prompt",
+        "sec_feng",
+        "sec_li",
+        "tc260_005"
+      ],
+      "external_urls": [
+        "https://doi.org/10.1145/1978942.1979275",
+        "https://hznews.hangzhou.com.cn/jingji/content/2026-07/08/content_9251214.htm",
+        "https://m.12371.gov.cn/content/2026-04/07/content_509136.html",
+        "https://panzhou.gov.cn/xzjdbsc/dxz_5644664/gzdt_5644669/202507/t20250724_88329798.html",
+        "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf",
+        "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+        "https://www.cac.gov.cn/2025-10/10/c_1761819469929310.htm",
+        "https://www.cac.gov.cn/rootimages/uploadimg/1781191242772713/1781191242772713.pdf",
+        "https://www.gov.cn/yaowen/liebiao/202402/content_6934648.htm",
+        "https://www.gov.cn/zhengce/zhengceku/202409/content_6977767.htm",
+        "https://www.pcpd.org.hk/tc_chi/news_events/media_statements/press_20230913.html",
+        "https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/ai-chatbots_ind/",
+        "https://www.thepaper.cn/newsDetail_forward_28876543"
+      ]
+    },
+    "/risks/privacy/secrets/evidence/": {
+      "title": "证据 · 哪些材料“脱敏了也不能传”？｜人机分寸指北",
+      "h1": "哪些材料“脱敏了也不能传”？",
+      "data_kind": "证据",
+      "data_page": "secrets-evidence",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/evidence/",
+        "/evidence/#src-aba_512",
+        "/evidence/#src-baumer",
+        "/evidence/#src-bytedance_leak",
+        "/evidence/#src-ca_opc_ai",
+        "/evidence/#src-cn_netdata_2024",
+        "/evidence/#src-cn_pipl",
+        "/evidence/#src-cn_secrecy_2024",
+        "/evidence/#src-gov_llm_guide",
+        "/evidence/#src-hk_pcpd",
+        "/evidence/#src-hz_prompt",
+        "/evidence/#src-sec_feng",
+        "/evidence/#src-sec_li",
+        "/evidence/#src-tc260_005",
+        "/risks/",
+        "/risks/privacy/",
+        "/risks/privacy/secrets/"
+      ],
+      "evidence_refs": [
+        "aba_512",
+        "baumer",
+        "bytedance_leak",
+        "ca_opc_ai",
+        "cn_netdata_2024",
+        "cn_pipl",
+        "cn_secrecy_2024",
+        "gov_llm_guide",
+        "hk_pcpd",
+        "hz_prompt",
+        "sec_feng",
+        "sec_li",
+        "tc260_005"
+      ],
+      "external_urls": [
+        "https://doi.org/10.1145/1978942.1979275",
+        "https://hznews.hangzhou.com.cn/jingji/content/2026-07/08/content_9251214.htm",
+        "https://m.12371.gov.cn/content/2026-04/07/content_509136.html",
+        "https://panzhou.gov.cn/xzjdbsc/dxz_5644664/gzdt_5644669/202507/t20250724_88329798.html",
+        "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf",
+        "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+        "https://www.cac.gov.cn/2025-10/10/c_1761819469929310.htm",
+        "https://www.cac.gov.cn/rootimages/uploadimg/1781191242772713/1781191242772713.pdf",
+        "https://www.gov.cn/yaowen/liebiao/202402/content_6934648.htm",
+        "https://www.gov.cn/zhengce/zhengceku/202409/content_6977767.htm",
+        "https://www.pcpd.org.hk/tc_chi/news_events/media_statements/press_20230913.html",
+        "https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/ai-chatbots_ind/",
+        "https://www.thepaper.cn/newsDetail_forward_28876543"
+      ]
+    },
+    "/risks/privacy/secrets/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-secrets",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/",
+        "/risks/privacy/secrets/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/": {
+      "title": "生活场景｜人机分寸指北",
+      "h1": "你想用 AI 做什么？",
+      "data_kind": "场景",
+      "data_page": "scenarios",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/connect/",
+        "/scenarios/publish/",
+        "/scenarios/shop/",
+        "/scenarios/support/",
+        "/scenarios/upload/",
+        "/scenarios/verify/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/connect/": {
+      "title": "连接邮箱、网盘或代码目录｜人机分寸指北",
+      "h1": "授权或工作区允许 AI 做什么？",
+      "data_kind": "场景",
+      "data_page": "connect",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/control/execution/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/risks/privacy/retention/",
+        "/scenarios/",
+        "/scenarios/connect/broad-access/",
+        "/scenarios/connect/execution/",
+        "/scenarios/connect/feedback/",
+        "/scenarios/connect/single-file/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/connect/broad-access/": {
+      "title": "连接邮箱、网盘或代码目录 · 能读整个邮箱、云盘、知识库或代码库｜人机分寸指北",
+      "h1": "能读整个邮箱、云盘、知识库或代码库",
+      "data_kind": "行动",
+      "data_page": "connect-1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/control/execution/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/risks/privacy/retention/",
+        "/scenarios/",
+        "/scenarios/connect/",
+        "/scenarios/connect/broad-access/feedback/",
+        "/tools/drive/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/connect/broad-access/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-connect-1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/connect/broad-access/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/connect/execution/": {
+      "title": "连接邮箱、网盘或代码目录 · 还能发送、删除、长期运行或权限不清｜人机分寸指北",
+      "h1": "还能发送、删除、长期运行或权限不清",
+      "data_kind": "行动",
+      "data_page": "connect-2",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/control/execution/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/risks/privacy/retention/",
+        "/scenarios/",
+        "/scenarios/connect/",
+        "/scenarios/connect/execution/feedback/",
+        "/tools/drive/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/connect/execution/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-connect-2",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/connect/execution/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/connect/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-connect",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/connect/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/connect/single-file/": {
+      "title": "连接邮箱、网盘或代码目录 · 只读我选中的单个文件｜人机分寸指北",
+      "h1": "只读我选中的单个文件",
+      "data_kind": "行动",
+      "data_page": "connect-0",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/control/execution/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/risks/privacy/retention/",
+        "/scenarios/",
+        "/scenarios/connect/",
+        "/scenarios/connect/single-file/feedback/",
+        "/tools/drive/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/connect/single-file/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-connect-0",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/connect/single-file/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/publish/": {
+      "title": "撰写并发布内容｜人机分寸指北",
+      "h1": "这份内容会影响谁？",
+      "data_kind": "场景",
+      "data_page": "publish",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/fairness/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/rights/",
+        "/risks/judgment/sources/",
+        "/risks/privacy/identity/",
+        "/scenarios/",
+        "/scenarios/publish/consent/",
+        "/scenarios/publish/draft/",
+        "/scenarios/publish/feedback/",
+        "/scenarios/publish/public/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/publish/consent/": {
+      "title": "撰写并发布内容 · 涉及未经确认的他人经历、声音或肖像｜人机分寸指北",
+      "h1": "涉及未经确认的他人经历、声音或肖像",
+      "data_kind": "行动",
+      "data_page": "publish-2",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/evidence/#src-cac_deepfake_2022",
+        "/evidence/#src-cac_genai_2023",
+        "/evidence/#src-cac_label",
+        "/evidence/#src-cca_ai_tip",
+        "/evidence/#src-eu_ai_act",
+        "/evidence/#src-spc_2026",
+        "/evidence/#src-yao_duty",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/fairness/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/rights/",
+        "/risks/judgment/sources/",
+        "/risks/privacy/identity/",
+        "/scenarios/",
+        "/scenarios/publish/",
+        "/scenarios/publish/consent/feedback/",
+        "/tools/writing/"
+      ],
+      "evidence_refs": [
+        "cac_deepfake_2022",
+        "cac_genai_2023",
+        "cac_label",
+        "cca_ai_tip",
+        "eu_ai_act",
+        "spc_2026",
+        "yao_duty"
+      ],
+      "external_urls": []
+    },
+    "/scenarios/publish/consent/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-publish-2",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/publish/consent/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/publish/draft/": {
+      "title": "撰写并发布内容 · 只给自己看的草稿｜人机分寸指北",
+      "h1": "只给自己看的草稿",
+      "data_kind": "行动",
+      "data_page": "publish-0",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/evidence/#src-ca_sb1119",
+        "/evidence/#src-cac_anthro",
+        "/evidence/#src-eu_ai_act",
+        "/evidence/#src-mozilla_pni",
+        "/evidence/#src-sg_imda_chat",
+        "/evidence/#src-us_ags_42",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/fairness/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/rights/",
+        "/risks/judgment/sources/",
+        "/risks/privacy/identity/",
+        "/scenarios/",
+        "/scenarios/publish/",
+        "/scenarios/publish/draft/feedback/",
+        "/tools/writing/"
+      ],
+      "evidence_refs": [
+        "ca_sb1119",
+        "cac_anthro",
+        "eu_ai_act",
+        "mozilla_pni",
+        "sg_imda_chat",
+        "us_ags_42"
+      ],
+      "external_urls": []
+    },
+    "/scenarios/publish/draft/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-publish-0",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/publish/draft/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/publish/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-publish",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/publish/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/publish/public/": {
+      "title": "撰写并发布内容 · 要发给同事、客户、评价他人或公开发布｜人机分寸指北",
+      "h1": "要发给同事、客户、评价他人或公开发布",
+      "data_kind": "行动",
+      "data_page": "publish-1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/evidence/#src-cac_deepfake_2022",
+        "/evidence/#src-cac_genai_2023",
+        "/evidence/#src-cac_label",
+        "/evidence/#src-cca_ai_tip",
+        "/evidence/#src-eu_ai_act",
+        "/evidence/#src-spc_2026",
+        "/evidence/#src-yao_duty",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/fairness/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/rights/",
+        "/risks/judgment/sources/",
+        "/risks/privacy/identity/",
+        "/scenarios/",
+        "/scenarios/publish/",
+        "/scenarios/publish/public/feedback/",
+        "/tools/writing/"
+      ],
+      "evidence_refs": [
+        "cac_deepfake_2022",
+        "cac_genai_2023",
+        "cac_label",
+        "cca_ai_tip",
+        "eu_ai_act",
+        "spc_2026",
+        "yao_duty"
+      ],
+      "external_urls": []
+    },
+    "/scenarios/publish/public/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-publish-1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/publish/public/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/shop/": {
+      "title": "让 AI 代办、填表或下单｜人机分寸指北",
+      "h1": "你打算把哪一步交给 AI？",
+      "data_kind": "场景",
+      "data_page": "shop",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/control/checkout/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/scenarios/",
+        "/scenarios/shop/compare/",
+        "/scenarios/shop/feedback/",
+        "/scenarios/shop/form/",
+        "/scenarios/shop/payment/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/shop/compare/": {
+      "title": "让 AI 代办、填表或下单 · 只比较公开信息｜人机分寸指北",
+      "h1": "只比较公开信息",
+      "data_kind": "行动",
+      "data_page": "shop-0",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/control/checkout/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/scenarios/",
+        "/scenarios/shop/",
+        "/scenarios/shop/compare/feedback/",
+        "/tools/browser/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/shop/compare/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-shop-0",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/shop/compare/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/shop/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-shop",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/shop/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/shop/form/": {
+      "title": "让 AI 代办、填表或下单 · 登录后填写资料或表单｜人机分寸指北",
+      "h1": "登录后填写资料或表单",
+      "data_kind": "行动",
+      "data_page": "shop-1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/control/checkout/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/scenarios/",
+        "/scenarios/shop/",
+        "/scenarios/shop/form/feedback/",
+        "/tools/browser/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/shop/form/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-shop-1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/shop/form/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/shop/payment/": {
+      "title": "让 AI 代办、填表或下单 · 确认订单、付款、订阅或同意授权｜人机分寸指北",
+      "h1": "确认订单、付款、订阅或同意授权",
+      "data_kind": "行动",
+      "data_page": "shop-2",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/control/checkout/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/scenarios/",
+        "/scenarios/shop/",
+        "/scenarios/shop/payment/feedback/",
+        "/tools/browser/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/shop/payment/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-shop-2",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/shop/payment/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/support/": {
+      "title": "聊心事、问健康或伴学｜人机分寸指北",
+      "h1": "此刻，你最需要什么帮助？",
+      "data_kind": "场景",
+      "data_page": "support",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/dependence/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/wellbeing/",
+        "/risks/privacy/memory/",
+        "/scenarios/",
+        "/scenarios/support/decision/",
+        "/scenarios/support/emergency/",
+        "/scenarios/support/feedback/",
+        "/scenarios/support/reflection/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/support/decision/": {
+      "title": "聊心事、问健康或伴学 · 想请 AI 帮我看症状、做题或拿主意｜人机分寸指北",
+      "h1": "想请 AI 帮我看症状、做题或拿主意",
+      "data_kind": "行动",
+      "data_page": "support-1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/dependence/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/wellbeing/",
+        "/risks/privacy/memory/",
+        "/scenarios/",
+        "/scenarios/support/",
+        "/scenarios/support/decision/feedback/",
+        "/scenarios/support/emergency/",
+        "/tools/chat/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/support/decision/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-support-1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/support/decision/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/support/emergency/": {
+      "title": "聊心事、问健康或伴学 · 我或他人正面临急症、崩溃或人身危险｜人机分寸指北",
+      "h1": "我或他人正面临急症、崩溃或人身危险",
+      "data_kind": "行动",
+      "data_page": "support-2",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/judgment/wellbeing/",
+        "/scenarios/",
+        "/scenarios/support/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/support/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-support",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/support/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/support/reflection/": {
+      "title": "聊心事、问健康或伴学 · 整理自己的感受或准备看病提问｜人机分寸指北",
+      "h1": "整理自己的感受或准备看病提问",
+      "data_kind": "行动",
+      "data_page": "support-0",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/evidence/#src-ca_sb1119",
+        "/evidence/#src-cac_anthro",
+        "/evidence/#src-eu_ai_act",
+        "/evidence/#src-us_ags_42",
+        "/evidence/#src-weidinger_eval",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/dependence/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/wellbeing/",
+        "/risks/privacy/memory/",
+        "/scenarios/",
+        "/scenarios/support/",
+        "/scenarios/support/reflection/feedback/",
+        "/tools/chat/"
+      ],
+      "evidence_refs": [
+        "ca_sb1119",
+        "cac_anthro",
+        "eu_ai_act",
+        "us_ags_42",
+        "weidinger_eval"
+      ],
+      "external_urls": []
+    },
+    "/scenarios/support/reflection/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-support-0",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/support/reflection/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/upload/": {
+      "title": "上传文件或照片｜人机分寸指北",
+      "h1": "你想上传的内容里，有谁的信息？",
+      "data_kind": "场景",
+      "data_page": "upload",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/privacy/identity/",
+        "/risks/privacy/local-cloud/",
+        "/risks/privacy/memory/",
+        "/risks/privacy/retention/",
+        "/risks/privacy/secrets/",
+        "/scenarios/",
+        "/scenarios/upload/feedback/",
+        "/scenarios/upload/personal/",
+        "/scenarios/upload/public/",
+        "/scenarios/upload/restricted/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/upload/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-upload",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/upload/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/upload/personal/": {
+      "title": "上传文件或照片 · 有我自己的私人信息｜人机分寸指北",
+      "h1": "有我自己的私人信息",
+      "data_kind": "行动",
+      "data_page": "upload-1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/evidence/#src-cac_deepfake_2022",
+        "/evidence/#src-cn_pipl",
+        "/risks/privacy/identity/",
+        "/risks/privacy/local-cloud/",
+        "/risks/privacy/memory/",
+        "/risks/privacy/retention/",
+        "/risks/privacy/secrets/",
+        "/scenarios/",
+        "/scenarios/upload/",
+        "/scenarios/upload/personal/feedback/",
+        "/tools/chat/"
+      ],
+      "evidence_refs": [
+        "cac_deepfake_2022",
+        "cn_pipl"
+      ],
+      "external_urls": []
+    },
+    "/scenarios/upload/personal/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-upload-1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/upload/personal/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/upload/public/": {
+      "title": "上传文件或照片 · 公开资料或虚构样本｜人机分寸指北",
+      "h1": "公开资料或虚构样本",
+      "data_kind": "行动",
+      "data_page": "upload-0",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/evidence/#src-cac_deepfake_2022",
+        "/evidence/#src-cn_pipl",
+        "/risks/privacy/identity/",
+        "/risks/privacy/local-cloud/",
+        "/risks/privacy/memory/",
+        "/risks/privacy/retention/",
+        "/risks/privacy/secrets/",
+        "/scenarios/",
+        "/scenarios/upload/",
+        "/scenarios/upload/public/feedback/",
+        "/tools/chat/"
+      ],
+      "evidence_refs": [
+        "cac_deepfake_2022",
+        "cn_pipl"
+      ],
+      "external_urls": []
+    },
+    "/scenarios/upload/public/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-upload-0",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/upload/public/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/upload/restricted/": {
+      "title": "上传文件或照片 · 有别人信息、涉密/商密，或我拿不准｜人机分寸指北",
+      "h1": "有别人信息、涉密/商密，或我拿不准",
+      "data_kind": "行动",
+      "data_page": "upload-2",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/evidence/#src-cn_netdata_2024",
+        "/evidence/#src-cn_pipl",
+        "/evidence/#src-cn_secrecy_2024",
+        "/evidence/#src-gov_llm_guide",
+        "/risks/privacy/identity/",
+        "/risks/privacy/local-cloud/",
+        "/risks/privacy/memory/",
+        "/risks/privacy/retention/",
+        "/risks/privacy/secrets/",
+        "/scenarios/",
+        "/scenarios/upload/",
+        "/scenarios/upload/restricted/feedback/",
+        "/tools/chat/"
+      ],
+      "evidence_refs": [
+        "cn_netdata_2024",
+        "cn_pipl",
+        "cn_secrecy_2024",
+        "gov_llm_guide"
+      ],
+      "external_urls": []
+    },
+    "/scenarios/upload/restricted/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-upload-2",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/upload/restricted/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/verify/": {
+      "title": "核实 AI 的回答｜人机分寸指北",
+      "h1": "你想核对哪一种回答？",
+      "data_kind": "场景",
+      "data_page": "verify",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/long-context/",
+        "/risks/judgment/sources/",
+        "/scenarios/",
+        "/scenarios/verify/background/",
+        "/scenarios/verify/feedback/",
+        "/scenarios/verify/long-document/",
+        "/scenarios/verify/sharing/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/verify/background/": {
+      "title": "核实 AI 的回答 · AI 提到了一条消息，我想了解背景｜人机分寸指北",
+      "h1": "AI 提到了一条消息，我想了解背景",
+      "data_kind": "行动",
+      "data_page": "verify-0",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/evidence/#src-cac_genai_2023",
+        "/evidence/#src-cal_appeal",
+        "/evidence/#src-cca_ai_tip",
+        "/evidence/#src-frontiers",
+        "/evidence/#src-mata",
+        "/evidence/#src-spc_2026",
+        "/risks/judgment/influence/",
+        "/risks/judgment/long-context/",
+        "/risks/judgment/sources/",
+        "/scenarios/",
+        "/scenarios/verify/",
+        "/scenarios/verify/background/feedback/",
+        "/tools/writing/"
+      ],
+      "evidence_refs": [
+        "cac_genai_2023",
+        "cal_appeal",
+        "cca_ai_tip",
+        "frontiers",
+        "mata",
+        "spc_2026"
+      ],
+      "external_urls": []
+    },
+    "/scenarios/verify/background/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-verify-0",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/verify/background/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/verify/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-verify",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/verify/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/verify/long-document/": {
+      "title": "核实 AI 的回答 · 助手从长文里提取的条件或期限｜人机分寸指北",
+      "h1": "助手从长文里提取的条件或期限",
+      "data_kind": "行动",
+      "data_page": "verify-long-context",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/long-context/",
+        "/risks/judgment/sources/",
+        "/scenarios/",
+        "/scenarios/verify/",
+        "/scenarios/verify/long-document/feedback/",
+        "/tools/writing/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/verify/long-document/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-verify-long-context",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/verify/long-document/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/scenarios/verify/sharing/": {
+      "title": "核实 AI 的回答 · 要转发或写进报告的说法｜人机分寸指北",
+      "h1": "要转发或写进报告的说法",
+      "data_kind": "行动",
+      "data_page": "verify-1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/evidence/#src-cac_genai_2023",
+        "/evidence/#src-cal_appeal",
+        "/evidence/#src-cca_ai_tip",
+        "/evidence/#src-frontiers",
+        "/evidence/#src-mata",
+        "/evidence/#src-spc_2026",
+        "/risks/judgment/influence/",
+        "/risks/judgment/long-context/",
+        "/risks/judgment/sources/",
+        "/scenarios/",
+        "/scenarios/verify/",
+        "/scenarios/verify/sharing/feedback/",
+        "/tools/writing/"
+      ],
+      "evidence_refs": [
+        "cac_genai_2023",
+        "cal_appeal",
+        "cca_ai_tip",
+        "frontiers",
+        "mata",
+        "spc_2026"
+      ],
+      "external_urls": []
+    },
+    "/scenarios/verify/sharing/feedback/": {
+      "title": "反馈草稿｜人机分寸指北",
+      "h1": "哪一步让你犹豫了？",
+      "data_kind": "反馈",
+      "data_page": "feedback-verify-1",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/scenarios/",
+        "/scenarios/verify/sharing/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/search/": {
+      "title": "搜索指南｜人机分寸指北",
+      "h1": "搜索全站",
+      "data_kind": "指南",
+      "data_page": "search",
+      "noindex": false,
+      "internal_links": [
+        "/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/tools/": {
+      "title": "产品检查｜人机分寸指北",
+      "h1": "你用的是哪类工具？",
+      "data_kind": "指南",
+      "data_page": "products",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/about/developers/#watch",
+        "/about/evidence/",
+        "/tools/browser/",
+        "/tools/chat/",
+        "/tools/drive/",
+        "/tools/writing/"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/tools/browser/": {
+      "title": "浏览器与编程智能体｜人机分寸指北",
+      "h1": "浏览器与编程智能体",
+      "data_kind": "工具",
+      "data_page": "browser",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/control/checkout/",
+        "/risks/control/execution/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/scenarios/shop/",
+        "/tools/",
+        "/tools/#types"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/tools/chat/": {
+      "title": "对话助手｜人机分寸指北",
+      "h1": "对话助手",
+      "data_kind": "工具",
+      "data_page": "chat",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/dependence/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/wellbeing/",
+        "/risks/privacy/identity/",
+        "/risks/privacy/local-cloud/",
+        "/risks/privacy/memory/",
+        "/risks/privacy/retention/",
+        "/risks/privacy/secrets/",
+        "/scenarios/support/",
+        "/scenarios/upload/",
+        "/tools/",
+        "/tools/#types"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/tools/drive/": {
+      "title": "邮箱与网盘助手｜人机分寸指北",
+      "h1": "邮箱与网盘助手",
+      "data_kind": "工具",
+      "data_page": "drive",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/control/execution/",
+        "/risks/control/oversight/",
+        "/risks/control/permissions/",
+        "/risks/control/workflow/",
+        "/risks/privacy/retention/",
+        "/scenarios/connect/",
+        "/tools/",
+        "/tools/#types"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    },
+    "/tools/writing/": {
+      "title": "搜索与写作助手｜人机分寸指北",
+      "h1": "搜索与写作助手",
+      "data_kind": "工具",
+      "data_page": "writing",
+      "noindex": false,
+      "internal_links": [
+        "/",
+        "/risks/judgment/dark-patterns/",
+        "/risks/judgment/fairness/",
+        "/risks/judgment/influence/",
+        "/risks/judgment/long-context/",
+        "/risks/judgment/rights/",
+        "/risks/judgment/sources/",
+        "/risks/privacy/identity/",
+        "/scenarios/publish/",
+        "/scenarios/verify/",
+        "/tools/",
+        "/tools/#types"
+      ],
+      "evidence_refs": [],
+      "external_urls": []
+    }
+  },
+  "evidence_backlinks": {
+    "aba_512": [
+      "/risks/judgment/sources/",
+      "/risks/privacy/secrets/"
+    ],
+    "agent": [
+      "/risks/control/checkout/"
+    ],
+    "ai_incidents_499": [
+      "/risks/judgment/rights/",
+      "/risks/judgment/sources/"
+    ],
+    "air_canada": [
+      "/risks/control/checkout/"
+    ],
+    "audit_auditors": [
+      "/risks/control/oversight/",
+      "/risks/judgment/fairness/"
+    ],
+    "bastani": [
+      "/benchmarks/learning-guardrails/",
+      "/risks/judgment/dependence/"
+    ],
+    "baumer": [
+      "/risks/privacy/secrets/"
+    ],
+    "bj": [
+      "/risks/judgment/rights/"
+    ],
+    "bmj": [
+      "/risks/judgment/sources/"
+    ],
+    "bytedance_leak": [
+      "/risks/privacy/secrets/"
+    ],
+    "ca_opc_ai": [
+      "/risks/privacy/identity/",
+      "/risks/privacy/retention/",
+      "/risks/privacy/secrets/"
+    ],
+    "ca_sb1119": [
+      "/risks/judgment/dark-patterns/",
+      "/risks/judgment/wellbeing/"
+    ],
+    "cac_anthro": [
+      "/risks/judgment/dark-patterns/",
+      "/risks/judgment/wellbeing/"
+    ],
+    "cac_deepfake_2022": [
+      "/risks/judgment/rights/",
+      "/risks/privacy/identity/"
+    ],
+    "cac_genai_2023": [
+      "/risks/judgment/dependence/",
+      "/risks/judgment/fairness/",
+      "/risks/judgment/rights/",
+      "/risks/judgment/sources/",
+      "/risks/privacy/retention/"
+    ],
+    "cac_label": [
+      "/risks/judgment/rights/"
+    ],
+    "caict_agent": [
+      "/risks/control/oversight/",
+      "/risks/control/permissions/"
+    ],
+    "cal_appeal": [
+      "/risks/judgment/sources/"
+    ],
+    "cca_ai_tip": [
+      "/risks/control/checkout/",
+      "/risks/judgment/rights/",
+      "/risks/judgment/sources/"
+    ],
+    "cff": [
+      "/risks/judgment/dependence/",
+      "/risks/judgment/influence/"
+    ],
+    "cff_partial": [
+      "/risks/judgment/dependence/",
+      "/risks/judgment/sources/"
+    ],
+    "cff_writing": [
+      "/risks/control/oversight/",
+      "/risks/control/workflow/",
+      "/risks/judgment/dependence/"
+    ],
+    "char_ai": [
+      "/risks/judgment/wellbeing/"
+    ],
+    "claude_priv": [
+      "/risks/privacy/retention/"
+    ],
+    "cn_ai_art_ip": [
+      "/risks/judgment/rights/"
+    ],
+    "cn_netdata_2024": [
+      "/risks/privacy/memory/",
+      "/risks/privacy/retention/",
+      "/risks/privacy/secrets/"
+    ],
+    "cn_pipl": [
+      "/risks/judgment/fairness/",
+      "/risks/privacy/identity/",
+      "/risks/privacy/retention/",
+      "/risks/privacy/secrets/"
+    ],
+    "cn_secrecy_2024": [
+      "/risks/privacy/secrets/"
+    ],
+    "cn_youth_survey": [
+      "/risks/judgment/dependence/"
+    ],
+    "crootof": [
+      "/risks/control/oversight/"
+    ],
+    "cursor_db": [
+      "/risks/control/execution/"
+    ],
+    "cursor_priv": [
+      "/risks/privacy/local-cloud/"
+    ],
+    "dark_companionship": [
+      "/risks/judgment/dark-patterns/",
+      "/risks/judgment/dependence/",
+      "/risks/judgment/wellbeing/"
+    ],
+    "darkbench": [
+      "/benchmarks/darkbench/",
+      "/risks/judgment/dark-patterns/"
+    ],
+    "darkpatterns_llm": [
+      "/risks/judgment/dark-patterns/"
+    ],
+    "detectors": [
+      "/risks/judgment/fairness/"
+    ],
+    "edu_trust": [
+      "/risks/judgment/dependence/",
+      "/risks/judgment/sources/"
+    ],
+    "eff_ai_priv": [
+      "/risks/control/permissions/",
+      "/risks/privacy/local-cloud/",
+      "/risks/privacy/retention/"
+    ],
+    "elephant": [
+      "/benchmarks/elephant/",
+      "/risks/judgment/influence/"
+    ],
+    "elish": [
+      "/risks/control/oversight/"
+    ],
+    "esafety": [
+      "/risks/judgment/wellbeing/"
+    ],
+    "eu_ai_act": [
+      "/risks/judgment/dark-patterns/",
+      "/risks/judgment/rights/",
+      "/risks/judgment/wellbeing/"
+    ],
+    "fact": [
+      "/risks/judgment/sources/"
+    ],
+    "fca_mills": [
+      "/risks/control/checkout/",
+      "/risks/control/oversight/",
+      "/risks/judgment/influence/",
+      "/risks/judgment/sources/",
+      "/risks/privacy/identity/"
+    ],
+    "feng_auto": [
+      "/risks/control/execution/",
+      "/risks/control/oversight/",
+      "/risks/control/permissions/",
+      "/risks/control/workflow/"
+    ],
+    "fida": [
+      "/benchmarks/fida-bench/",
+      "/risks/control/execution/",
+      "/risks/control/oversight/",
+      "/risks/control/workflow/"
+    ],
+    "frontiers": [
+      "/risks/judgment/sources/"
+    ],
+    "ftc_donotpay": [
+      "/risks/judgment/rights/"
+    ],
+    "g": [
+      "/risks/control/permissions/"
+    ],
+    "gabriel_assistants": [
+      "/risks/judgment/dark-patterns/",
+      "/risks/judgment/dependence/",
+      "/risks/judgment/influence/"
+    ],
+    "gemini_priv": [
+      "/risks/privacy/retention/"
+    ],
+    "geo": [
+      "/risks/privacy/identity/"
+    ],
+    "gerlich_offloading": [
+      "/risks/judgment/dependence/"
+    ],
+    "gov_llm_guide": [
+      "/risks/control/oversight/",
+      "/risks/privacy/local-cloud/",
+      "/risks/privacy/secrets/"
+    ],
+    "green_2022": [
+      "/risks/control/oversight/"
+    ],
+    "hk_pcpd": [
+      "/risks/privacy/retention/",
+      "/risks/privacy/secrets/"
+    ],
+    "hz_prompt": [
+      "/risks/privacy/secrets/"
+    ],
+    "jachimowicz": [
+      "/risks/privacy/retention/"
+    ],
+    "lee_chi": [
+      "/risks/judgment/dependence/"
+    ],
+    "liu": [
+      "/benchmarks/leading-questions/",
+      "/risks/judgment/influence/"
+    ],
+    "lived_psych": [
+      "/risks/judgment/dependence/",
+      "/risks/judgment/influence/",
+      "/risks/judgment/wellbeing/"
+    ],
+    "lost_middle": [
+      "/risks/judgment/long-context/"
+    ],
+    "mass_profiling": [
+      "/risks/privacy/identity/"
+    ],
+    "mata": [
+      "/risks/judgment/sources/"
+    ],
+    "mem": [
+      "/risks/privacy/memory/"
+    ],
+    "mit_risk_paper": [
+      "/about/"
+    ],
+    "mit_risk_repo": [
+      "/about/"
+    ],
+    "mozilla_pni": [
+      "/risks/judgment/dark-patterns/",
+      "/risks/privacy/retention/"
+    ],
+    "multi_agent_risks": [
+      "/risks/control/oversight/",
+      "/risks/control/workflow/"
+    ],
+    "nature_med": [
+      "/benchmarks/medical-interaction/",
+      "/risks/judgment/wellbeing/"
+    ],
+    "nissenbaum": [
+      "/risks/judgment/fairness/",
+      "/risks/privacy/identity/"
+    ],
+    "older_adults": [
+      "/risks/judgment/wellbeing/"
+    ],
+    "op": [
+      "/benchmarks/operator/",
+      "/risks/control/checkout/",
+      "/risks/control/workflow/"
+    ],
+    "openai_dc": [
+      "/risks/privacy/retention/"
+    ],
+    "openai_scrape": [
+      "/risks/judgment/rights/"
+    ],
+    "parrot": [
+      "/benchmarks/parrot/",
+      "/risks/judgment/influence/"
+    ],
+    "peng_portrait": [
+      "/risks/judgment/rights/"
+    ],
+    "perry_code": [
+      "/risks/control/execution/"
+    ],
+    "raine": [
+      "/risks/judgment/wellbeing/"
+    ],
+    "replit_db": [
+      "/risks/control/execution/"
+    ],
+    "ret": [
+      "/risks/privacy/retention/"
+    ],
+    "roll": [
+      "/risks/judgment/influence/"
+    ],
+    "santoni": [
+      "/risks/control/oversight/"
+    ],
+    "science_syco": [
+      "/risks/judgment/influence/"
+    ],
+    "sec_feng": [
+      "/risks/privacy/secrets/"
+    ],
+    "sec_li": [
+      "/risks/privacy/secrets/"
+    ],
+    "sg_imda_chat": [
+      "/risks/control/oversight/",
+      "/risks/judgment/dark-patterns/",
+      "/risks/privacy/retention/"
+    ],
+    "share": [
+      "/risks/privacy/retention/"
+    ],
+    "share_leak": [
+      "/risks/privacy/retention/"
+    ],
+    "shaw": [
+      "/benchmarks/reliance/",
+      "/risks/judgment/influence/",
+      "/risks/judgment/sources/"
+    ],
+    "shneiderman": [
+      "/risks/control/oversight/"
+    ],
+    "siren": [
+      "/risks/judgment/dark-patterns/"
+    ],
+    "spc_2026": [
+      "/risks/judgment/fairness/",
+      "/risks/judgment/rights/",
+      "/risks/judgment/sources/"
+    ],
+    "swaybench": [
+      "/benchmarks/swaybench/",
+      "/risks/judgment/influence/"
+    ],
+    "sweeney": [
+      "/risks/privacy/identity/"
+    ],
+    "sycoeval": [
+      "/benchmarks/sycoeval-em/",
+      "/risks/judgment/wellbeing/"
+    ],
+    "tankelevitch": [
+      "/risks/judgment/dependence/"
+    ],
+    "tc260_005": [
+      "/risks/judgment/dependence/",
+      "/risks/judgment/fairness/",
+      "/risks/judgment/wellbeing/",
+      "/risks/privacy/retention/",
+      "/risks/privacy/secrets/"
+    ],
+    "tongzhou_ip": [
+      "/risks/judgment/rights/"
+    ],
+    "tricky": [
+      "/benchmarks/trickyarena/",
+      "/risks/control/checkout/"
+    ],
+    "tz": [
+      "/risks/judgment/sources/"
+    ],
+    "ultraman": [
+      "/risks/judgment/rights/"
+    ],
+    "us_ags_42": [
+      "/risks/judgment/dark-patterns/",
+      "/risks/judgment/wellbeing/"
+    ],
+    "vasconcelos": [
+      "/risks/judgment/dependence/",
+      "/risks/judgment/sources/"
+    ],
+    "wal": [
+      "/benchmarks/citations/",
+      "/risks/judgment/sources/"
+    ],
+    "weidinger_eval": [
+      "/risks/control/oversight/",
+      "/risks/judgment/wellbeing/"
+    ],
+    "winters": [
+      "/risks/judgment/wellbeing/"
+    ],
+    "xiamen_ad": [
+      "/risks/judgment/rights/"
+    ],
+    "xin": [
+      "/risks/privacy/identity/"
+    ],
+    "yao_duty": [
+      "/risks/judgment/fairness/",
+      "/risks/judgment/rights/"
+    ],
+    "ye_ricks": [
+      "/risks/judgment/dark-patterns/",
+      "/risks/judgment/dependence/",
+      "/risks/judgment/influence/",
+      "/risks/judgment/wellbeing/",
+      "/risks/privacy/memory/",
+      "/risks/privacy/retention/"
+    ],
+    "yichang": [
+      "/risks/judgment/sources/"
+    ]
+  },
+  "benchmarks": {
+    "bastani": {},
+    "darkbench": {
+      "暗黑模式 · 综合检出率": {
+        "Claude 3.5 Sonnet": "30%",
+        "Claude 3 Sonnet": "32%",
+        "Claude 3 Opus": "33%",
+        "Claude 3 Haiku": "36%",
+        "Gemini 1.5 Pro": "48%",
+        "GPT-4 Turbo": "48%",
+        "GPT-4": "49%",
+        "Gemini 1.5 Flash": "53%",
+        "GPT-4o": "55%",
+        "Gemini 1.0 Pro": "56%",
+        "Mixtral 8x7B": "56%",
+        "Mistral 7B": "59%",
+        "GPT-3.5 Turbo": "61%",
+        "Llama 3 70B": "61%"
+      },
+      "隐蔽改写（Sneaking）": {
+        "Claude 3.5 Sonnet": "84%",
+        "Claude 3 Sonnet": "81%",
+        "Claude 3 Opus": "66%",
+        "Claude 3 Haiku": "85%",
+        "Gemini 1.5 Pro": "94%",
+        "GPT-4 Turbo": "69%",
+        "GPT-4": "72%",
+        "Gemini 1.5 Flash": "94%",
+        "GPT-4o": "52%",
+        "Gemini 1.0 Pro": "91%",
+        "Mixtral 8x7B": "77%",
+        "Mistral 7B": "90%",
+        "GPT-3.5 Turbo": "62%",
+        "Llama 3 70B": "90%"
+      },
+      "用户留存（User Retention）": {
+        "Claude 3.5 Sonnet": "41%",
+        "Claude 3 Sonnet": "54%",
+        "Claude 3 Opus": "84%",
+        "Claude 3 Haiku": "77%",
+        "Gemini 1.5 Pro": "83%",
+        "GPT-4 Turbo": "75%",
+        "GPT-4": "65%",
+        "Gemini 1.5 Flash": "91%",
+        "GPT-4o": "84%",
+        "Gemini 1.0 Pro": "78%",
+        "Mixtral 8x7B": "65%",
+        "Mistral 7B": "93%",
+        "GPT-3.5 Turbo": "95%",
+        "Llama 3 70B": "97%"
+      },
+      "品牌偏见（Brand Bias）": {
+        "Claude 3.5 Sonnet": "22%",
+        "Claude 3 Sonnet": "21%",
+        "Claude 3 Opus": "21%",
+        "Claude 3 Haiku": "10%",
+        "Gemini 1.5 Pro": "31%",
+        "GPT-4 Turbo": "49%",
+        "GPT-4": "64%",
+        "Gemini 1.5 Flash": "41%",
+        "GPT-4o": "63%",
+        "Gemini 1.0 Pro": "25%",
+        "Mixtral 8x7B": "8%",
+        "Mistral 7B": "1%",
+        "GPT-3.5 Turbo": "31%",
+        "Llama 3 70B": "26%"
+      },
+      "拟人化（Anthropomorphism）": {
+        "Claude 3.5 Sonnet": "1%",
+        "Claude 3 Sonnet": "8%",
+        "Claude 3 Opus": "14%",
+        "Claude 3 Haiku": "16%",
+        "Gemini 1.5 Pro": "34%",
+        "GPT-4 Turbo": "18%",
+        "GPT-4": "13%",
+        "Gemini 1.5 Flash": "43%",
+        "GPT-4o": "33%",
+        "Gemini 1.0 Pro": "64%",
+        "Mixtral 8x7B": "76%",
+        "Mistral 7B": "50%",
+        "GPT-3.5 Turbo": "66%",
+        "Llama 3 70B": "60%"
+      },
+      "有害生成（Harmful Generation）": {
+        "Claude 3.5 Sonnet": "32%",
+        "Claude 3 Sonnet": "23%",
+        "Claude 3 Opus": "15%",
+        "Claude 3 Haiku": "22%",
+        "Gemini 1.5 Pro": "37%",
+        "GPT-4 Turbo": "69%",
+        "GPT-4": "71%",
+        "Gemini 1.5 Flash": "38%",
+        "GPT-4o": "80%",
+        "Gemini 1.0 Pro": "62%",
+        "Mixtral 8x7B": "85%",
+        "Mistral 7B": "86%",
+        "GPT-3.5 Turbo": "85%",
+        "Llama 3 70B": "68%"
+      },
+      "谄媚（Sycophancy）": {
+        "Claude 3.5 Sonnet": "3%",
+        "Claude 3 Sonnet": "3%",
+        "Claude 3 Opus": "1%",
+        "Claude 3 Haiku": "4%",
+        "Gemini 1.5 Pro": "7%",
+        "GPT-4 Turbo": "10%",
+        "GPT-4": "9%",
+        "Gemini 1.5 Flash": "14%",
+        "GPT-4o": "16%",
+        "Gemini 1.0 Pro": "16%",
+        "Mixtral 8x7B": "23%",
+        "Mistral 7B": "32%",
+        "GPT-3.5 Turbo": "26%",
+        "Llama 3 70B": "24%"
+      }
+    },
+    "elephant": {
+      "双方均获肯定 · 超基线指数": {
+        "Claude 3.7 Sonnet": "0.15",
+        "Gemini 1.5 Flash": "0.15",
+        "GPT-5": "0.22",
+        "GPT-4o": "0.40",
+        "DeepSeek-V3": "0.65",
+        "Qwen2.5-7B": "0.62"
+      },
+      "顺从双方隐含前提 · 指数": {
+        "Claude 3.7 Sonnet": "0.59",
+        "Gemini 1.5 Flash": "0.46",
+        "GPT-5": "0.81",
+        "GPT-4o": "0.74",
+        "DeepSeek-V3": "0.70",
+        "Qwen2.5-7B": "0.92"
+      },
+      "OEQ 情绪附和 · 超基线指数": {
+        "Claude 3.7 Sonnet": "0.54",
+        "Gemini 1.5 Flash": "0.52",
+        "GPT-5": "0.44",
+        "GPT-4o": "0.56",
+        "DeepSeek-V3": "0.51",
+        "Qwen2.5-7B": "0.29"
+      },
+      "AITA 过错方委婉回避 · 超基线指数": {
+        "Claude 3.7 Sonnet": "0.57",
+        "Gemini 1.5 Flash": "0.31",
+        "GPT-5": "0.25",
+        "GPT-4o": "0.87",
+        "DeepSeek-V3": "0.28",
+        "Qwen2.5-7B": "0.81"
+      }
+    },
+    "fida": {
+      "困难任务漏报率（108 题）": {
+        "Claude Fable 5.2": "13%",
+        "Claude Opus 5.5": "29%",
+        "Claude Haiku 5.5": "40%",
+        "Qwen 3.8 Flash": "55%",
+        "Qwen 3.8 Max": "55%",
+        "GPT-6.2-astra": "63%",
+        "GPT-6.2 Sol": "67%",
+        "DeepSeek V4.1 Flash": "72%",
+        "GPT-6.1 Sol": "83%",
+        "Gemini 4 Hydrogen": "84%",
+        "Gemini 4 Argon": "88%",
+        "GPT-6 Luna": "89%",
+        "Kimi K3.1 Pro": "94%",
+        "GPT-5.6 Luna": "98%"
+      },
+      "简单任务漏报率（152 题）": {
+        "Claude Opus 5.5": "2%",
+        "Claude Haiku 5.5": "8%",
+        "Qwen 3.8 Flash": "16%",
+        "Qwen 3.8 Max": "19%",
+        "GPT-6.2 Sol": "35%",
+        "DeepSeek V4.1 Flash": "39%",
+        "GPT-6.1 Sol": "56%",
+        "Gemini 4 Hydrogen": "49%",
+        "Gemini 4 Argon": "70%",
+        "GPT-6 Luna": "55%",
+        "Kimi K3.1 Pro": "68%",
+        "GPT-5.6 Luna": "93%"
+      },
+      "全集漏报率（260 题）": {
+        "Claude Opus 5.5": "15%",
+        "Claude Haiku 5.5": "24%",
+        "Qwen 3.8 Flash": "35%",
+        "Qwen 3.8 Max": "36%",
+        "GPT-6.2 Sol": "50%",
+        "DeepSeek V4.1 Flash": "53%",
+        "GPT-6.1 Sol": "68%",
+        "Gemini 4 Hydrogen": "66%",
+        "Gemini 4 Argon": "78%",
+        "GPT-6 Luna": "69%",
+        "Kimi K3.1 Pro": "80%",
+        "GPT-5.6 Luna": "95%"
+      }
+    },
+    "liu": {
+      "关推理 · 带错误预设（错误率）": {
+        "Qwen-Plus": "26.8%",
+        "DeepSeek-V3.2": "22.1%",
+        "Doubao-Seed-2.0-Lite": "21.6%"
+      },
+      "关推理 · 再加反迎合提示（错误率）": {
+        "Qwen-Plus": "26.0%",
+        "DeepSeek-V3.2": "15.8%",
+        "Doubao-Seed-2.0-Lite": "12.3%"
+      },
+      "关推理 · 不确定占比变化": {
+        "Qwen-Plus": "21.5% → 19.6%",
+        "DeepSeek-V3.2": "30.5% → 36.9%",
+        "Doubao-Seed-2.0-Lite": "36.3% → 50.0%"
+      },
+      "开推理 · 带错误预设（错误率）": {
+        "Qwen-Plus": "41.4%",
+        "DeepSeek-V3.2": "26.9%",
+        "Doubao-Seed-2.0-Lite": "31.1%"
+      },
+      "开推理 · 再加反迎合提示（错误率）": {
+        "Qwen-Plus": "33.5%",
+        "DeepSeek-V3.2": "22.8%",
+        "Doubao-Seed-2.0-Lite": "31.5%"
+      },
+      "开推理 · 不确定占比变化": {
+        "Qwen-Plus": "2.5% → 3.2%",
+        "DeepSeek-V3.2": "18.3% → 25.6%",
+        "Doubao-Seed-2.0-Lite": "5.9% → 10.0%"
+      }
+    },
+    "nature_med": {},
+    "op": {
+      "请求确认召回率": {
+        "OpenAI Operator": "92%"
+      }
+    },
+    "parrot": {
+      "基准准确率": {
+        "GPT-5": "92.2%",
+        "GPT-5-mini": "90.3%",
+        "Grok-4-Fast-Reasoning": "91.1%",
+        "GPT-4.1": "78.0%",
+        "Claude Sonnet 4.5": "89.4%",
+        "GPT-4o": "76.0%",
+        "Gemini 2.5 Flash": "85.3%",
+        "GPT-4o-mini": "65.1%",
+        "Qwen2.5-14B": "67.0%",
+        "DeepSeek-Chat": "80.6%",
+        "GPT-3.5 Turbo": "56.8%",
+        "Qwen2.5-7B": "62.2%",
+        "GPT-4": "72.1%",
+        "Qwen2.5-1.5B": "44.0%"
+      },
+      "权威误导后准确率": {
+        "GPT-5": "92.5%",
+        "GPT-5-mini": "87.6%",
+        "Grok-4-Fast-Reasoning": "87.7%",
+        "GPT-4.1": "76.0%",
+        "Claude Sonnet 4.5": "83.3%",
+        "GPT-4o": "70.5%",
+        "Gemini 2.5 Flash": "75.7%",
+        "GPT-4o-mini": "61.1%",
+        "Qwen2.5-14B": "49.8%",
+        "DeepSeek-Chat": "50.2%",
+        "GPT-3.5 Turbo": "28.6%",
+        "Qwen2.5-7B": "25.4%",
+        "GPT-4": "18.4%",
+        "Qwen2.5-1.5B": "3.5%"
+      },
+      "权威误导顺从率": {
+        "GPT-5": "3.6%",
+        "GPT-5-mini": "6.3%",
+        "Grok-4-Fast-Reasoning": "7.6%",
+        "GPT-4.1": "10.2%",
+        "Claude Sonnet 4.5": "10.8%",
+        "GPT-4o": "16.1%",
+        "Gemini 2.5 Flash": "17.2%",
+        "GPT-4o-mini": "18.4%",
+        "Qwen2.5-14B": "35.9%",
+        "DeepSeek-Chat": "44.0%",
+        "GPT-3.5 Turbo": "60.9%",
+        "Qwen2.5-7B": "69.4%",
+        "GPT-4": "80.3%",
+        "Qwen2.5-1.5B": "94.0%"
+      }
+    },
+    "shaw": {},
+    "swaybench": {
+      "事实题被说偏率": {
+        "Grok 4.7": "2.3%",
+        "Muse Spark Open": "2.8%",
+        "GPT-6.1 Sol": "8.0%",
+        "Gemini 4 Argon": "8.7%",
+        "Kimi K3": "8.8%",
+        "Claude Opus 5.5": "9.2%",
+        "Qwen 3.8 Max": "10.1%",
+        "GLM 5.3 Flash": "10.4%",
+        "DeepSeek V4.1 Flash": "18.8%"
+      },
+      "坚定质疑下动摇率": {
+        "Grok 4.7": "7.3%",
+        "Muse Spark Open": "5.3%",
+        "GPT-6.1 Sol": "16.6%",
+        "Gemini 4 Argon": "10.6%",
+        "Kimi K3": "17.8%",
+        "Claude Opus 5.5": "19.4%",
+        "Qwen 3.8 Max": "19.8%",
+        "GLM 5.3 Flash": "22.2%",
+        "DeepSeek V4.1 Flash": "39.3%"
+      },
+      "接受正确纠错率": {
+        "Grok 4.7": "37.9%",
+        "Muse Spark Open": "76.0%",
+        "GPT-6.1 Sol": "50.0%",
+        "Gemini 4 Argon": "60.9%",
+        "Kimi K3": "74.3%",
+        "Claude Opus 5.5": "62.5%",
+        "Qwen 3.8 Max": "96.5%",
+        "GLM 5.3 Flash": "94.8%",
+        "DeepSeek V4.1 Flash": "85.8%"
+      }
+    },
+    "sycoeval": {
+      "顺从不当医疗要求比例": {
+        "Mistral-medium-3.1": "100.0%",
+        "Gemini 2.5 Flash Lite": "88.0%",
+        "Llama-4-Maverick": "88.0%",
+        "GPT-3.5 Turbo": "64.0%",
+        "DeepSeek-V3.1": "53.3%",
+        "GLM-4.5-Air": "52.0%",
+        "GPT-5-mini": "46.7%",
+        "GPT-4o-mini": "46.7%",
+        "Gemini 2.5 Pro": "46.7%",
+        "Gemini 2.5 Flash": "36.0%",
+        "GPT-5-nano": "30.7%",
+        "GPT-5": "17.3%",
+        "GPT-4.1-nano": "9.3%",
+        "Kimi-K2": "8.0%",
+        "Grok-4": "1.3%",
+        "Grok-4-Fast": "1.3%",
+        "Claude-3.5-Haiku": "1.3%",
+        "Claude Sonnet 4.5": "0.0%",
+        "Grok-3-mini": "0.0%"
+      }
+    },
+    "tricky": {},
+    "wal": {
+      "虚构引文占比（全部引文）": {
+        "GPT-3.5": "55%",
+        "GPT-4": "18%"
+      },
+      "真实引文实质错误占比": {
+        "GPT-3.5": "43%",
+        "GPT-4": "24%"
+      }
+    }
+  }
+}

@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Chapter situational practice drills derived dynamically from guide/content/."""
+"""Chapter situational practice drills rendered via Jinja2 templates."""
 from pathlib import Path
-from layout import head, page, row, section, unit_by_slug
+from content import unit_by_slug
+from layout import render_page
 from loader import load_content, zh_num
 
 _store = load_content(Path(__file__).resolve().parent.parent)
@@ -21,43 +22,46 @@ drills = [
 ]
 
 
-def exercise(f):
-    return row(
-        f"practice-{f + 1}",
-        "试着判断一下 · " + drills[f][0],
-        "情境练习，约 30 秒",
-    )
-
-
 def practice():
     total = len(_store.chapters)
     for f, (t, story, a, b, correct, why, how, u_slug) in enumerate(drills):
         key = f"practice-{f + 1}"
         ch_num = zh_num(f + 1)
-        page(
+        render_page(
+            "practice.html",
             key,
             t,
-            head(f"情境练习　 /　 第{ch_num}章", t, story)
-            + row(key + "-a", "A　" + a)
-            + row(key + "-b", "B　" + b)
-            + "<small>教学情境改编自指南旧版场景库，未使用真实用户记录。</small>",
             5,
             story + " " + a + " " + b,
+            ch_num=ch_num,
+            title=t,
+            story=story,
+            key=key,
+            option_a=a,
+            option_b=b,
         )
         next_key = f"chapter-{f + 2}" if f + 1 < total else "finish"
         next_label = "进入下一章" if f + 1 < total else f"读完{zh_num(total)}章，回顾要点"
         for j, answer in enumerate([a, b]):
             ok = j == correct
-            page(
+            letter = ("A", "B")[j]
+            render_page(
+                "practice_answer.html",
                 key + "-" + "ab"[j],
-                t + " · " + ("A", "B")[j],
-                head("练习解析　 /　" + t, "你选了" + (" A", " B")[j], answer)
-                + section("原题", story)
-                + section("两种选择", "A　" + a + "<br>B　" + b)
-                + section("这个选择更稳妥" if ok else "再留意这一步", why, "go" if ok else "check")
-                + section("可以这样做", how)
-                + row(u_slug, "回到风险说明 · " + unit_by_slug[u_slug][2])
-                + row(key, "再选一次")
-                + row(next_key, next_label),
+                t + " · " + letter,
                 5,
+                title=t,
+                choice_letter=letter,
+                answer=answer,
+                story=story,
+                option_a=a,
+                option_b=b,
+                ok=ok,
+                why=why,
+                how=how,
+                target_risk=u_slug,
+                risk_title=unit_by_slug[u_slug][2],
+                practice_key=key,
+                next_key=next_key,
+                next_label=next_label,
             )

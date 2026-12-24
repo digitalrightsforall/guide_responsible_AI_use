@@ -22,6 +22,7 @@ _CORE_SRC_FILES = [
     "guide/src/registry.py",
     "guide/src/relations.py",
     "guide/src/search.py",
+    "guide/src/renderer.py",
     "guide/src/brand.py",
     "guide/src/content.py",
     "guide/src/knowledge.py",
@@ -37,7 +38,13 @@ _CORE_SRC_FILES = [
 def _fingerprint_files(guide_dir: Path | None = None) -> list[str]:
     gdir = guide_dir or _GUIDE_DIR
     store = load_content(gdir)
-    return sorted(set(_CORE_SRC_FILES) | set(store.content_files))
+    repo_root = gdir.parent
+    tpl_files = [
+        str(p.relative_to(repo_root).as_posix())
+        for p in (gdir / "templates").rglob("*.html")
+        if p.is_file()
+    ]
+    return sorted(set(_CORE_SRC_FILES) | set(store.content_files) | set(tpl_files))
 
 
 def _extract_tokens(text: str) -> list[str]:

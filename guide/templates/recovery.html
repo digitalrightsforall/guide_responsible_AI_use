@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, row %}
+{% block content %}
+<div id="recovery-top">{{ head('事后补救　 /　 4 类情况', '出事了怎么办？', '选择正在发生的情况，先看第一步，再核对后续处理和求助渠道。') }}</div>
+<div class="incident-index">{% for card in cards %}<a href="#{{ card.id }}"><b>0{{ loop.index }}</b>{{ card.short_name }}<span>↓</span></a>{% endfor %}</div>
+{% for card in cards %}
+<article class="recovery-card" id="{{ card.id }}"><div class="label">补救步骤　/　0{{ loop.index }}</div><h2>{{ card.heading }}</h2><ol>{% for step in card.steps %}<li>{{ step|safe }}</li>{% endfor %}</ol><div class="support-note"><strong>何时需要协助</strong>{{ card.boundary }}</div><a class="up" href="#recovery-top">返回应急菜单 ↑</a></article>
+{% endfor %}
+{{ row('evidence', '查看法规、判例与证据库') }}
+{{ row('scenarios', '回到生活场景') }}
+{% endblock %}

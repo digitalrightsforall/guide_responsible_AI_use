@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero"><div class="wrap"><div class="label"><span lang="en">{{ chrome.brand_english }}</span></div><h1>安全、<wbr>负责任地使用 AI<span>。</span></h1><p>让 AI 知道多少，相信它多少，又让它做多少？<br>从对话问答、长文摘要到自动代办，了解 AI 的局限，知道何时该自己接手。</p><a class="cta" href="{{ route_href('chapter-1') }}">从第一章开始读　 →</a><a class="under" href="{{ route_href('contents') }}">全书目录　→</a></div><figure class="vista manual"><img src="/art/manual.svg" alt="翻开《人机分寸指北》，了解如何保护隐私、核验回答、掌握授权。" width="900" height="600" fetchpriority="high"></figure></div>
+<div class="wrap scenes"><div class="line"><h2>从你的问题出发</h2></div><div class="routes">
+<a class="card" href="{{ route_href('scenarios') }}">{{ scenario_icon|safe }}<div><div class="label">按场景探索</div><h3>你想用 AI 做什么？</h3><small>6 个日常场景，无需上传文件或填写个人信息</small></div><b>→</b></a>
+<a class="card" href="{{ route_href('explore') }}">{{ explore_icon|safe }}<div><div class="label">按风险探索</div><h3>你最担心发生什么？</h3><small>从隐私泄露、误信回答或操作失控开始排查</small></div><b>→</b></a>
+</div>
+<div class="line shelf"><h2>全书{{ total_chapters_zh }}章</h2></div>
+<div class="grid">
+{% for ch in chapter_cards %}<a class="card" href="{{ ch.href }}"><div><div class="label">{{ ch.num_label }}　/　{{ ch.stream_name }} · {{ ch.risk_count }} 节</div><h3>{{ ch.title }}</h3><small>{{ ch.question }}</small></div><b>→</b></a>{% endfor %}
+</div></div>
+{% endblock %}

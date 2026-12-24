@@ -413,14 +413,17 @@ def load_content(guide_dir: Path, use_cache: bool = True) -> ContentStore:
 
     # 10. pages/*.md
     pages: dict[str, dict] = {}
-    p_req = {"id", "type", "status", "canonical_path", "title", "nav_group", "references", "search_extra"}
-    p_opt = {"cards", "decision_grid", "pocket_card", "scenario_prompts"}
+    p_req = {"id", "type", "status", "canonical_path", "title"}
+    p_opt = {"nav_group", "references", "search_extra", "summary", "label", "cards", "decision_grid", "pocket_card", "scenario_prompts"}
     for mp in sorted((content_dir / "pages").glob("*.md")):
         meta, body = _parse_markdown_doc(mp)
         _assert_keys(meta, p_req, p_req | p_opt, str(mp.relative_to(content_dir)))
         pid = meta["id"]
         if meta["type"] != "page" or meta["status"] not in VALID_STATUSES:
             raise ValueError(f"Invalid page metadata in {mp}")
+        meta.setdefault("nav_group", 4)
+        meta.setdefault("references", [])
+        meta.setdefault("search_extra", "")
         for rk in meta["references"]:
             if rk not in sources:
                 raise ValueError(f"Page {pid}: unknown ref {rk!r}")

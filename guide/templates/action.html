@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, section, row, related, feedback_link %}
+{% block content %}
+{% if ch.emergency %}
+{{ head(ch.emergency.header, ch.label) }}
+{{ section(ch.emergency.safety_title, ch.summary, 'stop') }}
+{{ section(ch.emergency.template_title, ch.emergency.template_body) }}
+{{ related(ch.emergency.related_risks) }}
+{% else %}
+{{ head('行动指南　 /　' ~ sc.title, ch.label) }}
+{{ section(ch.verdict, ch.summary, verdict_cls) }}
+{% if ch.extra_row %}{{ row(ch.extra_row.target, ch.extra_row.label) }}{% endif %}
+<h2>{{ '停下后怎么做' if ch.verdict == '停止' else '接下来怎么做' }}</h2>
+{% for st in step_pairs %}{{ section(st[0], st[1]) }}{% endfor %}
+{% if stop_note %}{{ section('遇到这种情况，请停下', stop_note, 'stop') }}{% endif %}
+{{ section('平台也有责任', plat_html, 'platform') }}
+<h2>检查你用的工具</h2>
+{{ row(tool.id, tool.title, tool.subtitle) }}
+<h2>深入了解这项风险</h2>
+{{ related(route_risks) }}
+{% endif %}
+<div class="choice-return"><a href="{{ route_href(sc.id) }}">← 换一个回答</a><a href="{{ route_href('scenarios') }}">查看其他场景 →</a></div>
+{% if ch.has_feedback %}{{ feedback_link(ch.key) }}{% endif %}
+{% endblock %}

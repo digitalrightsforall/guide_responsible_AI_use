@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, row %}
+{% block content %}
+{{ head('BENCHMARKS　 /　 公开测评', '模型与智能体对照', '选一个版本查看已有结果，或并排比较最多四个。每行只比较同一研究、同一条件下的测量值；人机协作实验与汇总研究单独列在下方。') }}
+<div class="bench-jumps"><a href="#matrix">查看结果 ↓</a><a href="#library">浏览 {{ study_count }} 项研究 ↓</a><a href="/evidence/">证据库 →</a></div>
+<div id="workbench">
+<div class="toolshelf"><div class="bench-top"><strong>选择模型或智能体</strong><button id="resetBench">恢复示例</button></div>
+<div id="picked"></div><div class="bench-pickers"><input type="search" id="filter-models" aria-label="按版本名称过滤两个选单" placeholder="搜索模型或智能体"><select id="oneModel" aria-label="单独查看一个版本"></select><select id="addModel" aria-label="添加模型或智能体"></select></div>
+<div class="presets"><span>试一试</span><button data-example="gpt">只看 GPT-5</button><button data-example="cn">中文事实问答</button><button data-example="agent">查看 Operator</button></div>
+<details id="measure"><summary>选择测量指标</summary><div id="measures"></div></details></div>
+<div class="bench-top"><h2>测评结果</h2><div class="bench-actions" data-key="matrix"><button type="button" data-copy>复制分享链接</button><button type="button" data-png>保存图片 ↓</button><span role="status"></span></div></div>
+<div id="coverage"><div id="coverage-text"></div><button id="shared" aria-pressed="false">只看共同指标</button></div><div id="matrix" aria-live="polite"></div>
+<p class="bench-note">“—” 表示本指南未收录该项结果，不能当作零分。同名模型可能使用不同快照或工具环境。百分比、指数和召回率的含义不同，保留各项原值，不合计总分；人机协作实验（Nature Medicine / PNAS / Wharton）与产品现场审计方法不并入同一张模型得分表。</p>
+</div>
+<h2 id="library">按主题浏览测评</h2><p>点击任意研究可查看完整任务设置、口径限制、证据库引文与原始出处链接。</p>
+{% for grp in groups %}
+<h3 class="group-title">{{ grp.title }}</h3><div class="study-grid">{% for item in grp['items'] %}{{ row(item.key, item.label, item.sub) }}{% endfor %}</div>
+{% endfor %}
+{{ row('appendix#watch', '查看产品默认行为的测试方法', '尚未完成现场核查，查看测试方法') }}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, row %}
+{% block content %}
+<div id="evidence-top">{{ head('EVIDENCE LIBRARY　 /　 研究与出处', '证据与文献库', '按来源类型查找研究、判决与产品文档。摘要由机器生成，引用时请核对原文。') }}</div>
+<div class="library-layout">
+<aside class="library-nav"><div class="label">来源分类</div>
+<button data-filter="all" aria-pressed="true">全部 <b>{{ total_refs }}</b></button>{% for f in filters %}<button data-filter="{{ f.id }}" aria-pressed="false">{{ f.label }} <b>{{ f.count }}</b></button>{% endfor %}
+<a class="method" href="{{ route_href('scope') }}">如何判断证据强弱 →</a></aside>
+<div class="lib-main">
+<div class="lib-find"><input type="search" id="find-source" aria-label="搜索证据库" placeholder="搜索作者、标题、关键词或 DOI"><button id="clear-source">重置</button></div>
+<div class="lib-info"><span id="lib-count" role="status">全部 {{ total_refs }} 条</span><button id="lib-open">展开全部摘要</button></div>
+{% for sec in sections %}
+<div data-category="{{ sec.id }}"><h2 id="cat-{{ sec.id }}">{{ sec.name }} <small>{{ sec.entries|length }} 条</small></h2><div class="ev-lib-list">
+{% for e in sec.entries %}
+<article class="ev-entry" id="src-{{ e.key }}">
+<div class="source-meta"><span>{{ e.locator }}</span><button data-source="{{ e.key }}">复制链接</button></div>
+<h3>{{ e.label }}</h3>
+<p class="ev-citation">{{ e.citation }}</p>
+<div class="source-actions"><a href="{{ e.url }}" target="_blank" rel="noopener noreferrer">查看原文 ↗</a><button data-bib>复制引文</button></div>
+<details class="fold brief"><summary>机器生成摘要</summary><div class="fold-body"><p>{{ e.brief }}</p><small>实验条件、数据与适用范围请核对原文。</small></div></details>
+{% if e.backlinks %}<div class="ev-backlinks">指南引用处　{% for bl in e.backlinks %}<a href="{{ bl.href }}">{{ bl.label }} →</a>{% endfor %}</div>{% endif %}
+</article>
+{% endfor %}
+</div></div>
+{% endfor %}
+<a class="up" href="#evidence-top">回到分类与搜索 ↑</a>
+{{ row('benchmarks', '查看模型与智能体测评') }}
+</div></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head %}
+{% block content %}
+{{ head('共创　 /　' ~ target_title, '哪一步让你犹豫了？', '仅保存到本机，编辑暂时收不到。请省略姓名、真实单位和私人资料。') }}
+<form id="draft" data-page="{{ target_canonical }}"><select aria-label="反馈类型"><option>表述不好懂</option><option>找不到或做不到</option><option>想补充真实案例或新证据</option></select><textarea aria-label="具体反馈" required placeholder="请写下遇到的具体问题、使用的工具或建议补充的内容"></textarea><button class="cta">下载反馈草稿 ↓</button></form>
+<a class="back" href="{{ route_href(target_key) }}">← 返回原页</a>
+{% endblock %}

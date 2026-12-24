@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% if chrome.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<title>{{ chrome.full_title }}</title>
+<meta name="description" content="__META_DESC__">
+<meta property="og:site_name" content="{{ chrome.brand_name }}">
+<meta property="og:title" content="{{ chrome.full_title }}">
+<meta property="og:description" content="__META_DESC__">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/compass.svg">
+<link rel="stylesheet" href="/style.css">
+{% if chrome.home %}<link rel="stylesheet" href="/home.css">{% endif %}
+<link rel="stylesheet" href="/field.css">
+<link rel="stylesheet" href="/guide.css">
+<link rel="stylesheet" href="/edition.css">
+<link rel="stylesheet" href="/brand.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="canonical" href="{{ chrome.canonical }}">
+<body data-kind="{{ chrome.page_kind }}" data-page="{{ chrome.page_key }}">
+<a class="skip" href="#main">跳至正文</a>
+<div class="site-notice" role="note" aria-label="站点状态提示"><div class="wrap site-notice-inner"><span class="site-notice-tag">{{ chrome.site_notice.tag }}</span><span>{{ chrome.site_notice.text }}</span></div></div>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="{{ route_href('index') }}">{{ chrome.compass_svg }}<strong>{{ chrome.brand_name }}</strong></a>
+<nav aria-label="主导航">
+{% for item in chrome.primary_nav %}<a class="{{ 'on' if item.active else '' }}"{% if item.aria_current %} aria-current="{{ item.aria_current }}"{% endif %} href="{{ item.href }}">{{ item.label }}</a>{% endfor %}
+<div class="nav-resources">{% for item in chrome.resource_nav %}<a class="{{ 'on' if item.active else '' }}"{% if item.aria_current %} aria-current="{{ item.aria_current }}"{% endif %} href="{{ item.href }}">{{ item.label }}</a>{% endfor %}</div>
+<details class="mobile-links"><summary>工具与资料</summary><div>{% for item in chrome.resource_nav %}<a class="{{ 'on' if item.active else '' }}"{% if item.aria_current %} aria-current="{{ item.aria_current }}"{% endif %} href="{{ item.href }}">{{ item.label }}</a>{% endfor %}</div></details>
+</nav>
+<a class="search" href="{{ route_href('search') }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg> 搜索</a>
+</div></header>
+<main id="main" class="{{ 'home' if chrome.home else 'wrap inner' }}">
+{% if not chrome.home %}
+<div class="crumb"><div aria-label="上级页面" role="navigation">{% for item in chrome.trail %}{% if not loop.first %}<i>/</i>{% endif %}<a href="{{ item.href }}">{{ item.label }}</a>{% endfor %}</div><button id="copy" aria-live="polite">复制链接</button></div>
+{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer class="wrap site-end">
+<div class="foot-brand"><a class="brand" href="{{ route_href('index') }}">{{ chrome.compass_svg }}<strong>{{ chrome.brand_name }}</strong></a><span class="motto">{{ chrome.brand_motto }}</span></div>
+{% for grp in chrome.footer_groups %}
+<div class="foot-group"><strong>{{ grp.title }}</strong>{% for item in grp['items'] %}{% if item.current %}<span aria-current="page">{{ item.label }}</span>{% else %}<a href="{{ item.href }}">{{ item.label }}</a>{% endif %}{% endfor %}</div>
+{% endfor %}
+<div class="community-line"><a class="community" href="{{ chrome.community_url }}" target="_blank" rel="noopener noreferrer"><span>社区</span>普通人的数字权利 <b aria-hidden="true">↗</b><small>putongren.org</small></a><a class="to-top" href="#top">回到顶部 ↑</a></div>
+</footer>
+<script src="/app.js"></script>
+{% if has_benchmarks %}<script src="/bench-data.js"></script><script src="/bench.js"></script>{% endif %}
+</body>
+</html>

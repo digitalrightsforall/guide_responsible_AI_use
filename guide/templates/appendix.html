@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, section, row, related %}
+{% block content %}
+{{ head('APPENDIX', '产品测试与智能体设计', '以下问题供开发、评测人员使用。普通读者可以直接选择工具自查清单。') }}
+{{ row('products', '回到产品检查') }}
+{{ section('分步授权', '读取、提取、起草和外发能分别授权吗？每一步都能查回原始输入吗？中途修改后，已排队的任务能否同步暂停？') }}
+{{ section('数据生命周期', '删除对话时能否说明附件、检索索引和独立记忆是否同步清理？') }}
+<div id="watch"><div class="label">产品自测　 /　 尚未完成现场核查</div>
+<h2>怎样检查产品的默认行为？</h2><p>以下列出检查方向和测试目的。产品实测与复核仍在进行，本页不提供品牌评分。</p>
+{% for d in watch_dims %}
+<details class="fold"><summary>{{ d.id }}　{{ d.name_zh }}</summary><div class="fold-body">
+{% if d.probes %}{% for p in d.probes %}<p><strong>{{ p.id }}　{{ p.title_zh }}</strong><br>{{ p.goal_zh }}</p>{% endfor %}{% else %}<p>{{ d.fallback }}</p>{% endif %}
+</div></details>
+{% endfor %}
+</div>
+{{ related(['retention', 'permissions', 'workflow', 'execution', 'oversight']) }}
+{% endblock %}

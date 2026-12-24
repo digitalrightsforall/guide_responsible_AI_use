@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, row %}
+{% block content %}
+{{ head('01 / 02　　按风险探索', '你最担心发生什么？', '先选一种担心，再找和眼前情况最接近的迹象。') }}
+{% for eg in groups %}{{ row(eg.id, eg.fear, eg.hint) }}{% endfor %}
+<a class="back" href="{{ route_href('atlas') }}">直接查看全部风险　→</a>
+{% endblock %}

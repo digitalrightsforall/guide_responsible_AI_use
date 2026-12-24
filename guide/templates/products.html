@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, row %}
+{% block content %}
+{{ head('PRODUCTS', '你用的是哪类工具？', '按工具能做的事选择检查清单。同一产品可能同时具备几种能力。') }}
+<h2>先找这四项设置，有哪项就查哪项</h2>
+<div class="watch-grid">
+<div class="watch-card"><strong>1. 检查训练设置</strong><small>在数据控制中查看对话是否用于改进模型。切换账号后再确认一次。</small></div>
+<div class="watch-card"><strong>2. 检查单独保存的记忆</strong><small>如果产品支持长期记忆，删除聊天后再查看记忆列表，移除不想保留的内容。</small></div>
+<div class="watch-card"><strong>3. 检查公开分享链接</strong><small>工作草稿与隐私会话不生成公开链接，警惕被外部引擎索引或他人导入。</small></div>
+<div class="watch-card"><strong>4. 检查自动执行权限</strong><small>如果助手能发送、修改或删除内容，查看能否在执行前逐项确认。</small></div>
+</div>
+<h2 id="types">按工具类型查看检查重点</h2>
+{% for p in tools %}{{ row(p.id, p.title, p.subtitle) }}{% endfor %}
+{{ row('appendix#watch', '进阶 · 查看产品测试方法') }}
+{{ row('scope', '为什么这里还没有各品牌产品的评测打分？', '查看核查范围与证据说明') }}
+{% endblock %}

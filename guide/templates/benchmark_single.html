@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, row, benchmark_card %}
+{% block content %}
+{{ head('测评资料　 /　 ' ~ c.label, c.title) }}
+{{ benchmark_card(c, true) }}
+{{ row(more.key, more.title, more.sub) }}
+{{ row(c.slug ~ '#study-' ~ c.key, '回到相关风险专题') }}
+{% endblock %}

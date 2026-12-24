@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head %}
+{% block content %}
+{{ head(label, title, intro) }}
+<div class="grid scenarios">
+{% for sc in scenario_cards %}
+<a class="card" href="{{ sc.href }}"><picture><source media="(max-width:760px)" srcset="/art/{{ sc.id }}-small.svg"><img class="scene-art" src="/art/{{ sc.id }}.svg" width="460" height="232" alt=""></picture><div><h3>{{ sc.title }}</h3><small>{{ sc.subtitle }}</small></div><b>→</b></a>
+{% endfor %}
+</div>
+{% endblock %}

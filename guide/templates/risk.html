@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, section, row, related, cite_group, mechanism_figure, benchmark_card, pager_block, feedback_link %}
+{% block content %}
+{{ head(top_label, title) }}
+<div class="summary" data-level="{{ doc.level }}"><div class="sum-head"><div class="label">先看结论　 /　{{ doc.context }}</div><span class="{{ badge_cls }}">{{ doc.defense_mode[1] }}</span></div><p>{{ doc.summary }}</p><div class="facts"><div><small>风险等级</small><strong class="sev{{ doc.level }}">{{ doc.level }}</strong></div><div><small>能否彻底解决？</small><strong>{{ doc.control }}</strong></div></div><div class="do">核心解决方法　{{ doc.first }}</div></div>
+<small>资料核对于 2026-12-20 · 等级对应本情境判断，不代表发生概率。<a class="under" href="{{ route_href('scope') }}">查看评定方法 →</a></small>
+<div class="jump local">{% for target, jlabel in shortcuts %}<a href="#{{ target }}">{{ jlabel }} ↓</a>{% endfor %}</div>
+{{ row(slug ~ '-evidence', '查看独立证据页', ref_keys|length ~ ' 条出处，可单独分享') }}
+
+<h2 id="mechanism">一、风险是怎样发生的？</h2>
+<div class="compare"><div class="compare-col"><h4>你可能以为</h4><ul>{% for item in doc.compare[0] %}<li>{{ item }}</li>{% endfor %}</ul></div><div class="compare-col sys"><h4>工具可能怎样处理</h4><ul>{% for item in doc.compare[1] %}<li>{{ item }}</li>{% endfor %}</ul></div></div>
+{{ mechanism_figure(diag) }}
+<ul class="prose-list">{% for m in doc.mechanism %}<li>{{ m|inline_refs(ref_keys) }}</li>{% endfor %}</ul>
+{% if doc.mirror %}
+<div class="mirror"><div class="mirror-cap">{{ doc.mirror.caption }}</div><div class="mirror-q"><strong>用户提问：</strong>{{ doc.mirror.prompt }}</div><div class="mirror-pair"><div class="stop"><strong>⛔ 风险回复</strong>{{ doc.mirror.dark }}<small>{{ doc.mirror.dark_note }}</small></div><div class="go"><strong>✓ 守住边界回复</strong>{{ doc.mirror.healthy }}<small>{{ doc.mirror.healthy_note }}</small></div></div></div>
+{% endif %}
+
+<h2 id="cases">二、风险依据</h2>
+<div class="ev-list">{% for ev in ev_items %}<div class="ev-item"><div class="ev-top"><span class="ev-title">{{ ev.label }}</span><span class="ev-kind {{ ev.kind }}">{{ ev.loc }}</span></div><p>{{ ev.desc|inline_refs(ref_keys) }}</p><div class="cite-group"><a class="cite" href="/evidence/#src-{{ ev.ref }}">{{ ev.name }} · 证据库引文与摘要 →</a><a class="cite-ext" href="{{ ev.url }}" target="_blank" rel="noopener noreferrer" title="在新标签页查看原始来源">原始链接 ↗</a></div></div>{% endfor %}</div>
+
+{% if bench_cards %}
+<h2 id="benchmarks">三、模型与工具差异</h2><a class="compare-link" href="{{ route_href('benchmarks') }}">选择模型，跨研究对照 →</a>
+{% for c in bench_cards %}{{ benchmark_card(c, false) }}{% endfor %}
+{% else %}
+<p class="no-data">本节尚无可直接比较的模型测评数据。</p>
+{% endif %}
+
+<h2 id="actions">{{ '四' if bench_cards else '三' }}、解决方法与经验建议</h2>
+<h3>A. 结合研究、规范和产品机制的建议</h3>
+<div class="sol-list">{% for stitle, sdesc in doc.empirical_solutions %}<div class="sol-item"><h4>✓ {{ stitle }}</h4><p>{{ sdesc|inline_refs(ref_keys) }}</p></div>{% endfor %}</div>
+{% if doc.ineffective_note %}{{ section('容易忽略的限制', doc.ineffective_note|inline_refs(ref_keys), 'check') }}{% endif %}
+<div class="wisdom"><h3>B. 实践经验与民间智慧</h3><p class="w-note">说明：以下做法来自一线实践总结与社区经验，尚未经过统一的对照实验验证，供日常使用参考。</p><ul>{% for w in doc.wisdom %}<li>{{ w }}</li>{% endfor %}</ul>{% if doc.prompt %}<div class="prompt-box"><strong>{{ doc.prompt[0] }}</strong><code>{{ doc.prompt[1] }}</code></div>{% endif %}</div>
+{% if doc.skills %}
+<details class="fold"><summary>进阶工具减速带 · 供使用编程/桌面智能体的读者选用（{{ doc.skills|length }} 项规范清单）</summary><div class="fold-body"><ul class="skill-list">{% for sid, sdesc in doc.skills %}<li><code>{{ sid }}</code>：{{ sdesc }}</li>{% endfor %}</ul><p><small>仅使用网页或手机 App 的读者无需安装上述进阶工具，按上方“A”和“B”操作即可。</small></p></div></details>
+{% endif %}
+{% if hard_stop_html %}{{ section('什么时候必须立即停手？', hard_stop_html, 'stop') }}{% endif %}
+{{ section('个人的边界与平台责任', doc.platform|inline_refs(ref_keys), 'platform') }}
+
+<details class="fold" id="refs"><summary>全部参考出处与核验链接（{{ ref_keys|length }} 条）</summary><div class="fold-body">{% for r in ref_items %}<div id="ref-{{ slug }}-{{ r.key }}"><small>[{{ loop.index }}] <strong>{{ r.name }}</strong></small>{{ cite_group(r) }}</div>{% endfor %}</div></details>
+<a class="up" href="#main">回到结论 ↑</a>
+
+<h2>把方法用到生活中</h2>
+{% for sc in matched_scenarios %}{{ row(sc.id, sc.title) }}{% endfor %}
+{% for grp in inbound_custom %}<h2>{{ grp.section_title }}</h2>{% for item in grp['items'] %}{{ row(item.key, item.title, item.summary) }}{% endfor %}{% endfor %}
+{% if related_row %}{{ row(related_row.key, related_row.title) }}{% endif %}
+<a class="back" href="{{ back_href }}">{{ back_label }}</a>
+{% if is_last_in_chapter %}{{ row(practice_key, '试着判断一下 · ' ~ practice_title, '情境练习，约 30 秒') }}{% endif %}
+{{ pager_block(pager) }}
+{{ feedback_link(slug) }}
+{% endblock %}

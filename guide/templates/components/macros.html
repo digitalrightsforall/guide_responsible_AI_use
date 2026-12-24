@@ -1,0 +1,43 @@
+{% macro head(label, title, desc='') %}
+<div class="label">{{ label|safe }}</div><h1>{{ title }}</h1><p class="intro">{{ desc }}</p>
+{% endmacro %}
+
+{% macro section(title, body, cls='') %}
+<section class="{{ cls }}"><h3>{{ title }}</h3><p>{{ body|safe }}</p></section>
+{% endmacro %}
+
+{% macro render_row(r) %}
+<a class="row type-{{ r.tag }}" href="{{ r.href }}">{% if r.badge %}<em{% if r.severity %} data-severity="{{ r.severity }}"{% endif %}>{{ r.badge }}</em>{% endif %}<span>{{ r.title }}<small>{{ r.sub }}</small></span><b aria-hidden="true">→</b></a>
+{% endmacro %}
+
+{% macro row(k, title, sub='') %}
+{{ render_row(row_data(k, title, sub)) }}
+{% endmacro %}
+
+{% macro related(slugs) %}
+{% for r in related_rows(slugs) %}{{ render_row(r) }}{% endfor %}
+{% endmacro %}
+
+{% macro cite_group(c) %}
+<div class="cite-group"><a class="cite" href="{{ c.ev_href }}">{{ c.name }} · 查看引文与摘要 →</a><a class="cite-ext" href="{{ c.url }}" target="_blank" rel="noopener noreferrer" title="在新标签页查看原始来源">原始链接 ↗<small>{{ c.locator }}</small></a></div>
+{% endmacro %}
+
+{% macro mechanism_figure(diag) %}
+{% if diag %}
+<figure class="mechanism"><figcaption><small>{{ diag.intro }}</small><strong>{{ diag.title }}</strong></figcaption>{% for r in diag.rows %}<div class="lane {{ 'conditional' if r.conditional else '' }}"><div><b>{{ r.source }}</b><span>{{ r.action }}</span><b>{{ r.outcome }}</b></div><p>{{ r.note }}</p></div>{% endfor %}<div class="legend"><span>直接路径</span><span>取决于条件</span><span>个人可介入</span></div><p>{{ diag.note }}</p></figure>
+{% endif %}
+{% endmacro %}
+
+{% macro benchmark_card(c, standalone=false) %}
+<article class="benchmark" id="study-{{ c.key }}"><div class="study-label">{{ c.task }}　 /　 {{ c.source[2] }}</div>{% if not standalone %}<h3><a href="{{ route_href('bench-' + c.key) }}">{{ c.title }} →</a></h3>{% endif %}<p>{{ c.desc }}</p><div class="tbl-wrap cols-{{ c.cols|length }}" role="region" aria-label="测评数据，可横向滚动" tabindex="0"><table><thead><tr>{% for col in c.cols %}<th scope="col">{{ col }}</th>{% endfor %}</tr></thead><tbody>{% for r in c.rows %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div><div class="note-box"><strong>口径与限制　</strong>{{ c.limit }}</div><div class="cite-group"><a class="cite" href="/evidence/#src-{{ c.key }}">{{ c.source[0] }} · 在证据库查看引文与摘要 →</a><a class="cite-ext" href="{{ c.source[1] }}" target="_blank" rel="noopener noreferrer">原始链接 ↗</a></div><div class="bench-actions" data-key="{{ c.key }}"><button type="button" data-copy>复制分享链接</button><button type="button" data-png>保存图片 ↓</button><span role="status"></span></div></article>
+{% endmacro %}
+
+{% macro pager_block(p) %}
+{% if p %}
+<div class="read-progress">顺序阅读　{{ p.pos }} / {{ p.total }}<progress value="{{ p.pos }}" max="{{ p.total }}" aria-label="全书阅读位置"></progress>{% if p.show_toc %}<a href="{{ route_href('contents') }}">全书目录</a>{% endif %}</div><div class="flip"><a href="{{ p.prev_href }}">← 上一页<small>{{ p.prev_title }}</small></a><a href="{{ p.next_href }}">下一页 →<small>{{ p.next_title }}</small></a></div>
+{% endif %}
+{% endmacro %}
+
+{% macro feedback_link(k) %}
+<a class="feedback-note" href="{{ route_href('feedback-' + k) }}">对这页有建议？写一份反馈草稿 →</a>
+{% endmacro %}

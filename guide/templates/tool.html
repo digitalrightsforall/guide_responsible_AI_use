@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, section, row, related %}
+{% block content %}
+{{ head('产品检查　 /　 类型档案', tool.title, '本档案列出核查维度，尚未对具体商业品牌与版本做统一现场实测，不给出推测性评分。') }}
+{{ section(tool.subtitle, tool.advice, 'go') }}
+<h2>逐项检查</h2>
+<div class="checklist">{% for chk in tool.checks %}<label><input type="checkbox"><span><strong>{{ chk.title }}</strong>{{ chk.question }}</span></label>{% endfor %}</div>
+<small>勾选只记录检查进度，不能证明安全。刷新后清空，不会上传记录。</small>
+{{ section('如果有疑问，先这样做', tool.exit_advice, 'check') }}
+{% if tool.code_warning %}{{ section(tool.code_warning.title, tool.code_warning.body) }}{{ row(tool.code_warning.link_target, tool.code_warning.link_label) }}{% endif %}
+<h2>对应生活场景</h2>
+{% for sc in matched_scenarios %}{{ row(sc.id, sc.title, sc.subtitle) }}{% endfor %}
+<h2>关联风险</h2>
+{{ related(matched_units) }}
+<a class="back" href="{{ route_href('products#types') }}">← 查看其他工具类型</a>
+{% endblock %}

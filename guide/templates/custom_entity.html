@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, related, cite_group %}
+{% block content %}
+{{ head(section_title, title, summary) }}
+{{ body_md|md(references) }}
+{% if related_risks %}<h2>相关风险</h2>{{ related(related_risks) }}{% endif %}
+{% if ref_items %}<details class="fold" id="refs"><summary>全部参考出处与核验链接（{{ ref_items|length }} 条）</summary><div class="fold-body">{% for r in ref_items %}<div id="ref-{{ route_key }}-{{ r.key }}"><small>[{{ loop.index }}] <strong>{{ r.name }}</strong></small>{{ cite_group(r) }}</div>{% endfor %}</div></details>{% endif %}
+{% endblock %}

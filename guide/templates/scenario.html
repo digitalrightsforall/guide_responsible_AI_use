@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, row, related, feedback_link %}
+{% block content %}
+<div class="decision"><div>{{ head('02 / 02　　' ~ sc.title, sc.question, '选一个最接近现状的回答。') }}</div><img class="scene-art" src="/art/{{ sc.id }}.svg" width="460" height="232" alt="{{ sc.scene_alt }}"></div>
+{% for ch in sc.choices %}{{ row(ch.key, ch.label) }}{% endfor %}
+<h2>相关风险</h2>
+{{ related(sc.related_risks) }}
+<a class="back" href="{{ route_href('scenarios') }}">← 重新选择场景</a>
+{{ feedback_link(sc.id) }}
+{% endblock %}

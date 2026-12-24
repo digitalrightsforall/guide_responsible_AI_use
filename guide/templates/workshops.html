@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, section, row %}
+{% block content %}
+{{ head('WORKSHOPS', '参与《人机分寸指北》修订', '你可以从风险专题或场景建议页末尾写下反馈。草稿只保存在本机，暂未开放投稿，编辑收不到这份草稿。') }}
+{% for s in streams_list %}{{ row('stream' ~ loop.index0, s, '主题修订 · 欢迎补充案例与边界') }}{% endfor %}
+{{ section('修订台账 · 示例', '读者反映找不到“删除”的真正对象 → 将“清理记录”拆成训练开关、对话历史、独立记忆、文件库与分享链接五项，并补入点赞反馈例外。此处演示修订记录格式。') }}
+{% endblock %}

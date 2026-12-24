@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, row %}
+{% block content %}
+{{ head('02 / 02　　' ~ stream_name, '你遇到了哪种情况？') }}
+{% for opt in options %}{{ row(opt.target_risk, opt.question) }}{% endfor %}
+<a class="back" href="{{ route_href('explore') }}">← 换一种担心</a>
+{% endblock %}

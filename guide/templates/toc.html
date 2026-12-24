@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, related %}
+{% block content %}
+{{ head('CONTENTS', '全书目录', intro) }}
+{% for ch in chapter_sections %}
+<div class="section-line"><h2>{{ ch.full_title }}</h2><a href="{{ ch.href }}">阅读本章导读 →</a></div>
+<p class="toc-theme">{{ ch.stream_name }}　/　{{ ch.question }}</p>
+{{ related(ch.risk_slugs) }}
+{% endfor %}
+{% endblock %}

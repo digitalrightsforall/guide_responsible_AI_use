@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, row, related %}
+{% block content %}
+{{ head(label, title, intro) }}
+{{ row(top_row.key, top_row.title, top_row.sub) }}
+<div class="tabs">{% for tab in tabs %}{% if tab.active %}<span class="active" aria-current="page">{{ tab.label }}</span>{% else %}<a href="{{ tab.href }}">{{ tab.label }}</a>{% endif %}{% endfor %}</div>
+{% for sec in theme_sections %}
+{% if sec.show_heading %}<div class="section-line"><h2>{{ sec.theme }}</h2><a href="{{ sec.chapter_href }}">阅读本章导读 →</a></div>{% endif %}
+{{ related(sec.risk_slugs) }}
+{% endfor %}
+{% endblock %}

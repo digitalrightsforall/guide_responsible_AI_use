@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, section, row, pager_block %}
+{% block content %}
+{{ head(chapter_title ~ '　/　' ~ ch.stream_name, ch.question) }}
+<div id="route"><div class="overview"><div><strong>本章路线　·　约 {{ ch.reading_minutes }} 分钟</strong><div class="jump">{% for b in ch.beats %}<a href="#{{ b.id }}"><b>{{ '%02d'|format(loop.index) }}</b>{{ b.short_title }} ↓</a>{% endfor %}</div></div><img src="/art/{{ ch.illustration }}" width="900" height="600" alt="{{ ch.illustration_alt }}"></div></div>
+<p class="intro">{{ ch.lead }}</p>
+{{ section('读这篇前，先想一想', ch.ask, 'go') }}
+<h2>{{ ch.beats_heading }}</h2>
+{% for b in ch.beats %}
+<div class="beat" id="{{ b.id }}"><div class="beat-kicker">{{ b.kicker }}</div><h3>{{ b.title }}</h3><p>{{ b.scene }}</p><p>{{ b.insight }}</p><div class="beat-move"><strong>这一步怎么做：</strong>{{ b.move }}</div>{% for r in b.deep_rows %}<a class="row type-{{ r.tag }}" href="{{ r.href }}"><em data-severity="{{ r.severity }}">{{ r.badge }}</em><span>{{ r.title }}<small>{{ r.sub }}</small></span><b aria-hidden="true">→</b></a>{% endfor %}<a class="up" href="#route">返回本章路线 ↑</a></div>
+{% endfor %}
+<div class="takeaway"><h3>{{ ch.takeaway_title }}</h3><ul>{% for item in ch.takeaways %}<li>{{ item|safe }}</li>{% endfor %}</ul></div>
+{{ section('个人的边界与平台责任', ch.boundary, 'platform') }}
+{{ row(practice_key, '试着判断一下 · ' ~ ch.practice.title, '情境练习，约 30 秒') }}
+{{ pager_block(pager) }}
+<a class="skip-section" href="{{ skip_href }}">{{ skip_label }}</a>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, section, row %}
+{% block content %}
+{{ head('练习解析　 /　' ~ title, '你选了 ' ~ choice_letter, answer) }}
+{{ section('原题', story) }}
+{{ section('两种选择', 'A　' ~ option_a ~ '<br>B　' ~ option_b) }}
+{{ section('这个选择更稳妥' if ok else '再留意这一步', why, 'go' if ok else 'check') }}
+{{ section('可以这样做', how) }}
+{{ row(target_risk, '回到风险说明 · ' ~ risk_title) }}
+{{ row(practice_key, '再选一次') }}
+{{ row(next_key, next_label) }}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, row %}
+{% block content %}
+{{ head('情境练习　 /　 第' ~ ch_num ~ '章', title, story) }}
+{{ row(key ~ '-a', 'A　' ~ option_a) }}
+{{ row(key ~ '-b', 'B　' ~ option_b) }}
+<small>教学情境改编自指南旧版场景库，未使用真实用户记录。</small>
+{% endblock %}

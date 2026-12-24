@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head %}
+{% block content %}
+{{ head('SEARCH　 /　 人机分寸指北', '搜索全站') }}
+<form action="{{ route_href('search') }}"><input aria-label="关键词" type="search" name="q" placeholder="试试「删聊天」「发简历」「AI 幻觉」「自动续费」"><button class="cta">搜索</button></form>
+<div id="results"></div>
+{% endblock %}

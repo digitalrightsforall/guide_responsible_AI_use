@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import head, section, row, cite_group, mechanism_figure, benchmark_card %}
+{% block content %}
+{{ head('资料核查　 /　' ~ stream_name, title, ev_intro) }}
+<div class="jump local">{% for target, jlabel in shortcuts %}<a href="#{{ target }}">{{ jlabel }} ↓</a>{% endfor %}</div>
+
+<h2 id="cases">风险依据</h2>
+<div class="ev-list">{% for ev in ev_items %}<div class="ev-item"><div class="ev-top"><span class="ev-title">{{ ev.label }}</span><span class="ev-kind {{ ev.kind }}">{{ ev.loc }}</span></div><p>{{ ev.desc|inline_refs(ref_keys) }}</p><div class="cite-group"><a class="cite" href="/evidence/#src-{{ ev.ref }}">{{ ev.name }} · 证据库引文与摘要 →</a><a class="cite-ext" href="{{ ev.url }}" target="_blank" rel="noopener noreferrer" title="在新标签页查看原始来源">原始链接 ↗</a></div></div>{% endfor %}</div>
+
+{% if bench_cards %}
+<h2 id="benchmarks">模型与工具差异</h2><a class="compare-link" href="{{ route_href('benchmarks') }}">选择模型，跨研究对照 →</a>
+{% for c in bench_cards %}{{ benchmark_card(c, false) }}{% endfor %}
+{% else %}
+<p class="no-data">本节尚无可直接比较的模型测评数据。</p>
+{% endif %}
+
+<h2 id="mechanism">风险是怎样发生的？</h2>
+<div class="compare"><div class="compare-col"><h4>你可能以为</h4><ul>{% for item in doc.compare[0] %}<li>{{ item }}</li>{% endfor %}</ul></div><div class="compare-col sys"><h4>工具可能怎样处理</h4><ul>{% for item in doc.compare[1] %}<li>{{ item }}</li>{% endfor %}</ul></div></div>
+{{ mechanism_figure(diag) }}
+<ul class="prose-list">{% for m in doc.mechanism %}<li>{{ m|inline_refs(ref_keys) }}</li>{% endfor %}</ul>
+{% if doc.mirror %}
+<div class="mirror"><div class="mirror-cap">{{ doc.mirror.caption }}</div><div class="mirror-q"><strong>用户提问：</strong>{{ doc.mirror.prompt }}</div><div class="mirror-pair"><div class="stop"><strong>⛔ 风险回复</strong>{{ doc.mirror.dark }}<small>{{ doc.mirror.dark_note }}</small></div><div class="go"><strong>✓ 守住边界回复</strong>{{ doc.mirror.healthy }}<small>{{ doc.mirror.healthy_note }}</small></div></div></div>
+{% endif %}
+
+{{ section('这些证据能回答什么、不能回答什么？', scope_note) }}
+<h2 id="references">全部参考出处与核验链接</h2>
+{% for r in ref_items %}<div id="ref-{{ slug }}-{{ r.key }}"><small>[{{ loop.index }}] <strong>{{ r.name }}</strong></small>{{ cite_group(r) }}</div>{% endfor %}
+<small>资料核对于 2026-12-20 · 等级对应本情境判断，不代表发生概率。<a class="under" href="{{ route_href('scope') }}">查看评定方法 →</a></small>
+{{ row(slug, '返回风险指南正文') }}
+{% endblock %}

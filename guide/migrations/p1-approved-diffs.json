@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "phase": "P1",
+  "reason": "Fix missing direct citation backlink from /chapters/review/ (finish) to [baumer] in /evidence/.",
+  "approved_paths": [
+    "evidence_backlinks.baumer",
+    "pages./evidence/.internal_links"
+  ]
+}

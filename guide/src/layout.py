@@ -103,5 +103,9 @@ def page(k,t,body,n=1,extra='',index=True):
  share=f'<meta name="description" content="{desc}"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">'
  (out/(k+'.html')).write_text(f'''<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">{robots}<title>{title}</title>{share}<link rel="icon" href="compass.svg"><link rel="stylesheet" href="style.css">{home_style}<link rel="stylesheet" href="field.css"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="brand.css"><script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script><script defer src="/_vercel/insights/script.js"></script><body data-kind="{kind(k)}" data-page="{k}"><a class="skip" href="#main">跳至正文</a>{SITE_NOTICE}<header id="top"><div class="wrap bar">{brand}<nav aria-label="主导航">{menu}</nav>{search}</div></header><main id="main" class="{'home' if home else 'wrap inner'}">{crumb}{body}</main><footer class="wrap site-end">{footer}</footer><script src="app.js"></script>{bench}</body></html>''')
 nav.extend([("contents","全书目录"),("benchmarks","测评对照")])
-def related(ids):return ''.join(row(units[j][0],units[j][2],streams[units[j][1]]+" · "+unit_docs[units[j][0]]['context']+" · "+unit_docs[units[j][0]]['level']+"风险") for j in ids)
+def related(slugs):
+ return ''.join(
+  row(s, unit_by_slug[s][2], streams[unit_by_slug[s][1]] + " · " + unit_docs[s]['context'] + " · " + unit_docs[s]['level'] + "风险")
+  for s in slugs
+ )
 def feed(k):return link('feedback-'+k,'对这页有建议？写一份反馈草稿 →','feedback-note')

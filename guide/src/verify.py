@@ -14,7 +14,10 @@ from routes import paths,url
 from urllib.parse import urljoin, urlsplit
 from benchmarks import cards
 from brand import NAME, COMMUNITY
+from citations import compute_source_fingerprint
+import json
 root = SRC_DIR.parents[1] / 'site'
+manifest_path = SRC_DIR.parents[1] / '.build' / 'site-manifest.json'
 expected={url(k) if paths[k] else '' for k in paths}
 seen=set()
 external=set()
@@ -66,8 +69,7 @@ for f,g in enumerate(groups):
     ch_name='chapter-'+str(f+1)
     ch_html=read(ch_name)
     assert ch_html.count('class="beat"')==len(g) and 'class="takeaway"' in ch_html
-    for idx in g:
-        key=units[idx][0]
+    for key in g:
         assert url(key)+'"' in ch_html and url(ch_name)+'#'+key+'"' in read(key)
     assert len(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', ch_html)).strip())>1200,ch_name
 
@@ -142,3 +144,44 @@ assert (root / 'robots.txt').is_file(), 'missing robots.txt'
 assert (root / 'sitemap.xml').is_file(), 'missing sitemap.xml'
 for legacy_name in ('library', 'incidents', 'default-check', 'default-watch', 'methodology'):
     assert (root / f'{legacy_name}.html').is_file(), ('missing legacy redirect', legacy_name)
+
+# Verify build manifest freshness and rendered-vs-declared citation cross-checks.
+assert manifest_path.is_file(), f'missing manifest: {manifest_path}'
+manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+assert manifest['source_fingerprint'] == compute_source_fingerprint(SRC_DIR.parents[1], manifest['source_files']), 'stale site-manifest.json'
+
+expected_page_refs = {}
+for edge in manifest['citations']:
+    expected_page_refs.setdefault(edge['source_page'], set()).add(edge['reference'])
+
+for key, rel_path in paths.items():
+    if key in ('guide', 'evidence'):
+        continue
+    page_url = '/' if not rel_path else f'/{rel_path}/'
+    s = read(key)
+    main_html = s.split('<main', 1)[1].split('</main>', 1)[0]
+    rendered_refs = set()
+    for href in re.findall(r'href="([^"]+)"', main_html):
+        if href.startswith(('#', 'https://', 'http://', '/_vercel/')):
+            continue
+        u = urlsplit(urljoin(page_url, href))
+        if u.path == '/evidence/' and u.fragment.startswith('src-'):
+            rendered_refs.add(u.fragment[4:])
+    assert rendered_refs == expected_page_refs.get(key, set()), (
+        'citation mismatch on page', key, rendered_refs ^ expected_page_refs.get(key, set())
+    )
+
+# Verify /evidence/ rendered backlinks match manifest.evidence_backlinks (direct citations only).
+ev_html = read('evidence')
+for ref_key, expected_targets in manifest['evidence_backlinks'].items():
+    art_m = re.search(rf'<article class="ev-entry" id="src-{re.escape(ref_key)}">(.*?)</article>', ev_html, re.S)
+    assert art_m, ('missing evidence article', ref_key)
+    bl_m = re.search(r'<div class="ev-backlinks">(.*?)</div>', art_m.group(1), re.S)
+    rendered_urls = set()
+    if bl_m:
+        for href in re.findall(r'href="([^"]+)"', bl_m.group(1)):
+            u = urlsplit(urljoin('/evidence/', href))
+            rendered_urls.add(u.path)
+    expected_urls = {'/' if not paths[k] else f'/{paths[k]}/' for k in expected_targets}
+    assert rendered_urls == expected_urls, ('evidence backlink mismatch', ref_key, rendered_urls ^ expected_urls)
+assert 'chapters/review/' in ev_html.split('id="src-baumer"', 1)[1].split('</article>', 1)[0], 'missing finish->baumer backlink'

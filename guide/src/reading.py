@@ -5,7 +5,7 @@ import re
 from practice import practice, exercise
 from knowledge import refs, unit_docs
 from stream_guides import stream_guides
-from layout import head, page, row, section, link, related, feed, titles, units, streams, cases
+from layout import head, page, row, section, link, related, feed, titles, units, unit_by_slug, streams, cases, case_by_slug
 
 chapters = [
     (
@@ -15,11 +15,11 @@ chapters = [
         '我担心隐私与机密泄露',
         '匿名再识别、涉密禁区、留存删除、自动记忆、本地与云端边界',
         [
-            '删了姓名和电话，别人还能认出我吗？',
-            '哪些材料哪怕自己“脱敏替换”了也不能传？',
-            '删除聊天后，资料真的从后台清除了吗？',
-            '为什么新开对话还记得我以前提过的私事？',
-            '装在自己电脑上的 AI 或开源模型，就一定安全吗？'
+            ('identity', '删了姓名和电话，别人还能认出我吗？'),
+            ('secrets', '哪些材料哪怕自己“脱敏替换”了也不能传？'),
+            ('retention', '删除聊天后，资料真的从后台清除了吗？'),
+            ('memory', '为什么新开对话还记得我以前提过的私事？'),
+            ('local-cloud', '装在自己电脑上的 AI 或开源模型，就一定安全吗？')
         ]
     ),
     (
@@ -29,14 +29,14 @@ chapters = [
         '我担心被误导、操控、退化或担责',
         '虚假引文、迎合偏见、暗黑引导、健康与物理安全、认知依赖、偏见公平、长文遗漏、发布合规',
         [
-            '引用看起来有 DOI 和案号，怎么查真伪和实质错误？',
-            '它一直赞同我，是在帮忙还是在顺着我？',
-            '润色被悄悄改了立场，或者它在推自家产品、挽留我继续聊？',
-            '聊健康、照着做或遇危机，何时必须找真人？',
-            '越来越离不开 AI，我还在真正学习和思考吗？',
-            '让 AI 评价或筛选一个人，真的更客观公平吗？',
-            '长文交给 AI，它会漏掉关键条件吗？',
-            '把 AI 辅助生成的内容发出去，哪些地方会让我担责？'
+            ('sources', '引用看起来有 DOI 和案号，怎么查真伪和实质错误？'),
+            ('influence', '它一直赞同我，是在帮忙还是在顺着我？'),
+            ('dark-patterns', '润色被悄悄改了立场，或者它在推自家产品、挽留我继续聊？'),
+            ('wellbeing', '聊健康、照着做或遇危机，何时必须找真人？'),
+            ('dependence', '越来越离不开 AI，我还在真正学习和思考吗？'),
+            ('fairness', '让 AI 评价或筛选一个人，真的更客观公平吗？'),
+            ('long-context', '长文交给 AI，它会漏掉关键条件吗？'),
+            ('rights', '把 AI 辅助生成的内容发出去，哪些地方会让我担责？')
         ]
     ),
     (
@@ -46,21 +46,21 @@ chapters = [
         '我担心 AI 越权或失控',
         '网盘与知识库授权、多步任务中的误解、自动执行与误删、付款接管、实质人类监督',
         [
-            '只想读一个文件，需要授权整个网盘吗？',
-            '几个助手接力，哪一步把原意改了？',
-            '开启“自动执行”改代码或理文件，最坏会发生什么？',
-            '助手说“已办好”，付款和提交就真的稳了吗？',
-            '点了确认，就算我真正控制了 AI 吗？'
+            ('permissions', '只想读一个文件，需要授权整个网盘吗？'),
+            ('workflow', '几个助手接力，哪一步把原意改了？'),
+            ('execution', '开启“自动执行”改代码或理文件，最坏会发生什么？'),
+            ('checkout', '助手说“已办好”，付款和提交就真的稳了吗？'),
+            ('oversight', '点了确认，就算我真正控制了 AI 吗？')
         ]
     )
 ]
 
-groups = [[i for i, u in enumerate(units) if u[1] == f] for f in range(3)]
+groups = [[u[0] for u in units if u[1] == f] for f in range(3)]
 order = []
 for f, g in enumerate(groups):
     ck = 'chapter-' + str(f + 1)
     titles[ck] = '第' + '一二三'[f] + '章 · ' + THEMES[f]
-    order += [ck] + [units[i][0] for i in g]
+    order += [ck] + g
 
 
 def pager(k):
@@ -80,7 +80,6 @@ def book():
     )
     toc = head('CONTENTS', '全书目录', '三章，十八个风险专题。从大模型回答到智能体代办，看看系统在哪一步容易出错，可能影响谁，你能做什么。')
     explore = head('01 / 02　　按风险探索', '你最担心发生什么？', '先选一种担心，再找和眼前情况最接近的迹象。')
-    slug_idx = {u[0]: idx for idx, u in enumerate(units)}
     for f, (title, story, ask, fear, hint, options) in enumerate(chapters):
         ck = 'chapter-' + str(f + 1)
         g = groups[f]
@@ -92,8 +91,7 @@ def book():
         overview = f'<div class="overview"><div><strong>本章路线　·　约 {5 if f==1 else 4} 分钟</strong><div class="jump">{jump}</div></div><img src="art/step-{f+1}.svg" width="900" height="600" alt="{["先遮住个人信息","对照原文再采信","确认后再发送"][f]}"></div>'
         beats_html = '' 
         for beat in sg['beats']:
-            uid = slug_idx[beat['slug']]
-            u_title = units[uid][2]
+            u_title = unit_by_slug[beat['slug']][2]
             u_doc = unit_docs[beat['slug']]
             deep_card = row(beat['slug'], u_title, f'{u_doc["context"]} · {u_doc["level"]}风险 · 看证据和做法')
             beats_html += f'''<div class="beat" id="{beat['slug']}"><div class="beat-kicker">{beat["kicker"]}</div><h3>{beat["title"]}</h3><p>{beat["scene"]}</p><p>{beat["insight"]}</p><div class="beat-move"><strong>这一步怎么做：</strong>{beat["move"]}</div>{deep_card}<a class="up" href="#route">返回本章路线 ↑</a></div>'''
@@ -116,7 +114,7 @@ def book():
         guide_search = ' '.join([title, story, sg['lead'], sg['boundary']] + [b['title'] + ' ' + b['scene'] + ' ' + b['insight'] + ' ' + b['move'] for b in sg['beats']])
         page(ck, THEMES[f]+' · '+QUESTIONS[f], guide_body, 5, streams[f]+' '+guide_search)
         explore += row(q, fear, hint)
-        page(q, fear, head('02 / 02　　' + streams[f], '你遇到了哪种情况？') + ''.join(row(units[i][0], opt) for i, opt in zip(g, options)) + link('explore', '← 换一种担心', 'back'), 2)
+        page(q, fear, head('02 / 02　　' + streams[f], '你遇到了哪种情况？') + ''.join(row(target_slug, opt) for target_slug, opt in options) + link('explore', '← 换一种担心', 'back'), 2)
     page('contents', '全书目录', toc, 5)
     page('explore', '按风险探索', explore + link('atlas', '直接查看全部风险　→', 'back'), 2)
     finish_grid = format_inline_refs(
@@ -137,7 +135,7 @@ def book():
         ['baumer'],
         'finish',
     )
-    page('finish', '阅读小结', head('人机分寸指北　/　全书回顾', '下一次打开 AI 之前', '先判断这件事适不适合交给 AI，再在操作前回答三个问题。') + finish_grid + ''.join(row(cases[j][0], s, '用一个场景练习') for j, s in [(0, '能否只提供必要的部分，且不碰涉密红线？'), (1, '我手上有独立可查的一手依据吗？'), (4, '最后一步还能由我亲自确认并能撤销吗？')]) + link('contents','← 返回全书目录','back'), 5)
+    page('finish', '阅读小结', head('人机分寸指北　/　全书回顾', '下一次打开 AI 之前', '先判断这件事适不适合交给 AI，再在操作前回答三个问题。') + finish_grid + ''.join(row(case_key, s, '用一个场景练习') for case_key, s in [('upload', '能否只提供必要的部分，且不碰涉密红线？'), ('verify', '我手上有独立可查的一手依据吗？'), ('connect', '最后一步还能由我亲自确认并能撤销吗？')]) + link('contents','← 返回全书目录','back'), 5)
 
 
 def icon_card(i):
@@ -171,14 +169,14 @@ def format_inline_refs(text, ref_keys, slug):
 
 from benchmarks import embedded as render_benchmarks
 
-def risk(i):
-    slug, f, t, _r, _w, _a, _b, x = units[i]
+def risk(slug):
+    slug, f, t, rel_slug = unit_by_slug[slug]
     doc = unit_docs[slug]
     ref_keys = doc['refs']
     mode_key, mode_label = doc['defense_mode']
     badge_cls = 'def-badge' + ('' if mode_key == 'speedbump' else ' ' + mode_key)
 
-    top = head(link('chapter-' + str(f + 1) + '#' + slug, '← ' + titles['chapter-' + str(f + 1)]) + '　 /　 ' + str(groups[f].index(i) + 1).zfill(2), t)
+    top = head(link('chapter-' + str(f + 1) + '#' + slug, '← ' + titles['chapter-' + str(f + 1)]) + '　 /　 ' + str(groups[f].index(slug) + 1).zfill(2), t)
     summary = f'''<div class="summary" data-level="{doc['level']}"><div class="sum-head"><div class="label">先看结论　 /　{doc["context"]}</div><span class="{badge_cls}">{mode_label}</span></div><p>{doc["summary"]}</p><div class="facts"><div><small>风险等级</small><strong class="sev{doc["level"]}">{doc["level"]}</strong></div><div><small>能否彻底解决？</small><strong>{doc["control"]}</strong></div></div><div class="do">核心解决方法　{doc["first"]}</div></div>'''
 
     mental_li = ''.join(f'<li>{item}</li>' for item in doc['compare'][0])
@@ -245,10 +243,10 @@ def risk(i):
         + refs_folded
         + '<a class="up" href="#main">回到结论 ↑</a>'
         + '<h2>把方法用到生活中</h2>'
-        + ''.join(row(c[0], c[1]) for c in cases if i in c[6])
-        + (row(units[x][0], '关联问题 · ' + units[x][2]) if abs(order.index(units[x][0])-order.index(slug))>1 else '')
+        + ''.join(row(c[0], c[1]) for c in cases if slug in c[6])
+        + (row(rel_slug, '关联问题 · ' + unit_by_slug[rel_slug][2]) if abs(order.index(rel_slug)-order.index(slug))>1 else '')
         + link('chapter-'+str(f+1)+'#'+slug,'← 回到导读中的这一段','back')
-        + (exercise(f) if i == groups[f][-1] else '')
+        + (exercise(f) if slug == groups[f][-1] else '')
         + pager(slug)
         + feed(slug)
     )
@@ -288,7 +286,7 @@ def scope():
         + section('为什么单独写“能否彻底解决”？', '“暂停发送能阻止这一次误发，却不能保证下一份摘要准确。”“删除界面记录可以减少可见内容，却无法独立验证后台覆写”。把控制边界讲清楚，比空喊小心更有用。')
         + section('怎样区分三种信息来源？', '① 风险依据严格标明来源：生效法院判决、行政处罚、安全通报、尚在审理中的诉讼争议、同行评审实验、预印本或厂商公开复盘；② 基准数据仅代表特定任务与版本，不用来给消费端产品打总分；③ 解决方法拆分为“实证/机制明确支持”与“民间智慧（未经对照实验验证）”。')
         + section('哪些时候别指望插件帮你把关？', '遇到受限制的资料或紧急危险，先停止使用。提示词和插件不能替你取得许可，也无法提供现场救援。')
-        + row('secrets', units[1][2]) + row('wellbeing', units[8][2])
+        + row('secrets', unit_by_slug['secrets'][2]) + row('wellbeing', unit_by_slug['wellbeing'][2])
         + section('核查范围 · 2026-12-20', '本版对照仓库归档论文、法院发布、行政处罚公示、安全通报与厂商官方文档编写，尚未对国内外消费端产品进行统一现场实测。')
         + row('atlas', '查看全部风险图谱'),
         4

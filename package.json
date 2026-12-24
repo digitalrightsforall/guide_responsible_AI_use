@@ -7,7 +7,7 @@
     "build": "python3 -B guide/src/build.py",
     "verify": "python3 -B guide/src/verify.py",
     "test:refs": "node scripts/validate-references.js",
-    "test": "python3 -B guide/src/verify.py && node scripts/validate-references.js",
+    "test": "python3 -B guide/src/verify.py && node scripts/validate-references.js && python3 -B scripts/test-reorder.py",
     "baseline:check": "python3 -B scripts/baseline.py --check",
     "serve": "node scripts/serve.js",
     "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true"

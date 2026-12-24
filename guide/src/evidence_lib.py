@@ -1,32 +1,14 @@
 # -*- coding: utf-8 -*-
 """Central Evidence Library (/evidence/): full citations, source URLs, and expandable machine-generated briefs."""
 from html import escape
-from knowledge import refs, unit_docs
+from knowledge import refs
 from evidence_meta import CATS, ref_details
-from content import units
+from citations import collect_citations, direct_backlinks
 from layout import head, page, link, row
 
 
 def _used_by():
-    u_titles = {u[0]: u[2] for u in units}
-    back = {k: [] for k in refs}
-    for slug, doc in unit_docs.items():
-        for k in doc['refs']:
-            if k in back:
-                back[k].append((slug, u_titles[slug]))
-        for b in doc.get('benchmarks', []):
-            k = b['ref']
-            if k in back:
-                bk_key = 'bench-' + k
-                if bk_key not in [x[0] for x in back[k]]:
-                    back[k].append((bk_key, '测评 · ' + b['title']))
-    # Also attach Operator split card if present
-    if 'op' in back and ('bench-op', '测评 · 需要用户确认时，Operator 会先询问吗？') not in back['op']:
-        back['op'].append(('bench-op', '测评 · Operator 确认召回率'))
-    for k in ('mit_risk_paper', 'mit_risk_repo'):
-        if k in back:
-            back[k].append(('about', '关于本项目 · 风险范围说明'))
-    return back
+    return direct_backlinks(collect_citations())
 
 
 def build():

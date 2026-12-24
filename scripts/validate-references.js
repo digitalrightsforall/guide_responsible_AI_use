@@ -1,17 +1,17 @@
 // Validation script for reference/catalog.json
 // Ensures schema conformity, enum validity, local file existence, cross-module integrity,
 // and two-tier bidirectional consistency with guide/src/knowledge.py & evidence_meta.py.
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
 const rootDir = path.join(__dirname, "..");
 const refDir = path.join(rootDir, "reference");
 const catalogPath = path.join(refDir, "catalog.json");
+const manifestPath = path.join(rootDir, ".build/site-manifest.json");
 const incidentsPath = path.join(rootDir, "site/data/incidents.json");
 const itemsPath = path.join(rootDir, "site/data/items.json");
 const scenariosPath = path.join(rootDir, "site/data/default-scenarios.json");
-const fgKnowledgePath = path.join(rootDir, "guide/src/knowledge.py");
-const fgEvidenceMetaPath = path.join(rootDir, "guide/src/evidence_meta.py");
 
 const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
 const hasLegacyData =
@@ -47,38 +47,40 @@ const validLinkTypes = new Set(["builds", "challenges"]);
 const errors = [];
 const warnings = [];
 
-// Parse guide/src/knowledge.py (refs) and evidence_meta.py (ref_details)
+// Load build-emitted .build/site-manifest.json and verify source fingerprint freshness
 const validFieldGuideRefKeys = new Set();
 const fieldGuideRefCats = {};
-{
-  const knowledgeText = fs.readFileSync(fgKnowledgePath, "utf8");
-  const refsMatch = knowledgeText.match(/refs\s*=\s*\{([\s\S]*?)\n\}/);
-  if (!refsMatch) {
-    errors.push("Failed to locate refs = { ... } block in guide/src/knowledge.py");
-  } else {
-    const keyRegex = /^\s*'([a-z0-9_]+)'\s*:\s*\(/gm;
-    let m;
-    while ((m = keyRegex.exec(refsMatch[1])) !== null) {
-      validFieldGuideRefKeys.add(m[1]);
+const validGuideUnits = new Set();
+if (!fs.existsSync(manifestPath)) {
+  errors.push("Missing .build/site-manifest.json. Run `npm run build` first.");
+} else {
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  const hash = crypto.createHash("sha256");
+  const files = Array.isArray(manifest.source_files) ? [...manifest.source_files].sort() : [];
+  for (const rel of files) {
+    const abs = path.join(rootDir, rel);
+    if (!fs.existsSync(abs)) {
+      errors.push(`Manifest source file missing: ${rel}`);
+      continue;
     }
+    hash.update(Buffer.from(rel, "utf8"));
+    hash.update(Buffer.from([0]));
+    hash.update(fs.readFileSync(abs));
+    hash.update(Buffer.from([0]));
   }
-
-  const evidenceMetaText = fs.readFileSync(fgEvidenceMetaPath, "utf8");
-  const detailsMatch = evidenceMetaText.match(/ref_details\s*=\s*\{([\s\S]*)\n\}/);
-  if (!detailsMatch) {
-    errors.push("Failed to locate ref_details = { ... } block in guide/src/evidence_meta.py");
-  } else {
-    const catRegex = /^\s{4}'([a-z0-9_]+)'\s*:\s*\{\s*'cat'\s*:\s*'([a-z]+)'/gm;
-    let m;
-    while ((m = catRegex.exec(detailsMatch[1])) !== null) {
-      fieldGuideRefCats[m[1]] = m[2];
-    }
+  const actualFingerprint = hash.digest("hex");
+  if (!manifest.source_fingerprint || actualFingerprint !== manifest.source_fingerprint) {
+    errors.push("Stale .build/site-manifest.json detected (source fingerprint mismatch). Run `npm run build` to refresh.");
   }
-
-  if (validFieldGuideRefKeys.size === 0 || validFieldGuideRefKeys.size !== Object.keys(fieldGuideRefCats).length) {
-    errors.push(
-      `Parser mismatch between knowledge.py refs (${validFieldGuideRefKeys.size}) and evidence_meta.py ref_details (${Object.keys(fieldGuideRefCats).length})`
-    );
+  Object.entries(manifest.refs || {}).forEach(([k, meta]) => {
+    validFieldGuideRefKeys.add(k);
+    fieldGuideRefCats[k] = meta.cat;
+  });
+  (manifest.units || []).forEach((u) => validGuideUnits.add(u));
+  validGuideUnits.add("about");
+  validGuideUnits.add("finish");
+  if (validFieldGuideRefKeys.size === 0) {
+    errors.push("Manifest refs table is empty in .build/site-manifest.json");
   }
 }
 
@@ -207,6 +209,13 @@ const mappedSiteKeys = new Set();
             mappedSiteKeys.add(k);
           }
         });
+        if (validGuideUnits.size > 0) {
+          gi.guide_units.forEach((u) => {
+            if (!validGuideUnits.has(u)) {
+              errors.push(`${pfx} unknown unit in guide_integration.guide_units: ${u}`);
+            }
+          });
+        }
       } else if (gi.site_keys.length !== 0) {
         errors.push(`${pfx} non-cited study (${gi.status}) must have empty guide_integration.site_keys`);
       }

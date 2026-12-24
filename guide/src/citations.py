@@ -10,19 +10,30 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from benchmarks import cards
-from content import cases, focus_map, units
+from content import units
 from evidence_meta import ref_details
 from knowledge import refs, unit_docs
-from routes import answer_key
+from loader import load_content
 
-SOURCE_FINGERPRINT_FILES = [
+_GUIDE_DIR = Path(__file__).resolve().parent.parent
+_CORE_SRC_FILES = [
+    "guide/src/loader.py",
+    "guide/src/brand.py",
+    "guide/src/content.py",
     "guide/src/knowledge.py",
     "guide/src/evidence_meta.py",
-    "guide/src/content.py",
     "guide/src/reading.py",
     "guide/src/build.py",
+    "guide/src/benchmarks.py",
+    "guide/src/routes.py",
     "guide/src/citations.py",
 ]
+
+
+def _fingerprint_files(guide_dir: Path | None = None) -> list[str]:
+    gdir = guide_dir or _GUIDE_DIR
+    store = load_content(gdir)
+    return sorted(set(_CORE_SRC_FILES) | set(store.content_files))
 
 
 def _extract_tokens(text: str) -> list[str]:
@@ -35,8 +46,9 @@ def _extract_tokens(text: str) -> list[str]:
     return ordered
 
 
-def collect_citations() -> list[dict]:
+def collect_citations(guide_dir: Path | None = None) -> list[dict]:
     """Collect all page->ref citations across direct, companion, and transcluded origins."""
+    store = load_content(guide_dir or _GUIDE_DIR)
     edges: list[dict] = []
     seen_edges: set[tuple[str, str, str, str]] = set()
 
@@ -64,33 +76,32 @@ def collect_citations() -> list[dict]:
     for bkey in cards:
         add(f"bench-{bkey}", f"benchmark:{bkey}", bkey, "direct")
 
-    # 3. Standalone guide pages (direct)
-    for rkey in ("mit_risk_paper", "mit_risk_repo"):
-        add("about", "page:about", rkey, "direct")
-    add("finish", "page:finish", "baumer", "direct")
+    # 3. Standalone guide pages declared in pages/*.md frontmatter (direct)
+    for pid, pmeta in store.pages.items():
+        if pmeta["status"] == "draft":
+            continue
+        for rkey in pmeta.get("references", []):
+            add(pid, f"page:{pid}", rkey, "direct")
 
     # 4. Scenario action pages reusing risk platform prose (transcluded)
-    for c in cases:
-        slug = c[0]
-        for j, _ in enumerate(c[4]):
-            if (slug, j) == ("support", 2):
+    for sc in store.scenarios:
+        for ch in sc["choices"]:
+            if "emergency" in ch or "custom_platform" in ch:
                 continue
-            akey = answer_key(slug, j)
-            if akey == "support-1":
-                continue
-            focus_slug = focus_map[slug][j]
+            focus_slug = ch["focus_risk"]
             plat_text = unit_docs[focus_slug]["platform"]
             for rkey in _extract_tokens(plat_text):
-                add(akey, f"risk:{focus_slug}", rkey, "transcluded")
+                add(ch["key"], f"risk:{focus_slug}", rkey, "transcluded")
 
     edges.sort(key=lambda e: (e["source_page"], e["reference"], e["origin"], e["owner_entity"]))
     return edges
 
 
-def direct_backlinks(edges: list[dict] | None = None) -> dict[str, list[tuple[str, str]]]:
+def direct_backlinks(edges: list[dict] | None = None, guide_dir: Path | None = None) -> dict[str, list[tuple[str, str]]]:
     """Build /evidence/ backlink lists from direct citations only."""
+    store = load_content(guide_dir or _GUIDE_DIR)
     if edges is None:
-        edges = collect_citations()
+        edges = collect_citations(guide_dir)
 
     u_titles = {u[0]: u[2] for u in units}
     back: dict[str, list[tuple[str, str]]] = {k: [] for k in refs}
@@ -104,11 +115,9 @@ def direct_backlinks(edges: list[dict] | None = None) -> dict[str, list[tuple[st
         for rkey in unit_docs[slug]["refs"]:
             append_unique(rkey, slug, u_titles[slug])
 
-    for bkey, card in cards.items():
-        if bkey == "op":
-            append_unique(bkey, "bench-op", "测评 · Operator 确认召回率")
-        else:
-            append_unique(bkey, f"bench-{bkey}", "测评 · " + card["title"])
+    for b in store.benchmarks:
+        bkey = b["id"]
+        append_unique(bkey, f"bench-{bkey}", b["backlink_label"])
 
     for edge in edges:
         if edge["origin"] != "direct":
@@ -120,14 +129,16 @@ def direct_backlinks(edges: list[dict] | None = None) -> dict[str, list[tuple[st
         elif sp == "finish":
             append_unique(rkey, "finish", "阅读小结 · 下一次打开 AI 之前")
         elif sp not in u_titles and not sp.startswith("bench-"):
-            append_unique(rkey, sp, sp)
+            label = store.pages[sp]["title"] if sp in store.pages else sp
+            append_unique(rkey, sp, label)
 
     return back
 
 
 def compute_source_fingerprint(repo_root: Path, files: list[str] | None = None) -> str:
     h = hashlib.sha256()
-    for rel in sorted(files or SOURCE_FINGERPRINT_FILES):
+    target_files = sorted(files) if files is not None else _fingerprint_files(repo_root / "guide")
+    for rel in target_files:
         p = repo_root / rel
         h.update(rel.encode("utf-8"))
         h.update(b"\0")
@@ -137,14 +148,26 @@ def compute_source_fingerprint(repo_root: Path, files: list[str] | None = None) 
 
 
 def write_manifest(repo_root: Path) -> Path:
-    edges = collect_citations()
-    back = direct_backlinks(edges)
+    guide_dir = repo_root / "guide"
+    store = load_content(guide_dir)
+    edges = collect_citations(guide_dir)
+    back = direct_backlinks(edges, guide_dir)
+    files = _fingerprint_files(guide_dir)
+    entities = sorted(
+        [f"risk:{r['id']}" for r in store.risks]
+        + [f"chapter:{c['id']}" for c in store.chapters]
+        + [f"scenario:{s['id']}" for s in store.scenarios]
+        + [f"tool:{t['id']}" for t in store.tools]
+        + [f"benchmark:{b['id']}" for b in store.benchmarks]
+        + [f"page:{pid}" for pid in store.pages]
+    )
     manifest = {
         "schema_version": "1.0",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "source_files": sorted(SOURCE_FINGERPRINT_FILES),
-        "source_fingerprint": compute_source_fingerprint(repo_root),
+        "source_files": files,
+        "source_fingerprint": compute_source_fingerprint(repo_root, files),
         "units": [u[0] for u in units],
+        "entities": entities,
         "refs": {
             k: {
                 "label": refs[k][0],

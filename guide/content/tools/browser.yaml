@@ -1,0 +1,23 @@
+id: browser
+type: tool
+status: public
+canonical_path: /tools/browser/
+title: 浏览器与编程智能体
+subtitle: 检查登录账号、提交权限与自动执行
+advice: 让它先列计划，自己核对将要改变的内容。付款、提交和难以恢复的文件操作由你接手。
+checks:
+- title: 登录状态
+  question: 助手能看到哪些已登录的账号？
+- title: 预选项目
+  question: 是否逐项核对了会员、保险和续费？
+- title: 接手提交
+  question: 能否在付款前停下，由你检查总价并提交？
+exit_advice: 无法确认账号范围或不能中途接手，就只比较公开信息。
+extra_related_risks:
+- execution
+- oversight
+code_warning:
+  title: 如果你还用它改代码
+  body: 先在副本上预览修改，确认能恢复。无法限制目录或停止运行时，改为只请它解释代码。
+  link_target: execution
+  link_label: 检查自动执行的风险

@@ -1,0 +1,22 @@
+groups:
+- title: 模型事实、权威诱导与判断稳定性
+  studies:
+  - wal
+  - liu
+  - parrot
+  - swaybench
+- title: 对话影响、暗黑模式与医疗顺从
+  studies:
+  - elephant
+  - darkbench
+  - sycoeval
+- title: 智能体偏差汇报、网页诱导与操作确认
+  studies:
+  - fida
+  - tricky
+  - op
+- title: 人使用 AI 以后，结果真的变好了吗？（人机协作效果实验）
+  studies:
+  - shaw
+  - nature_med
+  - bastani

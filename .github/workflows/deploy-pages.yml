@@ -35,6 +35,9 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Setup Python Dependencies
+        run: npm run setup:py
+
       - name: Build and Verify Site
         run: npm run build && npm test
 

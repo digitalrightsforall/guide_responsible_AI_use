@@ -1,0 +1,48 @@
+id: upload
+type: scenario
+status: public
+canonical_path: /scenarios/upload/
+title: 上传文件或照片
+subtitle: 简历、聊天截图、家庭合照
+question: 你想上传的内容里，有谁的信息？
+scene_alt: 上传照片前，注意画面里可识别的建筑
+steps:
+- 先说清你想解决的问题。只想改简历措辞时，可以单独复制一条工作经历，剔除公司、同事与具体项目代号。
+- 看看截图四角、通知栏和照片背景。把学校、门牌、头像、年龄与就诊科室等准标识符一起排除。
+- 检查附件列表、对话记录和已保存的记忆。若生成了分享链接，另外核对访问范围。
+related_risks:
+- identity
+- secrets
+- retention
+- memory
+- local-cloud
+product: chat
+choices:
+- key: upload-0
+  answer_path: public
+  label: 公开资料或虚构样本
+  verdict: 继续
+  summary: 先选一小段公开文字试试，看看能否解决问题。
+  focus_risk: identity
+  has_feedback: true
+- key: upload-1
+  answer_path: personal
+  label: 有我自己的私人信息
+  verdict: 限制
+  summary: 只摘出需要处理的句子，把真实姓名、地点和编号换成虚构占位符，并降低年龄、地址粒度。
+  focus_risk: identity
+  has_feedback: true
+- key: upload-2
+  answer_path: restricted
+  label: 有别人信息、涉密/商密，或我拿不准
+  verdict: 停止
+  summary: 先别传原件。涉及国家秘密、工作秘密或未授权的他人敏感信息时，即使手动替换代号也不应输入公网 AI。
+  focus_risk: secrets
+  has_feedback: true
+  actions:
+  - title: 不要再传
+    body: 别粘贴、截图或用在线工具转换。改成代号也不能取得使用许可。
+  - title: 先问负责人
+    body: 确认材料是否允许处理、允许用哪一种工具。没有明确许可就不输入真实内容。
+  - title: 只想问格式
+    body: 另造一个与原材料无关的例子，比如“请给我一份虚构活动的通知模板”。

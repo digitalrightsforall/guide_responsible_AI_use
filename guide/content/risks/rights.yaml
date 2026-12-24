@@ -1,0 +1,95 @@
+id: rights
+type: risk
+status: public
+canonical_path: /risks/judgment/rights/
+theme: judgment
+title: 发布前，哪些内容会让你担责？
+level: high
+context: 公开发布推文、商业文案、音频视频、代码或提交正式成果前
+defense_mode:
+  kind: hybrid
+  label: 发布前可自查拦截；一旦公开传播和转载很难全部收回
+summary: 生成工具能模仿声音、补全宣传语或改写作品，却不能替你取得许可、查明事实或履行署名义务。别人可能依赖你发布的内容，也可能因被错误引用而受损。
+control: 发布前可逐项核查。内容被转载后，很难收回全部副本。
+first: 查素材授权、核实事实与功效、确认署名和标识要求。无法确认的素材先去掉，缺乏证据的说法不发布。
+compare:
+  mental:
+  - 以为“我只是用网上公开录音或现成画风喂给 AI 生成，没直接搬运原件”，就不算侵权。
+  - 以为加了一句“本内容由 AI 生成”的免责标注，就可以随便用夸大宣传词或别人的声音。
+  - 以为 AI 帮我补全的一段代码既然没报错，直接放进闭源商业项目就安全了。
+  system:
+  - 拿到他人录音或照片并不包含“用于 AI 合成新内容并公开传播”的授权；中国已有多起声音权、肖像权及著作权获赔/获刑判例。
+  - 《人工智能生成合成内容标识办法》要求履行显式标识义务，但添加标识绝不能免除虚假宣传或侵权责任；市监部门对 AI 编造功效和假背书开出高额罚单。
+  - AI 生成代码可能夹带硬编码密钥或 GPL/AGPL 等强传染性开源协议片段，未审查直接商用可能引发协议违约与强制开源风险。
+mechanism:
+- <strong>授权链条的精细拆分</strong>：拥有某个声音的播放权限或某张照片的浏览权限，绝不等于获得“提取声纹/面部特征进行 AI 合成并公开发布”的许可[bj][peng_portrait]；使用知名
+  IP 特征微调或图生图商用更已触及著作权民事赔付乃至刑事处罚红线[ultraman][tongzhou_ip]。Li 等（AIES 2025）在 499 起真实生成式 AI 事故中也记录了 178 起自主与权利受侵事件（含
+  108 起冒名顶替、69 起版权与人格权受损）[ai_incidents_499]。围绕 AI 图像能否受版权保护，Xi Lin（2025）比较“李某诉刘某案”与常熟法院案指出，中国下级法院重点审查提示词与后期修图中的人类独创性选择，与美欧口径存在显著差异[cn_ai_art_ip]。
+- <strong>顺口的文案可能带来新承诺。</strong>让模型“写得更吸引人”，它可能补出不存在的资历或效果。对外发布前应逐条核对依据[xiamen_ad][ftc_donotpay]。
+- <strong>法定标识分工与学术署名规范</strong>：2025 年 9 月起施行的《人工智能生成合成内容标识办法》确立了服务商隐式水印、平台核验与发布者显式提示的义务；学术界（如 ICMJE、CRediT）则禁止将
+  AI 列为作者，并要求在方法论或致谢中披露辅助范围。
+evidence:
+- label: 声音使用 · 案例报道
+  kind: warn
+  desc: 北京互联网法院审理的一起案件涉及未经许可使用他人声音制作 AI 配音。拿到录音后，还要确认是否允许合成和对外使用。
+  ref: bj
+- label: 肖像使用 · 法院案例
+  kind: warn
+  desc: 提供人物视频模板时，即使替换了面部，体态和场景仍可能让人认出当事人。
+  ref: peng_portrait
+- label: 宣传文案 · 执法案例
+  kind: policy
+  desc: 商家用 AI 编出传承人身份用于宣传，受到市场监管部门处罚。使用生成工具没有免去核实身份的责任。
+  ref: xiamen_ad
+- label: 宣传工具能力 · 执法案例
+  kind: policy
+  desc: FTC 对 DoNotPay 服务能力宣传的处理提醒发布者，宣称工具能替代专业人员需要有依据。
+  ref: ftc_donotpay
+empirical_solutions:
+- title: 四步发布门禁清单
+  desc: ① 人格权与素材关：使用他人声音、面孔或商用图稿前取得涵盖“AI 合成、使用平台与期限”的书面许可，并请本人试听/试看最终版[bj][peng_portrait]；② 事实与广告关：删掉“最、第一、根治”等极限词，核心功效必须配可出示的检测报告[xiamen_ad][ftc_donotpay]；③
+    标识关：按规定主动添加显著 AI 辅助生成标识，不抹除隐式水印；④ 代码关：扫描密钥并审查开源依赖许可证。
+- title: 学术与正式文档透明披露（含审稿与数据底线）
+  desc: 向期刊或学校提交前，用一两句话说明使用了哪款工具及具体范围（如语言润色）[cac_label]，确保研究数据真实采样而非 AI 伪造、访谈对象真实存在，且绝不将尚未发表的同行评审手稿喂入公共商业大模型[spc_2026][yao_duty]。
+wisdom:
+- 把“如果有人逐句追问‘这句话的依据是什么、这张脸是谁允许用的’，我能不能当场拿出来”作为发布前的最后一道刹车线。
+- 把初稿里没出现过的人名、头衔、承诺和效果圈出来。每一项都能指回可靠资料再发。
+platform: 《生成合成内容标识办法》（国信办通字〔2025〕2 号）[cac_label]、《生成式人工智能服务管理暂行办法》第 4 条[cac_genai_2023]、《互联网信息服务深度合成管理规定》[cac_deepfake_2022]、最高法
+  2026 年《意见》[spc_2026]、《著作权法》及《广告法》共同确立了发布者与服务商各自权责（包括服务提供者的合理注意义务[yao_duty]）；中消协 2026 年消费提示亦明确经营者不得以“AI
+  自动回复”推卸《消法》责任[cca_ai_tip]，欧盟《AI 法案》第 50 条则规定了合成音视频图文的机器可读标识义务[eu_ai_act]。平台需嵌入隐式数字水印、提供侵权投诉处置通道，不得把识别与合规义务全部转嫁给普通发布者。
+references:
+- bj
+- peng_portrait
+- tongzhou_ip
+- ultraman
+- xiamen_ad
+- ftc_donotpay
+- cac_label
+- spc_2026
+- yao_duty
+- openai_scrape
+- ai_incidents_499
+- cac_genai_2023
+- cac_deepfake_2022
+- cca_ai_tip
+- cn_ai_art_ip
+- eu_ai_act
+related_risks:
+- sources
+ineffective_note: 常见误区：以为“我只是用 AI 在网上找了个图/段子稍微改了几笔（洗稿/图生图）就算原创了”——只要保留了可识别的人格特征或受保护作品独创性表达，依然构成侵权[tongzhou_ip][ultraman]。
+skills:
+- id: publish-prep-review
+  desc: 商业文案与推文发布前综合质检，排查无依据主张与合规漏洞
+- id: marketing-claims-review
+  desc: 依据广告法规筛查绝对化极限词与虚假功效宣称
+- id: ai-disclosure-convention
+  desc: 按照学术与出版伦理规范生成透明 AI 使用披露声明
+- id: license-compliance-audit
+  desc: 审计代码依赖的 SPDX 开源协议兼容性，防范 GPL/AGPL 传染
+- id: web-accessibility
+  desc: 按 WCAG 2.1 AA 标准检查营销落地页对比度、键盘导航与读屏标签
+search_aliases:
+- 版权
+- 肖像
+- 标识
+- 学术诚信

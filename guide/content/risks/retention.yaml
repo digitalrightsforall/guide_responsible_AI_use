@@ -1,0 +1,93 @@
+id: retention
+type: risk
+status: public
+canonical_path: /risks/privacy/retention/
+theme: privacy
+title: 删除聊天后，资料还在吗？
+level: high
+context: 点击“删除对话”、上传过附件、点过点赞/点踩或生成过分享链接
+defense_mode:
+  kind: hybrid
+  label: 需要逐处清理界面入口，但后台留存无法独立核验
+summary: 聊天从列表消失后，已上传的附件、另存的记忆或分享副本可能仍在。退出模型训练也不会自动清空旧记录。
+control: 可以逐项清理。后台留存期限和他人保存的副本难以自行核实。
+first: 先撤销分享链接，再到设置里关闭“改进模型”，最后分别清理对话记录、已上传文件库与记忆列表。
+compare:
+  mental:
+  - 以为在左侧栏点一下“删除对话”，云端服务端的一切数据就立刻彻底抹除了。
+  - 以为关掉“用我的数据训练模型”，过去发过的聊天和文件也就自动作废了。
+  - 以为对 AI 回复点个赞或点个踩，只是帮它打个分，不会发送当前上下文。
+  system:
+  - 对话历史、记忆条目、文件库与分享副本在后台往往分库存储，删除对话通常不触发级联清除。
+  - 在多款主流消费级产品中，提交点赞/点踩或报错反馈会把整段对话送入人工质量审核队列，绕过常规训练关闭开关。
+  - 部分平台的分享链接曾默认允许被公网搜索引擎抓取，且别人已导入自己账号的副本不会随原链接撤销而消失。
+mechanism:
+- <strong>“控制的错觉”、默认偏差与分库留存</strong>：Jachimowicz 等（2019）涵盖 58 项研究的元分析证明，默认选项会通过省力惰性与隐含信任长期左右用户行为[jachimowicz]；在多数消费级
+  AI 中，关闭训练授权仅代表后续交互不用于模型迭代，历史记录仍按保存策略留存[ret][openai_dc]。此外，向知识库/RAG 上传的文件即便删除原件，切分后的向量索引与检索缓存仍可能继续命中[tc260_005]。
+- <strong>跨产品规则、陪伴应用与审核留存差异</strong>：例如 Google Gemini 隐私文档指出，即便关闭 Activity，仍有最多 72 小时的运行日志留存，而经过人工审核的交互数据可保留长达
+  3 年[gemini_priv]；Claude 隐私说明也提示提交反馈或触发安全审查的对话会适用独立留存规则[claude_priv]；Mozilla 2024 年专项调查更警告，情感陪伴型聊天机器人普遍将极其私密对话共享给第三方并缺乏确定销毁机制[mozilla_pni]。
+- <strong>分享链接的二次扩散</strong>：即使原作者后续取消分享，曾经打开链接并将对话导入自己历史记录的接收方，其账号内的副本不会自动消失[share]。
+evidence:
+- label: 产品文档
+  kind: policy
+  desc: OpenAI 文档明确区分“对话删除”“分享链接副本”与“记忆条目”：删除通常在 30 天内清除但存在安全/法律例外；他人已导入的分享副本不随链接失效而消失。
+  ref: ret
+- label: 产品文档
+  kind: policy
+  desc: Google Gemini 隐私中心披露，关闭记录后仍有最长 72 小时的临时处理留存，而被选入人工审核的反馈对话最长可保留 3 年且与账号脱钩留存。
+  ref: gemini_priv
+- label: 真实外泄事件
+  kind: warn
+  desc: 2025 年 8 月 TechCrunch 报道，OpenAI 曾允许用户生成的 ChatGPT 公开分享链接被 Google 等搜索引擎索引，导致大量含私人信息的对话暴露在公开搜索结果中，随后该索引选项被紧急下线。
+  ref: share_leak
+- label: 默认偏差与陪伴隐私调查
+  kind: study
+  desc: Ye & Ricks（2026）引述 6 家美国前沿产品均默认开启训练且 53% 成人不清楚是否被训练；Jachimowicz 等（2019）解释了为何默认勾选极少被修改；Mozilla（2024）调查显示多数情感陪伴机器人大范围留存共享私密倾诉。
+  ref: mozilla_pni
+empirical_solutions:
+- title: 开箱 4 开关排查法
+  desc: ① 关闭“使用对话改进/训练模型”[openai_dc][claude_priv][gemini_priv]；② 定期检查并清空“独立文件库 / Project Knowledge”并清理不再使用的账号[hk_pcpd][ca_opc_ai]；③
+    含内部草稿的会话绝不生成公开分享链接[share][share_leak]；④ 含有隐私内容的对话绝不点击点赞/点踩或报错反馈按钮，并记住“临时/隐私模式”和“退出训练”仍不等于零留存或免于人工审核[claude_priv][eff_ai_priv]。
+- title: 分享前摘录至新文档
+  desc: 确需把 AI 的回答发给同事时，用本地纯文档仅摘录需要的结论，不通过“分享链接”把整段带背景的提问一并暴露[share]。
+wisdom:
+- 给自己的 AI 账户设一个“每月 1 号 3 分钟大扫除”日历提醒：集中删掉历史对话、上传文件库附件和记忆列表。
+- 如果是帮第三方处理材料并误分享了链接，除了立刻撤销链接外，要坦诚告知对方曾经暴露的范围，并联系已知的收件人删除已导入副本。
+platform: 后台何时真正覆写物理磁盘、安全日志究竟包含哪些字段，普通用户无法从界面独立验证。我国《生成式人工智能服务管理暂行办法》第 11 条禁止收集非必要个人信息及非法留存可识别输入记录[cac_genai_2023]，《个人信息保护法》第
+  47 条[cn_pipl]与《网络数据安全管理条例》第 23–24 条[cn_netdata_2024]要求提供便捷删除与撤回同意通道；新加坡 IMDA 透明度指引亦建议以通俗信息卡明示留存与训练规则[sg_imda_chat]。平台应当默认采用零训练默认，并实现删除对话时对关联向量索引与附件的一键级联清除。
+references:
+- ret
+- openai_dc
+- share
+- share_leak
+- claude_priv
+- gemini_priv
+- ye_ricks
+- jachimowicz
+- mozilla_pni
+- tc260_005
+- hk_pcpd
+- eff_ai_priv
+- cac_genai_2023
+- ca_opc_ai
+- sg_imda_chat
+- cn_pipl
+- cn_netdata_2024
+related_risks:
+- memory
+ineffective_note: 需澄清的法律与界面误区：国内部分讨论误以为《网络安全法》要求保存所有完整聊天正文 6 个月——其实法律强制留存的是“网络运行状态与安全日志”，并非完整保存用户私有提示词正文；另外只清对话不删文件库，附件依然留在云端。
+skills:
+- id: ai-provenance
+  desc: 在工作团队中记录模型版本、脱敏状态与处理时间，建立透明合规留痕台账
+mechanism_diagram: memory-retention
+search_aliases:
+- 留存
+- 删除
+- 分享链接
+- 默认
+- 撤回
+- 删聊天
+- 聊天记录
+- 误传
+- 发错了
+- 隐私泄露

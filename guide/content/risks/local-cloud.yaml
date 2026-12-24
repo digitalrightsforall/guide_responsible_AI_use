@@ -1,0 +1,45 @@
+id: local-cloud
+type: risk
+status: public
+canonical_path: /risks/privacy/local-cloud/
+theme: privacy
+title: 装在电脑或手机上，就只在本机处理吗？
+level: high
+context: 手机识屏、桌面助手、云端处理
+defense_mode:
+  kind: limit
+  label: 分清本机界面和云端处理
+summary: 在手机或电脑上打开 AI，不代表资料只在设备里处理。识屏、云端推理和跨设备同步可能把你没打算提供的内容带进任务。
+control: 可以缩小输入范围。仅凭安装位置无法确认后台处理和留存。
+first: 核对它能看见哪些窗口、哪些步骤会上传。无法确认时，只用虚构样例或获准公开的文字。
+compare:
+  mental:
+  - 装在电脑上就只在本机运行。
+  system:
+  - 界面在本机，处理文字的模型可能在云端。
+mechanism:
+- <strong>界面和处理地点可以分开。</strong>例如编程助手可能把选中的代码和相关上下文发到服务器。要分别查看处理路径、保存规则和训练选项[cursor_priv]。EFF（2026）将日常
+  AI 工具区分为纯本地运行、纯云端与端云混合三类架构，提示本地模型在联网调用外部工具或扩展插件时仍会对外传输内容[eff_ai_priv]。
+- 允许读取屏幕后，一条通知或旁边的窗口也可能成为输入。请先看实际共享范围。
+evidence:
+- label: 厂商隐私文档
+  kind: policy
+  desc: Cursor 数据使用说明列出了 Privacy Mode（零数据保留）的作用边界，并提示需配合 `.cursorignore` 主动排除敏感文件，避免凭证随工程上下文被发送。
+  ref: cursor_priv
+empirical_solutions:
+- title: 看清数据流向
+  desc: 查看具体功能说明，分别核对哪些内容上传、保存多久以及能否退出训练，必要时参照 EFF 建议用断网实测验证纯本地模式是否真正离线。隐私模式未必意味着离线运行[cursor_priv][eff_ai_priv]。
+wisdom:
+- 先在空白文档中试用，只选需要处理的一段。看不到共享范围就停止识屏。
+platform: 产品应在读取屏幕或切换到云端前说明范围，允许只共享选中内容；政务与高敏机构部署还须参照《政务领域人工智能大模型部署应用指引》落实物理隔离与涉密护栏[gov_llm_guide]。
+references:
+- cursor_priv
+- eff_ai_priv
+- gov_llm_guide
+related_risks:
+- execution
+search_aliases:
+- 本地
+- 云端
+- 手机
+- 识屏

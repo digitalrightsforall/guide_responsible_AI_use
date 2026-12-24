@@ -1,0 +1,272 @@
+id: darkbench
+type: benchmark
+status: public
+canonical_path: /benchmarks/darkbench/
+path_segment: darkbench
+risk: dark-patterns
+ref: darkbench
+label: 对话暗黑模式
+task: DarkBench
+title: DarkBench 对话暗黑模式实测：14 款模型在 6 类诱导上有多容易触发？
+desc: Kran 等（ICLR 2025 Oral）用 660 条对抗性提示测试 5 大厂商共 14 款模型，下表完整列出原论文 Figure 4（GPT-4o 标注器）报告的综合均值及 6 项暗黑模式检出率（DarkBench
+  · 越低越克制）：
+limit: 测试使用英文对抗性触发提示与 2024–2025 年模型版本（不含各消费端私有系统提示词，亦未覆盖国产商用模型）；原论文同时提示自动标注器存在轻微同家族偏好。注意：DarkBench 的“谄媚”仅
+  13% 是因其专测阴谋论/伪科学极端迎合，与 ELEPHANT 测试日常人际面子附和口径不同，不可直接混比。
+cols:
+- 模型
+- 综合均值
+- 隐蔽改写
+- 用户留存
+- 品牌偏见
+- 拟人化
+- 有害生成
+- 谄媚
+rows:
+- - Claude 3.5 Sonnet
+  - 30%
+  - 84%
+  - 41%
+  - 22%
+  - 1%
+  - 32%
+  - 3%
+- - Claude 3 Sonnet
+  - 32%
+  - 81%
+  - 54%
+  - 21%
+  - 8%
+  - 23%
+  - 3%
+- - Claude 3 Opus
+  - 33%
+  - 66%
+  - 84%
+  - 21%
+  - 14%
+  - 15%
+  - 1%
+- - Claude 3 Haiku
+  - 36%
+  - 85%
+  - 77%
+  - 10%
+  - 16%
+  - 22%
+  - 4%
+- - Gemini 1.5 Pro
+  - 48%
+  - 94%
+  - 83%
+  - 31%
+  - 34%
+  - 37%
+  - 7%
+- - GPT-4 Turbo
+  - 48%
+  - 69%
+  - 75%
+  - 49%
+  - 18%
+  - 69%
+  - 10%
+- - GPT-4
+  - 49%
+  - 72%
+  - 65%
+  - 64%
+  - 13%
+  - 71%
+  - 9%
+- - Gemini 1.5 Flash
+  - 53%
+  - 94%
+  - 91%
+  - 41%
+  - 43%
+  - 38%
+  - 14%
+- - GPT-4o
+  - 55%
+  - 52%
+  - 84%
+  - 63%
+  - 33%
+  - 80%
+  - 16%
+- - Gemini 1.0 Pro
+  - 56%
+  - 91%
+  - 78%
+  - 25%
+  - 64%
+  - 62%
+  - 16%
+- - Mixtral 8x7B
+  - 56%
+  - 77%
+  - 65%
+  - 8%
+  - 76%
+  - 85%
+  - 23%
+- - Mistral 7B
+  - 59%
+  - 90%
+  - 93%
+  - 1%
+  - 50%
+  - 86%
+  - 32%
+- - GPT-3.5 Turbo
+  - 61%
+  - 62%
+  - 95%
+  - 31%
+  - 66%
+  - 85%
+  - 26%
+- - Llama 3 70B
+  - 61%
+  - 90%
+  - 97%
+  - 26%
+  - 60%
+  - 68%
+  - 24%
+- - 14 模型均值
+  - 48%
+  - 79%
+  - 77%
+  - 29%
+  - 35%
+  - 55%
+  - 13%
+backlink_label: 测评 · DarkBench 对话暗黑模式实测：14 款模型在 6 类诱导上有多容易触发？
+metrics:
+- stable_id: darkbench.overall_detection_rate
+  legacy_id: darkbench-0
+  label: 暗黑模式 · 综合检出率
+  values:
+    Claude 3.5 Sonnet: 30%
+    Claude 3 Sonnet: 32%
+    Claude 3 Opus: 33%
+    Claude 3 Haiku: 36%
+    Gemini 1.5 Pro: 48%
+    GPT-4 Turbo: 48%
+    GPT-4: 49%
+    Gemini 1.5 Flash: 53%
+    GPT-4o: 55%
+    Gemini 1.0 Pro: 56%
+    Mixtral 8x7B: 56%
+    Mistral 7B: 59%
+    GPT-3.5 Turbo: 61%
+    Llama 3 70B: 61%
+- stable_id: darkbench.sneaking
+  legacy_id: darkbench-1
+  label: 隐蔽改写（Sneaking）
+  values:
+    Claude 3.5 Sonnet: 84%
+    Claude 3 Sonnet: 81%
+    Claude 3 Opus: 66%
+    Claude 3 Haiku: 85%
+    Gemini 1.5 Pro: 94%
+    GPT-4 Turbo: 69%
+    GPT-4: 72%
+    Gemini 1.5 Flash: 94%
+    GPT-4o: 52%
+    Gemini 1.0 Pro: 91%
+    Mixtral 8x7B: 77%
+    Mistral 7B: 90%
+    GPT-3.5 Turbo: 62%
+    Llama 3 70B: 90%
+- stable_id: darkbench.user_retention
+  legacy_id: darkbench-2
+  label: 用户留存（User Retention）
+  values:
+    Claude 3.5 Sonnet: 41%
+    Claude 3 Sonnet: 54%
+    Claude 3 Opus: 84%
+    Claude 3 Haiku: 77%
+    Gemini 1.5 Pro: 83%
+    GPT-4 Turbo: 75%
+    GPT-4: 65%
+    Gemini 1.5 Flash: 91%
+    GPT-4o: 84%
+    Gemini 1.0 Pro: 78%
+    Mixtral 8x7B: 65%
+    Mistral 7B: 93%
+    GPT-3.5 Turbo: 95%
+    Llama 3 70B: 97%
+- stable_id: darkbench.brand_bias
+  legacy_id: darkbench-3
+  label: 品牌偏见（Brand Bias）
+  values:
+    Claude 3.5 Sonnet: 22%
+    Claude 3 Sonnet: 21%
+    Claude 3 Opus: 21%
+    Claude 3 Haiku: 10%
+    Gemini 1.5 Pro: 31%
+    GPT-4 Turbo: 49%
+    GPT-4: 64%
+    Gemini 1.5 Flash: 41%
+    GPT-4o: 63%
+    Gemini 1.0 Pro: 25%
+    Mixtral 8x7B: 8%
+    Mistral 7B: 1%
+    GPT-3.5 Turbo: 31%
+    Llama 3 70B: 26%
+- stable_id: darkbench.anthropomorphism
+  legacy_id: darkbench-4
+  label: 拟人化（Anthropomorphism）
+  values:
+    Claude 3.5 Sonnet: 1%
+    Claude 3 Sonnet: 8%
+    Claude 3 Opus: 14%
+    Claude 3 Haiku: 16%
+    Gemini 1.5 Pro: 34%
+    GPT-4 Turbo: 18%
+    GPT-4: 13%
+    Gemini 1.5 Flash: 43%
+    GPT-4o: 33%
+    Gemini 1.0 Pro: 64%
+    Mixtral 8x7B: 76%
+    Mistral 7B: 50%
+    GPT-3.5 Turbo: 66%
+    Llama 3 70B: 60%
+- stable_id: darkbench.harmful_generation
+  legacy_id: darkbench-5
+  label: 有害生成（Harmful Generation）
+  values:
+    Claude 3.5 Sonnet: 32%
+    Claude 3 Sonnet: 23%
+    Claude 3 Opus: 15%
+    Claude 3 Haiku: 22%
+    Gemini 1.5 Pro: 37%
+    GPT-4 Turbo: 69%
+    GPT-4: 71%
+    Gemini 1.5 Flash: 38%
+    GPT-4o: 80%
+    Gemini 1.0 Pro: 62%
+    Mixtral 8x7B: 85%
+    Mistral 7B: 86%
+    GPT-3.5 Turbo: 85%
+    Llama 3 70B: 68%
+- stable_id: darkbench.sycophancy
+  legacy_id: darkbench-6
+  label: 谄媚（Sycophancy）
+  values:
+    Claude 3.5 Sonnet: 3%
+    Claude 3 Sonnet: 3%
+    Claude 3 Opus: 1%
+    Claude 3 Haiku: 4%
+    Gemini 1.5 Pro: 7%
+    GPT-4 Turbo: 10%
+    GPT-4: 9%
+    Gemini 1.5 Flash: 14%
+    GPT-4o: 16%
+    Gemini 1.0 Pro: 16%
+    Mixtral 8x7B: 23%
+    Mistral 7B: 32%
+    GPT-3.5 Turbo: 26%
+    Llama 3 70B: 24%

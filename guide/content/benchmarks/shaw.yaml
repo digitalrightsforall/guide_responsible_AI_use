@@ -1,0 +1,31 @@
+id: shaw
+type: benchmark
+status: public
+canonical_path: /benchmarks/reliance/
+path_segment: reliance
+risk: sources
+ref: shaw
+label: 用户采信与纠错
+task: 用户实验
+title: 为什么明知可能出错，人还是照单全收？
+desc: Shaw & Nave（Wharton, 2026）在 N=1,372、共 9,593 次试次的预注册实验中观察到的“认知投降（Cognitive Surrender）”核心指标：
+limit: 实验在受控推理决策任务下测得，具体比例会因专业领域与任务难度而异，但“虚假自信”与“赶时间失守”的心理机制具有普遍警示意义。
+cols:
+- 观测指标
+- 实验结果
+- 对日常使用的启示
+rows:
+- - AI 答错时仍被用户采信的比例
+  - 79.8%
+  - 近八成情况下人会跟着 AI 一起犯错
+- - 使用 AI 后用户主观自信变化
+  - +11.7 个百分点
+  - 越顺畅的回答越容易给人“已经稳了”的错觉
+- - 时间压力下的健康认知卸载率
+  - 6.2%
+  - 越赶 deadline 越不会亲自复核，最易翻车
+- - 有后果提示+即时反馈后的纠错率
+  - 20.0% → 42.3%
+  - 及时核查反馈可让纠错翻倍，但仍有 57.9% 发生投降
+backlink_label: 测评 · 为什么明知可能出错，人还是照单全收？
+metrics: []

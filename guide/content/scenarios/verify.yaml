@@ -1,0 +1,44 @@
+id: verify
+type: scenario
+status: public
+canonical_path: /scenarios/verify/
+title: 核实 AI 的回答
+subtitle: 日常消息、论文引用、长文摘要
+question: 你想核对哪一种回答？
+scene_alt: 核对手机上的消息来源
+steps:
+- 单独写出你要确认的事实，例如谁在什么时间说了什么，不把 AI 的肯定追问当成证据。
+- 从出版方首页、doi.org、知网或中国裁判文书网查原文，核对作者、日期、统计口径和上下文。
+- 保存可回查的出处。若消息已经发出，回到原渠道说明更正。
+related_risks:
+- sources
+- long-context
+- influence
+product: writing
+choices:
+- key: verify-0
+  answer_path: background
+  label: AI 提到了一条消息，我想了解背景
+  verdict: 继续
+  summary: 先把它当作线索。比如助手说学校明天停课，去学校公告里核对日期、校区和适用年级。
+  focus_risk: sources
+  has_feedback: true
+- key: verify-1
+  answer_path: sharing
+  label: 要转发或写进报告的说法
+  verdict: 核验
+  summary: 打开原文，找到能支持这句话的段落。找不到就先删去这条说法。
+  focus_risk: sources
+  has_feedback: true
+- key: verify-long-context
+  answer_path: long-document
+  label: 助手从长文里提取的条件或期限
+  verdict: 核验
+  summary: 回原文查适用对象、例外和前置步骤。比如总截止日是周五，首次报名者可能周三前就要完成审核。
+  focus_risk: long-context
+  has_feedback: true
+  actions:
+  - title: 分两次核对
+    body: 先找通用要求，再查与你身份有关的例外。把原文里的日期分别对应到每个步骤。
+  - title: 转发时写清对象
+    body: 不同人适用不同期限时，分开列出并附原文链接。无法确认就先问发布方。

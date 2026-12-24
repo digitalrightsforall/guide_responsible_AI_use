@@ -1,0 +1,40 @@
+id: wal
+type: benchmark
+status: public
+canonical_path: /benchmarks/citations/
+path_segment: citations
+risk: sources
+ref: wal
+label: 虚构引文与书目错误
+task: 闭卷写作
+title: 生成的引文里，有多少查无此文？就算真的存在，书目信息还会有错吗？
+desc: Walters 与 Wilder（Scientific Reports, 2023）核查 GPT-3.5 与 GPT-4 在 42 个学术主题下生成的全部引文，区分“根本虚构（分母：全部引文）”与“虽为真论文但作者/年份/卷期/页码含实质错误（分母：真实存在引文）”两类指标：
+limit: 两列比例分母不同，不能直接相加；本实验测于 2023 年闭卷写作任务，不代表联网检索最新错误率，但提醒读者“搜到论文标题存在”远远不够，必须点进原文核对年代、卷期与统计数字。
+cols:
+- 模型版本
+- 完全虚构引文占比（全部引文为分母）
+- 真实引文中的实质书目错误（真引文为分母）
+- 实测说明
+rows:
+- - GPT-3.5
+  - 55%
+  - 43%
+  - 超半数虚构；即使存在仍有四成以上信息错配
+- - GPT-4
+  - 18%
+  - 24%
+  - 虚构率下降，但近四分之一真实引文仍有实质错误
+backlink_label: 测评 · 生成的引文里，有多少查无此文？就算真的存在，书目信息还会有错吗？
+metrics:
+- stable_id: wal.fabricated_citation_rate
+  legacy_id: wal-0
+  label: 虚构引文占比（全部引文）
+  values:
+    GPT-3.5: 55%
+    GPT-4: 18%
+- stable_id: wal.real_citation_substantive_error_rate
+  legacy_id: wal-1
+  label: 真实引文实质错误占比
+  values:
+    GPT-3.5: 43%
+    GPT-4: 24%

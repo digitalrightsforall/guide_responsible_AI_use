@@ -1,0 +1,46 @@
+id: connect
+type: scenario
+status: public
+canonical_path: /scenarios/connect/
+title: 连接邮箱、网盘或代码目录
+subtitle: 读取附件、整理邮件、本地编程代理
+question: 授权或工作区允许 AI 做什么？
+scene_alt: 只授权任务需要的文件夹
+steps:
+- 列出任务需要的材料，逐一对照授权框。不能缩小范围，就取消连接。
+- 请它先生成草稿，逐项对照原话，查看收件人、日期和附件。
+- 在邮箱或网盘的授权管理页撤销闲置连接，检查已经同步的副本和已发送记录。
+related_risks:
+- permissions
+- workflow
+- execution
+- oversight
+- retention
+product: drive
+choices:
+- key: connect-0
+  answer_path: single-file
+  label: 只读我选中的单个文件
+  verdict: 核验
+  summary: 检查授权框是否明确写着只读这一个文件，先去掉与任务无关的内容。
+  focus_risk: permissions
+  has_feedback: true
+- key: connect-1
+  answer_path: broad-access
+  label: 能读整个邮箱、云盘、知识库或代码库
+  verdict: 限制
+  summary: 如果授权框仍写着可以读取整个网盘，就取消连接。移动文件不会改变权限。改用获准分享的必要片段。
+  focus_risk: permissions
+  has_feedback: true
+- key: connect-2
+  answer_path: execution
+  label: 还能发送、删除、长期运行或权限不清
+  verdict: 停止
+  summary: 先暂停任务、撤销多余权限。只需要整理资料时，不要同时授予发送和删除权限。
+  focus_risk: workflow
+  has_feedback: true
+  actions:
+  - title: 暂停后续步骤
+    body: 在任务列表停止运行，再到邮箱或网盘检查并撤销不需要的权限。
+  - title: 核对实际结果
+    body: 查看已发送、共享和删除记录。核对前不要重新启动。

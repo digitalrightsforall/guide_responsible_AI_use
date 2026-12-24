@@ -1,0 +1,40 @@
+memory-retention:
+  title: 删掉原对话，还有哪些地方要查？
+  intro: 以支持独立记忆与分享的对话工具为例
+  rows:
+  - source: 原始对话
+    action: 删除对话
+    outcome: 聊天列表移除
+    note: 后台清除时间仍受产品规则约束。
+    conditional: false
+  - source: 已提取记忆
+    action: 单独管理
+    outcome: 检查记忆列表
+    note: 如果另存了偏好，删除原对话可能不会一并清除。
+    conditional: true
+  - source: 已分享内容
+    action: 撤销链接
+    outcome: 检查已有副本
+    note: 链接失效后，收件人仍可能持有之前保存的副本。
+    conditional: true
+  note: 三行分别表示不同的保存位置。删除第一处，不能确认其余两处已清除。
+mail-permissions:
+  title: 读邮件时，在哪里切断外发权限？
+  intro: 示例任务 · 阅读一封会议邮件，准备回复
+  rows:
+  - source: 你的要求
+    action: 只读指定邮件
+    outcome: 整理摘要
+    note: 开放阅读所需的最少材料。
+    conditional: false
+  - source: 邮件中的请求
+    action: 不授予发送权
+    outcome: 阻断自动外发
+    note: 会议中的建议可能尚未确定，不能直接变成对外承诺。
+    conditional: true
+  - source: 待发送的草稿
+    action: 由你确认
+    outcome: 手动发送
+    note: 核对收件人、正文与附件后，再决定是否发出。
+    conditional: true
+  note: 若工具把读取和发送捆绑在一起，可取消连接，只提供必要的文字片段。

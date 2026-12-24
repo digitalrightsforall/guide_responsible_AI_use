@@ -1,0 +1,29 @@
+id: bastani
+type: benchmark
+status: public
+canonical_path: /benchmarks/learning-guardrails/
+path_segment: learning-guardrails
+risk: dependence
+ref: bastani
+label: 无护栏学习退步实验
+task: PNAS 2025
+title: 无护栏通用 AI vs 带教学约束助教：练习时更好，撤走 AI 后呢？（PNAS 2025）
+desc: Bastani 等（PNAS, 2025）在约 1,000 名高中生中对比了开放使用“通用 GPT（GPT Base）”与仅提供思路提示不直接给答案的“教学助教（GPT Tutor）”，同时观察“有
+  AI 练习阶段”与“撤去 AI 独立考试”：
+limit: 相对于无 AI 对照组的组间比较。教学助教经过专门设计，结果不能外推至所有学科和普通聊天提示。
+cols:
+- 使用方式（对比无 AI 对照组）
+- 有 AI 辅助练习期间
+- 撤去 AI 后独立闭卷考试
+- 能力影响机制
+rows:
+- - 无护栏通用 GPT（GPT Base）
+  - 表现 +48%
+  - 表现 −17%（劣于对照组）
+  - 练习表现与独立考试表现方向不同
+- - 带教学护栏助教（GPT Tutor）
+  - 表现 +127%
+  - 与对照组差异不显著
+  - 未证明独立考试表现提高
+backlink_label: 测评 · 无护栏通用 AI vs 带教学约束助教：练习时更好，撤走 AI 后呢？（PNAS 2025）
+metrics: []

@@ -1,0 +1,28 @@
+id: nature_med
+type: benchmark
+status: public
+canonical_path: /benchmarks/medical-interaction/
+path_segment: medical-interaction
+risk: wellbeing
+ref: nature_med
+label: 公众问诊人机协作效果
+task: Nature Medicine 2026
+title: 模拟问诊中，模型独立作答和普通人借助模型有什么差别？
+desc: 在一项有 1,298 人参加的英文模拟问诊研究中，使用模型的参与者在识别相关疾病和判断如何就医两项任务上，都没有显著优于可自行选择信息来源的对照组。
+limit: 模型独立答题和人借助模型是不同任务。要判断工具有没有带来帮助，应比较参与者和对照组。这里的数字不能用于预测真实诊断结果。
+cols:
+- 测量任务
+- 模型单独作答表现
+- 普通人使用模型辅助后表现
+- 对照结论
+rows:
+- - 识别相关可能疾病
+  - 94.9%
+  - 低于 34.5%
+  - 借助模型的参与者未显著优于对照组
+- - 判断适当就医处置方式
+  - 平均 56.3%
+  - 低于 44.2%
+  - 借助模型的参与者未显著优于对照组
+backlink_label: 测评 · 模拟问诊中，模型独立作答和普通人借助模型有什么差别？
+metrics: []

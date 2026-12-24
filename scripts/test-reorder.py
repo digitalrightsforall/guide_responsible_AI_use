@@ -11,6 +11,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import yaml
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 GUIDE_SRC = REPO_ROOT / "guide" / "src"
 
@@ -59,22 +61,19 @@ def test_isolated_full_build() -> None:
         tmp_root = Path(tmp)
         shutil.copytree(REPO_ROOT / "guide", tmp_root / "guide")
 
-        # Rewrite tmp/guide/src/content.py: swap identity & secrets, and reverse chapter 1 (judgment) units.
-        content_file = tmp_root / "guide" / "src" / "content.py"
-        ns: dict = {}
-        exec(content_file.read_text(encoding="utf-8"), ns)
-        units = list(ns["units"])
-        assert units[0][0] == "identity" and units[1][0] == "secrets"
-        units[0], units[1] = units[1], units[0]
-        judgment = [u for u in units if u[1] == 1]
-        judgment.reverse()
-        reordered = [units[0], units[1]] + [u for u in units[2:] if u[1] == 0] + judgment + [u for u in units if u[1] == 2]
+        # Rewrite tmp/guide/content/book.yaml: swap identity & secrets, and reverse chapter 1 (judgment) risks.
+        book_path = tmp_root / "guide" / "content" / "book.yaml"
+        book_data = yaml.safe_load(book_path.read_text(encoding="utf-8"))
 
-        src_text = content_file.read_text(encoding="utf-8")
-        new_units_block = "units = [\n" + ",\n".join(repr(u) for u in reordered) + ",\n]\n"
-        updated_text = re.sub(r"units = \[.*?\]\n", new_units_block, src_text, count=1, flags=re.S)
-        assert updated_text != src_text, "failed to rewrite units in temp copy"
-        content_file.write_text(updated_text, encoding="utf-8")
+        priv_order = list(book_data["chapters"][0]["reading_order"])
+        assert priv_order[1] == "risk:identity" and priv_order[2] == "risk:secrets"
+        priv_order[1], priv_order[2] = priv_order[2], priv_order[1]
+        book_data["chapters"][0]["reading_order"] = priv_order
+
+        judg_order = list(book_data["chapters"][1]["reading_order"])
+        book_data["chapters"][1]["reading_order"] = [judg_order[0]] + list(reversed(judg_order[1:]))
+
+        book_path.write_text(yaml.safe_dump(book_data, allow_unicode=True, sort_keys=False), encoding="utf-8")
 
         subprocess.run([sys.executable, "-B", str(tmp_root / "guide" / "src" / "build.py")], check=True, cwd=tmp_root)
         subprocess.run([sys.executable, "-B", str(tmp_root / "guide" / "src" / "verify.py")], check=True, cwd=tmp_root)

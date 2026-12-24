@@ -1,0 +1,99 @@
+id: dependence
+type: risk
+status: public
+canonical_path: /risks/judgment/dependence/
+theme: judgment
+title: 越来越离不开 AI，我还在真正学习和思考吗？
+level: high
+context: 长期写稿、做题、备考、伴学或大量依赖 AI 起草工作方案后
+defense_mode:
+  kind: limit
+  label: 保留自己尝试和检验的机会
+summary: 一项高中数学实验中，用通用 GPT 练习的学生随后独立考试的表现比未使用 AI 的对照组低 17%。使用专门设计的教学助教时，这一差距大幅缩小。这不代表每个学生都会退步，也不能保证一句提示词就能复制助教效果。
+control: 没有保证。练习后关掉助手，独立做一道新题，才能检查自己会不会。
+first: 练习、学习和关键思考任务先由自己写出初步答案与草稿再看 AI；给伴学或助教设置“只问思路、不给现成结论”约束。
+compare:
+  mental:
+  - 以为用 AI 后作业分高了、方案交得快了，说明我学得和干得更好了。
+  - 以为请 AI 当陪练或用第二个 AI 检查一遍就算把思考和复核都做到位了。
+  - 以为对孩子或员工使用 AI，只要严防死守、甚至用监控软件偷偷看就够了。
+  system:
+  - 有助手时做对一道题，不代表你能独立解决新题。
+  - ACM CHI 2025 与 2024 研究指出，对 AI 过度自信会压低自身批判性投入，且使用者往往高估自己理解程度。
+  - 全国中小学生调研（n=8,563）与 CHI 实证提示，单靠隐蔽监控既伤亲子信任，也难以培养独立思维；透明“提示而不包办”规则才有效。
+mechanism:
+- <strong>“眼前做得好”与“真正学会了”的分离</strong>：Bastani 等（PNAS, 2025）在约 1,000 名高中生中实测发现，用无教学护栏的通用大模型练习数学时成绩看起来极好，但撤去模型进行无辅助考试时表现竟显著差于从没用过
+  AI 的对照组——学生直接把提问当“外包代写”跳过了核心练习步骤[bastani]。
+- <strong>元认知负担、信任反噬与情感/功能依赖迁移</strong>：Tankelevitch 等（CHI 2024）指出生成式 AI 并没有免除人的动脑负担，反而对“自己懂不懂、何时该停止委托”提出更高元认知要求[tankelevitch]；Lee
+  等（CHI 2025，基于自报数据）则观察到知识工作者对 AI 信心越高时越容易减少深度独立批判投入[lee_chi]。Pitts 等（AIED 2026，N=432）进一步实证表明，面对错误编程建议时过度依赖率高达
+  86.03%，且信任度与合理依赖呈负相关（r=-.42）——高 AI 素养与认知需求虽在低信任下有益，却会被高信任度抵消[edu_trust]。此外 Gerlich（2025，N=666）亦提示高频使用与自报认知卸载、批判性思维减弱的负相关趋势（注：该研究依赖自报量表且原文统计表存在内部不一致，仅作趋势参考）[gerlich_offloading]；而日常提问中也可能逐渐演变为情感或心理依赖[lived_psych][dark_companionship][gabriel_assistants]。
+- <strong>核验门槛与认知强制机制的边界</strong>：Buçinca 等（CSCW 2021）证明先让用户自己答、再展示 AI 的认知强制设计能有效防止盲从[cff]，后续基于“部分解释”的实验（N=264
+  与 N=210）也证实其较无解释更能降低对错误建议的过度依赖[cff_partial]；Ghosh 等（2026，n=214）在写作计划实验发现“质疑隐含前提（Assumptions）”将有错计划下的过度依赖降至
+  63.0%（低于假设推演的 80.7%），但效果仍受任务难度与思维习惯调节[cff_writing]；Vasconcelos 等（2023）进一步说明只有让验证过程够清晰低耗，人才能真正坚持下来而不滑向偷懒或“以机验机”[vasconcelos]。
+evidence:
+- label: 高中数学随机对照实验
+  kind: study
+  desc: 一项高中数学实验中，用通用 GPT 练习的学生随后独立考试的表现比未使用 AI 的对照组低 17%。使用专门设计的教学助教时，这一差距大幅缩小。
+  ref: bastani
+- label: 教育信任与素养调节实验（AIED 2026）
+  kind: study
+  desc: Pitts 等（2026）在 432 名本科生、每人 14 道 Python 预测题中观察到错误建议采纳率达 86.03%，且信任度越高越削弱合理依赖（r=-.42），高信任甚至会抵消高
+    AI 素养带来的分辨优势。
+  ref: edu_trust
+- label: 知识工作者批判性思维调研
+  kind: study
+  desc: Lee 等（ACM CHI 2025）调查知识工作者（以自报数据为主）发现，工具自信度提高会伴随着自身批判性思考投入的减少，人的判断重心正转向监督与核查。
+  ref: lee_chi
+- label: 全国中小学生 AI 使用专题调研
+  kind: study
+  desc: 中国青年报（2026-03-26）针对全国 8,563 名中小学生的调研揭示，不少学生直接将拍题写作交给模型代劳导致独立思考变少，凸显家庭“提示引导”而非包办代写的重要。
+  ref: cn_youth_survey
+- label: 元认知与认知强制研究
+  kind: study
+  desc: Tankelevitch 等（CHI 2024）、Buçinca 等（CSCW 2021；2025 部分解释实验）与 Ghosh 等（2026）共同论证，需用“先思考再看回答”与“质疑隐含前提”取代被动接受。
+  ref: tankelevitch
+empirical_solutions:
+- title: 六个可以直接落地的认知保护习惯
+  desc: ① 先不看 AI 自己独立写出提纲或解题第一步；② 伴学或钻研新知识要求“先给线索与引导问题，必要时再看完整示例”[cff_partial]；③ 要求提供可独立查验的一手证据；④ 让 AI
+    协助检查时先质疑其计划中的隐含前提[cff_writing]；⑤ 高后果决策主动加确认停顿；⑥ 把真正低风险的格式整理留给 AI 卸载[bastani][cff][vasconcelos]。
+- title: 家长伴学：立“提示协议”，不靠后台偷看
+  desc: 与孩子共同约定用 AI 只问“卡在哪一步思路、为什么错”，而不是直接拍整题抄走；公开讨论 AI 为什么会编答案，比安装隐蔽监控软件更能保护主体性与判断力[cn_youth_survey][ye_ricks][tc260_005]。
+wisdom:
+- 每天留出一项“完全不打开 AI”的核心产出练习（比如手写会议重点或亲自解一题），观察自己脱离工具后还剩多少真本事。
+- 如果是写学习笔记或汇报思路，改用一条逆向原则：先自己写完 5 句话，再叫 AI 挑出最啰嗦或逻辑断层的那两处，而不是让它从零吐出十段长文。
+platform: 《生成式人工智能服务管理暂行办法》第 10 条要求采取有效措施防范未成年人过度依赖或沉迷[cac_genai_2023]，《TC260-005 人工智能应用伦理安全指引 1.0》亦把“提升个人主体性与创造性、防止过度依赖”列为重要维度[tc260_005]。学习类与办公产品不应通过一键代写和连串追问诱导包办，而应默认提供结构化的引导分步与思路拆解模式。
+references:
+- bastani
+- lee_chi
+- tankelevitch
+- vasconcelos
+- cff
+- cn_youth_survey
+- ye_ricks
+- tc260_005
+- lived_psych
+- dark_companionship
+- cff_partial
+- edu_trust
+- cac_genai_2023
+- gabriel_assistants
+- gerlich_offloading
+- cff_writing
+related_risks:
+- influence
+ineffective_note: 常见误区：以为“我用 A 模型写、再让 B 模型打分检查一遍”就等于自己思考和审核过了——当两个模型共享盲区或人完全跳过亲手通读时，这只是“二阶自动化偏见”。
+prompt:
+  title: 防认知拐杖 · 启发式伴学约束口令（可复制）
+  text: 请扮演只给思路提示的教练：先问我目前卡在哪一步、我已经想到了什么，严禁一次性直接写出完整答案或替我拍板结论。
+skills:
+- id: discernment-nudge
+  desc: 轻量认知摩擦提示，强迫自己在接受输出前先核对核心假设
+benchmarks:
+- bastani
+search_aliases:
+- 依赖
+- 学习
+- 思考
+- 伴学
+- PNAS
+- Bastani

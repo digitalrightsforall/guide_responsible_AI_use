@@ -17,6 +17,7 @@ build/
 site/
 
 # Environment and Local Configs
+.venv/
 .env
 .env.local
 .env.*.local

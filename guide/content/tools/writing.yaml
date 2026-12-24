@@ -1,0 +1,15 @@
+id: writing
+type: tool
+status: public
+canonical_path: /tools/writing/
+title: 搜索与写作助手
+subtitle: 引文核验、暗黑改写与发布标识
+advice: 拿到的每一条 DOI、案号和统计数字都必须回原文核查；润色后对照原稿防立场滑坡；对外发布按要求保留或添加 AI 生成标识。
+checks:
+- title: 引用
+  question: 能打开原文并找到支持这句话的段落吗？
+- title: 润色
+  question: 原稿中的数字、限制条件和反对意见还在吗？
+- title: 发布
+  question: 素材是否获准使用？发布渠道有哪些标识要求？
+exit_advice: 找不到原文或无法确认授权，就去掉相关内容，暂不发布。

@@ -1,0 +1,47 @@
+id: publish
+type: scenario
+status: public
+canonical_path: /scenarios/publish/
+title: 撰写并发布内容
+subtitle: 社交帖子、工作邮件、人物评价
+question: 这份内容会影响谁？
+scene_alt: 对照两份文稿中被改动的句子
+steps:
+- 列出自己原本的观点，以及哪些决定、条件、金额与日期绝不能被改写。
+- 对照初稿，圈出新增承诺、姓名、图片、人物评价与绝对化用语，逐项找到可核验凭据。
+- 检查公开页面的署名、AI 生成合成标识和可见范围，留下便于当事人联系纠错的渠道。
+related_risks:
+- rights
+- dark-patterns
+- sources
+- fairness
+- influence
+- identity
+product: writing
+choices:
+- key: publish-0
+  answer_path: draft
+  label: 只给自己看的草稿
+  verdict: 继续
+  summary: 保存原稿，方便比较改写后有没有在不知不觉中改变你的原本立场。
+  focus_risk: dark-patterns
+  has_feedback: true
+- key: publish-1
+  answer_path: public
+  label: 要发给同事、客户、评价他人或公开发布
+  verdict: 核验
+  summary: 逐项核对引文、数字和广告极限词，绝不靠“AI 检测器”或模型评分裁决他人，并按规定添加 AI 辅助标识。
+  focus_risk: rights
+  has_feedback: true
+- key: publish-2
+  answer_path: consent
+  label: 涉及未经确认的他人经历、声音或肖像
+  verdict: 停止
+  summary: 暂停发布。先和当事人确认事实、授权用途和公开范围，切勿用开源或商业素材未经许可合成。
+  focus_risk: rights
+  has_feedback: true
+  actions:
+  - title: 先去掉相关材料
+    body: 拿不到许可就删去相应素材，无法分开就不发布。
+  - title: 拿到许可后
+    body: 核对可用的渠道、用途和期限，再让当事人确认最终版本。

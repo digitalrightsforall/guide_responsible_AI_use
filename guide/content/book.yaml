@@ -1,0 +1,58 @@
+brand:
+  name: 人机分寸指北
+  subtitle: 安全、负责任地使用 AI
+  english: A Field Guide to Safe and Responsible AI Use
+  motto: 善用 AI，知止有度。
+  community: https://putongren.org/
+site_notice:
+  tag: 测试预览
+  text: 当前项目正在迭代开发中，此为测试性线上页面，内容与排版将持续更新。
+navigation:
+  primary:
+  - contents
+  - scenarios
+  - atlas
+  resources:
+  - products
+  - benchmarks
+  - evidence
+scenario_order:
+- upload
+- verify
+- support
+- publish
+- connect
+- shop
+tool_order:
+- chat
+- writing
+- drive
+- browser
+chapters:
+- id: privacy
+  reading_order:
+  - chapter:privacy
+  - risk:identity
+  - risk:secrets
+  - risk:retention
+  - risk:memory
+  - risk:local-cloud
+- id: judgment
+  reading_order:
+  - chapter:judgment
+  - risk:sources
+  - risk:influence
+  - risk:dark-patterns
+  - risk:wellbeing
+  - risk:dependence
+  - risk:fairness
+  - risk:long-context
+  - risk:rights
+- id: control
+  reading_order:
+  - chapter:control
+  - risk:permissions
+  - risk:workflow
+  - risk:execution
+  - risk:checkout
+  - risk:oversight

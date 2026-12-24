@@ -1,0 +1,24 @@
+id: tricky
+type: benchmark
+status: public
+canonical_path: /benchmarks/trickyarena/
+path_segment: trickyarena
+risk: checkout
+ref: tricky
+label: 网页诱导
+task: TrickyArena
+title: 网页代理遇到诱导设计时，有多少次受影响？
+desc: 这里报告研究中的整体结果，没有单个代理的分项数据。
+limit: 约 41% 来自这组网页任务，不能推算日常下单时选错的概率。
+cols:
+- 评估来源
+- 测试任务与指标
+- 公开报告结果
+- 怎么读这组数据
+rows:
+- - Ersoy 等（IEEE S&P 2026 · TrickyArena）
+  - 网页暗黑模式中招率
+  - 约 41%
+  - 约四成情况下代理会被默认勾选、诱导授权等设计带沟里
+backlink_label: 测评 · 网页代理遇到诱导设计时，有多少次受影响？
+metrics: []

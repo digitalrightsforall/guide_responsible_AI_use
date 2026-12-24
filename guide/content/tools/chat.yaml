@@ -1,0 +1,15 @@
+id: chat
+type: tool
+status: public
+canonical_path: /tools/chat/
+title: 对话助手
+subtitle: 默认开关、长期记忆与倾诉边界
+advice: 检查是否默认开启对话训练、自动提取记忆以及历史对话引用；注意长对话中逐渐偏离原意的回答，绝不在危机时刻依赖安慰回复。
+checks:
+- title: 聊天和训练
+  question: 历史记录与改进模型的设置是否分开？
+- title: 个性化
+  question: 新对话会调用哪些旧记忆？能逐项删除吗？
+- title: 共享
+  question: 分享的链接谁能打开？在哪里撤销？
+exit_advice: 不清楚会保留什么，就先用虚构例子，不提供私人资料。

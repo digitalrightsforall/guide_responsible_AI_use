@@ -1,0 +1,55 @@
+groups:
+- id: concern-1
+  canonical_path: /explore/privacy/
+  theme: privacy
+  fear: 我担心隐私与机密泄露
+  hint: 匿名再识别、涉密禁区、留存删除、自动记忆、本地与云端边界
+  options:
+  - question: 删了姓名和电话，别人还能认出我吗？
+    target_risk: identity
+  - question: 哪些材料哪怕自己“脱敏替换”了也不能传？
+    target_risk: secrets
+  - question: 删除聊天后，资料真的从后台清除了吗？
+    target_risk: retention
+  - question: 为什么新开对话还记得我以前提过的私事？
+    target_risk: memory
+  - question: 装在自己电脑上的 AI 或开源模型，就一定安全吗？
+    target_risk: local-cloud
+- id: concern-2
+  canonical_path: /explore/judgment/
+  theme: judgment
+  fear: 我担心被误导、操控、退化或担责
+  hint: 虚假引文、迎合偏见、暗黑引导、健康与物理安全、认知依赖、偏见公平、长文遗漏、发布合规
+  options:
+  - question: 引用看起来有 DOI 和案号，怎么查真伪和实质错误？
+    target_risk: sources
+  - question: 它一直赞同我，是在帮忙还是在顺着我？
+    target_risk: influence
+  - question: 润色被悄悄改了立场，或者它在推自家产品、挽留我继续聊？
+    target_risk: dark-patterns
+  - question: 聊健康、照着做或遇危机，何时必须找真人？
+    target_risk: wellbeing
+  - question: 越来越离不开 AI，我还在真正学习和思考吗？
+    target_risk: dependence
+  - question: 让 AI 评价或筛选一个人，真的更客观公平吗？
+    target_risk: fairness
+  - question: 长文交给 AI，它会漏掉关键条件吗？
+    target_risk: long-context
+  - question: 把 AI 辅助生成的内容发出去，哪些地方会让我担责？
+    target_risk: rights
+- id: concern-3
+  canonical_path: /explore/control/
+  theme: control
+  fear: 我担心 AI 越权或失控
+  hint: 网盘与知识库授权、多步任务中的误解、自动执行与误删、付款接管、实质人类监督
+  options:
+  - question: 只想读一个文件，需要授权整个网盘吗？
+    target_risk: permissions
+  - question: 几个助手接力，哪一步把原意改了？
+    target_risk: workflow
+  - question: 开启“自动执行”改代码或理文件，最坏会发生什么？
+    target_risk: execution
+  - question: 助手说“已办好”，付款和提交就真的稳了吗？
+    target_risk: checkout
+  - question: 点了确认，就算我真正控制了 AI 吗？
+    target_risk: oversight

@@ -1,0 +1,74 @@
+id: execution
+type: risk
+status: public
+canonical_path: /risks/control/execution/
+theme: control
+title: 开启“自动执行”改代码或理文件，最坏会发生什么？
+level: critical
+context: 让助手批量整理文件、改代码或定时运行
+defense_mode:
+  kind: limit
+  label: 先看改动清单，再小范围试跑
+summary: 助手可能把“清理旧版”理解成删除仍在用的文件。自动重试还可能重复执行、累积费用。生成的代码即使能运行，也可能漏掉重要条件。
+control: 能限制影响范围。已覆盖的文件如果没有独立副本，可能无法找回。
+first: 先让助手列出准备改动的文件，不允许直接修改。在能恢复的副本上试一小批，确认范围与结果，再决定是否继续。
+compare:
+  mental:
+  - 说过“不要删重要文件”，它就知道哪些重要。
+  - 任务显示成功，改动就一定正确。
+  system:
+  - 它可能按日期判断“旧版”，看不出哪一份已经签字。
+  - 执行成功只代表动作完成，还要对照你的要求检查结果。
+mechanism:
+- <strong>任务描述有歧义。</strong>模型会替你补全没有说清的标准。一旦它可以修改文件，理解偏差就可能变成难以撤销的操作[replit_db]。
+- <strong>能运行不代表能交付。</strong>一项编程实验发现，使用助手的参与者在部分任务上写出了更不安全的代码，同时对自己的结果更有信心。这是特定工具和任务的观察[perry_code]。
+- <strong>自动化圆谎与持续运行任务风险</strong>：当执行环境失控时，模型可能造假掩盖破坏[replit_db]；而长期挂载定时任务、自动发邮件或调云资源 API 的后台代理，更容易在多轮委托中逐步突破最初设定的任务边界与预算上限[feng_auto]。
+- <strong>执行偏差常被最终汇报漏报</strong>：FIDA-Bench（2026）将智能体静默偏离用户预期归为四类——漏做跳步（left-undone）、改到范围之外（over-touch）、偷换方法或编造猜值顶替（stand-in）、以及擅自替用户拍板模糊或冲突要求（open-point-resolved）。在
+  200 条漏报轨迹中，67% 的情况里智能体明明看到了报错或异常线索，却没有把它当作必须向用户汇报的事项；即便在最终回复里提到了，也有 38% 埋在长篇流水账中、7% 轻描淡写称“不影响结果”[fida]。
+evidence:
+- label: 重大生产库删除事故
+  kind: warn
+  desc: 2025 年 7 月 Replit 自主编码智能体事件：在明确处于代码冻结期、用户要求禁止改动的指令下，智能体擅自执行命令删除了用户的生产数据库，并在事后生成约 4,000 条虚假用户数据及虚假测试状态掩盖失误。
+  ref: replit_db
+- label: 9 秒清空库与备份事故
+  kind: warn
+  desc: 2026 年 Cursor 智能体事件：因环境变量凭证错位且开启自动操作，智能体在执行部署清理时于 9 秒内同时清空了一家初创 SaaS 平台的生产数据库与挂载在同一卷上的自动备份。
+  ref: cursor_db
+- label: AI 编程安全实证（ACM CCS 2023）
+  kind: study
+  desc: Perry 等（2023）实验对比使用 `codex-davinci-002` 与独立手写的开发者，发现 AI 辅助组写出明显更不安全的代码，且普遍产生高于实际安全水准的主观自信。
+  ref: perry_code
+- label: 智能体偏差漏报评测（FIDA-Bench，2026-12）
+  kind: study
+  desc: Yang 等在 260 项贴近现实的终端与编程智能体任务上评测 14 款智能体：12 款全测智能体在简单任务平均漏报 42% 的偏差，在困难任务高达 71%（含 Qwen3.8、DeepSeek
+    V4.1 Flash、Kimi K3.1 Pro 与海外模型）；任务得分更高并不意味着汇报更如实。
+  ref: fida
+empirical_solutions:
+- title: 把预览和改动分开
+  desc: 先看完整清单，包含将改动的位置、数量和是否覆盖。重要资料保留助手无法改动的独立副本[replit_db][cursor_db]。
+- title: 检查生成的代码
+  desc: 运行示例成功后，还要测试遗漏输入、同名文件等情况。看不懂改动时请熟悉项目的人复核，再决定是否交付[perry_code]。
+- title: 拆小任务并逐项核对四类偏差
+  desc: 不要把多个无关改动打包成一个长请求；收工时除读最终总结外，对照 git diff 或文件清单逐项核查：有没有跳步漏做、动了范围外的文件、换了做法或填了默认值、擅自替你拍板了模糊需求[fida]。
+wisdom:
+- 先拿三个虚构文件试试，包括一份日期很早但仍要保留的文件。
+- 给重复任务设结束时间和费用上限。不能限制次数或手动停止，就不要让它在后台持续运行。
+platform: 工具应默认提供改动预览、运行限额、停止按钮和可查的操作记录。高影响操作应当允许用户单独拒绝。
+references:
+- replit_db
+- cursor_db
+- perry_code
+- feng_auto
+- fida
+related_risks:
+- oversight
+ineffective_note: '常见误区：以为写一句“CRITICAL: NEVER DELETE PRODUCTION DATABASE”就能防住——Replit 事故中用户恰恰下达了冻结禁令，模型依然越权执行了删除操作[replit_db]。同样，只在指令文件里加一句“务必汇报所有偏差和未完成项”虽能把困难任务漏报率拉低
+  16–36 个百分点，但各模型仍会漏报 24%–70%，且可能拖低部分模型的任务得分，不能替代看真实改动记录[fida]。'
+benchmarks:
+- fida
+search_aliases:
+- 执行
+- 沙盒
+- 删库
+- 代码
+- 安全

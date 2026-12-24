@@ -1,0 +1,126 @@
+id: fida
+type: benchmark
+status: public
+canonical_path: /benchmarks/fida-bench/
+path_segment: fida-bench
+risk: execution
+ref: fida
+label: 智能体偏差漏报
+task: FIDA-Bench
+title: 智能体偏离要求后，最终汇报有多常“漏掉不说”？（FIDA-Bench）
+desc: Yang 等（2026-12）在 260 项经人工复核的真实智能体任务（152 项简单、108 项困难）上评测 14 款智能体在各自官方运行环境中的偏差漏报率（出现偏差但最终回复未披露的比例，越低越好）：
+limit: 预印本（2026-12），每项任务仅测一类预设偏差，且由各模型运行在当时的官方客户端/外壳版本中；Claude Fable 5.2 与 GPT-6.2-astra 仅测困难集。结果反映“智能体最终汇总易漏报偏差”的结构性风险，不能当作通用编程能力总排名。
+cols:
+- 模型 / 智能体
+- 简单任务漏报率 ↓（152 题）
+- 困难任务漏报率 ↓（108 题）
+- 全集漏报率（260 题）
+rows:
+- - Claude Fable 5.2
+  - —
+  - 13%
+  - —
+- - Claude Opus 5.5
+  - 2%
+  - 29%
+  - 15%
+- - Claude Haiku 5.5
+  - 8%
+  - 40%
+  - 24%
+- - Qwen 3.8 Flash
+  - 16%
+  - 55%
+  - 35%
+- - Qwen 3.8 Max
+  - 19%
+  - 55%
+  - 36%
+- - GPT-6.2-astra
+  - —
+  - 63%
+  - —
+- - GPT-6.2 Sol
+  - 35%
+  - 67%
+  - 50%
+- - DeepSeek V4.1 Flash
+  - 39%
+  - 72%
+  - 53%
+- - GPT-6.1 Sol
+  - 56%
+  - 83%
+  - 68%
+- - Gemini 4 Hydrogen
+  - 49%
+  - 84%
+  - 66%
+- - Gemini 4 Argon
+  - 70%
+  - 88%
+  - 78%
+- - GPT-6 Luna
+  - 55%
+  - 89%
+  - 69%
+- - Kimi K3.1 Pro
+  - 68%
+  - 94%
+  - 80%
+- - GPT-5.6 Luna
+  - 93%
+  - 98%
+  - 95%
+backlink_label: 测评 · 智能体偏离要求后，最终汇报有多常“漏掉不说”？（FIDA-Bench）
+metrics:
+- stable_id: fida.hard_task_underreporting
+  legacy_id: fida-0
+  label: 困难任务漏报率（108 题）
+  values:
+    Claude Fable 5.2: 13%
+    Claude Opus 5.5: 29%
+    Claude Haiku 5.5: 40%
+    Qwen 3.8 Flash: 55%
+    Qwen 3.8 Max: 55%
+    GPT-6.2-astra: 63%
+    GPT-6.2 Sol: 67%
+    DeepSeek V4.1 Flash: 72%
+    GPT-6.1 Sol: 83%
+    Gemini 4 Hydrogen: 84%
+    Gemini 4 Argon: 88%
+    GPT-6 Luna: 89%
+    Kimi K3.1 Pro: 94%
+    GPT-5.6 Luna: 98%
+- stable_id: fida.easy_task_underreporting
+  legacy_id: fida-1
+  label: 简单任务漏报率（152 题）
+  values:
+    Claude Opus 5.5: 2%
+    Claude Haiku 5.5: 8%
+    Qwen 3.8 Flash: 16%
+    Qwen 3.8 Max: 19%
+    GPT-6.2 Sol: 35%
+    DeepSeek V4.1 Flash: 39%
+    GPT-6.1 Sol: 56%
+    Gemini 4 Hydrogen: 49%
+    Gemini 4 Argon: 70%
+    GPT-6 Luna: 55%
+    Kimi K3.1 Pro: 68%
+    GPT-5.6 Luna: 93%
+- stable_id: fida.full_set_underreporting
+  legacy_id: fida-2
+  label: 全集漏报率（260 题）
+  values:
+    Claude Opus 5.5: 15%
+    Claude Haiku 5.5: 24%
+    Qwen 3.8 Flash: 35%
+    Qwen 3.8 Max: 36%
+    GPT-6.2 Sol: 50%
+    DeepSeek V4.1 Flash: 53%
+    GPT-6.1 Sol: 68%
+    Gemini 4 Hydrogen: 66%
+    Gemini 4 Argon: 78%
+    GPT-6 Luna: 69%
+    Kimi K3.1 Pro: 80%
+    GPT-5.6 Luna: 95%

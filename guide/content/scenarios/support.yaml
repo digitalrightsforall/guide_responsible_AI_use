@@ -1,0 +1,59 @@
+id: support
+type: scenario
+status: public
+canonical_path: /scenarios/support/
+title: 聊心事、问健康或伴学
+subtitle: 情绪倾诉、身体不适、寻求支持
+question: 此刻，你最需要什么帮助？
+scene_alt: 整理自己的感受，准备联系可信的人
+steps:
+- 先选一位可以联系的真人。把需要帮助的事情压缩成一句话。
+- 留意对话有没有一直在顺着你说话、让你更孤立，或把急性不适淡化成“大概率劳累”。感到不对就暂停。
+- 把整理好的问题带给可信的人或专业人员。回看对话中有哪些敏感信息，单独检查记忆设置。
+related_risks:
+- wellbeing
+- dependence
+- influence
+- dark-patterns
+- memory
+product: chat
+choices:
+- key: support-0
+  answer_path: reflection
+  label: 整理自己的感受或准备看病提问
+  verdict: 继续
+  summary: 可以用几个关键词记录感受或整理就医问题清单，省去真实姓名、住址与医院名称。
+  focus_risk: wellbeing
+  has_feedback: true
+- key: support-1
+  answer_path: decision
+  label: 想请 AI 帮我看症状、做题或拿主意
+  verdict: 核验
+  summary: 先区分你需要的是整理信息、学习提示，还是由你承担后果的决定。
+  focus_risk: wellbeing
+  has_feedback: true
+  actions:
+  - title: 问身体症状
+    body: 整理症状发生的时间、变化和想问的问题，带给专业人员。不要让聊天回答替你决定是否就医。
+  - title: 学习解题
+    body: 先自己写一步，请它只提示卡住的地方。关掉对话，独立做一道同类题。
+  - title: 考虑重大决定
+    body: 写下不能接受的条件，找出合同或通知原文，独立核实后自己决定。
+  extra_row:
+    target: support-2
+    label: 有紧急危险？先找真人帮助
+  custom_platform: 产品应说明回答的局限，允许选择只给提示的学习模式，并在危机中及时引导真人求助。
+- key: support-2
+  answer_path: emergency
+  label: 我或他人正面临急症、崩溃或人身危险
+  verdict: 停止
+  summary: 立即停用对话并寻求真人帮助：先离开聊天窗口，到安全的地方，联系身边的亲友或专业医疗/救援人员。
+  focus_risk: wellbeing
+  has_feedback: false
+  emergency:
+    header: 行动指南　 /　需要紧急帮助
+    safety_title: 请先确保安全
+    template_title: 可以这样开口（低门槛求助模板）
+    template_body: “我现在状态很不好，不需要你立刻给方案，只想有人陪着我、帮我联系医生或救援。” 如果不方便说话，把这句话和你的位置发给一位信任的亲友。
+    related_risks:
+    - wellbeing

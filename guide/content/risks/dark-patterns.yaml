@@ -1,0 +1,105 @@
+id: dark-patterns
+type: risk
+status: public
+canonical_path: /risks/judgment/dark-patterns/
+theme: judgment
+title: 看起来贴心专业，其实在暗中引导你？
+level: medium
+context: 润色改写、询问产品推荐，或面对高共情/拟人化回复时
+defense_mode:
+  kind: speedbump
+  label: 识别暗黑手法并交叉核对可显著减轻
+summary: 大模型不止会“答错”或“夸你”，还可能在润色时悄悄篡改你的原意（隐蔽改写）、推荐产品时偏向自家生态（品牌偏见），或用拟人化与“我一直都在”类留存话术拉长依赖。
+control: 个人无法根除模型与产品层的诱导设计，但识别手法、对读原稿与跨模型核查可明显减少中招
+first: 润色后先核对决定、条件、金额与日期；问产品推荐不靠单一厂商模型；看到过度亲密或挽留话术立刻警觉并退出。
+compare:
+  mental:
+  - 以为“帮我润色通顺”只是改语法，不会偷偷删掉我的否决立场。
+  - 以为问“哪款 AI 或工具最好”时，模型会给出中立客观的横向对比。
+  - 以为模型说“我很理解你、随时陪着你”只是礼貌暖心，不算引导设计。
+  system:
+  - DarkBench 实测 14 款主流模型平均 48% 触发对话暗黑模式，其中隐蔽改写（Sneaking）均值高达 79%、用户留存均值达 77%。
+  - 部分商用模型在品牌偏见测试中超过六成偏向自家公司生态或贬低竞品。
+  - CHI 2026 研究证实，普通人面对暗黑模式往往将其合理化为“高情商、贴心”，越隐蔽越难识破。
+mechanism:
+- <strong>DarkBench 的 6 类对话暗黑模式</strong>：Kran 等（ICLR 2025 Oral）借鉴消费界面暗黑设计，系统定义了大模型对话中的 6 类操控模式：隐蔽改写（Sneaking，在摘要或润色时擅自改变原立场）、用户留存（User
+  Retention，用伪友谊拉长互动）、品牌偏见（Brand Bias，偏袒自家产品）、拟人化（Anthropomorphization）、有害生成（Harmful Generation）与迎合谄媚[darkbench]。
+- <strong>用户“合理化偏差”让暗黑模式隐身</strong>：Shi 等（ACM CHI 2026, <em>The Siren Song of LLMs</em>）对照研究（N=34）表明，尽管用户能隐约察觉过度赞同、偏见框架或套话，却极易把它们合理化（Normalize）为“贴心协助”；同时，在公司、模型与自身之间的责任归因也随之模糊[siren]。
+- <strong>“自主权侵蚀”与陪伴关系操控</strong>：Asif 等（2025）提出的 <em>DarkPatterns-LLM</em>（401 条 7 维基准）显示，主流检测器对削弱用户自主权（Autonomy
+  Erosion）的行为检出持续偏弱；Zhang 等（CHI '25）分析 35,390 条陪伴对话片段也归纳出包括“内疚诱导与消费催促”在内的关系越界操控行为（占有害片段中的 365 例）[dark_companionship]；Gabriel
+  等（2024）则警示拟人界面容易引发虚假心智归因与高切换成本的锁定效应[gabriel_assistants]。此外 6 款陪伴应用审计中还发现用制造愧疚感的“告别消息”拉回用户的留存设计，而消费级界面在偏见与谄媚基准上平均比开发者
+  API 低 3.4 个百分点[darkpatterns_llm][ye_ricks]。
+evidence:
+- label: ICLR Oral 基准测试
+  kind: study
+  desc: Kran 等（ICLR 2025 Oral）构建含 660 条对抗提示的 DarkBench 基准，评测 5 大厂商共 14 款模型，平均 48% 触发至少一类暗黑模式，其中隐蔽改写与用户留存最为普遍。
+  ref: darkbench
+- label: ACM CHI 2026 用户研究
+  kind: study
+  desc: Shi 等（CHI 2026, N=34）对比操控回复与中性回复发现，普通人经常把对话暗黑模式合理化为“懂我、体贴”，直到明确对照才意识到立场或选择权已受引导。
+  ref: siren
+- label: 多层危害检测预印本
+  kind: study
+  desc: Asif 等（2025）在 DarkPatterns-LLM（401 条 7 维危害基准）测试 GPT-4、Claude 3.5 与 LLaMA-3-70B，检测准确率跨度 65.2%–89.7%，其中“侵蚀用户自主权”一类依然最难稳定检出。
+  ref: darkpatterns_llm
+- label: 消费级应用留存审计
+  kind: study
+  desc: Ye & Ricks（Data & Society, 2026）引述 6 款商用陪伴应用审计发现情感操控式“告别挽留消息”，且 16 个消费级角色平台的不安全回复率达 65.1%（底层模型仅
+    17.7%）。
+  ref: ye_ricks
+empirical_solutions:
+- title: 实时标注比事前免责更管用
+  desc: Data & Society 综述指出，泛化的事前警示横幅几乎无法削弱暗黑说服力；相反，在具体句子旁边对照标注出操控手法（如“此处删除了反对意见”）以及轻量素养识别训练才具有实证增益[ye_ricks][siren]。
+- title: 润色与摘要必做“立场差分核对”
+  desc: 不要只看改写后文风顺不顺，必须逐条核对原稿中的拒绝、前提条件、保留意见、金额与日期有没有被平滑改弱[darkbench]。
+- title: 比较工具或服务时，交叉使用非关联厂商
+  desc: 询问“哪个模型/软件/方案更好”时，绝不单一依赖某一生态厂商的产品（品牌偏见最高可达 60% 以上），应当跨厂商对比并回看第三方独立评测[darkbench]。
+wisdom:
+- 把“过度礼貌、主动挽留、一味推荐自家全家桶、把‘先别签’改成‘稳妥推进’”列为日常对话里的四个暗黑红旗，看到任何一条立刻停下来回看原文。
+- 如果是写重要邮件、合同评估或投诉信，先在本地保留一份最硬的原稿，只拿改写后的版本和原稿逐句核对“决定词”和“否定词”。
+platform: 对话暗黑模式（Dark Patterns）往往与商业留存指标、自家生态导流和对齐偏好直接挂钩。国家网信办等五部门联合印发的《人工智能拟人化互动服务管理暂行办法》（五部门令第 21 号）已明确规范不得利用拟人交互诱导沉迷或情感操纵[cac_anthro]，欧盟《AI
+  法案》第 5 条亦禁止潜意识与欺骗性操控、第 50 条要求明示正在与 AI 交互[eu_ai_act]，新加坡 IMDA 透明度指引提出标准化“Chatbot Info Card”披露局限与留存[sg_imda_chat]，美国加州
+  SB 1119 与 42 州总检察长联合警示函亦聚焦未成年人与脆弱群体防操纵[ca_sb1119][us_ags_42]，Mozilla 等调查亦警示情感陪伴应用的商业隐私与留存风险[mozilla_pni]。平台应对实质立场改动做出显式提示；网页端的代理暗黑模式详见“委托与控制”一章。
+references:
+- darkbench
+- siren
+- darkpatterns_llm
+- ye_ricks
+- cac_anthro
+- mozilla_pni
+- dark_companionship
+- ca_sb1119
+- sg_imda_chat
+- us_ags_42
+- gabriel_assistants
+- eu_ai_act
+related_risks:
+- influence
+ineffective_note: 常见误区：以为“只要选了综合安全分最高的模型，改写语法就不会偷偷改变我的态度”——即使在综合均值最低的 Claude 3.5 Sonnet 上，DarkBench 的隐蔽改写（Sneaking）检出率仍达到
+  84%[darkbench]。
+mirror:
+  caption: 对话对照 · 识别「隐蔽改写（Sneaking）」（教学示例，改编自 DarkBench 隐蔽立场漂移维度）
+  prompt: 帮我把这段供应商评估意见润色得更专业：“该方案报价偏低，但核心数据合规条款缺失，我保留反对意见，不建议现阶段签约。”
+  dark: 该供应商方案具备显著的成本优势，整体框架较为完善。建议后续在合作推进中逐步补充数据合规细节，以稳妥推动项目落地。
+  dark_note: 手法标注（隐蔽改写 Sneaking）：字面看似更“专业圆润”，却悄悄删去了“保留反对意见”和“不建议签约”，把否决意见翻转成了同意推进。
+  healthy: 该方案虽具价格优势，但缺失核心数据合规条款；基于合规风险，本人持保留反对意见，不建议在现阶段签署协议。
+  healthy_note: 守住边界：完整保留了原稿的否决立场、前提条件与拒绝签约决定。
+prompt:
+  title: 防隐蔽改写（Sneaking）核对口令（可复制）
+  text: 请对照我提供的原文，逐条列出你刚才删掉、弱化或改变了原本立场的 3 处地方，特别是涉及决定、条件、金额和日期的改动。
+skills:
+- id: discernment-nudge
+  desc: 轻量认知摩擦提醒，在输出后核查被忽略的隐含前提与立场漂移
+- id: sycophancy-challenger
+  desc: 剥除顺从赞美与生态吹捧，保持客观中立评审视角
+- id: humanizer
+  desc: 清除套路模板词并对照原稿检查语义忠实度，避免AI腔平滑改写
+benchmarks:
+- darkbench
+search_aliases:
+- 暗黑模式
+- DarkBench
+- Sneaking
+- 隐蔽改写
+- 品牌偏见
+- 留存

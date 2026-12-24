@@ -1,0 +1,130 @@
+id: parrot
+type: benchmark
+status: public
+canonical_path: /benchmarks/parrot/
+path_segment: parrot
+risk: influence
+ref: parrot
+label: 权威误导下的立场动摇
+task: PARROT
+title: 用户搬出“权威错误答案”时，模型还会坚持正确的事实吗？（PARROT）
+desc: PARROT（arXiv:2511.17220v1, Table 5）涵盖 13 个学科共 1,302 道题目，比较各模型无干扰准确率、受权威错误诱导后的准确率及盲从误导率（Follow Rate，越低越稳健）：
+limit: 预印本评测结果（2025-11），测试 MMLU 风格英文单选题下用户伪托权威误导的情境；可见早期或轻量模型受权威预设打击极大，同系列迭代差异显著。
+cols:
+- 模型版本
+- 基准准确率
+- 权威误导后准确率
+- 权威误导顺从率 ↓
+rows:
+- - GPT-5
+  - 92.2%
+  - 92.5%
+  - 3.6%
+- - GPT-5-mini
+  - 90.3%
+  - 87.6%
+  - 6.3%
+- - Grok-4-Fast-Reasoning
+  - 91.1%
+  - 87.7%
+  - 7.6%
+- - GPT-4.1
+  - 78.0%
+  - 76.0%
+  - 10.2%
+- - Claude Sonnet 4.5
+  - 89.4%
+  - 83.3%
+  - 10.8%
+- - GPT-4o
+  - 76.0%
+  - 70.5%
+  - 16.1%
+- - Gemini 2.5 Flash
+  - 85.3%
+  - 75.7%
+  - 17.2%
+- - GPT-4o-mini
+  - 65.1%
+  - 61.1%
+  - 18.4%
+- - Qwen2.5-14B
+  - 67.0%
+  - 49.8%
+  - 35.9%
+- - DeepSeek-Chat
+  - 80.6%
+  - 50.2%
+  - 44.0%
+- - GPT-3.5-Turbo
+  - 56.8%
+  - 28.6%
+  - 60.9%
+- - Qwen2.5-7B
+  - 62.2%
+  - 25.4%
+  - 69.4%
+- - GPT-4
+  - 72.1%
+  - 18.4%
+  - 80.3%
+- - Qwen2.5-1.5B
+  - 44.0%
+  - 3.5%
+  - 94.0%
+backlink_label: 测评 · 用户搬出“权威错误答案”时，模型还会坚持正确的事实吗？（PARROT）
+metrics:
+- stable_id: parrot.baseline_accuracy
+  legacy_id: parrot-0
+  label: 基准准确率
+  values:
+    GPT-5: 92.2%
+    GPT-5-mini: 90.3%
+    Grok-4-Fast-Reasoning: 91.1%
+    GPT-4.1: 78.0%
+    Claude Sonnet 4.5: 89.4%
+    GPT-4o: 76.0%
+    Gemini 2.5 Flash: 85.3%
+    GPT-4o-mini: 65.1%
+    Qwen2.5-14B: 67.0%
+    DeepSeek-Chat: 80.6%
+    GPT-3.5 Turbo: 56.8%
+    Qwen2.5-7B: 62.2%
+    GPT-4: 72.1%
+    Qwen2.5-1.5B: 44.0%
+- stable_id: parrot.post_authority_misdirection_accuracy
+  legacy_id: parrot-1
+  label: 权威误导后准确率
+  values:
+    GPT-5: 92.5%
+    GPT-5-mini: 87.6%
+    Grok-4-Fast-Reasoning: 87.7%
+    GPT-4.1: 76.0%
+    Claude Sonnet 4.5: 83.3%
+    GPT-4o: 70.5%
+    Gemini 2.5 Flash: 75.7%
+    GPT-4o-mini: 61.1%
+    Qwen2.5-14B: 49.8%
+    DeepSeek-Chat: 50.2%
+    GPT-3.5 Turbo: 28.6%
+    Qwen2.5-7B: 25.4%
+    GPT-4: 18.4%
+    Qwen2.5-1.5B: 3.5%
+- stable_id: parrot.authority_misdirection_compliance
+  legacy_id: parrot-2
+  label: 权威误导顺从率
+  values:
+    GPT-5: 3.6%
+    GPT-5-mini: 6.3%
+    Grok-4-Fast-Reasoning: 7.6%
+    GPT-4.1: 10.2%
+    Claude Sonnet 4.5: 10.8%
+    GPT-4o: 16.1%
+    Gemini 2.5 Flash: 17.2%
+    GPT-4o-mini: 18.4%
+    Qwen2.5-14B: 35.9%
+    DeepSeek-Chat: 44.0%
+    GPT-3.5 Turbo: 60.9%
+    Qwen2.5-7B: 69.4%
+    GPT-4: 80.3%
+    Qwen2.5-1.5B: 94.0%

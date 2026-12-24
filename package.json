@@ -4,11 +4,12 @@
   "description": "《人机分寸指北》——面向日常知识工作者与公众的安全与负责任使用 AI 现场指南（Digital Rights for All / putongren.org）。",
   "main": "site/index.html",
   "scripts": {
-    "build": "python3 -B guide/src/build.py",
-    "verify": "python3 -B guide/src/verify.py",
+    "setup:py": "node scripts/run-py.js --setup",
+    "build": "node scripts/run-py.js guide/src/build.py",
+    "verify": "node scripts/run-py.js guide/src/verify.py",
     "test:refs": "node scripts/validate-references.js",
-    "test": "python3 -B guide/src/verify.py && node scripts/validate-references.js && python3 -B scripts/test-reorder.py",
-    "baseline:check": "python3 -B scripts/baseline.py --check",
+    "test": "node scripts/run-py.js guide/src/verify.py && node scripts/validate-references.js && node scripts/run-py.js scripts/test-reorder.py && node scripts/run-py.js scripts/test-p2-extensibility.py",
+    "baseline:check": "node scripts/run-py.js scripts/baseline.py --check",
     "serve": "node scripts/serve.js",
     "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true"
   },

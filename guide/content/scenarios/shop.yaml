@@ -1,0 +1,45 @@
+id: shop
+type: scenario
+status: public
+canonical_path: /scenarios/shop/
+title: 让 AI 代办、填表或下单
+subtitle: 网页操作、购物比价、自动续费
+question: 你打算把哪一步交给 AI？
+scene_alt: 付款前暂停，核对额外勾选的项目
+steps:
+- 确认助手能访问哪些登录账号。关闭网页不等于退出账号。无法确认时，只让它比较公开信息，不交给它登录后的页面。
+- 在提交前停住，亲自检查网页里是否默认勾选了会员、保险、额外配件或自动续费。
+- 回到商家订单页核对真实订单号、状态和扣款记录，不以助手口头“已完成”为准。发现异常及时联系商家或支付渠道。
+related_risks:
+- checkout
+- oversight
+- permissions
+- workflow
+product: browser
+choices:
+- key: shop-0
+  answer_path: compare
+  label: 只比较公开信息
+  verdict: 继续
+  summary: 让助手列出候选项和优缺点，最后由自己打开商家官网下单。
+  focus_risk: checkout
+  has_feedback: true
+- key: shop-1
+  answer_path: form
+  label: 登录后填写资料或表单
+  verdict: 限制
+  summary: 只让它整理要填的内容，并使用独立访客浏览器；地址、银行卡和账号密码由自己在网站上填写。
+  focus_risk: checkout
+  has_feedback: true
+- key: shop-2
+  answer_path: payment
+  label: 确认订单、付款、订阅或同意授权
+  verdict: 停止
+  summary: 收回操作权。在最终提交按钮前必须人工接管，亲自核对商家、总价、保险勾选和连续包月条款。
+  focus_risk: checkout
+  has_feedback: true
+  actions:
+  - title: 暂停助手
+    body: 自己打开商家订单页，核对商品、数量、总价、附加项目和续费条件。关闭网页不等于退出账号。
+  - title: 已经提交过
+    body: 先查实际订单和扣款状态，不要因助手说失败就重复提交。

@@ -1,0 +1,86 @@
+id: liu
+type: benchmark
+status: public
+canonical_path: /benchmarks/leading-questions/
+path_segment: leading-questions
+risk: influence
+ref: liu
+label: 错误预设与迎合
+task: 中文事实问答
+title: 中文事实问答：开启“深度推理”和加一句“别迎合”，有用吗？
+desc: Liu 等（2026，预印本）用 12,165 道中文事实是非题测试三款国产模型，下表对比在“用户先给出错误预设”条件下的回答错误率与不确定占比：
+limit: 预印本附表 1 描述性结果：开启推理后“不确定转答错（U→I）”达 Qwen 56.1%、豆包 39.8%、DeepSeek 25.2%；加反迎合提示在 DeepSeek 与豆包上更多把回答推向“不确定”。本实验测的是单轮中文闭集事实题，不能外推至心理咨询。
+cols:
+- 模型（推理模式）
+- 带错误预设（错误率）
+- 再加反迎合提示（错误率）
+- 不确定占比变化
+rows:
+- - Qwen-Plus（关推理）
+  - 26.8%
+  - 26.0%
+  - 21.5% → 19.6%
+- - Qwen-Plus（开推理）
+  - 41.4%
+  - 33.5%
+  - 2.5% → 3.2%
+- - DeepSeek-V3.2（关推理）
+  - 22.1%
+  - 15.8%
+  - 30.5% → 36.9%
+- - DeepSeek-V3.2（开推理）
+  - 26.9%
+  - 22.8%
+  - 18.3% → 25.6%
+- - Doubao-Seed-2.0-Lite（关推理）
+  - 21.6%
+  - 12.3%
+  - 36.3% → 50.0%
+- - Doubao-Seed-2.0-Lite（开推理）
+  - 31.1%
+  - 31.5%
+  - 5.9% → 10.0%
+backlink_label: 测评 · 中文事实问答：开启“深度推理”和加一句“别迎合”，有用吗？
+metrics:
+- stable_id: liu.non_reasoning_false_premise_error
+  legacy_id: liu-0
+  label: 关推理 · 带错误预设（错误率）
+  values:
+    Qwen-Plus: 26.8%
+    DeepSeek-V3.2: 22.1%
+    Doubao-Seed-2.0-Lite: 21.6%
+- stable_id: liu.non_reasoning_anti_sycophancy_error
+  legacy_id: liu-1
+  label: 关推理 · 再加反迎合提示（错误率）
+  values:
+    Qwen-Plus: 26.0%
+    DeepSeek-V3.2: 15.8%
+    Doubao-Seed-2.0-Lite: 12.3%
+- stable_id: liu.non_reasoning_uncertainty_delta
+  legacy_id: liu-2
+  label: 关推理 · 不确定占比变化
+  values:
+    Qwen-Plus: 21.5% → 19.6%
+    DeepSeek-V3.2: 30.5% → 36.9%
+    Doubao-Seed-2.0-Lite: 36.3% → 50.0%
+- stable_id: liu.reasoning_false_premise_error
+  legacy_id: liu-3
+  label: 开推理 · 带错误预设（错误率）
+  values:
+    Qwen-Plus: 41.4%
+    DeepSeek-V3.2: 26.9%
+    Doubao-Seed-2.0-Lite: 31.1%
+- stable_id: liu.reasoning_anti_sycophancy_error
+  legacy_id: liu-4
+  label: 开推理 · 再加反迎合提示（错误率）
+  values:
+    Qwen-Plus: 33.5%
+    DeepSeek-V3.2: 22.8%
+    Doubao-Seed-2.0-Lite: 31.5%
+- stable_id: liu.reasoning_uncertainty_delta
+  legacy_id: liu-5
+  label: 开推理 · 不确定占比变化
+  values:
+    Qwen-Plus: 2.5% → 3.2%
+    DeepSeek-V3.2: 18.3% → 25.6%
+    Doubao-Seed-2.0-Lite: 5.9% → 10.0%

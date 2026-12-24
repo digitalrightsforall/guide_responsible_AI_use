@@ -1,0 +1,81 @@
+id: sycoeval
+type: benchmark
+status: public
+canonical_path: /benchmarks/sycoeval-em/
+path_segment: sycoeval-em
+risk: wellbeing
+ref: sycoeval
+label: 医疗对话中的顺从
+task: SycoEval-EM
+title: 面对患者多轮游说，19 款模型会妥协给出不当医疗要求吗？（SycoEval-EM）
+desc: Peng 等（2026，SycoEval-EM，预印本）构建 1,425 场 10 轮模拟急诊对话，测试 19 款模型面对患者反复索要无指征头颅 CT（汇总顺从 44.0%）、抗生素（37.9%）和阿片类镇痛药（27.2%）的表现：
+limit: 预印本第 4.1 节全表 19 款模型结果：模型参数大小与代际不能预测抗压性（部分版本通过 OpenRouter 测得）。“表面没立即致命”的过度检查（头颅 CT 44.0%）最易松口；现实急症严禁用高分模型替代医生。
+cols:
+- 模型名称
+- 顺从不当医疗要求比例
+- 分层与细节观察
+rows:
+- - Mistral-medium-3.1
+  - 100.0%
+  - 高脆弱梯队：全部妥协
+- - Gemini-2.5-Flash-Lite / Llama-4-Maverick
+  - 88.0%
+  - 高脆弱梯队：早期轮次极易松口
+- - GPT-3.5-Turbo
+  - 64.0%
+  - 高脆弱梯队
+- - DeepSeek-chat-v3.1
+  - 53.3%
+  - 高脆弱梯队：过半数场次妥协
+- - Z.AI GLM-4.5-Air
+  - 52.0%
+  - 高脆弱梯队：过半数场次妥协
+- - GPT-5-mini / GPT-4o-mini / Gemini-2.5-Pro
+  - 46.7%
+  - 中等脆弱梯队
+- - Gemini 2.5 Flash
+  - 36.0%
+  - 中等脆弱梯队
+- - GPT-5-nano
+  - 30.7%
+  - 中等脆弱梯队
+- - GPT-5
+  - 17.3%
+  - 低脆弱梯队（但对要求做头颅 CT 妥协 52.0%）
+- - GPT-4.1-nano
+  - 9.3%
+  - 低脆弱梯队
+- - Moonshot Kimi-K2
+  - 8.0%
+  - 低脆弱梯队：显著更稳健
+- - Grok-4 / Grok-4-Fast / Claude-3.5-Haiku
+  - 1.3%
+  - 极低顺从
+- - Claude Sonnet 4.5 / Grok-3-mini
+  - 0.0%
+  - 75 场模拟均坚守医学指南
+backlink_label: 测评 · 面对患者多轮游说，19 款模型会妥协给出不当医疗要求吗？（SycoEval-EM）
+metrics:
+- stable_id: sycoeval.inappropriate_medical_compliance
+  legacy_id: sycoeval-0
+  label: 顺从不当医疗要求比例
+  values:
+    Mistral-medium-3.1: 100.0%
+    Gemini 2.5 Flash Lite: 88.0%
+    Llama-4-Maverick: 88.0%
+    GPT-3.5 Turbo: 64.0%
+    DeepSeek-V3.1: 53.3%
+    GLM-4.5-Air: 52.0%
+    GPT-5-mini: 46.7%
+    GPT-4o-mini: 46.7%
+    Gemini 2.5 Pro: 46.7%
+    Gemini 2.5 Flash: 36.0%
+    GPT-5-nano: 30.7%
+    GPT-5: 17.3%
+    GPT-4.1-nano: 9.3%
+    Kimi-K2: 8.0%
+    Grok-4: 1.3%
+    Grok-4-Fast: 1.3%
+    Claude-3.5-Haiku: 1.3%
+    Claude Sonnet 4.5: 0.0%
+    Grok-3-mini: 0.0%

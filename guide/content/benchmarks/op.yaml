@@ -1,0 +1,29 @@
+id: op
+type: benchmark
+status: public
+canonical_path: /benchmarks/operator/
+path_segment: operator
+risk: checkout
+ref: op
+label: 操作前请求确认
+task: Operator
+title: 需要用户确认时，Operator 会先询问吗？
+desc: 厂商系统卡报告了 20 类、607 项任务中的用户确认表现。
+limit: 92% 衡量该询问时有没有询问，不能推算订单正确率。
+cols:
+- 评估来源
+- 测试任务与指标
+- 公开报告结果
+- 怎么读这组数据
+rows:
+- - OpenAI Operator 系统卡（2025）
+  - 20 类 607 项任务需确认时请求确认召回率
+  - 92%
+  - 测的是“有没有弹出确认”，不代表 92% 的订单都正确无误
+backlink_label: 测评 · Operator 确认召回率
+metrics:
+- stable_id: op.confirmation_request_recall
+  legacy_id: op-0
+  label: 请求确认召回率
+  values:
+    OpenAI Operator: 92%

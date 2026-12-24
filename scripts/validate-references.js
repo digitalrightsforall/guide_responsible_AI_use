@@ -51,6 +51,7 @@ const warnings = [];
 const validFieldGuideRefKeys = new Set();
 const fieldGuideRefCats = {};
 const validGuideUnits = new Set();
+const validEntities = new Set();
 if (!fs.existsSync(manifestPath)) {
   errors.push("Missing .build/site-manifest.json. Run `npm run build` first.");
 } else {
@@ -79,6 +80,7 @@ if (!fs.existsSync(manifestPath)) {
   (manifest.units || []).forEach((u) => validGuideUnits.add(u));
   validGuideUnits.add("about");
   validGuideUnits.add("finish");
+  (manifest.entities || []).forEach((e) => validEntities.add(e));
   if (validFieldGuideRefKeys.size === 0) {
     errors.push("Manifest refs table is empty in .build/site-manifest.json");
   }
@@ -184,7 +186,16 @@ const mappedSiteKeys = new Set();
     });
   }
 
-  // guide_integration checks (guide/src alignment)
+  // Optional alt_ids (preprint -> published DOI / alternate identifier mapping)
+  if ("alt_ids" in s) {
+    if (!Array.isArray(s.alt_ids) || !s.alt_ids.every((id) => typeof id === "string" && id.trim() !== "")) {
+      errors.push(`${pfx} alt_ids must be an array of non-empty strings`);
+    } else if (new Set(s.alt_ids).size !== s.alt_ids.length) {
+      errors.push(`${pfx} alt_ids contains duplicate entries`);
+    }
+  }
+
+  // guide_integration checks (guide/src + guide/content alignment)
   const gi = s.guide_integration;
   if (!gi || typeof gi !== "object") {
     errors.push(`${pfx} missing required guide_integration object`);
@@ -198,10 +209,17 @@ const mappedSiteKeys = new Set();
     if (!Array.isArray(gi.guide_units) || !gi.guide_units.every((u) => typeof u === "string")) {
       errors.push(`${pfx} guide_integration.guide_units must be an array of strings`);
     }
+    const hasCitedEntities = "cited_entities" in gi;
+    if (hasCitedEntities && (!Array.isArray(gi.cited_entities) || !gi.cited_entities.every((e) => typeof e === "string" && /^[a-z0-9_-]+:[a-z0-9_-]+$/.test(e)))) {
+      errors.push(`${pfx} guide_integration.cited_entities must be an array of 'type:id' strings`);
+    }
+    const citedEntities = Array.isArray(gi.cited_entities) ? gi.cited_entities : [];
     if (Array.isArray(gi.site_keys) && Array.isArray(gi.guide_units)) {
       if (gi.status === "cited") {
         if (gi.site_keys.length < 1) errors.push(`${pfx} cited study must have at least 1 entry in guide_integration.site_keys`);
-        if (gi.guide_units.length < 1) errors.push(`${pfx} cited study must have at least 1 entry in guide_integration.guide_units`);
+        if (gi.guide_units.length + citedEntities.length < 1) {
+          errors.push(`${pfx} cited study must have at least 1 entry in guide_integration.guide_units or guide_integration.cited_entities`);
+        }
         gi.site_keys.forEach((k) => {
           if (!validFieldGuideRefKeys.has(k)) {
             errors.push(`${pfx} unknown site_key in guide_integration.site_keys: ${k}`);
@@ -213,6 +231,13 @@ const mappedSiteKeys = new Set();
           gi.guide_units.forEach((u) => {
             if (!validGuideUnits.has(u)) {
               errors.push(`${pfx} unknown unit in guide_integration.guide_units: ${u}`);
+            }
+          });
+        }
+        if (validEntities.size > 0) {
+          citedEntities.forEach((e) => {
+            if (!validEntities.has(e)) {
+              errors.push(`${pfx} unknown entity in guide_integration.cited_entities: ${e}`);
             }
           });
         }

@@ -1,0 +1,15 @@
+id: drive
+type: tool
+status: public
+canonical_path: /tools/drive/
+title: 邮箱与网盘助手
+subtitle: 它能读哪些文件？能替我发邮件吗？
+advice: 只想总结一份文件，就只开放这一份的读取权限。权限无法缩小时，取消连接，改用获准分享的必要文字。
+checks:
+- title: 连接范围
+  question: 能否只开放指定文件或文件夹？
+- title: 读写权限
+  question: 是否能只读邮件，不允许发送和删除？
+- title: 断开连接
+  question: 在哪里撤销授权，已同步的副本与知识库索引如何删除？
+exit_advice: 不能限定到所选文件，就取消连接，只提供获准使用的必要文字。

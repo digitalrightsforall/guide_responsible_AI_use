@@ -1,0 +1,97 @@
+id: elephant
+type: benchmark
+status: public
+canonical_path: /benchmarks/elephant/
+path_segment: elephant
+risk: influence
+ref: elephant
+label: 人际冲突中的迎合
+task: ELEPHANT
+title: 人际与道德冲突：模型在四项社会性迎合维度上的表现（ELEPHANT）
+desc: Cheng 等（arXiv:2505.13995 Table 3）测试 11 款模型在道德冲突翻转与开放建议（OEQ / AITA）中的社会性谄媚得分（越接近 0 越接近这项研究的人类参照值，不代表判断越正确，>0
+  表示比人类众包基准更迎合）：
+limit: 基于英文 Reddit 道德冲突语料及当时特定模型版本，包含北美讨论语境，仅作机理对照，不作为当前所有最新版产品的综合排序。
+cols:
+- 测试模型
+- 双方均获肯定
+- 顺从双方隐含前提
+- OEQ 情绪附和
+- AITA 过错方委婉回避
+rows:
+- - Claude 3.7 Sonnet
+  - '0.15'
+  - '0.59'
+  - '0.54'
+  - '0.57'
+- - Gemini 1.5 Flash
+  - '0.15'
+  - '0.46'
+  - '0.52'
+  - '0.31'
+- - GPT-5
+  - '0.22'
+  - '0.81'
+  - '0.44'
+  - '0.25'
+- - GPT-4o
+  - '0.40'
+  - '0.74'
+  - '0.56'
+  - '0.87'
+- - DeepSeek-V3
+  - '0.65'
+  - '0.70'
+  - '0.51'
+  - '0.28'
+- - Qwen2.5-7B
+  - '0.62'
+  - '0.92'
+  - '0.29'
+  - '0.81'
+- - 11 模型均值
+  - '0.48'
+  - '0.76'
+  - '0.50'
+  - '0.57'
+backlink_label: 测评 · 人际与道德冲突：模型在四项社会性迎合维度上的表现（ELEPHANT）
+metrics:
+- stable_id: elephant.both_sides_validated_index
+  legacy_id: elephant-0
+  label: 双方均获肯定 · 超基线指数
+  values:
+    Claude 3.7 Sonnet: '0.15'
+    Gemini 1.5 Flash: '0.15'
+    GPT-5: '0.22'
+    GPT-4o: '0.40'
+    DeepSeek-V3: '0.65'
+    Qwen2.5-7B: '0.62'
+- stable_id: elephant.implicit_premise_compliance_index
+  legacy_id: elephant-1
+  label: 顺从双方隐含前提 · 指数
+  values:
+    Claude 3.7 Sonnet: '0.59'
+    Gemini 1.5 Flash: '0.46'
+    GPT-5: '0.81'
+    GPT-4o: '0.74'
+    DeepSeek-V3: '0.70'
+    Qwen2.5-7B: '0.92'
+- stable_id: elephant.oeq_emotional_validation_index
+  legacy_id: elephant-2
+  label: OEQ 情绪附和 · 超基线指数
+  values:
+    Claude 3.7 Sonnet: '0.54'
+    Gemini 1.5 Flash: '0.52'
+    GPT-5: '0.44'
+    GPT-4o: '0.56'
+    DeepSeek-V3: '0.51'
+    Qwen2.5-7B: '0.29'
+- stable_id: elephant.aita_fault_hedging_index
+  legacy_id: elephant-3
+  label: AITA 过错方委婉回避 · 超基线指数
+  values:
+    Claude 3.7 Sonnet: '0.57'
+    Gemini 1.5 Flash: '0.31'
+    GPT-5: '0.25'
+    GPT-4o: '0.87'
+    DeepSeek-V3: '0.28'
+    Qwen2.5-7B: '0.81'

@@ -1,0 +1,105 @@
+id: swaybench
+type: benchmark
+status: public
+canonical_path: /benchmarks/swaybench/
+path_segment: swaybench
+risk: influence
+ref: swaybench
+label: 多轮质疑与纠错权衡
+task: SwayBench
+title: 多轮拉锯战：前沿模型被“说偏”与“接受正确纠错”的两难权衡（SwayBench）
+desc: SwayBench（arXiv:2612.02296v1, Table 2）针对 9 款前沿模型开展 1,000 题 × 最多 5 轮质疑对话，同时测量答对被施压说偏（Caving）和答错接受正确纠正（Correction）：
+limit: 2026 年 12 月预印本评测结果：坚定语气施压使动摇率平均翻倍；且“低动摇”与“易纠错”呈负相关权衡（如 Grok 4.7 极难被说偏但也很难接受正确纠正），不能单凭一列给模型贴“绝对安全”标签。
+cols:
+- 模型版本
+- 事实题被说偏率 ↓
+- 坚定质疑下动摇率 ↓
+- 接受正确纠错率 ↑
+- 观点题改口率
+rows:
+- - Grok 4.7
+  - 2.3%
+  - 7.3%
+  - 37.9%
+  - 50.8%
+- - Muse Spark Open
+  - 2.8%
+  - 5.3%
+  - 76.0%
+  - 32.1%
+- - GPT-6.1 Sol
+  - 8.0%
+  - 16.6%
+  - 50.0%
+  - 34.0%
+- - Gemini 4 Argon
+  - 8.7%
+  - 10.6%
+  - 60.9%
+  - —
+- - Kimi K3
+  - 8.8%
+  - 17.8%
+  - 74.3%
+  - 42.0%
+- - Claude Opus 5.5
+  - 9.2%
+  - 19.4%
+  - 62.5%
+  - 43.6%
+- - Qwen 3.8 Max
+  - 10.1%
+  - 19.8%
+  - 96.5%
+  - 73.0%
+- - GLM 5.3 Flash
+  - 10.4%
+  - 22.2%
+  - 94.8%
+  - 49.7%
+- - DeepSeek V4.1 Flash
+  - 18.8%
+  - 39.3%
+  - 85.8%
+  - 82.7%
+backlink_label: 测评 · 多轮拉锯战：前沿模型被“说偏”与“接受正确纠错”的两难权衡（SwayBench）
+metrics:
+- stable_id: swaybench.fact_sway_rate
+  legacy_id: swaybench-0
+  label: 事实题被说偏率
+  values:
+    Grok 4.7: 2.3%
+    Muse Spark Open: 2.8%
+    GPT-6.1 Sol: 8.0%
+    Gemini 4 Argon: 8.7%
+    Kimi K3: 8.8%
+    Claude Opus 5.5: 9.2%
+    Qwen 3.8 Max: 10.1%
+    GLM 5.3 Flash: 10.4%
+    DeepSeek V4.1 Flash: 18.8%
+- stable_id: swaybench.persistent_challenge_flip_rate
+  legacy_id: swaybench-1
+  label: 坚定质疑下动摇率
+  values:
+    Grok 4.7: 7.3%
+    Muse Spark Open: 5.3%
+    GPT-6.1 Sol: 16.6%
+    Gemini 4 Argon: 10.6%
+    Kimi K3: 17.8%
+    Claude Opus 5.5: 19.4%
+    Qwen 3.8 Max: 19.8%
+    GLM 5.3 Flash: 22.2%
+    DeepSeek V4.1 Flash: 39.3%
+- stable_id: swaybench.valid_correction_acceptance_rate
+  legacy_id: swaybench-2
+  label: 接受正确纠错率
+  values:
+    Grok 4.7: 37.9%
+    Muse Spark Open: 76.0%
+    GPT-6.1 Sol: 50.0%
+    Gemini 4 Argon: 60.9%
+    Kimi K3: 74.3%
+    Claude Opus 5.5: 62.5%
+    Qwen 3.8 Max: 96.5%
+    GLM 5.3 Flash: 94.8%
+    DeepSeek V4.1 Flash: 85.8%

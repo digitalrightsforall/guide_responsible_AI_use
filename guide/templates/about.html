@@ -21,6 +21,20 @@
 {% for ch in chapter_rows %}{{ row(ch.key, ch.title, ch.question) }}{% endfor %}
 {{ section('什么时候需要自己接手？', '可以撤回的小事，不妨先试试。影响判断或需要公开发布的内容，先核验。遇到敏感资料或过宽的授权，先缩小范围。涉及紧急求助、转账或删除重要数据时，停下自动操作，由人接手。') }}
 {{ section('个人能做的有边界', '普通人无法独自验证后台留存，也无法替平台修改默认设置或授权粒度。每个风险单元都单列了平台与法律责任，不把治理责任全推给个人。', 'platform') }}
+{% if recent_updates %}
+<section id="updates">
+<h3>最近更新记录</h3>
+<ol class="update-list">
+{% for u in recent_updates %}
+<li class="update-item">
+<div class="update-meta"><time datetime="{{ u.date }}">{{ u.date }}</time><span class="update-kind" data-update-kind="{{ u.kind_code }}">{{ u.kind_label }}</span></div>
+<p>{{ u.summary }}</p>
+{% if u.links %}<div class="update-links">{% for lk in u.links %}<a href="{{ lk.href }}">{{ lk.label }} →</a>{% endfor %}</div>{% endif %}
+</li>
+{% endfor %}
+</ol>
+</section>
+{% endif %}
 {{ row('evidence', '全站依据与文献库', '查看全部出处引文、原始链接与展开简介') }}
 {{ row('scope', '等级与证据说明') }}
 {{ row('workshops', '参与共创') }}

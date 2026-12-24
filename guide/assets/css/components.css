@@ -358,6 +358,21 @@ details.fold .fold-body { margin-top: 12px; padding-top: 12px; border-top: 1px s
 .toc-theme { margin: 15px 0 0; color: #586e61; font-weight: 550; }
 .principle { margin: 28px 0; padding: 25px 26px; background: #f6eedb; border-left: 4px solid #dc6637; font: 900 clamp(19px, 2vw, 25px)/1.7 var(--font-serif); text-wrap: balance; }
 
+/* Structured update log on /about/#updates */
+.update-list { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--border); }
+.update-item { padding: 15px 0; border-bottom: 1px solid #dde2d6; }
+.update-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 14px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.update-kind { display: inline-block; padding: 2px 9px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 700; letter-spacing: .04em; background: #e3ede4; color: #205447; }
+.update-kind[data-update-kind="new-evidence"],
+.update-kind[data-update-kind="new-source"] { background: var(--evidence-bg); color: var(--evidence-ink); }
+.update-kind[data-update-kind="new-risk"],
+.update-kind[data-update-kind="status-change"] { background: #f7e5d5; color: #8c401c; }
+.update-kind[data-update-kind="release"] { background: #184f43; color: #fff; }
+.update-kind[data-update-kind="design"] { background: #fcf0d5; color: #80500a; }
+.inner .update-item p { margin: 0; font-size: 16px; line-height: 1.75; color: var(--ink-body); }
+.update-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--primary); }
+.update-links a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 4px; }
+
 @media (max-width: 760px) {
   .row { padding: 14px 12px; gap: 9px; font-size: 16px; }
   .inner .row em { padding: 3px 6px; font-size: 12px; }

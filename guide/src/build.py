@@ -22,6 +22,7 @@ from knowledge import unit_docs
 from layout import entries, out, render_page
 from loader import load_content
 from reading import book, render_custom_entities, risk, scope
+from registry import ContentRegistry
 from renderer import cite_data, format_inline_refs, route_href
 from routes import canonical_url, paths, publish
 from theme import emit_theme_assets
@@ -148,6 +149,36 @@ rec_cards = [
 render_page("recovery.html", "recovery", rec_meta["title"], 4, rec_meta["search_extra"], index=False, cards=rec_cards)
 
 about_meta = _store.pages["about"]
+_UPDATE_KIND_META = {
+    "Status change": ("status-change", "状态变更"),
+    "New risk": ("new-risk", "新增风险"),
+    "New evidence": ("new-evidence", "新增实证"),
+    "New source": ("new-source", "新增出处"),
+    "Structure": ("structure", "结构调整"),
+    "Design": ("design", "视觉迭代"),
+    "Release": ("release", "版本发布"),
+}
+_reg_for_updates = ContentRegistry(_store)
+recent_updates = []
+for upd in _store.updates[:8]:
+    kcode, klabel = _UPDATE_KIND_META[upd["kind"]]
+    links = []
+    for ekey in upd["entities"]:
+        if ekey == "page:about":
+            continue
+        ent = _reg_for_updates.entities.get(ekey)
+        if ent and ent.status == "public":
+            links.append({"href": ent.canonical_path, "label": ent.title})
+    recent_updates.append(
+        {
+            "date": upd["date"],
+            "kind": upd["kind"],
+            "kind_code": kcode,
+            "kind_label": klabel,
+            "summary": upd["summary"],
+            "links": links,
+        }
+    )
 render_page(
     "about.html",
     "about",
@@ -156,6 +187,7 @@ render_page(
     about_meta["search_extra"],
     references=about_meta["references"],
     chapter_rows=[{"key": f"chapter-{i + 1}", "title": THEMES[i], "question": QUESTIONS[i]} for i in range(len(THEMES))],
+    recent_updates=recent_updates,
 )
 scope()
 render_page("appendix.html", "appendix", "开发者与专业附录", 4, watch_dims=watch_dims)

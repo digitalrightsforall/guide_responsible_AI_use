@@ -272,3 +272,12 @@ for ent in _registry.custom_entities():
     for edge in _graph.outbound(ent.key, {"related_risk"}):
         rs = edge.target.split(":", 1)[1]
         assert "/" + url(rs) in rendered, (rkey, "missing related risk", rs)
+
+if store.updates:
+    for upd in store.updates:
+        for ekey in upd["entities"]:
+            assert ekey in _registry.entities, ("unknown entity in updates.yaml", ekey)
+    about_html = read("about")
+    assert 'id="updates"' in about_html, "missing #updates section on /about/"
+    latest = store.updates[0]
+    assert latest["date"] in about_html and latest["summary"] in about_html, "latest update missing from /about/"

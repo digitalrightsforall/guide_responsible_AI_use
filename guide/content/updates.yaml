@@ -1,0 +1,48 @@
+# Single structured changelog for 《人机分寸指北》
+# Allowed kinds: Status change | New risk | New evidence | New source | Structure | Design | Release
+updates:
+  - date: "2026-12-24"
+    kind: Structure
+    summary: 完成 P0–P7 工程架构重构：内容全面迁入 YAML/Markdown（guide/content/），分离 Jinja2 模板与五层样式（tokens.json 单源同步），切换 Vercel 规范根路径与 190 条 301 重定向。
+    summary_en: Completed P0–P7 architecture refactor—migrated content to YAML/Markdown (`guide/content/`), separated Jinja2 templates and 5-layer CSS (`tokens.json`), and moved to Vercel clean URLs with 190 server-side 301 redirects.
+    entities:
+      - page:about
+    refs: []
+
+  - date: "2026-12-23"
+    kind: New evidence
+    summary: 完成第一批研究文献纳入与 56 份 PDF 原文归档，上游研究台账扩至 119 项、读者端证据库扩至 112 条可核验出处，同步更新跨会话记忆、谄媚影响与智能体执行风险依据。
+    summary_en: Ingested batch-1 literature and archived 56 PDFs—expanded upstream `reference/` registry to 119 studies and reader-facing `/evidence/` library to 112 cited sources across 18 risk units.
+    entities:
+      - risk:memory
+      - risk:influence
+      - risk:execution
+    refs:
+      - fida
+      - mass_profiling
+
+  - date: "2026-12-23"
+    kind: Structure
+    summary: 发布风险元框架与架构规范 v1.0（docs/risk-meta-framework.md），并在“关于指南”页公开对照 MIT AI Risk Repository 的三层覆盖边界。
+    summary_en: Published risk meta-framework v1.0 (`docs/risk-meta-framework.md`) and documented the 3-layer MIT AI Risk Repository scope boundary on `/about/#scope-boundary`.
+    entities:
+      - page:about
+    refs:
+      - mit_risk_paper
+      - mit_risk_repo
+
+  - date: "2026-12-23"
+    kind: Release
+    summary: 将《人机分寸指北》升格为主站（rai.putongren.org），并将早期 v2.5 技能库与案例库永久归档至 Git 标签 v2.5-legacy。
+    summary_en: Promoted 《人机分寸指北》 to the main site (`rai.putongren.org`) and permanently archived the legacy v2.5 skill library and incident database under Git tag `v2.5-legacy`.
+    entities:
+      - page:about
+    refs: []
+
+  - date: "2026-10-28"
+    kind: Design
+    summary: 完成全站无障碍细节、证据库检索筛选与多路径交叉链接审查修订。
+    summary_en: Completed accessibility polish, evidence library filtering, and cross-link audit across all three reading paths.
+    entities:
+      - page:about
+    refs: []

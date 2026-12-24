@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date as dt_date
 from pathlib import Path
+import re
 from typing import Any
 
 import yaml
@@ -13,6 +15,15 @@ LEVEL_TO_ZH = {"medium": "中", "high": "高", "critical": "极高"}
 VALID_STATUSES = {"public", "unlisted", "draft", "retired"}
 VALID_DEFENSE_KINDS = {"speedbump", "hybrid", "limit", "redline"}
 VALID_EVIDENCE_KINDS = {"study", "warn", "policy"}
+VALID_UPDATE_KINDS = {
+    "Status change",
+    "New risk",
+    "New evidence",
+    "New source",
+    "Structure",
+    "Design",
+    "Release",
+}
 
 
 class UniqueKeySafeLoader(yaml.SafeLoader):
@@ -105,6 +116,7 @@ class ContentStore:
     spine_order: list[str]
     spine_risks: set[str]
     chapter_groups: list[list[str]]
+    updates: list[dict]
     content_files: list[str]
 
 
@@ -456,6 +468,54 @@ def load_content(guide_dir: Path, use_cache: bool = True) -> ContentStore:
             meta["collection"] = col
             custom_entities.append(meta)
 
+    # 12. Optional structured update log (updates.yaml)
+    updates: list[dict] = []
+    updates_path = content_dir / "updates.yaml"
+    if updates_path.is_file():
+        upd_raw = _load_yaml(updates_path)
+        _assert_keys(upd_raw, {"updates"}, {"updates"}, "updates.yaml")
+        if not isinstance(upd_raw["updates"], list):
+            raise ValueError("updates.yaml: 'updates' must be a list")
+        prev_date = ""
+        for idx, item in enumerate(upd_raw["updates"]):
+            ctx = f"updates.yaml[{idx}]"
+            _assert_keys(item, {"date", "kind", "summary"}, {"date", "kind", "summary", "summary_en", "entities", "refs"}, ctx)
+            raw_date = item["date"]
+            if isinstance(raw_date, dt_date):
+                dstr = raw_date.isoformat()
+            elif isinstance(raw_date, str):
+                dstr = raw_date.strip()
+            else:
+                raise ValueError(f"{ctx}: invalid date type {type(raw_date).__name__}")
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", dstr):
+                raise ValueError(f"{ctx}: date must be YYYY-MM-DD, got {dstr!r}")
+            if prev_date and dstr > prev_date:
+                raise ValueError(f"{ctx}: updates must be sorted reverse-chronologically ({dstr} > {prev_date})")
+            prev_date = dstr
+            if item["kind"] not in VALID_UPDATE_KINDS:
+                raise ValueError(f"{ctx}: invalid kind {item['kind']!r}")
+            if not isinstance(item["summary"], str) or not item["summary"].strip():
+                raise ValueError(f"{ctx}: summary must be non-empty string")
+            entities_list = item.get("entities", [])
+            if not isinstance(entities_list, list) or not all(isinstance(e, str) and ":" in e for e in entities_list):
+                raise ValueError(f"{ctx}: entities must be list of 'type:id' strings")
+            refs_list = item.get("refs", [])
+            if not isinstance(refs_list, list):
+                raise ValueError(f"{ctx}: refs must be a list")
+            for rk in refs_list:
+                if rk not in sources:
+                    raise ValueError(f"{ctx}: unknown ref {rk!r}")
+            updates.append(
+                {
+                    "date": dstr,
+                    "kind": item["kind"],
+                    "summary": item["summary"].strip(),
+                    "summary_en": (item.get("summary_en") or "").strip(),
+                    "entities": list(entities_list),
+                    "refs": list(refs_list),
+                }
+            )
+
     # Collect relative paths of all content files for manifest fingerprinting
     content_files = sorted(
         str(p.relative_to(repo_root).as_posix())
@@ -488,6 +548,7 @@ def load_content(guide_dir: Path, use_cache: bool = True) -> ContentStore:
         spine_order=spine_order,
         spine_risks=spine_risks,
         chapter_groups=chapter_groups,
+        updates=updates,
         content_files=content_files,
     )
     if use_cache:
